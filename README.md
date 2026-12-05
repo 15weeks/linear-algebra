@@ -3,8 +3,8 @@
 Fifteen chapters in English and Korean: linear systems and Gaussian elimination, matrix operations, the inverse, solution spaces, determinants and Cramer's rule, dot products and projections, subspaces, independence, basis and dimension, rank, Gram–Schmidt, least squares, linear transformations, eigenvalues and eigenvectors, diagonalization and symmetric matrices, and applications (differential equations, quadratic forms, numerical methods).
 한국어 + English 15장: 연립방정식과 Gaussian elimination, 행렬 연산, 역행렬, 해 공간, determinant와 Cramer's rule, dot product와 projection, subspace, 일차독립·basis·dimension, rank, Gram–Schmidt, least squares, 선형변환, eigenvalue와 eigenvector, 대각화와 symmetric 행렬, 응용 (미분방정식, quadratic form, 수치 계산).
 
-- Website / 웹사이트: (website address appears here after the first push) (Korean / 한국어: (website address appears here after the first push)index-KR.html)
-- Source / 원본 파일: (GitHub repository)
+- Website / 웹사이트: https://15weeks.github.io/linear-algebra/ (Korean / 한국어: https://15weeks.github.io/linear-algebra/index-KR.html)
+- Source / 원본 파일: https://github.com/15weeks/linear-algebra
 
 ## How the chapters work / 장을 읽는 법
 - Points and vectors can be dragged; 3D figures rotate when you drag an empty spot (double-click returns to the starting view). Elimination runs one row operation per click, with the matrix, the equations and the planes changing together.
