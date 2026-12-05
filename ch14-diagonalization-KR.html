@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MATH240 14장 · 대각화와 symmetric 행렬</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/la.css">
+</head>
+<body data-chapter="14" data-base="ch14-diagonalization">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">MATH240 LINEAR ALGEBRA · 14장 · PART VI · WEEK 14</p>
+  <h1>대각화와 symmetric 행렬</h1>
+  <p class="topic">A = PDP⁻¹ (eigenvector 좌표에서는 늘이기만), 대각화 조건, Aᵏ 빠르게 (Fibonacci), 닮은 행렬, symmetric 행렬의 실수 eigenvalue와 직교 eigenvector, orthogonal diagonalization (spectral theorem), spectral 분해</p>
+  <p class="lead">13장에서 eigenvector는 A가 방향을 바꾸지 않는 vector였습니다. 이 장은 그 생각을 끝까지 밀고 갑니다: eigenvector들을 새 좌표축으로 쓰면 A는 축마다 늘이기만 하는 대각 행렬 D가 됩니다. 그것이 <span class="m" data-tex="A = PDP^{-1}">A = PDP^{-1}</span> (좌표 바꾸기 → 늘이기 → 되돌리기)이고, 덕분에 <span class="m" data-tex="A^k">A^k</span> 같은 거듭제곱이 쉬워집니다. 뒤쪽에서는 symmetric 행렬이 특별히 좋은 이유를 봅니다: eigenvalue가 실수이고 eigenvector가 서로 수직이라, 좌표 바꾸기가 회전 하나 (orthogonal matrix Q)로 끝납니다 (spectral theorem). 이 장의 색: 첫째 eigenvector <span class="m" data-tex="\mathbf v_1">\mathbf v_1</span>과 <span class="m" data-tex="\lambda_1">\lambda_1</span>은 <span class="c-miss"><span class="ck"></span>주황</span>, 둘째 <span class="m" data-tex="\mathbf v_2">\mathbf v_2</span>와 <span class="m" data-tex="\lambda_2">\lambda_2</span>는 <span class="c-ok"><span class="ck"></span>초록</span>, 입력 vector x는 검정, 결과 Ax는 <span class="c-vio"><span class="ck"></span>보라</span>입니다. 그림에서 '검정'이라 부르는 선과 점은 어두운 화면에서는 흰색으로 보입니다.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 214" role="img" aria-label="14장 지도" style="font-family: var(--sans);">
+      <defs><marker id="m14a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">14장 지도 (상자를 누르면 그 절로 갑니다)</text>
+      <text x="16" y="44" font-size="11.5" font-weight="700" fill="var(--sig)">대각화</text>
+      <a href="#s1"><rect x="16" y="52" width="170" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="101" y="76" font-size="11" text-anchor="middle" fill="var(--ink)">A = PDP⁻¹</text><text x="101" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">① 늘이기만</text></a>
+      <a href="#s2"><rect x="206" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">eigenvector n개</text><text x="291" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② 되는 조건</text></a>
+      <a href="#s3"><rect x="396" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">Aᵏ = PDᵏP⁻¹</text><text x="481" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">③ 거듭제곱</text></a>
+      <text x="594" y="44" font-size="11.5" font-weight="700" fill="var(--ok)">같은 변환, 다른 좌표</text>
+      <a href="#s4"><rect x="594" y="52" width="170" height="58" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="679" y="76" font-size="11" text-anchor="middle" fill="var(--ink)">B = P⁻¹AP</text><text x="679" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ 닮은 행렬</text></a>
+      <text x="16" y="136" font-size="11.5" font-weight="700" fill="var(--fa)">Symmetric 행렬 (S = Sᵀ)</text>
+      <a href="#s5"><rect x="16" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="168" font-size="11" text-anchor="middle" fill="var(--muted)"><tspan font-style="italic">v</tspan><tspan dy="3.3" font-size="7.92">1</tspan><tspan dy="-3.3"> · </tspan><tspan font-style="italic">v</tspan><tspan dy="3.3" font-size="7.92">2</tspan><tspan dy="-3.3"> = 0</tspan></text><text x="101" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ 수직 eigenvector</text></a>
+      <a href="#s6"><rect x="206" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">S = QDQᵀ</text><text x="291" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑥ Spectral theorem</text></a>
+      <a href="#s7"><rect x="396" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">Σ λᵢ qᵢqᵢᵀ</text><text x="481" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑦ rank 1 조각</text></a>
+      <a href="ch15-applications-KR.html"><rect x="594" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-dasharray="4 3"/><text x="679" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">ODE, 주축, power method</text><text x="679" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">→ 15장 응용</text></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M186 81H204" marker-end="url(#m14a)"/><path d="M376 81H394" marker-end="url(#m14a)"/><path d="M566 81H592" marker-end="url(#m14a)"/><path d="M186 173H204" marker-end="url(#m14a)"/><path d="M376 173H394" marker-end="url(#m14a)"/><path d="M566 173H592" marker-end="url(#m14a)"/><path d="M481 110V122H291V142" stroke-dasharray="3 3" marker-end="url(#m14a)"/></g>
+      <text x="300" y="135" font-size="10.5" fill="var(--muted)">S가 symmetric이면 P가 회전</text>
+    </svg>
+  </div>
+</header>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="PDP⁻¹: 늘이기만"><span class="no">1</span>A = PDP⁻¹: eigenvector 좌표에서는 늘이기만</h2>
+  <div class="ask"><p class="tag">질문</p><p><span class="m" data-tex="A = \begin{bmatrix}4 &amp; 1\\ 2 &amp; 3\end{bmatrix}">A = \begin{bmatrix}4 &amp; 1\\ 2 &amp; 3\end{bmatrix}</span>은 평면을 비스듬히 끌어당기는 것처럼 보입니다. 그런데 eigenvector 두 개를 좌표축으로 삼아 보면 A는 무엇을 할까요?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt><span class="m" data-tex="\mathbf v_1">\mathbf v_1</span>, <span class="m" data-tex="\mathbf v_2">\mathbf v_2</span></dt><dd>A의 eigenvector: <span class="m" data-tex="\mathbf v_1 = (1, 1)">\mathbf v_1 = (1, 1)</span> (<span class="m" data-tex="\lambda_1 = 5">\lambda_1 = 5</span>), <span class="m" data-tex="\mathbf v_2 = (1, -2)">\mathbf v_2 = (1, -2)</span> (<span class="m" data-tex="\lambda_2 = 2">\lambda_2 = 2</span>).</dd>
+    <dt>P, D</dt><dd>P = eigenvector를 column으로 놓은 행렬, D = 같은 순서로 eigenvalue를 대각에 놓은 대각 행렬.</dd>
+    <dt>c = P⁻¹x</dt><dd>x의 eigen 좌표: <span class="m" data-tex="\mathbf x = c_1\mathbf v_1 + c_2\mathbf v_2">\mathbf x = c_1\mathbf v_1 + c_2\mathbf v_2</span>가 되는 <span class="m" data-tex="(c_1, c_2)">(c_1, c_2)</span>.</dd>
+    <dt>diagonalization</dt><dd>A를 <span class="m" data-tex="PDP^{-1}">PDP^{-1}</span>로 쓰는 것 (대각화).</dd>
+  </dl></div>
+  <div class="derive" aria-label="PDP⁻¹ 유도 띠: eigen 좌표 구하기, 좌표마다 늘이기, 평면으로 되돌리기">
+    <div class="dstep"><span class="dn">1</span><canvas id="d1a" aria-label="x를 $\mathbf v_1$ 두 개와 $\mathbf v_2$ 하나로 나눈 그림"></canvas>
+      <p class="dt"><span class="m" data-tex="P^{-1}">P^{-1}</span>: x를 eigenvector로 나눕니다. <span class="m" data-tex="\mathbf x = (3, 0) = 2\mathbf v_1 + 1\mathbf v_2">\mathbf x = (3, 0) = 2\mathbf v_1 + 1\mathbf v_2</span>, 즉 eigen 좌표 c = (2, 1).</p>
+      <div class="dm" data-tex="P^{-1}\mathbf x = \mathbf c = (\Co{2},\ \Cg{1})"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d1b" aria-label="eigen 좌표 평면에서 가로 5배, 세로 2배"></canvas>
+      <p class="dt">D: eigen 좌표에서는 좌표마다 λ배만 합니다. 첫 좌표 ×5, 둘째 좌표 ×2.</p>
+      <div class="dm" data-tex="D\mathbf c = (\Co{5\cdot 2},\ \Cg{2\cdot 1}) = (\Co{10},\ \Cg{2})"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d1c" aria-label="10 $\mathbf v_1$ + 2 $\mathbf v_2$로 Ax에 닿는 그림"></canvas>
+      <p class="dt">P: 새 좌표로 평면의 점을 다시 만듭니다. <span class="m" data-tex="10\mathbf v_1 + 2\mathbf v_2 = (12, 6)">10\mathbf v_1 + 2\mathbf v_2 = (12, 6)</span>은 정확히 Ax.</p>
+      <div class="dm" data-tex="P(D\mathbf c) = \Co{10}\,\mathbf v_1 + \Cg{2}\,\mathbf v_2 = \Cv{(12,\ 6)} = A\mathbf x"></div></div>
+  </div>
+  <p class="derive-cap"><span class="m" data-tex="PDP^{-1}\mathbf x">PDP^{-1}\mathbf x</span>는 오른쪽부터 읽습니다: eigen 좌표로 가서 (P⁻¹), 늘이고 (D), 돌아온다 (P). 가운데 D가 대각이라 두 좌표가 섞이지 않습니다.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>검은 점 x를 끌어 보세요. 주황 <span class="m" data-tex="c_1\mathbf v_1">c_1\mathbf v_1</span>과 초록 <span class="m" data-tex="c_2\mathbf v_2">c_2\mathbf v_2</span>로 나뉘고 (x의 eigen 좌표), 점선 화살표 <span class="m" data-tex="\lambda_1c_1\mathbf v_1 + \lambda_2c_2\mathbf v_2">\lambda_1c_1\mathbf v_1 + \lambda_2c_2\mathbf v_2</span>의 끝이 Ax (보라)입니다.</li>
+      <li>'진행'을 0에서 1로 움직이세요. 평면 전체 (흐린 격자)가 <span class="m" data-tex="\mathbf v_1">\mathbf v_1</span> 방향으로 5배, <span class="m" data-tex="\mathbf v_2">\mathbf v_2</span> 방향으로 2배 늘어나며 x가 Ax로 갑니다. 돌아가는 것은 없습니다.</li>
+      <li>x를 주황 직선 (<span class="m" data-tex="\mathbf v_1">\mathbf v_1</span>) 위에 놓으면 Ax = 5x: 방향이 그대로입니다.</li>
+    </ol></div>
+    <div class="ctl">
+      <label>진행 <input type="range" id="i1s" min="0" max="1" step="0.05" value="1"><output id="o1s"></output></label>
+    </div>
+    <canvas id="cv1" aria-label="x를 eigenvector로 나누고 각각 λ배 해서 Ax를 만드는 그림"></canvas>
+    <div class="read tex" id="r1" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="A = PDP^{-1} = \begin{bmatrix}\Co{1} & \Cg{1}\\ \Co{1} & \Cg{-2}\end{bmatrix}\begin{bmatrix}\Co{5} & 0\\ 0 & \Cg{2}\end{bmatrix}\begin{bmatrix}\tfrac23 & \tfrac13\\ \tfrac13 & -\tfrac13\end{bmatrix} \qquad\Longleftrightarrow\qquad AP = PD"></div>
+  <p class="say">말로 하면: <span class="m" data-tex="PDP^{-1}">PDP^{-1}</span>은 '좌표 바꾸기 → 늘이기 → 되돌리기'입니다. <span class="m" data-tex="P^{-1}">P^{-1}</span>은 x의 eigen 좌표 c를 구하고, D는 좌표마다 λ배, P는 그 좌표로 다시 평면의 점을 만듭니다. 그래서 eigenvector 좌표에서 A가 하는 일은 '축마다 늘이기'뿐입니다. <span class="m" data-tex="AP = PD">AP = PD</span>를 column마다 읽으면 <span class="m" data-tex="A\mathbf v_i = \lambda_i\mathbf v_i">A\mathbf v_i = \lambda_i\mathbf v_i</span>, 바로 eigenvector의 정의입니다.</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <ol>
+      <li><span class="m" data-tex="\det P = -2 - 1 = -3">\det P = -2 - 1 = -3</span>이라 <span class="m" data-tex="P^{-1} = -\tfrac13\begin{bmatrix}-2 &amp; -1\\ -1 &amp; 1\end{bmatrix} = \begin{bmatrix}\tfrac23 &amp; \tfrac13\\ \tfrac13 &amp; -\tfrac13\end{bmatrix}">P^{-1} = -\tfrac13\begin{bmatrix}-2 &amp; -1\\ -1 &amp; 1\end{bmatrix} = \begin{bmatrix}\tfrac23 &amp; \tfrac13\\ \tfrac13 &amp; -\tfrac13\end{bmatrix}</span>.</li>
+      <li>x = (3, 0): <span class="m" data-tex="\mathbf c = P^{-1}\mathbf x = (2, 1)">\mathbf c = P^{-1}\mathbf x = (2, 1)</span>, <span class="m" data-tex="D\mathbf c = (10, 2)">D\mathbf c = (10, 2)</span>, <span class="m" data-tex="P(10, 2) = (12, 6)">P(10, 2) = (12, 6)</span>. 직접: <span class="m" data-tex="A(3, 0) = (12, 6)">A(3, 0) = (12, 6)</span>. 같습니다.</li>
+      <li>곱 확인: <span class="m" data-tex="PD = \begin{bmatrix}5 &amp; 2\\ 5 &amp; -4\end{bmatrix}">PD = \begin{bmatrix}5 &amp; 2\\ 5 &amp; -4\end{bmatrix}</span>, <span class="m" data-tex="PDP^{-1} = \begin{bmatrix}4 &amp; 1\\ 2 &amp; 3\end{bmatrix} = A">PDP^{-1} = \begin{bmatrix}4 &amp; 1\\ 2 &amp; 3\end{bmatrix} = A</span>.</li>
+    </ol></div>
+  <p class="ref">더 읽기: <b>ULA §4.3</b> (Diagonalization, similarity, and powers of a matrix), <b>MIT 18.06 Lecture 22</b> (Diagonalization and powers of A).</p>
+  <p class="key"><b>기억할 한 줄.</b> <span class="m" data-tex="A = PDP^{-1}">A = PDP^{-1}</span> ⇔ <span class="m" data-tex="AP = PD">AP = PD</span> ⇔ <span class="m" data-tex="A\mathbf v_i = \lambda_i\mathbf v_i">A\mathbf v_i = \lambda_i\mathbf v_i</span>. eigenvector 좌표에서 A는 늘이기만 한다.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="대각화 조건"><span class="no">2</span>대각화가 되는 조건</h2>
+  <div class="ask"><p class="tag">질문</p><p>모든 행렬을 <span class="m" data-tex="PDP^{-1}">PDP^{-1}</span>로 쓸 수 있을까요? 무엇이 모자라면 안 될까요?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt>algebraic multiplicity</dt><dd>characteristic polynomial에서 그 λ가 근으로 몇 번 나오나.</dd>
+    <dt>geometric multiplicity</dt><dd>그 λ의 eigenspace <span class="m" data-tex="E_\lambda">E_\lambda</span> = Nul(A − λI)의 dimension: 독립인 eigenvector가 몇 개인가.</dd>
+    <dt>defective</dt><dd>어떤 λ의 eigenvector가 모자라 (geometric < algebraic) 대각화가 안 되는 행렬.</dd>
+    <dt>shear</dt><dd><span class="m" data-tex="\begin{bmatrix}1 &amp; 1\\ 0 &amp; 1\end{bmatrix}">\begin{bmatrix}1 &amp; 1\\ 0 &amp; 1\end{bmatrix}</span>: 가로선을 옆으로 미는 변환.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>검은 점 u를 단위원 위에서 끌어 돌려 보세요. 보라 화살표는 Au. u와 Au가 한 직선에 놓이는 방향 (주황·초록 직선)이 eigenvector입니다. 회색 선은 원 위의 점 16개가 A로 어디 가는지.</li>
+      <li>'shear': 그런 방향이 x축 하나뿐입니다. λ = 1이 두 번인데 eigenvector 직선은 하나라 P를 만들 수 없습니다.</li>
+      <li>'2I'는 모든 방향이 eigenvector (λ = 2가 두 번이어도 괜찮음), '회전'은 실수 방향이 하나도 없습니다 (복소 eigenvalue).</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i2s"><span>행렬</span>
+        <button type="button" data-v="dist" aria-pressed="true">서로 다른 λ</button>
+        <button type="button" data-v="shear" aria-pressed="false">shear</button>
+        <button type="button" data-v="scal" aria-pressed="false">2I</button>
+        <button type="button" data-v="rot" aria-pressed="false">회전</button>
+      </div>
+    </div>
+    <canvas id="cv2" aria-label="단위원 위의 u와 Au, eigenvector 직선을 보여 주는 그림"></canvas>
+    <div class="read tex" id="r2" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="A = PDP^{-1}\ \text{possible} \iff A \text{ has } n \text{ independent eigenvectors} \iff \sum_{\lambda} \dim E_\lambda = n"></div>
+  <p class="say">말로 하면: 대각화에 필요한 것은 P의 column이 될 독립인 eigenvector n개뿐입니다. eigenvalue가 모두 다르면 늘 됩니다 (서로 다른 λ의 eigenvector는 독립). λ가 겹칠 때는 그 eigenspace의 dimension (geometric multiplicity)이 겹친 횟수 (algebraic multiplicity)만큼 되는지 확인해야 합니다. shear는 λ = 1이 두 번인데 eigenspace가 직선 하나뿐이라 모자랍니다. 회전처럼 실수 eigenvalue가 없으면 실수 행렬로는 대각화가 안 됩니다 (복소수로는 됨).</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <ol>
+      <li>shear <span class="m" data-tex="\begin{bmatrix}1 &amp; 1\\ 0 &amp; 1\end{bmatrix}">\begin{bmatrix}1 &amp; 1\\ 0 &amp; 1\end{bmatrix}</span>: <span class="m" data-tex="(\lambda - 1)^2">(\lambda - 1)^2</span>, <span class="m" data-tex="A - I = \begin{bmatrix}0 &amp; 1\\ 0 &amp; 0\end{bmatrix}">A - I = \begin{bmatrix}0 &amp; 1\\ 0 &amp; 0\end{bmatrix}</span>의 null space는 (1, 0)의 직선 하나. dimension 1 &lt; 2 → 대각화 안 됨.</li>
+      <li>3×3, λ가 겹쳐도 되는 경우: <span class="m" data-tex="\begin{bmatrix}2 &amp; 0 &amp; 0\\ 0 &amp; 2 &amp; 0\\ 1 &amp; 1 &amp; 3\end{bmatrix}">\begin{bmatrix}2 &amp; 0 &amp; 0\\ 0 &amp; 2 &amp; 0\\ 1 &amp; 1 &amp; 3\end{bmatrix}</span>은 <span class="m" data-tex="(\lambda - 2)^2(\lambda - 3)">(\lambda - 2)^2(\lambda - 3)</span>이고 <span class="m" data-tex="E_2">E_2</span> = span{(−1, 1, 0), (−1, 0, 1)}, dimension 2 → 대각화 됨.</li>
+      <li>안 되는 경우: <span class="m" data-tex="\begin{bmatrix}2 &amp; 1 &amp; 0\\ 0 &amp; 2 &amp; 0\\ 0 &amp; 0 &amp; 3\end{bmatrix}">\begin{bmatrix}2 &amp; 1 &amp; 0\\ 0 &amp; 2 &amp; 0\\ 0 &amp; 0 &amp; 3\end{bmatrix}</span>도 <span class="m" data-tex="(\lambda - 2)^2(\lambda - 3)">(\lambda - 2)^2(\lambda - 3)</span>이지만 <span class="m" data-tex="E_2">E_2</span> = span{(1, 0, 0)}, dimension 1 → 대각화 안 됨.</li>
+    </ol></div>
+  <p class="ref">더 읽기: <b>ULA §4.3</b> (Diagonalization of matrices), <b>MIT 18.06 Lecture 22</b>.</p>
+  <p class="key"><b>기억할 한 줄.</b> 대각화 = 독립 eigenvector n개. λ가 모두 다르면 늘 되고, 겹치면 eigenspace의 크기를 확인.</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="Aᵏ와 Fibonacci"><span class="no">3</span>Aᵏ 빠르게: Fibonacci</h2>
+  <div class="ask"><p class="tag">질문</p><p>A를 100번 곱한 <span class="m" data-tex="A^{100}">A^{100}</span>을 손으로 구할 수 있을까요? Fibonacci 수의 비율 <span class="m" data-tex="F_{k+1}/F_k">F_{k+1}/F_k</span>는 왜 1.618…로 갈까요?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt>Dᵏ</dt><dd>대각 행렬의 k제곱 = 대각 성분만 각각 k제곱.</dd>
+    <dt>Fibonacci</dt><dd><span class="m" data-tex="F_0 = 0">F_0 = 0</span>, <span class="m" data-tex="F_1 = 1">F_1 = 1</span>, <span class="m" data-tex="F_{k+1} = F_k + F_{k-1}">F_{k+1} = F_k + F_{k-1}</span>: 0, 1, 1, 2, 3, 5, 8, 13, …</dd>
+    <dt>φ, ψ</dt><dd><span class="m" data-tex="\varphi = (1 + \sqrt5)/2 \approx 1.618">\varphi = (1 + \sqrt5)/2 \approx 1.618</span> (golden ratio)와 <span class="m" data-tex="\psi = (1 - \sqrt5)/2 \approx -0.618">\psi = (1 - \sqrt5)/2 \approx -0.618</span>: Fibonacci 행렬의 eigenvalue.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Aᵏ 유도 띠: 가운데 P⁻¹P가 지워짐, 작은 eigenvalue의 몫이 줄어듦, 방향이 $\mathbf v_1$로">
+    <div class="dstep"><span class="dn">1</span><canvas id="d3a" aria-label="PDP⁻¹을 두 번 이은 흐름도에서 가운데 P⁻¹P가 지워짐"></canvas>
+      <p class="dt">두 번 곱하면 가운데에서 '돌아왔다가 바로 다시 가는' <span class="m" data-tex="P^{-1}P = I">P^{-1}P = I</span>가 지워집니다.</p>
+      <div class="dm" data-tex="A^2 = PD\,\Dm{P^{-1}P}\,D P^{-1} = PD^2P^{-1}"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d3b" aria-label="k에 따라 줄어드는 초록 막대"></canvas>
+      <p class="dt">k번이면 eigen 좌표에서 k번 늘이기: <span class="m" data-tex="5^k">5^k</span>와 <span class="m" data-tex="2^k">2^k</span>. 주황 몫에 대한 초록 몫의 비 <span class="m" data-tex="\tfrac12(2/5)^k">\tfrac12(2/5)^k</span>가 0.5, 0.2, 0.08, …로 줄어듭니다.</p>
+      <div class="dm" data-tex="A^k = PD^kP^{-1},\quad D^k = \begin{bmatrix}\Co{5^k} & 0\\ 0 & \Cg{2^k}\end{bmatrix}"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d3c" aria-label="x, Ax, A²x, … 의 방향이 $\mathbf v_1$ 쪽으로 도는 그림"></canvas>
+      <p class="dt">그래서 <span class="m" data-tex="A^k\mathbf x">A^k\mathbf x</span>의 방향은 큰 λ의 eigenvector <span class="m" data-tex="\mathbf v_1">\mathbf v_1</span>로 갑니다: 0°, 26.6°, 37.9°, 42.2°, … → 45°.</p>
+      <div class="dm" data-tex="A^k\mathbf x = 2\cdot\Co{5^k}\,\mathbf v_1 + \Cg{2^k}\,\mathbf v_2"></div></div>
+  </div>
+  <p class="derive-cap">①은 계산이 쉬운 이유, ②③은 결과가 어떻게 생기는지입니다. 큰 |λ|가 이기는 이 성질은 15장의 power method가 그대로 씁니다.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>k를 늘리면 왼쪽 그래프의 비율 <span class="m" data-tex="F_{k+1}/F_k">F_{k+1}/F_k</span>가 위아래로 흔들리며 φ ≈ 1.618 (점선)에 붙습니다. 흔들리는 것은 ψ가 음수라서입니다.</li>
+      <li>오른쪽: vector <span class="m" data-tex="(F_{k+1}, F_k)">(F_{k+1}, F_k)</span>의 방향 (보라)이 주황 eigenvector (φ, 1)로 돕니다. 초록 eigenvector (ψ, 1)의 몫은 <span class="m" data-tex="|\psi/\varphi|^k = 0.382^k">|\psi/\varphi|^k = 0.382^k</span>로 줄어듭니다.</li>
+    </ol></div>
+    <div class="ctl">
+      <label>k <input type="range" id="i3k" min="1" max="20" step="1" value="6"><output id="o3k"></output></label>
+    </div>
+    <canvas id="cv3" aria-label="Fibonacci 비율 그래프와 vector 방향이 eigenvector로 가는 그림"></canvas>
+    <div class="read tex" id="r3" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\begin{bmatrix}F_{k+1}\\ F_k\end{bmatrix} = \begin{bmatrix}1 & 1\\ 1 & 0\end{bmatrix}^k\begin{bmatrix}1\\ 0\end{bmatrix},\qquad F_k = \frac{\Co{\varphi^k} - \Cg{\psi^k}}{\sqrt5},\qquad \Co{\varphi} = \frac{1 + \sqrt5}{2},\ \ \Cg{\psi} = \frac{1 - \sqrt5}{2}"></div>
+  <p class="say">말로 하면: <span class="m" data-tex="A^k = PD^kP^{-1}">A^k = PD^kP^{-1}</span>에서는 가운데의 <span class="m" data-tex="P^{-1}P">P^{-1}P</span>가 모두 지워지므로, eigen 좌표로 한 번 가서 k번 늘이고 한 번 돌아오면 됩니다. 늘이기가 <span class="m" data-tex="\lambda^k">\lambda^k</span>라 가장 큰 |λ|의 몫이 나머지를 압도하고, 그래서 <span class="m" data-tex="A^k\mathbf x">A^k\mathbf x</span>의 방향은 그 eigenvector로 갑니다. Fibonacci는 <span class="m" data-tex="\begin{bmatrix}1 &amp; 1\\ 1 &amp; 0\end{bmatrix}">\begin{bmatrix}1 &amp; 1\\ 1 &amp; 0\end{bmatrix}</span>의 거듭제곱이고, |ψ| &lt; 1이라 ψᵏ 항이 빠르게 사라져 <span class="m" data-tex="F_k">F_k</span>는 <span class="m" data-tex="\varphi^k/\sqrt5">\varphi^k/\sqrt5</span>를 반올림한 수가 됩니다 (Binet 공식).</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <ol>
+      <li><span class="m" data-tex="A^3 = P\begin{bmatrix}125 &amp; 0\\ 0 &amp; 8\end{bmatrix}P^{-1} = \begin{bmatrix}86 &amp; 39\\ 78 &amp; 47\end{bmatrix}">A^3 = P\begin{bmatrix}125 &amp; 0\\ 0 &amp; 8\end{bmatrix}P^{-1} = \begin{bmatrix}86 &amp; 39\\ 78 &amp; 47\end{bmatrix}</span>. 확인: <span class="m" data-tex="A^2 = \begin{bmatrix}18 &amp; 7\\ 14 &amp; 11\end{bmatrix}">A^2 = \begin{bmatrix}18 &amp; 7\\ 14 &amp; 11\end{bmatrix}</span>, <span class="m" data-tex="A^2A = \begin{bmatrix}86 &amp; 39\\ 78 &amp; 47\end{bmatrix}">A^2A = \begin{bmatrix}86 &amp; 39\\ 78 &amp; 47\end{bmatrix}</span>.</li>
+      <li>x = (3, 0): <span class="m" data-tex="A\mathbf x = (12, 6)">A\mathbf x = (12, 6)</span>, <span class="m" data-tex="A^2\mathbf x = (54, 42)">A^2\mathbf x = (54, 42)</span>, <span class="m" data-tex="A^3\mathbf x = (258, 234)">A^3\mathbf x = (258, 234)</span>, <span class="m" data-tex="A^4\mathbf x = (1266, 1218)">A^4\mathbf x = (1266, 1218)</span>. 각도 26.57°, 37.87°, 42.21°, 43.89° → 45°.</li>
+      <li><span class="m" data-tex="F_{10} = 55">F_{10} = 55</span>, <span class="m" data-tex="F_{20} = 6765">F_{20} = 6765</span>, <span class="m" data-tex="F_{30} = 832040">F_{30} = 832040</span>. <span class="m" data-tex="\varphi^{10}/\sqrt5 \approx 55.0036">\varphi^{10}/\sqrt5 \approx 55.0036</span> → 55. <span class="m" data-tex="F_{11}/F_{10} = 1.618182">F_{11}/F_{10} = 1.618182</span> (φ와 차이 <span class="m" data-tex="1.48 \times 10^{-4}">1.48 \times 10^{-4}</span>), <span class="m" data-tex="F_{21}/F_{20}">F_{21}/F_{20}</span>은 차이 <span class="m" data-tex="9.8 \times 10^{-9}">9.8 \times 10^{-9}</span>.</li>
+    </ol></div>
+  <p class="ref">더 읽기: <b>ULA §4.3</b> (Powers of a diagonalizable matrix), <b>MIT 18.06 Lecture 22</b> (Diagonalization and powers of A).</p>
+  <p class="key"><b>기억할 한 줄.</b> <span class="m" data-tex="A^k = PD^kP^{-1}">A^k = PD^kP^{-1}</span>: 큰 |λ|가 이기고, <span class="m" data-tex="A^k\mathbf x">A^k\mathbf x</span>의 방향은 그 eigenvector로 간다.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="닮은 행렬"><span class="no">4</span>닮은 행렬</h2>
+  <div class="ask"><p class="tag">질문</p><p>같은 변환이라도 좌표 (basis)를 바꾸면 행렬의 숫자가 바뀝니다. 그래도 변하지 않는 것은 무엇일까요?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt>similar</dt><dd><span class="m" data-tex="B = P^{-1}AP">B = P^{-1}AP</span> (P는 역행렬이 있는 행렬)이면 A와 B는 닮았다 (similar).</dd>
+    <dt>basis 𝓑의 행렬</dt><dd>column j = <span class="m" data-tex="A\mathbf b_j">A\mathbf b_j</span>를 basis <span class="m" data-tex="\{\mathbf b_1, \mathbf b_2\}">\{\mathbf b_1, \mathbf b_2\}</span>의 좌표로 읽은 것.</dd>
+    <dt>trace</dt><dd>대각 성분의 합 (= eigenvalue의 합).</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>basis를 바꿔 보세요. 흐린 보라 격자는 A가 옮긴 평면이라 셋 다 똑같습니다 (같은 변환). 바뀌는 것은 칸을 재는 자: 주황 <span class="m" data-tex="\mathbf b_1">\mathbf b_1</span>, 초록 <span class="m" data-tex="\mathbf b_2">\mathbf b_2</span>와 그 칸 (회색)입니다.</li>
+      <li>보라 평행사변형은 그 칸의 상, 점선 화살표는 <span class="m" data-tex="A\mathbf b_1">A\mathbf b_1</span>, <span class="m" data-tex="A\mathbf b_2">A\mathbf b_2</span>. 아래 칸의 행렬은 이 둘을 <span class="m" data-tex="\mathbf b_1">\mathbf b_1</span>, <span class="m" data-tex="\mathbf b_2">\mathbf b_2</span>로 잰 숫자입니다.</li>
+      <li>eigenbasis에서는 <span class="m" data-tex="A\mathbf b_1 = 5\mathbf b_1">A\mathbf b_1 = 5\mathbf b_1</span>, <span class="m" data-tex="A\mathbf b_2 = 2\mathbf b_2">A\mathbf b_2 = 2\mathbf b_2</span>: 상이 같은 변 방향으로 늘어날 뿐이라 대각 행렬. trace 7, det 10, λ = 5, 2는 늘 같습니다.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i4s"><span>basis</span>
+        <button type="button" data-v="std" aria-pressed="false">표준 <span class="m" data-tex="\mathbf e_1">\mathbf e_1</span>, <span class="m" data-tex="\mathbf e_2">\mathbf e_2</span></button>
+        <button type="button" data-v="q" aria-pressed="true">(1, 1), (0, 1)</button>
+        <button type="button" data-v="eig" aria-pressed="false">eigenbasis</button>
+      </div>
+    </div>
+    <canvas id="cv4" aria-label="같은 변환을 세 가지 basis 칸으로 재는 그림"></canvas>
+    <div class="read tex" id="r4" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="B = P^{-1}AP \;\Longrightarrow\; \det(B - \lambda I) = \det\!\big(P^{-1}(A - \lambda I)P\big) = \det(A - \lambda I),\qquad \operatorname{tr}B = \operatorname{tr}A,\quad \det B = \det A"></div>
+  <p class="say">말로 하면: 행렬은 '변환 + 좌표'를 함께 적은 숫자 표입니다. <span class="m" data-tex="B = P^{-1}AP">B = P^{-1}AP</span>는 같은 변환을 P의 column (새 basis)의 좌표로 적은 것: P로 새 좌표를 표준 좌표로, A로 변환, <span class="m" data-tex="P^{-1}">P^{-1}</span>로 다시 새 좌표로. 그래서 좌표와 상관없는 성질 (eigenvalue, trace, determinant, rank)은 같습니다. 대각화란 가장 단순하게 보이는 좌표 (eigenvector)를 찾는 일입니다.</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <ol>
+      <li>basis <span class="m" data-tex="\mathbf b_1 = (1, 1)">\mathbf b_1 = (1, 1)</span>, <span class="m" data-tex="\mathbf b_2 = (0, 1)">\mathbf b_2 = (0, 1)</span>: <span class="m" data-tex="P = \begin{bmatrix}1 &amp; 0\\ 1 &amp; 1\end{bmatrix}">P = \begin{bmatrix}1 &amp; 0\\ 1 &amp; 1\end{bmatrix}</span>, <span class="m" data-tex="P^{-1} = \begin{bmatrix}1 &amp; 0\\ -1 &amp; 1\end{bmatrix}">P^{-1} = \begin{bmatrix}1 &amp; 0\\ -1 &amp; 1\end{bmatrix}</span>, <span class="m" data-tex="B = P^{-1}AP = \begin{bmatrix}5 &amp; 1\\ 0 &amp; 2\end{bmatrix}">B = P^{-1}AP = \begin{bmatrix}5 &amp; 1\\ 0 &amp; 2\end{bmatrix}</span>.</li>
+      <li>column으로 읽기: <span class="m" data-tex="A\mathbf b_1 = (5, 5) = 5\mathbf b_1 + 0\mathbf b_2">A\mathbf b_1 = (5, 5) = 5\mathbf b_1 + 0\mathbf b_2</span>, <span class="m" data-tex="A\mathbf b_2 = (1, 3) = 1\mathbf b_1 + 2\mathbf b_2">A\mathbf b_2 = (1, 3) = 1\mathbf b_1 + 2\mathbf b_2</span> → column (5, 0)과 (1, 2).</li>
+      <li>trace <span class="m" data-tex="5 + 2 = 7 = 4 + 3">5 + 2 = 7 = 4 + 3</span>, det <span class="m" data-tex="10 = 12 - 2">10 = 12 - 2</span>, eigenvalue 5와 2 (삼각 행렬이라 대각에서 바로).</li>
+    </ol></div>
+  <p class="ref">더 읽기: <b>ULA §4.3</b> (similarity), <b>MIT 18.06 Lecture 28</b> (Similar matrices and Jordan form).</p>
+  <p class="key"><b>기억할 한 줄.</b> 닮은 행렬 = 같은 변환, 다른 좌표. eigenvalue, trace, det는 같다.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="Symmetric: 수직"><span class="no">5</span>Symmetric 행렬: 실수 λ, 수직인 eigenvector</h2>
+  <div class="ask"><p class="tag">질문</p><p><span class="m" data-tex="S = S^T">S = S^T</span>인 행렬은 무엇이 특별할까요? <span class="m" data-tex="S = \begin{bmatrix}5 &amp; 2\\ 2 &amp; 2\end{bmatrix}">S = \begin{bmatrix}5 &amp; 2\\ 2 &amp; 2\end{bmatrix}</span>의 두 eigenvector는 서로 몇 도를 이룰까요?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt>symmetric</dt><dd><span class="m" data-tex="S = S^T">S = S^T</span>: 대각선에 대해 대칭 (<span class="m" data-tex="s_{ij} = s_{ji}">s_{ij} = s_{ji}</span>).</dd>
+    <dt>orthogonal</dt><dd>수직: dot product가 0 (6장).</dd>
+    <dt>단위원의 상</dt><dd>단위원의 점을 모두 S로 옮긴 곡선. 2×2에서는 타원.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>'symmetric S': 단위원이 타원이 되고, 타원의 긴 축·짧은 축 (회색 점선)이 바로 eigenvector 직선 (주황, 초록)이며 서로 수직입니다.</li>
+      <li>원 위의 검은 점 x를 끌어 보세요. x가 축 위에 올 때만 Sx (보라)가 x와 같은 방향입니다.</li>
+      <li>'non-symmetric A': eigenvector (주황, 초록)는 108°로 벌어져 있고, 타원의 축 (회색 점선)과 겹치지 않습니다.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i5s"><span>행렬</span>
+        <button type="button" data-v="S" aria-pressed="true">symmetric S</button>
+        <button type="button" data-v="A" aria-pressed="false">non-symmetric A</button>
+      </div>
+    </div>
+    <canvas id="cv5" aria-label="단위원과 그 상인 타원, eigenvector 직선과 타원의 축"></canvas>
+    <div class="read tex" id="r5" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\Co{\lambda_1}\,\mathbf v_1\cdot\mathbf v_2 = (S\mathbf v_1)\cdot\mathbf v_2 = \mathbf v_1\cdot(S\mathbf v_2) = \Cg{\lambda_2}\,\mathbf v_1\cdot\mathbf v_2 \;\Longrightarrow\; (\Co{\lambda_1} - \Cg{\lambda_2})\,\mathbf v_1\cdot\mathbf v_2 = 0"></div>
+  <p class="say">말로 하면: S가 symmetric이면 <span class="m" data-tex="(S\mathbf v)\cdot\mathbf w = \mathbf v^TS^T\mathbf w = \mathbf v\cdot(S\mathbf w)">(S\mathbf v)\cdot\mathbf w = \mathbf v^TS^T\mathbf w = \mathbf v\cdot(S\mathbf w)</span>, 즉 S를 dot product의 어느 쪽에 두어도 같습니다. 위 식에서 <span class="m" data-tex="\lambda_1 \ne \lambda_2">\lambda_1 \ne \lambda_2</span>이면 <span class="m" data-tex="\mathbf v_1\cdot\mathbf v_2 = 0">\mathbf v_1\cdot\mathbf v_2 = 0</span>: 서로 다른 eigenvalue의 eigenvector는 수직입니다. 또 symmetric 행렬의 eigenvalue는 늘 실수입니다 (회전 같은 복소 eigenvalue가 없음). 그림으로는 S가 서로 수직인 두 방향으로 늘이기만 하는 변환이라, 단위원이 그 두 방향을 축으로 하는 타원이 됩니다.</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <ol>
+      <li>S: <span class="m" data-tex="\det(S - \lambda I) = \lambda^2 - 7\lambda + 6 = (\lambda - 6)(\lambda - 1)">\det(S - \lambda I) = \lambda^2 - 7\lambda + 6 = (\lambda - 6)(\lambda - 1)</span>. λ = 6: <span class="m" data-tex="\mathbf v_1 = (2, 1)">\mathbf v_1 = (2, 1)</span>; λ = 1: <span class="m" data-tex="\mathbf v_2 = (1, -2)">\mathbf v_2 = (1, -2)</span>. <span class="m" data-tex="\mathbf v_1\cdot\mathbf v_2 = 2 - 2 = 0">\mathbf v_1\cdot\mathbf v_2 = 2 - 2 = 0</span>.</li>
+      <li>비교: A의 eigenvector (1, 1)과 (1, −2)는 dot product −1, 각 108.43°. A의 타원의 반지름 (축 길이)은 5.117과 1.954인데 eigenvalue 5, 2와 다릅니다.</li>
+    </ol></div>
+  <p class="ref">더 읽기: <b>ULA §7.1</b> (Symmetric matrices and variance), <b>MIT 18.06 Lecture 25</b> (Symmetric matrices and positive definiteness).</p>
+  <p class="key"><b>기억할 한 줄.</b> symmetric ⇒ λ는 실수, 다른 λ의 eigenvector는 수직, 단위원 → eigenvector를 축으로 한 타원.</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="S = QDQᵀ"><span class="no">6</span>Orthogonal diagonalization (spectral theorem)</h2>
+  <div class="ask"><p class="tag">질문</p><p>eigenvector가 수직이면 길이를 1로 맞춰 orthonormal basis를 만들 수 있습니다. 그러면 <span class="m" data-tex="P^{-1}">P^{-1}</span>은 무엇이 될까요?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt><span class="m" data-tex="\mathbf q_1">\mathbf q_1</span>, <span class="m" data-tex="\mathbf q_2">\mathbf q_2</span></dt><dd>길이 1인 eigenvector: <span class="m" data-tex="\mathbf q_1 = (2, 1)/\sqrt5">\mathbf q_1 = (2, 1)/\sqrt5</span>, <span class="m" data-tex="\mathbf q_2 = (-1, 2)/\sqrt5">\mathbf q_2 = (-1, 2)/\sqrt5</span>.</dd>
+    <dt>orthogonal matrix Q</dt><dd>column이 orthonormal인 정사각 행렬: <span class="m" data-tex="Q^TQ = I">Q^TQ = I</span>, 그래서 <span class="m" data-tex="Q^{-1} = Q^T">Q^{-1} = Q^T</span>. 2×2에서는 회전이나 반사.</dd>
+    <dt>spectral theorem</dt><dd>모든 실수 symmetric 행렬은 <span class="m" data-tex="S = QDQ^T">S = QDQ^T</span>로 쓸 수 있다.</dd>
+  </dl></div>
+  <div class="derive" aria-label="QDQᵀ 유도 띠: 돌려서 축 맞추기, 축 방향으로 늘이기, 되돌리기">
+    <div class="dstep"><span class="dn">1</span><canvas id="d6a" aria-label="단위원과 기울어진 $\mathbf q_1$, $\mathbf q_2$ 축"></canvas>
+      <p class="dt"><span class="m" data-tex="Q^T">Q^T</span>: x의 q 좌표는 dot product 두 개 (역행렬 계산 없음). 그림으로는 −26.6° 돌려 <span class="m" data-tex="\mathbf q_1">\mathbf q_1</span>을 가로축에 맞추기.</p>
+      <div class="dm" data-tex="\mathbf c = Q^T\mathbf x = (\Co{\mathbf q_1\cdot\mathbf x},\ \Cg{\mathbf q_2\cdot\mathbf x})"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d6b" aria-label="축 방향으로 6배와 1배 늘린 타원"></canvas>
+      <p class="dt">D: 축 방향으로 늘이기. 가로 6배, 세로 1배 → 축에 나란한 타원.</p>
+      <div class="dm" data-tex="D\mathbf c = (\Co{6}\,c_1,\ \Cg{1}\,c_2)"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d6c" aria-label="다시 돌린 기울어진 타원"></canvas>
+      <p class="dt">Q: +26.6° 되돌리기. 결과는 S가 단위원을 옮긴 타원, 축은 <span class="m" data-tex="\mathbf q_1">\mathbf q_1</span>과 <span class="m" data-tex="\mathbf q_2">\mathbf q_2</span>.</p>
+      <div class="dm" data-tex="S\mathbf x = Q\,D\,Q^T\mathbf x"></div></div>
+  </div>
+  <p class="derive-cap">14장 1절의 <span class="m" data-tex="PDP^{-1}">PDP^{-1}</span>과 같은 세 걸음인데, 좌표 바꾸기가 회전이라 모양이 찌그러지지 않습니다. 그래서 <span class="m" data-tex="P^{-1}">P^{-1}</span> 대신 <span class="m" data-tex="Q^T">Q^T</span> (dot product)면 충분합니다.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>'단계'를 0 → 1: 그림 전체 (원, 주황·초록 지름, 검은 점 x)가 −26.6° 돌아 <span class="m" data-tex="\mathbf q_1">\mathbf q_1</span>이 가로축에 옵니다 (<span class="m" data-tex="Q^T">Q^T</span>).</li>
+      <li>1 → 2: 가로로 6배, 세로로 1배 (D). 2 → 3: 다시 +26.6° (Q). 끝 모양 = S가 단위원을 옮긴 타원. 검은 점은 x = (1, 3) 방향의 단위 vector이고, 끝에는 그것의 S배 자리에 옵니다.</li>
+    </ol></div>
+    <div class="ctl">
+      <label>단계 <input type="range" id="i6s" min="0" max="3" step="0.05" value="3"><output id="o6s"></output></label>
+    </div>
+    <canvas id="cv6" aria-label="단위원이 돌고 늘어나고 다시 도는 세 단계 animation"></canvas>
+    <div class="read tex" id="r6" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="S = QDQ^T = \underbrace{\frac{1}{\sqrt5}\begin{bmatrix}\Co{2} & \Cg{-1}\\ \Co{1} & \Cg{2}\end{bmatrix}}_{Q}\begin{bmatrix}\Co{6} & 0\\ 0 & \Cg{1}\end{bmatrix}\underbrace{\frac{1}{\sqrt5}\begin{bmatrix}\Co{2} & \Co{1}\\ \Cg{-1} & \Cg{2}\end{bmatrix}}_{Q^T}"></div>
+  <p class="say">말로 하면: eigenvector를 길이 1로 맞추면 Q의 column이 orthonormal이라 <span class="m" data-tex="Q^TQ = I">Q^TQ = I</span>, 즉 역행렬이 전치입니다 (<span class="m" data-tex="Q^{-1} = Q^T">Q^{-1} = Q^T</span>). 계산이 쉬워질 뿐 아니라 그림도 단순해집니다: 회전 (또는 반사) → 축 방향으로 늘이기 → 되돌리는 회전. 이것이 spectral theorem입니다: 모든 실수 symmetric 행렬은 이렇게 쓸 수 있고, 거꾸로 이렇게 쓸 수 있는 행렬은 늘 symmetric입니다 (<span class="m" data-tex="(QDQ^T)^T = QDQ^T">(QDQ^T)^T = QDQ^T</span>).</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <ol>
+      <li><span class="m" data-tex="\det Q = (4 + 1)/5 = 1">\det Q = (4 + 1)/5 = 1</span>: 회전, 각 <span class="m" data-tex="\theta = \arctan(1/2) \approx 26.57°">\theta = \arctan(1/2) \approx 26.57°</span>.</li>
+      <li>x = (1, 3): <span class="m" data-tex="\mathbf c = Q^T\mathbf x = \big((2 + 3)/\sqrt5,\ (-1 + 6)/\sqrt5\big) = (\sqrt5, \sqrt5) \approx (2.236, 2.236)">\mathbf c = Q^T\mathbf x = \big((2 + 3)/\sqrt5,\ (-1 + 6)/\sqrt5\big) = (\sqrt5, \sqrt5) \approx (2.236, 2.236)</span>.</li>
+      <li><span class="m" data-tex="D\mathbf c = (6\sqrt5, \sqrt5) \approx (13.416, 2.236)">D\mathbf c = (6\sqrt5, \sqrt5) \approx (13.416, 2.236)</span>, <span class="m" data-tex="Q(D\mathbf c) = (11, 8)">Q(D\mathbf c) = (11, 8)</span>. 직접: <span class="m" data-tex="S(1, 3) = (5 + 6, 2 + 6) = (11, 8)">S(1, 3) = (5 + 6, 2 + 6) = (11, 8)</span>.</li>
+    </ol></div>
+  <p class="ref">더 읽기: <b>ULA §7.1</b> (Symmetric matrices and orthogonal diagonalization), <b>MIT 18.06 Lecture 25</b>.</p>
+  <p class="key"><b>기억할 한 줄.</b> <span class="m" data-tex="S = S^T">S = S^T</span> ⇔ <span class="m" data-tex="S = QDQ^T">S = QDQ^T</span> (Q orthogonal): 돌리고 → 늘이고 → 되돌리기.</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="Spectral 분해"><span class="no">7</span>Spectral 분해: rank 1 조각의 합</h2>
+  <div class="ask"><p class="tag">질문</p><p><span class="m" data-tex="QDQ^T">QDQ^T</span>를 column과 row로 풀어 쓰면 S는 어떤 조각들의 합이 될까요?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt>q qᵀ</dt><dd><span class="m" data-tex="\mathbf q\mathbf q^T\mathbf x = (\mathbf q\cdot\mathbf x)\,\mathbf q">\mathbf q\mathbf q^T\mathbf x = (\mathbf q\cdot\mathbf x)\,\mathbf q</span>: x를 q 직선에 내린 그림자 (projection 행렬, rank 1).</dd>
+    <dt>spectral decomposition</dt><dd><span class="m" data-tex="S = \lambda_1\mathbf q_1\mathbf q_1^T + \lambda_2\mathbf q_2\mathbf q_2^T + \cdots">S = \lambda_1\mathbf q_1\mathbf q_1^T + \lambda_2\mathbf q_2\mathbf q_2^T + \cdots</span></dd>
+    <dt>rank 1 approximation</dt><dd>가장 큰 |λ|의 조각만 남긴 것.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>검은 점 x를 끌어 보세요. 주황 화살표는 x를 <span class="m" data-tex="\mathbf q_1">\mathbf q_1</span> 직선에 내린 그림자 <span class="m" data-tex="\mathbf p_1">\mathbf p_1</span>, 초록은 <span class="m" data-tex="\mathbf q_2">\mathbf q_2</span> 직선 위의 그림자 <span class="m" data-tex="\mathbf p_2">\mathbf p_2</span> (점선은 수직으로 내린 선).</li>
+      <li><span class="m" data-tex="S\mathbf x = 6\mathbf p_1 + 1\mathbf p_2">S\mathbf x = 6\mathbf p_1 + 1\mathbf p_2</span>: 그림자를 각자의 λ배로 늘여 이은 끝이 보라 Sx입니다.</li>
+      <li>'큰 조각만'을 누르면 <span class="m" data-tex="6\mathbf p_1">6\mathbf p_1</span>만 씁니다. Sx와의 차이는 정확히 작은 조각 <span class="m" data-tex="1\mathbf p_2">1\mathbf p_2</span>.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i7s"><span>조각</span>
+        <button type="button" data-v="both" aria-pressed="true">두 조각 다</button>
+        <button type="button" data-v="one" aria-pressed="false">큰 조각만</button>
+      </div>
+    </div>
+    <canvas id="cv7" aria-label="x의 두 그림자를 λ배 해서 Sx를 만드는 그림"></canvas>
+    <div class="read tex" id="r7" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="S = \Co{\lambda_1}\,\mathbf q_1\mathbf q_1^T + \Cg{\lambda_2}\,\mathbf q_2\mathbf q_2^T = \Co{6}\begin{bmatrix}\tfrac45 & \tfrac25\\ \tfrac25 & \tfrac15\end{bmatrix} + \Cg{1}\begin{bmatrix}\tfrac15 & -\tfrac25\\ -\tfrac25 & \tfrac45\end{bmatrix} = \begin{bmatrix}5 & 2\\ 2 & 2\end{bmatrix}"></div>
+  <p class="say">말로 하면: <span class="m" data-tex="QDQ^T">QDQ^T</span>를 'Q의 column × D × Qᵀ의 row'로 풀면 조각 <span class="m" data-tex="\lambda_i\mathbf q_i\mathbf q_i^T">\lambda_i\mathbf q_i\mathbf q_i^T</span>의 합입니다. <span class="m" data-tex="\mathbf q\mathbf q^T\mathbf x = (\mathbf q\cdot\mathbf x)\mathbf q">\mathbf q\mathbf q^T\mathbf x = (\mathbf q\cdot\mathbf x)\mathbf q</span>는 x를 q 직선에 내린 그림자 (10장 projection)이니, S가 하는 일은 '각 eigenvector 직선에 그림자를 내리고 λ배 해서 더하기'입니다. 조각은 모두 rank 1이고, 그림자 둘을 더하면 x로 돌아옵니다 (<span class="m" data-tex="\mathbf q_1\mathbf q_1^T + \mathbf q_2\mathbf q_2^T = I">\mathbf q_1\mathbf q_1^T + \mathbf q_2\mathbf q_2^T = I</span>). 가장 큰 |λ|의 조각만 남기면 S의 가장 좋은 rank 1 근사가 됩니다 (9장의 그림 압축과 같은 생각).</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <ol>
+      <li><span class="m" data-tex="\mathbf q_1\mathbf q_1^T = \tfrac15\begin{bmatrix}4 &amp; 2\\ 2 &amp; 1\end{bmatrix}">\mathbf q_1\mathbf q_1^T = \tfrac15\begin{bmatrix}4 &amp; 2\\ 2 &amp; 1\end{bmatrix}</span>, <span class="m" data-tex="\mathbf q_2\mathbf q_2^T = \tfrac15\begin{bmatrix}1 &amp; -2\\ -2 &amp; 4\end{bmatrix}">\mathbf q_2\mathbf q_2^T = \tfrac15\begin{bmatrix}1 &amp; -2\\ -2 &amp; 4\end{bmatrix}</span>, 둘의 합은 I.</li>
+      <li>x = (0.5, 1): <span class="m" data-tex="\mathbf p_1 = (0.8, 0.4)">\mathbf p_1 = (0.8, 0.4)</span>, <span class="m" data-tex="\mathbf p_2 = (-0.3, 0.6)">\mathbf p_2 = (-0.3, 0.6)</span>, <span class="m" data-tex="\mathbf p_1 + \mathbf p_2 = \mathbf x">\mathbf p_1 + \mathbf p_2 = \mathbf x</span>. <span class="m" data-tex="S\mathbf x = 6\mathbf p_1 + \mathbf p_2 = (4.5, 3)">S\mathbf x = 6\mathbf p_1 + \mathbf p_2 = (4.5, 3)</span>, 직접 <span class="m" data-tex="S(0.5, 1) = (2.5 + 2,\ 1 + 2) = (4.5, 3)">S(0.5, 1) = (2.5 + 2,\ 1 + 2) = (4.5, 3)</span>.</li>
+      <li>큰 조각만: <span class="m" data-tex="6\mathbf q_1\mathbf q_1^T = \begin{bmatrix}4.8 &amp; 2.4\\ 2.4 &amp; 1.2\end{bmatrix}">6\mathbf q_1\mathbf q_1^T = \begin{bmatrix}4.8 &amp; 2.4\\ 2.4 &amp; 1.2\end{bmatrix}</span>, <span class="m" data-tex="6\mathbf p_1 = (4.8, 2.4)">6\mathbf p_1 = (4.8, 2.4)</span>, 차이 <span class="m" data-tex="(-0.3, 0.6) = \mathbf p_2">(-0.3, 0.6) = \mathbf p_2</span>.</li>
+    </ol></div>
+  <p class="ref">더 읽기: <b>ULA §7.1</b>, <b>MIT 18.06 Lecture 25</b>.</p>
+  <p class="key"><b>기억할 한 줄.</b> <span class="m" data-tex="S = \sum \lambda_i\mathbf q_i\mathbf q_i^T">S = \sum \lambda_i\mathbf q_i\mathbf q_i^T</span>: eigenvector 직선마다 그림자를 내리고 λ배 해서 더하기.</p>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2 data-short="연습 문제"><span class="no">8</span>연습 문제</h2>
+  <div class="prob"><p class="q"><b>P1.</b> <span class="m" data-tex="A = \begin{bmatrix}3 &amp; 1\\ 0 &amp; 2\end{bmatrix}">A = \begin{bmatrix}3 &amp; 1\\ 0 &amp; 2\end{bmatrix}</span>을 <span class="m" data-tex="PDP^{-1}">PDP^{-1}</span>로 대각화하세요.</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li>삼각 행렬이라 eigenvalue는 대각: 3, 2.</li><li>λ = 3: <span class="m" data-tex="A - 3I = \begin{bmatrix}0 &amp; 1\\ 0 &amp; -1\end{bmatrix}">A - 3I = \begin{bmatrix}0 &amp; 1\\ 0 &amp; -1\end{bmatrix}</span> → (1, 0). λ = 2: <span class="m" data-tex="A - 2I = \begin{bmatrix}1 &amp; 1\\ 0 &amp; 0\end{bmatrix}">A - 2I = \begin{bmatrix}1 &amp; 1\\ 0 &amp; 0\end{bmatrix}</span> → (1, −1).</li><li><span class="m" data-tex="P = \begin{bmatrix}1 &amp; 1\\ 0 &amp; -1\end{bmatrix}">P = \begin{bmatrix}1 &amp; 1\\ 0 &amp; -1\end{bmatrix}</span>, <span class="m" data-tex="D = \begin{bmatrix}3 &amp; 0\\ 0 &amp; 2\end{bmatrix}">D = \begin{bmatrix}3 &amp; 0\\ 0 &amp; 2\end{bmatrix}</span>, <span class="m" data-tex="P^{-1} = \begin{bmatrix}1 &amp; 1\\ 0 &amp; -1\end{bmatrix}">P^{-1} = \begin{bmatrix}1 &amp; 1\\ 0 &amp; -1\end{bmatrix}</span> (P가 자기 자신의 역행렬). 확인: <span class="m" data-tex="PDP^{-1} = A">PDP^{-1} = A</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P2.</b> <span class="m" data-tex="\begin{bmatrix}2 &amp; 1\\ 0 &amp; 2\end{bmatrix}">\begin{bmatrix}2 &amp; 1\\ 0 &amp; 2\end{bmatrix}</span>은 대각화가 되나요?</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="(\lambda - 2)^2">(\lambda - 2)^2</span>: λ = 2가 두 번 (algebraic multiplicity 2).</li><li><span class="m" data-tex="A - 2I = \begin{bmatrix}0 &amp; 1\\ 0 &amp; 0\end{bmatrix}">A - 2I = \begin{bmatrix}0 &amp; 1\\ 0 &amp; 0\end{bmatrix}</span>의 null space는 (1, 0) 직선 하나 (geometric multiplicity 1).</li><li>1 &lt; 2: 독립 eigenvector가 하나뿐이라 대각화 안 됨 (shear를 2배 한 것).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P3.</b> P1의 A로 <span class="m" data-tex="A^5">A^5</span>를 구하세요.</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="A^5 = PD^5P^{-1}">A^5 = PD^5P^{-1}</span>, <span class="m" data-tex="D^5 = \begin{bmatrix}243 &amp; 0\\ 0 &amp; 32\end{bmatrix}">D^5 = \begin{bmatrix}243 &amp; 0\\ 0 &amp; 32\end{bmatrix}</span>.</li><li><span class="m" data-tex="PD^5 = \begin{bmatrix}243 &amp; 32\\ 0 &amp; -32\end{bmatrix}">PD^5 = \begin{bmatrix}243 &amp; 32\\ 0 &amp; -32\end{bmatrix}</span>, <span class="m" data-tex="A^5 = \begin{bmatrix}243 &amp; 32\\ 0 &amp; -32\end{bmatrix}\begin{bmatrix}1 &amp; 1\\ 0 &amp; -1\end{bmatrix} = \begin{bmatrix}243 &amp; 211\\ 0 &amp; 32\end{bmatrix}">A^5 = \begin{bmatrix}243 &amp; 32\\ 0 &amp; -32\end{bmatrix}\begin{bmatrix}1 &amp; 1\\ 0 &amp; -1\end{bmatrix} = \begin{bmatrix}243 &amp; 211\\ 0 &amp; 32\end{bmatrix}</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P4.</b> <span class="m" data-tex="A = \begin{bmatrix}1 &amp; 2\\ 0 &amp; 3\end{bmatrix}">A = \begin{bmatrix}1 &amp; 2\\ 0 &amp; 3\end{bmatrix}</span>과 <span class="m" data-tex="B = \begin{bmatrix}3 &amp; 0\\ 1 &amp; 1\end{bmatrix}">B = \begin{bmatrix}3 &amp; 0\\ 1 &amp; 1\end{bmatrix}</span>은 닮았나요?</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li>둘 다 삼각 행렬, eigenvalue 1과 3 (서로 다름) → 둘 다 대각화 됨.</li><li>둘 다 <span class="m" data-tex="\begin{bmatrix}1 &amp; 0\\ 0 &amp; 3\end{bmatrix}">\begin{bmatrix}1 &amp; 0\\ 0 &amp; 3\end{bmatrix}</span>과 닮았으므로 서로 닮았습니다. (trace 4, det 3도 같음.)</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P5.</b> <span class="m" data-tex="S = \begin{bmatrix}2 &amp; 2\\ 2 &amp; -1\end{bmatrix}">S = \begin{bmatrix}2 &amp; 2\\ 2 &amp; -1\end{bmatrix}</span>을 <span class="m" data-tex="QDQ^T">QDQ^T</span>로 쓰세요.</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="\lambda^2 - \lambda - 6 = (\lambda - 3)(\lambda + 2)">\lambda^2 - \lambda - 6 = (\lambda - 3)(\lambda + 2)</span>: λ = 3, −2.</li><li>λ = 3: (2, 1); λ = −2: (−1, 2). 수직 (dot 0). 길이 √5로 나누기.</li><li><span class="m" data-tex="Q = \tfrac{1}{\sqrt5}\begin{bmatrix}2 &amp; -1\\ 1 &amp; 2\end{bmatrix}">Q = \tfrac{1}{\sqrt5}\begin{bmatrix}2 &amp; -1\\ 1 &amp; 2\end{bmatrix}</span>, <span class="m" data-tex="D = \begin{bmatrix}3 &amp; 0\\ 0 &amp; -2\end{bmatrix}">D = \begin{bmatrix}3 &amp; 0\\ 0 &amp; -2\end{bmatrix}</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P6.</b> <span class="m" data-tex="S = \begin{bmatrix}4 &amp; -2\\ -2 &amp; 1\end{bmatrix}">S = \begin{bmatrix}4 &amp; -2\\ -2 &amp; 1\end{bmatrix}</span>의 eigenvector가 수직인지 확인하세요.</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="\lambda^2 - 5\lambda = \lambda(\lambda - 5)">\lambda^2 - 5\lambda = \lambda(\lambda - 5)</span>: λ = 5, 0.</li><li>λ = 5: (2, −1); λ = 0: (1, 2). dot product <span class="m" data-tex="2 - 2 = 0">2 - 2 = 0</span>: 수직. (λ = 0이니 S는 singular, rank 1.)</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P7.</b> <span class="m" data-tex="S = \begin{bmatrix}3 &amp; 1\\ 1 &amp; 3\end{bmatrix}">S = \begin{bmatrix}3 &amp; 1\\ 1 &amp; 3\end{bmatrix}</span>의 spectral 분해를 쓰세요.</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li>λ = 4: <span class="m" data-tex="\mathbf q_1 = (1, 1)/\sqrt2">\mathbf q_1 = (1, 1)/\sqrt2</span>; λ = 2: <span class="m" data-tex="\mathbf q_2 = (1, -1)/\sqrt2">\mathbf q_2 = (1, -1)/\sqrt2</span>.</li><li><span class="m" data-tex="S = 4\cdot\tfrac12\begin{bmatrix}1 &amp; 1\\ 1 &amp; 1\end{bmatrix} + 2\cdot\tfrac12\begin{bmatrix}1 &amp; -1\\ -1 &amp; 1\end{bmatrix} = \begin{bmatrix}2 &amp; 2\\ 2 &amp; 2\end{bmatrix} + \begin{bmatrix}1 &amp; -1\\ -1 &amp; 1\end{bmatrix}">S = 4\cdot\tfrac12\begin{bmatrix}1 &amp; 1\\ 1 &amp; 1\end{bmatrix} + 2\cdot\tfrac12\begin{bmatrix}1 &amp; -1\\ -1 &amp; 1\end{bmatrix} = \begin{bmatrix}2 &amp; 2\\ 2 &amp; 2\end{bmatrix} + \begin{bmatrix}1 &amp; -1\\ -1 &amp; 1\end{bmatrix}</span>.</li></ol></details></div>
+</section>
+
+<!-- 9 exam-style problems -->
+<section id="sx">
+  <h2 data-short="시험 대비"><span class="no">9</span>시험 대비 문제</h2>
+  <div class="tip"><p class="tag">이 장에서 시험에 잘 나오는 것</p><ul class="plain">
+    <li>3×3 행렬을 대각화하기: eigenvalue, eigenvector, P와 D를 쓰고 <span class="m" data-tex="P^{-1}AP = D">P^{-1}AP = D</span> 확인.</li>
+    <li>문자 (k)가 든 행렬이 언제 대각화되는지: 겹친 λ의 eigenspace dimension 세기.</li>
+    <li><span class="m" data-tex="A^k">A^k</span>의 식과 <span class="m" data-tex="k \to \infty">k \to \infty</span>의 극한 (Markov 같은 행렬).</li>
+    <li>symmetric 행렬의 orthogonal diagonalization (겹친 λ에서는 Gram–Schmidt로 수직 basis).</li>
+    <li>참/거짓: 대각화 가능, 역행렬, 닮음, spectral theorem.</li>
+  </ul></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 3×3 대각화</span><span class="chip lvl">★★</span><span class="chip">약 10분</span></p>
+    <p class="q"><b>E1.</b> <span class="m" data-tex="A = \begin{bmatrix}1 &amp; 0 &amp; 0\\ 2 &amp; 2 &amp; 0\\ 1 &amp; 1 &amp; 3\end{bmatrix}">A = \begin{bmatrix}1 &amp; 0 &amp; 0\\ 2 &amp; 2 &amp; 0\\ 1 &amp; 1 &amp; 3\end{bmatrix}</span>을 대각화하세요 (P와 D를 쓰고 <span class="m" data-tex="P^{-1}AP = D">P^{-1}AP = D</span>를 확인).</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol">
+      <li>아래 삼각이라 λ = 1, 2, 3 (모두 다름 → 대각화 됨).</li>
+      <li>λ = 1: <span class="m" data-tex="A - I">A - I</span>의 행 <span class="m" data-tex="2x + y = 0">2x + y = 0</span>, <span class="m" data-tex="x + y + 2z = 0">x + y + 2z = 0</span> → (2, −4, 1).</li>
+      <li>λ = 2: <span class="m" data-tex="x = 0">x = 0</span>, <span class="m" data-tex="y + z = 0">y + z = 0</span> → (0, 1, −1). λ = 3: <span class="m" data-tex="x = y = 0">x = y = 0</span> → (0, 0, 1).</li>
+      <li><span class="m" data-tex="P = \begin{bmatrix}2 &amp; 0 &amp; 0\\ -4 &amp; 1 &amp; 0\\ 1 &amp; -1 &amp; 1\end{bmatrix}">P = \begin{bmatrix}2 &amp; 0 &amp; 0\\ -4 &amp; 1 &amp; 0\\ 1 &amp; -1 &amp; 1\end{bmatrix}</span> (<span class="m" data-tex="\det P = 2 \ne 0">\det P = 2 \ne 0</span>), <span class="m" data-tex="D = \operatorname{diag}(1, 2, 3)">D = \operatorname{diag}(1, 2, 3)</span>. <span class="m" data-tex="AP = PD">AP = PD</span>를 column마다 확인하면 <span class="m" data-tex="P^{-1}AP = D">P^{-1}AP = D</span>.</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> P의 column 순서와 D의 대각 순서를 다르게 쓰는 것. j번째 column의 eigenvector에는 j번째 대각의 λ가 짝입니다.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 문자가 든 행렬의 대각화</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
+    <p class="q"><b>E2.</b> 각 행렬이 대각화되는 k를 모두 구하세요.</p>
+    <ol class="parts"><li><span class="m" data-tex="\begin{bmatrix}2 &amp; k &amp; 0\\ 0 &amp; 2 &amp; 0\\ 0 &amp; 0 &amp; 3\end{bmatrix}">\begin{bmatrix}2 &amp; k &amp; 0\\ 0 &amp; 2 &amp; 0\\ 0 &amp; 0 &amp; 3\end{bmatrix}</span></li><li><span class="m" data-tex="\begin{bmatrix}2 &amp; 0 &amp; k\\ 0 &amp; 2 &amp; 0\\ 0 &amp; 0 &amp; 3\end{bmatrix}">\begin{bmatrix}2 &amp; 0 &amp; k\\ 0 &amp; 2 &amp; 0\\ 0 &amp; 0 &amp; 3\end{bmatrix}</span></li></ol>
+    <details><summary>풀이 보기</summary><ol class="stepsol">
+      <li>둘 다 위 삼각: λ = 2 (두 번), 3. λ = 3은 eigenvector 하나면 되니 λ = 2의 eigenspace가 dimension 2인지만 보면 됩니다.</li>
+      <li>(a) <span class="m" data-tex="A - 2I = \begin{bmatrix}0 &amp; k &amp; 0\\ 0 &amp; 0 &amp; 0\\ 0 &amp; 0 &amp; 1\end{bmatrix}">A - 2I = \begin{bmatrix}0 &amp; k &amp; 0\\ 0 &amp; 0 &amp; 0\\ 0 &amp; 0 &amp; 1\end{bmatrix}</span>: k ≠ 0이면 rank 2 → nullity 1 → 안 됨. k = 0일 때만 대각화 (이미 대각).</li>
+      <li>(b) <span class="m" data-tex="A - 2I = \begin{bmatrix}0 &amp; 0 &amp; k\\ 0 &amp; 0 &amp; 0\\ 0 &amp; 0 &amp; 1\end{bmatrix}">A - 2I = \begin{bmatrix}0 &amp; 0 &amp; k\\ 0 &amp; 0 &amp; 0\\ 0 &amp; 0 &amp; 1\end{bmatrix}</span>: k와 상관없이 rank 1 → nullity 2 → 모든 k에서 대각화 됨 (λ = 3의 eigenvector는 (k, 0, 1)).</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> 'λ가 겹치면 대각화 안 된다'고 외우는 것. 겹친 λ의 eigenspace 크기를 실제로 세야 합니다: 같은 k도 자리에 따라 결과가 다릅니다.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: Aᵏ의 식과 극한</span><span class="chip lvl">★★</span><span class="chip">약 10분</span></p>
+    <p class="q"><b>E3.</b> <span class="m" data-tex="A = \begin{bmatrix}0.8 &amp; 0.3\\ 0.2 &amp; 0.7\end{bmatrix}">A = \begin{bmatrix}0.8 &amp; 0.3\\ 0.2 &amp; 0.7\end{bmatrix}</span> (column의 합 1).</p>
+    <ol class="parts"><li>eigenvalue와 eigenvector를 구하세요.</li><li><span class="m" data-tex="A^k">A^k</span>를 k의 식으로 쓰세요.</li><li><span class="m" data-tex="\mathbf x_0 = (1, 0)">\mathbf x_0 = (1, 0)</span>일 때 <span class="m" data-tex="A^3\mathbf x_0">A^3\mathbf x_0</span>과 <span class="m" data-tex="\lim A^k\mathbf x_0">\lim A^k\mathbf x_0</span>은?</li></ol>
+    <details><summary>풀이 보기</summary><ol class="stepsol">
+      <li>trace 1.5, det 0.5: <span class="m" data-tex="\lambda^2 - 1.5\lambda + 0.5 = (\lambda - 1)(\lambda - 0.5)">\lambda^2 - 1.5\lambda + 0.5 = (\lambda - 1)(\lambda - 0.5)</span>. λ = 1: (3, 2); λ = 0.5: (1, −1).</li>
+      <li><span class="m" data-tex="A^k = \begin{bmatrix}3 &amp; 1\\ 2 &amp; -1\end{bmatrix}\begin{bmatrix}1 &amp; 0\\ 0 &amp; 0.5^k\end{bmatrix}\tfrac15\begin{bmatrix}1 &amp; 1\\ 2 &amp; -3\end{bmatrix} = \tfrac15\begin{bmatrix}3 + 2(0.5)^k &amp; 3 - 3(0.5)^k\\ 2 - 2(0.5)^k &amp; 2 + 3(0.5)^k\end{bmatrix}">A^k = \begin{bmatrix}3 &amp; 1\\ 2 &amp; -1\end{bmatrix}\begin{bmatrix}1 &amp; 0\\ 0 &amp; 0.5^k\end{bmatrix}\tfrac15\begin{bmatrix}1 &amp; 1\\ 2 &amp; -3\end{bmatrix} = \tfrac15\begin{bmatrix}3 + 2(0.5)^k &amp; 3 - 3(0.5)^k\\ 2 - 2(0.5)^k &amp; 2 + 3(0.5)^k\end{bmatrix}</span>.</li>
+      <li><span class="m" data-tex="A^3\mathbf x_0">A^3\mathbf x_0</span> = 첫 column, k = 3: <span class="m" data-tex="(0.6 + 0.05,\ 0.4 - 0.05) = (0.65, 0.35)">(0.6 + 0.05,\ 0.4 - 0.05) = (0.65, 0.35)</span>. <span class="m" data-tex="k \to \infty">k \to \infty</span>: <span class="m" data-tex="(0.6, 0.4)">(0.6, 0.4)</span>, λ = 1의 eigenvector (3, 2)를 합 1로 맞춘 것.</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> <span class="m" data-tex="P^{-1}">P^{-1}</span>을 빼먹고 <span class="m" data-tex="PD^k">PD^k</span>에서 멈추는 것. 마지막에 <span class="m" data-tex="P^{-1}">P^{-1}</span>까지 곱해야 <span class="m" data-tex="A^k">A^k</span>입니다 (k = 1을 넣어 A가 나오는지 확인).</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 3×3 orthogonal diagonalization</span><span class="chip lvl">★★★</span><span class="chip">약 12분</span></p>
+    <p class="q"><b>E4.</b> <span class="m" data-tex="S = \begin{bmatrix}2 &amp; 1 &amp; 1\\ 1 &amp; 2 &amp; 1\\ 1 &amp; 1 &amp; 2\end{bmatrix}">S = \begin{bmatrix}2 &amp; 1 &amp; 1\\ 1 &amp; 2 &amp; 1\\ 1 &amp; 1 &amp; 2\end{bmatrix}</span>을 <span class="m" data-tex="QDQ^T">QDQ^T</span>로 쓰세요.</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol">
+      <li><span class="m" data-tex="S = I + J">S = I + J</span> (J = 모두 1인 행렬). J의 eigenvalue 3, 0, 0 → S는 λ = 4, 1, 1.</li>
+      <li>λ = 4: (1, 1, 1). λ = 1: <span class="m" data-tex="x + y + z = 0">x + y + z = 0</span>인 평면 (dimension 2). 그 안에서 수직인 basis를 Gram–Schmidt로: (1, −1, 0), 그다음 (1, 1, −2).</li>
+      <li>길이로 나누어 <span class="m" data-tex="Q = \begin{bmatrix}1/\sqrt3 &amp; 1/\sqrt2 &amp; 1/\sqrt6\\ 1/\sqrt3 &amp; -1/\sqrt2 &amp; 1/\sqrt6\\ 1/\sqrt3 &amp; 0 &amp; -2/\sqrt6\end{bmatrix}">Q = \begin{bmatrix}1/\sqrt3 &amp; 1/\sqrt2 &amp; 1/\sqrt6\\ 1/\sqrt3 &amp; -1/\sqrt2 &amp; 1/\sqrt6\\ 1/\sqrt3 &amp; 0 &amp; -2/\sqrt6\end{bmatrix}</span>, <span class="m" data-tex="D = \operatorname{diag}(4, 1, 1)">D = \operatorname{diag}(4, 1, 1)</span>. <span class="m" data-tex="Q^TQ = I">Q^TQ = I</span>.</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> 겹친 λ의 eigenvector로 아무 두 개 (예: (−1, 1, 0), (−1, 0, 1))를 그대로 쓰는 것. 둘이 수직이 아니면 Q가 orthogonal이 아닙니다.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: spectral 분해와 rank 1 근사</span><span class="chip lvl">★★</span><span class="chip">약 6분</span></p>
+    <p class="q"><b>E5.</b> <span class="m" data-tex="S = \begin{bmatrix}5 &amp; 2\\ 2 &amp; 2\end{bmatrix}">S = \begin{bmatrix}5 &amp; 2\\ 2 &amp; 2\end{bmatrix}</span>의 rank 1 근사 <span class="m" data-tex="S_1">S_1</span> (가장 큰 λ의 조각)과 오차 <span class="m" data-tex="S - S_1">S - S_1</span>을 구하세요.</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol">
+      <li>λ = 6, <span class="m" data-tex="\mathbf q_1 = (2, 1)/\sqrt5">\mathbf q_1 = (2, 1)/\sqrt5</span>: <span class="m" data-tex="S_1 = 6\mathbf q_1\mathbf q_1^T = \tfrac65\begin{bmatrix}4 &amp; 2\\ 2 &amp; 1\end{bmatrix} = \begin{bmatrix}4.8 &amp; 2.4\\ 2.4 &amp; 1.2\end{bmatrix}">S_1 = 6\mathbf q_1\mathbf q_1^T = \tfrac65\begin{bmatrix}4 &amp; 2\\ 2 &amp; 1\end{bmatrix} = \begin{bmatrix}4.8 &amp; 2.4\\ 2.4 &amp; 1.2\end{bmatrix}</span>.</li>
+      <li>오차 <span class="m" data-tex="S - S_1 = \begin{bmatrix}0.2 &amp; -0.4\\ -0.4 &amp; 0.8\end{bmatrix} = 1\cdot\mathbf q_2\mathbf q_2^T">S - S_1 = \begin{bmatrix}0.2 &amp; -0.4\\ -0.4 &amp; 0.8\end{bmatrix} = 1\cdot\mathbf q_2\mathbf q_2^T</span>: 남은 조각, eigenvalue 1과 0.</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> <span class="m" data-tex="\mathbf q_1">\mathbf q_1</span> 대신 길이가 1이 아닌 (2, 1)로 <span class="m" data-tex="\mathbf v\mathbf v^T">\mathbf v\mathbf v^T</span>를 만드는 것: 5배 커집니다. <span class="m" data-tex="\mathbf v\mathbf v^T/(\mathbf v\cdot\mathbf v)">\mathbf v\mathbf v^T/(\mathbf v\cdot\mathbf v)</span>로 나누세요.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 참/거짓과 이유</span><span class="chip lvl">★★</span><span class="chip">약 6분</span></p>
+    <p class="q"><b>E6.</b> 참이면 이유를, 거짓이면 반례를 드세요.</p>
+    <ol class="parts"><li>n × n 행렬의 eigenvalue가 n개 모두 다르면 대각화된다.</li><li>대각화되는 행렬은 역행렬이 있다.</li><li>닮은 두 행렬은 eigenvector가 같다.</li><li>실수 symmetric 행렬은 늘 orthonormal eigenvector basis가 있다.</li></ol>
+    <details><summary>풀이 보기</summary><ol class="stepsol">
+      <li>(a) 참: 서로 다른 λ의 eigenvector는 독립이라 n개면 P가 됩니다.</li>
+      <li>(b) 거짓: <span class="m" data-tex="\begin{bmatrix}1 &amp; 0\\ 0 &amp; 0\end{bmatrix}">\begin{bmatrix}1 &amp; 0\\ 0 &amp; 0\end{bmatrix}</span>은 이미 대각이지만 det 0. 대각화와 역행렬은 별개 (λ = 0이 있어도 됨).</li>
+      <li>(c) 거짓: eigenvalue는 같지만 eigenvector는 P만큼 바뀝니다 (<span class="m" data-tex="B = P^{-1}AP">B = P^{-1}AP</span>의 eigenvector는 <span class="m" data-tex="P^{-1}\mathbf v">P^{-1}\mathbf v</span>). 4절: A의 eigenvector (1, 1)은 B에서는 (1, 0).</li>
+      <li>(d) 참: spectral theorem (<span class="m" data-tex="S = QDQ^T">S = QDQ^T</span>).</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> (b)에서 'eigenvalue 0 = 대각화 안 됨'으로 섞는 것. 0은 det를 0으로 만들 뿐 eigenvector 개수와는 상관없습니다.</p></details></div>
+</section>
+
+<!-- 10 -->
+<section id="sm">
+  <h2 data-short="MATLAB 실습"><span class="no">10</span>MATLAB 실습</h2>
+  <p class="note">UMD MATH 240은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. 기대값은 같은 계산을 Python (tools/ch14_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어, eig가 돌려주는 eigenvalue의 순서와 eigenvector의 부호는 다를 수 있습니다).</p>
+  <div class="prob"><p class="q"><b>M1.</b> <b class="qt">eig로 대각화</b> [P, D] = eig(A)로 P와 D를 얻고 <span class="m" data-tex="PDP^{-1}">PDP^{-1}</span>을 확인합니다.</p>
+    <div class="codebox"><pre>A = [4 1; 2 3];
+[P, D] = eig(A)          % column = unit eigenvector / unit eigenvectors
+back = P*D/P             % P*D*inv(P)와 같음 / same as P*D*inv(P)
+v1 = P(:,1) / P(1,1)     % 첫 성분을 1로 / scale the first entry to 1</pre></div>
+    <details><summary>기대값</summary><p class="mlout">D = diag(5, 2)   (순서는 다를 수 있음)
+P = ±(0.7071, 0.7071) and ±(-0.4472, 0.8944)
+back = 4 1
+       2 3</p></details></div>
+  <div class="prob"><p class="q"><b>M2.</b> <b class="qt">Aᵏ 두 가지로</b> <span class="m" data-tex="A^{10}">A^{10}</span>을 직접 곱한 것과 <span class="m" data-tex="PD^{10}P^{-1}">PD^{10}P^{-1}</span>로 비교합니다.</p>
+    <div class="codebox"><pre>A = [4 1; 2 3];  [P, D] = eig(A);
+A10a = A^10
+A10b = P * D^10 / P
+diffAB = norm(A10a - A10b) / norm(A10a)   % 상대 차이 / relative difference
+F = [1 1; 1 0];  F^10                     % Fibonacci / Fibonacci</pre></div>
+    <details><summary>기대값</summary><p class="mlout">A10a = 6510758   3254867
+       6509734   3255891
+A10b = (반올림 오차 안에서 같음)
+F^10 = 89 55
+       55 34</p></details></div>
+  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">Symmetric: QᵀQ와 타원</b> symmetric 행렬은 eig가 orthonormal Q를 줍니다. 단위원과 그 상을 그립니다.</p>
+    <div class="codebox"><pre>S = [5 2; 2 2];
+[Q, D] = eig(S)            % symmetric이면 Q는 orthogonal / Q is orthogonal for symmetric S
+check1 = Q'*Q              % 단위 행렬 / identity
+check2 = Q*D*Q'            % S로 돌아옴 / gives S back
+t = linspace(0, 2*pi, 200);  C = [cos(t); sin(t)];
+E = S*C;                   % 단위원의 상 / image of the unit circle
+plot(C(1,:), C(2,:), E(1,:), E(2,:)); axis equal; grid on; hold on
+quiver([0 0], [0 0], Q(1,:).*diag(D)', Q(2,:).*diag(D)', 0)   % 반축 / semi-axes</pre></div>
+    <details><summary>기대값</summary><p class="mlout">D = diag(1, 6)
+Q = ±(0.4472, -0.8944) and ±(0.8944, 0.4472)
+check1 = 1 0      check2 = 5 2
+         0 1               2 2</p><p>타원의 반축은 <span class="m" data-tex="\mathbf q_2">\mathbf q_2</span> 방향 1, <span class="m" data-tex="\mathbf q_1">\mathbf q_1</span> 방향 6입니다.</p></details></div>
+</section>
+
+<!-- 11 -->
+<section id="s9">
+  <h2 data-short="정리와 기호 사전"><span class="no">11</span>정리와 기호 사전</h2>
+  <div class="tbl"><table>
+    <caption>한눈에</caption>
+    <thead><tr><th class="num">§</th><th>기억할 것</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td><span class="m" data-tex="A = PDP^{-1}">A = PDP^{-1}</span>: eigen 좌표로 가서 (P⁻¹) 늘이고 (D) 돌아온다 (P).</td></tr>
+      <tr><td class="num">2</td><td>대각화 = 독립 eigenvector n개; 다른 λ면 늘 됨, 겹친 λ는 eigenspace 크기 확인.</td></tr>
+      <tr><td class="num">3</td><td><span class="m" data-tex="A^k = PD^kP^{-1}">A^k = PD^kP^{-1}</span>; 큰 |λ|가 이기고 방향은 그 eigenvector로 (Fibonacci → φ).</td></tr>
+      <tr><td class="num">4</td><td><span class="m" data-tex="B = P^{-1}AP">B = P^{-1}AP</span>: 같은 변환, 다른 좌표; λ, trace, det는 같다.</td></tr>
+      <tr><td class="num">5</td><td>symmetric: λ 실수, eigenvector 수직, 단위원 → eigenvector 축의 타원.</td></tr>
+      <tr><td class="num">6</td><td><span class="m" data-tex="S = QDQ^T">S = QDQ^T</span>, <span class="m" data-tex="Q^{-1} = Q^T">Q^{-1} = Q^T</span>: 돌리고 → 늘이고 → 되돌리기.</td></tr>
+      <tr><td class="num">7</td><td><span class="m" data-tex="S = \sum \lambda_i\mathbf q_i\mathbf q_i^T">S = \sum \lambda_i\mathbf q_i\mathbf q_i^T</span>: 그림자 내리고 λ배 해서 더하기; 큰 조각만 = rank 1 근사.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl"><table>
+    <caption>기호 사전</caption>
+    <thead><tr><th>기호·용어</th><th>영어 이름</th><th>뜻</th></tr></thead>
+    <tbody>
+      <tr><td>PDP⁻¹</td><td>diagonalization</td><td>eigenvector 좌표에서 늘이기</td></tr>
+      <tr><td>D</td><td>diagonal matrix</td><td>대각에만 수가 있는 행렬</td></tr>
+      <tr><td>대수적 중복도</td><td>algebraic multiplicity</td><td>근으로 나오는 횟수</td></tr>
+      <tr><td>dim E_λ</td><td>geometric multiplicity</td><td>독립 eigenvector 수</td></tr>
+      <tr><td>defective</td><td>defective matrix</td><td>eigenvector가 모자람</td></tr>
+      <tr><td>φ</td><td>golden ratio</td><td>(1 + √5)/2 ≈ 1.618</td></tr>
+      <tr><td>B = P⁻¹AP</td><td>similar matrices</td><td>같은 변환, 다른 basis</td></tr>
+      <tr><td>tr A</td><td>trace</td><td>대각 성분의 합 = λ의 합</td></tr>
+      <tr><td>S = Sᵀ</td><td>symmetric matrix</td><td>대각선에 대해 대칭</td></tr>
+      <tr><td>Q</td><td>orthogonal matrix</td><td>QᵀQ = I, 회전·반사</td></tr>
+      <tr><td>QDQᵀ</td><td>spectral theorem</td><td>symmetric 행렬의 orthogonal diagonalization</td></tr>
+      <tr><td>q qᵀ</td><td>projection matrix (rank 1)</td><td>q 직선 위의 그림자</td></tr>
+      <tr><td>Σ λᵢqᵢqᵢᵀ</td><td>spectral decomposition</td><td>rank 1 조각의 합</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">다음 장: 15장 응용. 미분방정식 <span class="m" data-tex="\mathbf x' = A\mathbf x">\mathbf x' = A\mathbf x</span> (eigenvector마다 <span class="m" data-tex="e^{\lambda t}">e^{\lambda t}</span>), quadratic form의 주축 (spectral theorem), power method (<span class="m" data-tex="A^k">A^k</span>에서 큰 λ가 이김)가 모두 이 장의 대각화를 그대로 씁니다.</p>
+</section>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/plan.js"></script>
+<script src="assets/la.js"></script>
+<script src="assets/la3d.js"></script>
+<script src="assets/la2d.js"></script>
+<script src="ch14.js"></script>
+</body>
+</html>

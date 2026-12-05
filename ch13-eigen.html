@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MATH240 Ch 13 · Eigenvalues and Eigenvectors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/la.css">
+</head>
+<body data-chapter="13" data-base="ch13-eigen">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">MATH240 LINEAR ALGEBRA · CHAPTER 13 · PART VI · WEEK 13</p>
+  <h1>Eigenvalues and Eigenvectors</h1>
+  <p class="topic">Vectors that keep their direction, from Av = λv to det(A − λI) = 0, the characteristic polynomial, eigenspaces, complex eigenvalues (rotation), trace = sum and det = product, the long-run behaviour of <span class="m" data-tex="\mathbf x_{k+1} = A\mathbf x_k">\mathbf x_{k+1} = A\mathbf x_k</span></p>
+  <p class="lead">In chapter 12 a matrix moved the plane, and most vectors change direction when moved. In a few special directions, though, A only stretches or shrinks a vector and leaves its direction alone. Those directions are the eigenvectors, the stretch factors the eigenvalues. This chapter first turns a unit vector all the way around to find such directions by eye, then derives in pictures why the condition <span class="m" data-tex="A\mathbf v = \lambda\mathbf v">A\mathbf v = \lambda\mathbf v</span> becomes the polynomial equation <span class="m" data-tex="\det(A - \lambda I) = 0">\det(A - \lambda I) = 0</span>. Colours in this chapter: the turning unit vector v is black, Av <span class="c-fa"><span class="ck"></span>red</span>, the moment Av lines up with v and the eigenvectors <span class="c-vio"><span class="ck"></span>violet</span>, the first (larger) eigenvalue and its eigenspace <span class="c-miss"><span class="ck"></span>orange</span>, the second <span class="c-ok"><span class="ck"></span>green</span>. A grid moved by a matrix is drawn in light blue lines. Lines and dots called 'black' in the figures appear white in dark mode.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 214" role="img" aria-label="Chapter 13 map" style="font-family: var(--sans);">
+      <defs><marker id="m13a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">Chapter map (click a box to jump to its section)</text>
+      <text x="16" y="44" font-size="11.5" font-weight="700" fill="var(--sig)">Finding them</text>
+      <a href="#s1"><rect x="16" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">Av ∥ v</text><text x="101" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">① Direction kept</text></a>
+      <a href="#s2"><rect x="206" y="52" width="170" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="291" y="76" font-size="11" text-anchor="middle" fill="var(--ink)">det(A − λI) = 0</text><text x="291" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② The condition</text></a>
+      <a href="#s3"><rect x="396" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">polynomial roots</text><text x="481" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">③ Solving for λ</text></a>
+      <text x="16" y="136" font-size="11.5" font-weight="700" fill="var(--fa)">Shape and properties</text>
+      <a href="#s4"><rect x="16" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">Nul(A − λI)</text><text x="101" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ Eigenspace</text></a>
+      <a href="#s5"><rect x="206" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">rotation → a ± bi</text><text x="291" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ Complex λ</text></a>
+      <a href="#s6"><rect x="396" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">sum = tr, product = det</text><text x="481" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑥ Trace, det</text></a>
+      <text x="594" y="44" font-size="11.5" font-weight="700" fill="var(--ok)">Application</text>
+      <a href="#s7"><rect x="594" y="96" width="170" height="62" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="679" y="120" font-size="11" text-anchor="middle" fill="var(--ink)">Aᵏ <tspan font-style="italic">x</tspan><tspan dy="3.3" font-size="7.92">0</tspan><tspan dy="-3.3"></tspan></text><text x="679" y="144" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑦ Long run</text></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M186 81H204" marker-end="url(#m13a)"/><path d="M376 81H394" marker-end="url(#m13a)"/><path d="M186 173H204" marker-end="url(#m13a)"/><path d="M376 173H394" marker-end="url(#m13a)"/><path d="M566 81H580V112H592" marker-end="url(#m13a)"/><path d="M566 173H580V142H592" marker-end="url(#m13a)"/><path d="M481 110V122H101V142" stroke-dasharray="3 3" marker-end="url(#m13a)"/></g>
+      <text x="300" y="134" font-size="10.5" fill="var(--muted)">the directions for each λ</text>
+    </svg>
+  </div>
+</header>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="Direction kept"><span class="no">1</span>Vectors that keep their direction</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p><span class="m" data-tex="A = [4\ 1;\ 2\ 3]">A = [4\ 1;\ 2\ 3]</span> changes the direction of almost every vector. Are there vectors that A only stretches or shrinks, keeping their direction? How would you find them?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>eigenvector</dt><dd>A nonzero vector v with <span class="m" data-tex="A\mathbf v = \lambda\mathbf v">A\mathbf v = \lambda\mathbf v</span>: a vector whose direction A does not change (a flip is allowed: λ &lt; 0).</dd>
+    <dt>eigenvalue λ</dt><dd>The stretch factor in that direction. λ may be 0, but an eigenvector must not be 0.</dd>
+    <dt>θ</dt><dd>The angle of the unit vector <span class="m" data-tex="\mathbf v = (\cos\theta, \sin\theta)">\mathbf v = (\cos\theta, \sin\theta)</span>.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Press ▶ or drag the tip of the black v around. The red Av usually points somewhere else; the light blue curve is the ellipse traced by the tip of Av as v goes round.</li>
+      <li>At the moment both arrows lie on one line they turn violet: an eigenvector. 'To an eigenvector' jumps to the nearest such direction. For A they are θ = 45° and θ ≈ 116.57°.</li>
+      <li>Try the other matrices: a shear has only one such line, a rotation none, and for 2I every direction is an eigenvector.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i1s"><span>Matrix</span>
+        <button type="button" data-v="A" aria-pressed="true">[4 1; 2 3]</button>
+        <button type="button" data-v="sym" aria-pressed="false">[2 1; 1 2]</button>
+        <button type="button" data-v="shear" aria-pressed="false">shear [1 1; 0 1]</button>
+        <button type="button" data-v="rot" aria-pressed="false">rotate 90°</button>
+        <button type="button" data-v="scal" aria-pressed="false">2I</button>
+      </div>
+      <label>θ <input type="range" id="i1t" min="0" max="360" step="0.5" value="10"><output id="o1t"></output></label>
+      <button type="button" id="b1p">▶ sweep</button>
+      <button type="button" id="b1n">to an eigenvector</button>
+      <button type="button" id="b1e" aria-pressed="false">show eigen lines</button>
+    </div>
+    <canvas id="cv1" aria-label="Eigen-search figure: turning a unit vector v and comparing it with Av"></canvas>
+    <div class="read tex" id="r1" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="A\,\Cv{\mathbf v} = \lambda\,\Cv{\mathbf v}, \quad \Cv{\mathbf v} \ne \mathbf 0 \qquad\qquad \begin{bmatrix}4 & 1\\ 2 & 3\end{bmatrix}\Cv{\begin{bmatrix}1\\ 1\end{bmatrix}} = \begin{bmatrix}5\\ 5\end{bmatrix} = \Co{5}\Cv{\begin{bmatrix}1\\ 1\end{bmatrix}}, \quad \begin{bmatrix}4 & 1\\ 2 & 3\end{bmatrix}\Cv{\begin{bmatrix}1\\ -2\end{bmatrix}} = \begin{bmatrix}2\\ -4\end{bmatrix} = \Cg{2}\Cv{\begin{bmatrix}1\\ -2\end{bmatrix}}"></div>
+  <p class="say">In words: an eigenvector is a vector whose direction A does not change, and its eigenvalue is the stretch factor along it. Every nonzero vector on that line is an eigenvector with the same λ: <span class="m" data-tex="A(c\mathbf v) = cA\mathbf v = \lambda(c\mathbf v)">A(c\mathbf v) = cA\mathbf v = \lambda(c\mathbf v)</span>. So the direction matters, not the length. A = [4 1; 2 3] stretches the (1, 1) direction by 5 and the (1, −2) direction by 2, and turns every other direction.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="A(1, 1) = (4 + 1,\ 2 + 3) = (5, 5) = 5(1, 1)">A(1, 1) = (4 + 1,\ 2 + 3) = (5, 5) = 5(1, 1)</span>: eigenvalue 5. <span class="m" data-tex="A(1, -2) = (4 - 2,\ 2 - 6) = (2, -4) = 2(1, -2)">A(1, -2) = (4 - 2,\ 2 - 6) = (2, -4) = 2(1, -2)</span>: eigenvalue 2.</li>
+      <li><span class="m" data-tex="A(1, 0) = (4, 2)">A(1, 0) = (4, 2)</span> is not parallel to (1, 0) (it is turned by 26.57°), so (1, 0) is not an eigenvector.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §4.1</b> (An introduction to eigenvalues and eigenvectors), <b>MIT 18.06 Lecture 21</b> (Eigenvalues and eigenvectors).</p>
+  <p class="key"><b>One line to remember.</b> Eigenvector = a vector whose direction A keeps; eigenvalue = the stretch along it: <span class="m" data-tex="A\mathbf v = \lambda\mathbf v">A\mathbf v = \lambda\mathbf v</span>.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="det(A − λI) = 0"><span class="no">2</span>From Av = λv to det(A − λI) = 0</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Turning v around only works in 2D. Can λ be computed directly? In <span class="m" data-tex="A\mathbf v = \lambda\mathbf v">A\mathbf v = \lambda\mathbf v</span> the two unknowns v and λ are multiplied together.</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>I</dt><dd>The identity matrix; writing <span class="m" data-tex="\lambda\mathbf v = \lambda I\mathbf v">\lambda\mathbf v = \lambda I\mathbf v</span> lets the matrices be subtracted.</dd>
+    <dt>singular</dt><dd>A matrix without an inverse: it sends some nonzero vector to 0, flattens the plane onto a line, and has det = 0 (chapters 3 and 5).</dd>
+    <dt>p(λ)</dt><dd>The characteristic polynomial <span class="m" data-tex="\det(A - \lambda I)">\det(A - \lambda I)</span>; its roots are the eigenvalues.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Eigenvalue-condition derivation strip: Av = λv, (A − λI)v = 0, zero area, the polynomial">
+    <div class="dstep"><span class="dn">1</span><canvas id="d2a" aria-label="v and Av = 5v on one line"></canvas>
+      <p class="dt">For the eigenvector v = (1, 1), Av = 5v: both arrows lie on one line.</p>
+      <div class="dm" data-tex="A\Cv{\mathbf v} = \lambda\Cv{\mathbf v}"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d2b" aria-label="A − 5I sending v to 0"></canvas>
+      <p class="dt">Move λv to the left: <span class="m" data-tex="(A - \lambda I)\mathbf v = \mathbf 0">(A - \lambda I)\mathbf v = \mathbf 0</span>. The matrix A − 5I sends v to 0.</p>
+      <div class="dm" data-tex="(A - \lambda I)\Cv{\mathbf v} = \mathbf 0"></div></div>
+    <div class="dstep"><span class="dn">3</span><canvas id="d2c" aria-label="The image of the unit square flattening as λ nears 5"></canvas>
+      <p class="dt">If a nonzero v goes to 0, A − λI flattens the plane: the image of the unit square has area 0.</p>
+      <div class="dm" data-tex="\text{area} = \det(A - \lambda I) = 0"></div></div>
+    <div class="dstep last"><span class="dn">4</span><canvas id="d2d" aria-label="The graph of det(A − λI) and its two roots"></canvas>
+      <p class="dt">det(A − λI) is a polynomial in λ; its roots are the eigenvalues, 2 and 5.</p>
+      <div class="dm" data-tex="\lambda^2 - 7\lambda + 10 = 0 \Rightarrow \lambda = \Cg{2},\ \Co{5}"></div></div>
+  </div>
+  <p class="derive-cap">The key step is ②→③: 'there is a nonzero solution v' is the same as 'A − λI is singular', which is the same as 'det = 0' (the invertible matrix theorem of chapter 3). That gives an equation in λ alone, without knowing v. Once λ is known, v comes from solving <span class="m" data-tex="(A - \lambda I)\mathbf v = \mathbf 0">(A - \lambda I)\mathbf v = \mathbf 0</span> (the null space of chapter 4).</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Move λ. The left picture shows the grid and the unit square moved by A − λI (area = det); the right shows the graph of det(A − λI).</li>
+      <li>At λ = 2 or λ = 5 the parallelogram collapses into a segment and the violet direction (the eigenvector) goes to 0.</li>
+    </ol></div>
+    <div class="ctl">
+      <label>λ <input type="range" id="i2l" min="-1" max="7" step="0.05" value="3"><output id="o2l"></output></label>
+      <button type="button" id="b2a">λ = 2</button>
+      <button type="button" id="b2b">λ = 5</button>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px">
+      <canvas id="cv2a" aria-label="The grid and unit square moved by A − λI"></canvas>
+      <canvas id="cv2b" aria-label="The graph of det(A − λI)"></canvas>
+    </div>
+    <div class="read tex" id="r2" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="A\Cv{\mathbf v} = \lambda\Cv{\mathbf v},\ \Cv{\mathbf v} \ne \mathbf 0 \iff (A - \lambda I)\Cv{\mathbf v} = \mathbf 0 \text{ has a nonzero solution} \iff \det(A - \lambda I) = 0"></div>
+  <p class="say">In words: <span class="m" data-tex="A\mathbf v = \lambda\mathbf v">A\mathbf v = \lambda\mathbf v</span> multiplies the unknowns v and λ, so it cannot be solved directly; but asking only 'is there a nonzero v?' leaves an equation in λ alone. Such a v exists exactly when A − λI flattens some direction to 0, and flattening means the area factor det is 0. For 2 × 2, <span class="m" data-tex="\det(A - \lambda I) = (a - \lambda)(d - \lambda) - bc">\det(A - \lambda I) = (a - \lambda)(d - \lambda) - bc</span>, a quadratic in λ.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <ol>
+      <li><span class="m" data-tex="A = [4\ 1;\ 2\ 3]">A = [4\ 1;\ 2\ 3]</span>: <span class="m" data-tex="\det(A - \lambda I) = (4 - \lambda)(3 - \lambda) - 2 = \lambda^2 - 7\lambda + 10 = (\lambda - 5)(\lambda - 2)">\det(A - \lambda I) = (4 - \lambda)(3 - \lambda) - 2 = \lambda^2 - 7\lambda + 10 = (\lambda - 5)(\lambda - 2)</span>.</li>
+      <li>λ = 5: <span class="m" data-tex="A - 5I = [-1\ 1;\ 2\ {-2}]">A - 5I = [-1\ 1;\ 2\ {-2}]</span>; the second row is −2 times the first. <span class="m" data-tex="-x + y = 0">-x + y = 0</span> → <span class="m" data-tex="\mathbf v = (1, 1)">\mathbf v = (1, 1)</span>.</li>
+      <li>λ = 2: <span class="m" data-tex="A - 2I = [2\ 1;\ 2\ 1]">A - 2I = [2\ 1;\ 2\ 1]</span> → <span class="m" data-tex="2x + y = 0">2x + y = 0</span> → <span class="m" data-tex="\mathbf v = (1, -2)">\mathbf v = (1, -2)</span>. λ = 3 gives det = −2 ≠ 0, so it is not an eigenvalue.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §4.2</b> (Finding eigenvalues and eigenvectors), <b>MIT 18.06 Lecture 21</b>.</p>
+  <p class="key"><b>One line to remember.</b> λ is an eigenvalue ⇔ A − λI is singular ⇔ <span class="m" data-tex="\det(A - \lambda I) = 0">\det(A - \lambda I) = 0</span>; v then comes from <span class="m" data-tex="(A - \lambda I)\mathbf v = \mathbf 0">(A - \lambda I)\mathbf v = \mathbf 0</span>.</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="Solving for λ"><span class="no">3</span>Solving the characteristic polynomial</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>What polynomial is det(A − λI) for an n × n matrix, and how many roots does it have? Can there be no real root, or a repeated one?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>characteristic polynomial</dt><dd><span class="m" data-tex="p(\lambda) = \det(A - \lambda I)">p(\lambda) = \det(A - \lambda I)</span>, a polynomial of degree n for an n × n matrix.</dd>
+    <dt>algebraic multiplicity</dt><dd>How many times a root repeats (e.g. 2 for <span class="m" data-tex="(\lambda - 1)^2">(\lambda - 1)^2</span>).</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Choose a matrix to see the graph of p(λ); violet dots = roots = eigenvalues.</li>
+      <li>The 3 × 3 matrix gives a cubic with three roots (1, 2, 4). The rotation's graph never touches the axis (no real root); the shear's graph just touches it (a repeated root).</li>
+      <li>Move the λ slider and read off the value of p(λ).</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i3s"><span>Matrix</span>
+        <button type="button" data-v="A" aria-pressed="true">A (2 × 2)</button>
+        <button type="button" data-v="A3" aria-pressed="false"><span class="m" data-tex="A_3">A₃</span> (3 × 3)</button>
+        <button type="button" data-v="rot" aria-pressed="false">rotate 90°</button>
+        <button type="button" data-v="shear" aria-pressed="false">shear</button>
+      </div>
+      <label>λ <input type="range" id="i3l" min="-1" max="6" step="0.05" value="0.5"><output id="o3l"></output></label>
+    </div>
+    <canvas id="cv3" aria-label="The graph of the characteristic polynomial and its roots"></canvas>
+    <div class="read tex" id="r3" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="A_3 = \begin{bmatrix}2 & 1 & 0\\ 1 & 3 & 1\\ 0 & 1 & 2\end{bmatrix}: \ \det(A_3 - \lambda I) = (2 - \lambda)\big[(3 - \lambda)(2 - \lambda) - 1\big] - 1\cdot(2 - \lambda) = -\lambda^3 + 7\lambda^2 - 14\lambda + 8 = -(\lambda - 1)(\lambda - 2)(\lambda - 4)"></div>
+  <p class="say">In words: for 2 × 2, <span class="m" data-tex="p(\lambda) = \lambda^2 - (\operatorname{tr}A)\lambda + \det A">p(\lambda) = \lambda^2 - (\operatorname{tr}A)\lambda + \det A</span> (section 6). For 3 × 3, cofactor expansion (chapter 5) gives a cubic. A degree-n polynomial has exactly n roots counting complex ones and repeats, so a matrix may have no real eigenvalue (a rotation, section 5) or a repeated one (a shear). For a triangular matrix the diagonal entries are the eigenvalues: A − λI is triangular too, so its det is the product of its diagonal.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li>Eigenvectors of <span class="m" data-tex="A_3">A_3</span>: λ = 1 → (1, −1, 1), λ = 2 → (1, 0, −1), λ = 4 → (1, 2, 1). Check: <span class="m" data-tex="A_3(1, 2, 1) = (4, 8, 4) = 4(1, 2, 1)">A_3(1, 2, 1) = (4, 8, 4) = 4(1, 2, 1)</span>.</li>
+      <li>The 90° rotation <span class="m" data-tex="[0\ {-1};\ 1\ 0]">[0\ {-1};\ 1\ 0]</span>: <span class="m" data-tex="p(\lambda) = \lambda^2 + 1">p(\lambda) = \lambda^2 + 1</span>, no real root (λ = ±i). The shear <span class="m" data-tex="[1\ 1;\ 0\ 1]">[1\ 1;\ 0\ 1]</span>: <span class="m" data-tex="p(\lambda) = (\lambda - 1)^2">p(\lambda) = (\lambda - 1)^2</span>, λ = 1 twice.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §4.2</b> (The characteristic polynomial), <b>MIT 18.06 Lecture 21</b>.</p>
+  <p class="key"><b>One line to remember.</b> Eigenvalues = the roots of <span class="m" data-tex="p(\lambda) = \det(A - \lambda I)">p(\lambda) = \det(A - \lambda I)</span>: degree n for n × n, at most n real roots.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="Eigenspace"><span class="no">4</span>Eigenspaces</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>How many eigenvectors belong to one eigenvalue? Just one line, or could it be a whole plane?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>E_λ</dt><dd>The eigenspace <span class="m" data-tex="\operatorname{Nul}(A - \lambda I)">\operatorname{Nul}(A - \lambda I)</span>: all eigenvectors for λ together with 0, a subspace through the origin.</dd>
+    <dt>geometric multiplicity</dt><dd>The dimension of the eigenspace (the number of free variables).</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li><span class="m" data-tex="A = [3\ 1\ 1;\ 1\ 3\ 1;\ 1\ 1\ 3]">A = [3\ 1\ 1;\ 1\ 3\ 1;\ 1\ 1\ 3]</span>. Choose v on the green plane <span class="m" data-tex="E_2">E_2</span> with the sliders s, t: Av = 2v always stays on the same line in the same plane.</li>
+      <li>The vector u on the orange line <span class="m" data-tex="E_5">E_5</span> is stretched by 5.</li>
+      <li>The black w = u + v is not an eigenvector: the red Aw = 5u + 2v points elsewhere.</li>
+    </ol></div>
+    <div class="ctl">
+      <label>s <input type="range" id="i4s" min="-1" max="1" step="0.1" value="0.6"><output id="o4s"></output></label>
+      <label>t <input type="range" id="i4t" min="-1" max="1" step="0.1" value="-0.3"><output id="o4t"></output></label>
+    </div>
+    <canvas id="cv4" aria-label="3D figure of an eigenspace plane and an eigenspace line"></canvas>
+    <div class="read tex" id="r4" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="E_\lambda = \operatorname{Nul}(A - \lambda I): \quad A - 2I = \begin{bmatrix}1 & 1 & 1\\ 1 & 1 & 1\\ 1 & 1 & 1\end{bmatrix} \Rightarrow \Cg{E_2} = \{x + y + z = 0\}, \qquad \Co{E_5} = \operatorname{span}\{(1, 1, 1)\}"></div>
+  <p class="say">In words: an eigenspace is 'every vector that is only stretched by λ', the null space of <span class="m" data-tex="A - \lambda I">A - \lambda I</span>, so it is a line, a plane, … through the origin. Here λ = 2 is a double root (algebraic multiplicity 2) and its eigenspace is a plane (geometric multiplicity 2). In a shear the root is double but the eigenspace is only a line (geometric 1 &lt; algebraic 2); that difference is the condition for diagonalization in chapter 14.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <ol>
+      <li><span class="m" data-tex="\det(A - \lambda I) = -(\lambda - 5)(\lambda - 2)^2">\det(A - \lambda I) = -(\lambda - 5)(\lambda - 2)^2</span>.</li>
+      <li>λ = 2: RREF <span class="m" data-tex="[1\ 1\ 1;\ 0\ 0\ 0;\ 0\ 0\ 0]">[1\ 1\ 1;\ 0\ 0\ 0;\ 0\ 0\ 0]</span>, two free variables → basis <span class="m" data-tex="(-1, 1, 0)">(-1, 1, 0)</span>, <span class="m" data-tex="(-1, 0, 1)">(-1, 0, 1)</span>. E.g. <span class="m" data-tex="\mathbf v = (-2, 1, 1)">\mathbf v = (-2, 1, 1)</span> gives <span class="m" data-tex="A\mathbf v = (-4, 2, 2) = 2\mathbf v">A\mathbf v = (-4, 2, 2) = 2\mathbf v</span>.</li>
+      <li>λ = 5: <span class="m" data-tex="A(1, 1, 1) = (5, 5, 5)">A(1, 1, 1) = (5, 5, 5)</span> → <span class="m" data-tex="E_5 = \operatorname{span}\{(1, 1, 1)\}">E_5 = \operatorname{span}\{(1, 1, 1)\}</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §4.2</b> (Finding eigenvectors), <b>MIT 18.06 Lecture 21</b>.</p>
+  <p class="key"><b>One line to remember.</b> <span class="m" data-tex="E_\lambda = \operatorname{Nul}(A - \lambda I)">E_\lambda = \operatorname{Nul}(A - \lambda I)</span>: the line or plane of vectors only stretched by λ; its dimension ≤ the root's multiplicity.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="Complex λ"><span class="no">5</span>Complex eigenvalues: rotation</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>A rotation turns every vector, so no direction is kept. What happens to its eigenvalues?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>a ± bi</dt><dd>Complex numbers (i² = −1); complex roots of a real polynomial come in conjugate pairs.</dd>
+    <dt>r R_θ</dt><dd>Turn by θ and stretch by r; eigenvalues <span class="m" data-tex="r(\cos\theta \pm i\sin\theta)">r(\cos\theta \pm i\sin\theta)</span> with size <span class="m" data-tex="|\lambda| = r">|\lambda| = r</span>.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Look at the eight grey arrows v and their red images: all are turned by the same angle θ, so none keeps its direction: no real eigenvector.</li>
+      <li>The violet dots iterate <span class="m" data-tex="\mathbf x_{k+1} = A\mathbf x_k">\mathbf x_{k+1} = A\mathbf x_k</span>: a spiral outward for r &gt; 1, inward for r &lt; 1, a circle for r = 1.</li>
+      <li>Set θ to 0 or 180° and real eigenvalues (r, −r) return.</li>
+    </ol></div>
+    <div class="ctl">
+      <label>θ <input type="range" id="i5t" min="0" max="180" step="5" value="30"><output id="o5t"></output></label>
+      <label>r <input type="range" id="i5r" min="0.8" max="1.2" step="0.01" value="1.1"><output id="o5r"></output></label>
+    </div>
+    <canvas id="cv5" aria-label="Spiral of iterates for a rotation combined with a stretch"></canvas>
+    <div class="read tex" id="r5" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="R_\theta = \begin{bmatrix}\cos\theta & -\sin\theta\\ \sin\theta & \cos\theta\end{bmatrix}: \ \det(R_\theta - \lambda I) = \lambda^2 - 2\cos\theta\,\lambda + 1 = 0 \Rightarrow \lambda = \cos\theta \pm i\sin\theta"></div>
+  <p class="say">In words: the discriminant <span class="m" data-tex="4\cos^2\theta - 4 \le 0">4\cos^2\theta - 4 \le 0</span>, so for θ ≠ 0, 180° there is no real root, only a conjugate complex pair. Complex eigenvalues mean 'turning': the angle of λ is the turning angle and its size |λ| = r the stretch per step. So the iterates <span class="m" data-tex="A^k\mathbf x_0">A^k\mathbf x_0</span> spiral outward when |λ| &gt; 1 and inward when |λ| &lt; 1.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li>θ = 90°: <span class="m" data-tex="\lambda^2 + 1 = 0">\lambda^2 + 1 = 0</span> → λ = ±i.</li>
+      <li><span class="m" data-tex="A = [1\ {-2};\ 1\ 3]">A = [1\ {-2};\ 1\ 3]</span>: <span class="m" data-tex="\lambda^2 - 4\lambda + 5 = 0">\lambda^2 - 4\lambda + 5 = 0</span> → <span class="m" data-tex="\lambda = 2 \pm i">\lambda = 2 \pm i</span>, <span class="m" data-tex="|\lambda| = \sqrt5 \approx 2.236">|\lambda| = \sqrt5 \approx 2.236</span>; each multiplication turns and stretches by about 2.236.</li>
+      <li>r = 1.1, θ = 30°, <span class="m" data-tex="\mathbf x_0 = (2, 0)">\mathbf x_0 = (2, 0)</span>: six multiplications turn by 180° and give length <span class="m" data-tex="2 \times 1.1^6 \approx 3.543">2 \times 1.1^6 \approx 3.543</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §4.4</b> (Dynamical systems), <b>MIT 18.06 Lecture 21</b>.</p>
+  <p class="key"><b>One line to remember.</b> Complex eigenvalues <span class="m" data-tex="r(\cos\theta \pm i\sin\theta)">r(\cos\theta \pm i\sin\theta)</span> = turn by θ and stretch by r; there is no real eigenvector.</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="Trace, det"><span class="no">6</span>The trace is the sum, the determinant is the product</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>The sum and the product of the eigenvalues can be read off without finding them. Why?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>tr A</dt><dd>The trace: the sum of the diagonal entries (a + d for 2 × 2).</dd>
+    <dt><span class="m" data-tex="\lambda_1">λ₁</span>, <span class="m" data-tex="\lambda_2">λ₂</span></dt><dd>The two eigenvalues (complex ones allowed).</dd>
+  </dl></div>
+  <div class="derive" aria-label="Trace-and-det derivation strip: factored form, axis of symmetry, intercept">
+    <div class="dstep"><span class="dn">1</span><canvas id="d6a" aria-label="A parabola with two roots"></canvas>
+      <p class="dt">With roots <span class="m" data-tex="\lambda_1">λ₁</span> = 5 and <span class="m" data-tex="\lambda_2">λ₂</span> = 2, p(λ) is a product of two factors.</p>
+      <div class="dm" data-tex="p(\lambda) = (\Co{\lambda_1} - \lambda)(\Cg{\lambda_2} - \lambda)"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d6b" aria-label="The axis of the parabola is halfway between the roots"></canvas>
+      <p class="dt">Expanding, the λ coefficient is −(<span class="m" data-tex="\lambda_1">λ₁</span> + <span class="m" data-tex="\lambda_2">λ₂</span>); the axis sits halfway between the roots, at λ = 3.5.</p>
+      <div class="dm" data-tex="= \lambda^2 - (\Co{\lambda_1} + \Cg{\lambda_2})\lambda + \Co{\lambda_1}\Cg{\lambda_2}"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d6c" aria-label="The value at λ = 0 is det"></canvas>
+      <p class="dt">Compare with <span class="m" data-tex="\lambda^2 - (\operatorname{tr}A)\lambda + \det A">\lambda^2 - (\operatorname{tr}A)\lambda + \det A</span>: sum = trace, product = det = p(0) = 10.</p>
+      <div class="dm" data-tex="\operatorname{tr}A = \Co{\lambda_1} + \Cg{\lambda_2},\ \ \det A = \Co{\lambda_1}\Cg{\lambda_2}"></div></div>
+  </div>
+  <p class="derive-cap">Since <span class="m" data-tex="p(0) = \det(A - 0I) = \det A">p(0) = \det(A - 0I) = \det A</span>, the intercept is det itself. For A = [4 1; 2 3]: tr = 7 = 5 + 2 and det = 10 = 5 × 2. The same holds for n × n: trace = sum of the eigenvalues, det = their product.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Drag the point (tr, det). The box below computes <span class="m" data-tex="\lambda = \tfrac12(\operatorname{tr} \pm \sqrt{\operatorname{tr}^2 - 4\det})">\lambda = \tfrac12(\operatorname{tr} \pm \sqrt{\operatorname{tr}^2 - 4\det})</span>.</li>
+      <li>Above the violet parabola <span class="m" data-tex="\det = \operatorname{tr}^2/4">\det = \operatorname{tr}^2/4</span> the eigenvalues are complex (rotation), below it real and distinct, on it repeated. With det &lt; 0 the two eigenvalues have opposite signs.</li>
+      <li>See where this chapter's matrices sit: A (7, 10), [2 1; 1 2] (4, 3), the shear (2, 1), the rotation (0, 1).</li>
+    </ol></div>
+    <canvas id="cv6" aria-label="The trace–det plane and the discriminant parabola"></canvas>
+    <div class="read tex" id="r6" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\Co{\lambda_1} + \Cg{\lambda_2} = \operatorname{tr}A = a + d, \qquad \Co{\lambda_1}\Cg{\lambda_2} = \det A = ad - bc, \qquad \lambda = \tfrac12\Big(\operatorname{tr}A \pm \sqrt{(\operatorname{tr}A)^2 - 4\det A}\Big)"></div>
+  <p class="say">In words: the eigenvalues of a 2 × 2 matrix depend only on two numbers, the trace and det. This is a great check: the eigenvalues you found must add to the diagonal sum and multiply to det. det = 0 means one eigenvalue is 0 (singular); trace = 0 means the two eigenvalues are negatives of each other.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="A_3">A_3</span> (section 3): tr = 2 + 3 + 2 = 7 = 1 + 2 + 4 and det = 8 = 1 · 2 · 4.</li>
+      <li>The triangular matrix <span class="m" data-tex="[1\ 0\ 0;\ 2\ 3\ 0;\ {-1}\ 4\ 2]">[1\ 0\ 0;\ 2\ 3\ 0;\ {-1}\ 4\ 2]</span>: eigenvalues 1, 3, 2 (the diagonal); tr = 6, det = 6.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §4.2</b>, <b>MIT 18.06 Lecture 21</b>.</p>
+  <p class="key"><b>One line to remember.</b> Sum of the eigenvalues = trace, product = det; always check computed λ against both.</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="Long run"><span class="no">7</span>Application: what survives repeated multiplication</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Every year customers move between two shops in fixed proportions (<span class="m" data-tex="\mathbf x_{k+1} = A\mathbf x_k">\mathbf x_{k+1} = A\mathbf x_k</span>). After many years, where do the shares settle?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt><span class="m" data-tex="x_k">x_k</span></dt><dd>The state vector in year k (e.g. the two shops' shares).</dd>
+    <dt>dominant eigenvalue</dt><dd>The eigenvalue of largest size |λ|; it fixes the long-run direction.</dd>
+    <dt>Markov matrix</dt><dd>A nonnegative matrix whose columns each sum to 1; it always has the eigenvalue 1.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Iteration derivation strip: split along eigenvectors, each part times λ, the larger survives">
+    <div class="dstep"><span class="dn">1</span><canvas id="d7a" aria-label="Splitting x₀ along the two eigenvectors"></canvas>
+      <p class="dt">Split <span class="m" data-tex="\mathbf x_0 = (2, -1)">\mathbf x_0 = (2, -1)</span> along the eigenvectors <span class="m" data-tex="\mathbf v_1 = (1, 1)">\mathbf v_1 = (1, 1)</span> (λ = 1) and <span class="m" data-tex="\mathbf v_2 = (1, -2)">\mathbf v_2 = (1, -2)</span> (λ = 0.4): <span class="m" data-tex="1\mathbf v_1 + 1\mathbf v_2">1\mathbf v_1 + 1\mathbf v_2</span>.</p>
+      <div class="dm" data-tex="\mathbf x_0 = c_1\Co{\mathbf v_1} + c_2\Cg{\mathbf v_2}"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d7b" aria-label="Each piece multiplied by its own λ at every step"></canvas>
+      <p class="dt">Each multiplication by A scales each piece by its own λ: the <span class="m" data-tex="\mathbf v_1">\mathbf v_1</span> piece stays, the <span class="m" data-tex="\mathbf v_2">\mathbf v_2</span> piece shrinks by 0.4 each time.</p>
+      <div class="dm" data-tex="\mathbf x_k = c_1\Co{\lambda_1^k}\Co{\mathbf v_1} + c_2\Cg{\lambda_2^k}\Cg{\mathbf v_2}"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d7c" aria-label="The iterates gathering at (1, 1)"></canvas>
+      <p class="dt"><span class="m" data-tex="0.4^k \to 0">0.4^k \to 0</span>, so <span class="m" data-tex="\mathbf x_k">\mathbf x_k</span> heads to the point (1, 1) on the <span class="m" data-tex="\mathbf v_1">\mathbf v_1</span> line: (1.4, 0.2), (1.16, 0.68), (1.064, 0.872), …</p>
+      <div class="dm" data-tex="|\Cg{\lambda_2}| \lt 1 \Rightarrow \mathbf x_k \to c_1\Co{\mathbf v_1} = (1, 1)"></div></div>
+  </div>
+  <p class="derive-cap">The pictures use <span class="m" data-tex="A/5 = [0.8\ 0.2;\ 0.4\ 0.6]">A/5 = [0.8\ 0.2;\ 0.4\ 0.6]</span> (A = [4 1; 2 3] divided by 5: same eigenvectors, eigenvalues 1 and 0.4). In general the direction of the largest |λ| wins, and the others fade like <span class="m" data-tex="|\lambda_2/\lambda_1|^k">|\lambda_2/\lambda_1|^k</span>.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Drag the black starting point <span class="m" data-tex="\mathbf x_0">\mathbf x_0</span>. The violet points <span class="m" data-tex="\mathbf x_1, \mathbf x_2, \dots">\mathbf x_1, \mathbf x_2, \dots</span> gather toward the orange eigen line wherever they start.</li>
+      <li>'Markov' is the customer-movement matrix: the total is preserved, so the points slide along the line x + y = (initial total) toward the ratio (0.6, 0.4).</li>
+      <li>'A/4' has the larger eigenvalue 1.25 &gt; 1: the points run off along the eigen line (the direction is still that line).</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i7s"><span>Matrix</span>
+        <button type="button" data-v="M" aria-pressed="true">Markov [0.8 0.3; 0.2 0.7]</button>
+        <button type="button" data-v="A5" aria-pressed="false">A/5</button>
+        <button type="button" data-v="A4" aria-pressed="false">A/4</button>
+      </div>
+    </div>
+    <canvas id="cv7" aria-label="Figure of the iterates of x_{k+1} = Ax_k gathering toward an eigen line"></canvas>
+    <div class="read tex" id="r7" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\mathbf x_k = A^k\mathbf x_0 = c_1\Co{\lambda_1^k}\,\Co{\mathbf v_1} + c_2\Cg{\lambda_2^k}\,\Cg{\mathbf v_2} \qquad \begin{bmatrix}0.8 & 0.3\\ 0.2 & 0.7\end{bmatrix}: \ \lambda = 1,\ 0.5, \quad \mathbf x_k \to \begin{bmatrix}0.6\\ 0.4\end{bmatrix}"></div>
+  <p class="say">In words: splitting <span class="m" data-tex="x_0">x₀</span> along eigenvectors turns k matrix multiplications into k number multiplications by λ. So the long run is decided by the sizes of the eigenvalues: directions with |λ| &lt; 1 fade, those with |λ| &gt; 1 grow, and the eigenvector of the largest |λ| survives. A Markov matrix has the eigenvalue 1, and its eigenvector is the steady state, the proportions that no longer change. The power method of chapter 15 uses this to find the largest eigenvalue.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <ol>
+      <li>Two shops: each year 80% of shop 1's customers stay and 20% move to shop 2; 70% of shop 2's stay and 30% move to shop 1. <span class="m" data-tex="A = [0.8\ 0.3;\ 0.2\ 0.7]">A = [0.8\ 0.3;\ 0.2\ 0.7]</span>, <span class="m" data-tex="\mathbf x_0 = (1, 0)">\mathbf x_0 = (1, 0)</span>.</li>
+      <li><span class="m" data-tex="\mathbf x_1 = (0.8, 0.2)">\mathbf x_1 = (0.8, 0.2)</span>, <span class="m" data-tex="\mathbf x_2 = (0.7, 0.3)">\mathbf x_2 = (0.7, 0.3)</span>, <span class="m" data-tex="\mathbf x_3 = (0.65, 0.35)">\mathbf x_3 = (0.65, 0.35)</span>, …, <span class="m" data-tex="\mathbf x_{20} \approx (0.6, 0.4)">\mathbf x_{20} \approx (0.6, 0.4)</span>.</li>
+      <li>Eigenvalues 1 and 0.5. The eigenvector (3, 2) for λ = 1, scaled to sum 1, is (0.6, 0.4). Indeed <span class="m" data-tex="(1, 0) = (0.6, 0.4) + 0.4(1, -1)">(1, 0) = (0.6, 0.4) + 0.4(1, -1)</span>, and the second piece fades like <span class="m" data-tex="0.5^k">0.5^k</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §4.4</b> (Dynamical systems), <b>MIT 18.06 Lecture 24</b> (Markov matrices; Fourier series).</p>
+  <p class="key"><b>One line to remember.</b> <span class="m" data-tex="A^k\mathbf x_0 = \sum c_i\lambda_i^k\mathbf v_i">A^k\mathbf x_0 = \sum c_i\lambda_i^k\mathbf v_i</span>: the eigenvector of the largest |λ| survives.</p>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2 data-short="Problems"><span class="no">8</span>Problems</h2>
+  <div class="prob"><p class="q"><b>P1.</b> For <span class="m" data-tex="A = [3\ 1;\ 1\ 3]">A = [3\ 1;\ 1\ 3]</span>, are (1, 1) and (1, 0) eigenvectors?</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="A(1, 1) = (4, 4) = 4(1, 1)">A(1, 1) = (4, 4) = 4(1, 1)</span>: an eigenvector with λ = 4.</li><li><span class="m" data-tex="A(1, 0) = (3, 1)">A(1, 0) = (3, 1)</span> is not a multiple of (1, 0): not an eigenvector.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P2.</b> Find the eigenvalues and eigenvectors of <span class="m" data-tex="A = [2\ 3;\ 0\ {-1}]">A = [2\ 3;\ 0\ {-1}]</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>Triangular, so the eigenvalues are the diagonal: 2 and −1.</li><li>λ = 2: <span class="m" data-tex="A - 2I = [0\ 3;\ 0\ {-3}]">A - 2I = [0\ 3;\ 0\ {-3}]</span> → y = 0 → (1, 0).</li><li>λ = −1: <span class="m" data-tex="A + I = [3\ 3;\ 0\ 0]">A + I = [3\ 3;\ 0\ 0]</span> → x + y = 0 → (1, −1).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P3.</b> Find the characteristic polynomial, eigenvalues and eigenvectors of <span class="m" data-tex="A = [5\ {-2};\ 4\ {-1}]">A = [5\ {-2};\ 4\ {-1}]</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="p(\lambda) = (5 - \lambda)(-1 - \lambda) + 8 = \lambda^2 - 4\lambda + 3 = (\lambda - 1)(\lambda - 3)">p(\lambda) = (5 - \lambda)(-1 - \lambda) + 8 = \lambda^2 - 4\lambda + 3 = (\lambda - 1)(\lambda - 3)</span>.</li><li>λ = 1: <span class="m" data-tex="[4\ {-2};\ 4\ {-2}]">[4\ {-2};\ 4\ {-2}]</span> → (1, 2). λ = 3: <span class="m" data-tex="[2\ {-2};\ 4\ {-4}]">[2\ {-2};\ 4\ {-4}]</span> → (1, 1).</li><li>Check: tr = 4 = 1 + 3, det = −5 + 8 = 3 = 1 · 3.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P4.</b> What are the eigenvalues of <span class="m" data-tex="A = [2\ 1;\ 0\ 2]">A = [2\ 1;\ 0\ 2]</span> and the dimension of the eigenspace?</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="p(\lambda) = (\lambda - 2)^2">p(\lambda) = (\lambda - 2)^2</span>: λ = 2 twice.</li><li><span class="m" data-tex="A - 2I = [0\ 1;\ 0\ 0]">A - 2I = [0\ 1;\ 0\ 0]</span> → y = 0: the eigenspace is span{(1, 0)}, dimension 1 (less than the root's multiplicity 2).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P5.</b> Write down the eigenvalues of <span class="m" data-tex="A = [1\ 0\ 0;\ 2\ 3\ 0;\ {-1}\ 4\ 2]">A = [1\ 0\ 0;\ 2\ 3\ 0;\ {-1}\ 4\ 2]</span> and find an eigenvector for λ = 3.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>Triangular: 1, 3, 2.</li><li><span class="m" data-tex="A - 3I = [-2\ 0\ 0;\ 2\ 0\ 0;\ {-1}\ 4\ {-1}]">A - 3I = [-2\ 0\ 0;\ 2\ 0\ 0;\ {-1}\ 4\ {-1}]</span> → x = 0 and 4y − z = 0 → (0, 1, 4).</li><li>Check: <span class="m" data-tex="A(0, 1, 4) = (0, 3, 12) = 3(0, 1, 4)">A(0, 1, 4) = (0, 3, 12) = 3(0, 1, 4)</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P6.</b> Find the eigenvalues of <span class="m" data-tex="A = [0\ {-2};\ 2\ 0]">A = [0\ {-2};\ 2\ 0]</span> and explain them with a picture.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="p(\lambda) = \lambda^2 + 4">p(\lambda) = \lambda^2 + 4</span> → λ = ±2i.</li><li><span class="m" data-tex="A = 2R_{90°}">A = 2R_{90°}</span>: turn by 90° and double. No direction is kept, and |λ| = 2 is the stretch.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P7.</b> A 2 × 2 matrix has trace 6 and det 8. What are its eigenvalues?</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="\lambda^2 - 6\lambda + 8 = 0">\lambda^2 - 6\lambda + 8 = 0</span> → <span class="m" data-tex="(\lambda - 2)(\lambda - 4) = 0">(\lambda - 2)(\lambda - 4) = 0</span> → λ = 2, 4.</li><li>Check: 2 + 4 = 6 and 2 · 4 = 8.</li></ol></details></div>
+</section>
+
+<!-- 9 exam-style problems -->
+<section id="sx">
+  <h2 data-short="Exam prep"><span class="no">9</span>Exam-style problems</h2>
+  <div class="tip"><p class="tag">WHAT EXAMS USUALLY ASK FROM THIS CHAPTER</p><ul class="plain">
+    <li>Characteristic polynomials, eigenvalues and eigenspace bases for 2 × 2 and 3 × 3 matrices.</li>
+    <li>Checking whether a given vector is an eigenvector or a given number an eigenvalue (compute Av, or det(A − λI)).</li>
+    <li>Conditions on a letter k for two real, repeated or complex eigenvalues (the discriminant).</li>
+    <li>Using trace and det; eigenvalues of <span class="m" data-tex="A^2">A^2</span> and <span class="m" data-tex="A + cI">A + cI</span>.</li>
+    <li>The long run of <span class="m" data-tex="\mathbf x_{k+1} = A\mathbf x_k">\mathbf x_{k+1} = A\mathbf x_k</span>; the steady state of a Markov matrix.</li>
+  </ul></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: 2 × 2 eigenvalues and eigenspaces</span><span class="chip lvl">★★</span><span class="chip">about 10 min</span></p>
+    <p class="q"><b>E1.</b> Find the eigenvalues of <span class="m" data-tex="A = [1\ 2;\ 3\ 2]">A = [1\ 2;\ 3\ 2]</span> and a basis of each eigenspace, and check your result.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li><span class="m" data-tex="p(\lambda) = (1 - \lambda)(2 - \lambda) - 6 = \lambda^2 - 3\lambda - 4 = (\lambda - 4)(\lambda + 1)">p(\lambda) = (1 - \lambda)(2 - \lambda) - 6 = \lambda^2 - 3\lambda - 4 = (\lambda - 4)(\lambda + 1)</span>.</li>
+      <li>λ = 4: <span class="m" data-tex="[-3\ 2;\ 3\ {-2}]">[-3\ 2;\ 3\ {-2}]</span> → <span class="m" data-tex="-3x + 2y = 0">-3x + 2y = 0</span> → basis {(2, 3)}.</li>
+      <li>λ = −1: <span class="m" data-tex="[2\ 2;\ 3\ 3]">[2\ 2;\ 3\ 3]</span> → x + y = 0 → basis {(1, −1)}.</li>
+      <li>Check: <span class="m" data-tex="A(2, 3) = (8, 12) = 4(2, 3)">A(2, 3) = (8, 12) = 4(2, 3)</span> and <span class="m" data-tex="A(1, -1) = (-1, 1)">A(1, -1) = (-1, 1)</span>; tr = 3 = 4 − 1, det = −4 = 4 · (−1).</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Getting the sign of <span class="m" data-tex="-bc">-bc</span> wrong, writing <span class="m" data-tex="(1 - \lambda)(2 - \lambda) + 6">(1 - \lambda)(2 - \lambda) + 6</span>; the trace and det check catches it at once.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: 3 × 3 with a 2-dimensional eigenspace</span><span class="chip lvl">★★★</span><span class="chip">about 12 min</span></p>
+    <p class="q"><b>E2.</b> <span class="m" data-tex="A = [4\ 2\ 2;\ 1\ 3\ 1;\ 1\ 1\ 3]">A = [4\ 2\ 2;\ 1\ 3\ 1;\ 1\ 1\ 3]</span>.</p>
+    <ol class="parts"><li>Compute <span class="m" data-tex="A(2, 1, 1)">A(2, 1, 1)</span> to find one eigenvalue.</li><li>Show that λ = 2 is an eigenvalue and find a basis of its eigenspace.</li><li>Use the trace to check the rest.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) <span class="m" data-tex="A(2, 1, 1) = (12, 6, 6) = 6(2, 1, 1)">A(2, 1, 1) = (12, 6, 6) = 6(2, 1, 1)</span>: λ = 6.</li>
+      <li>(b) <span class="m" data-tex="A - 2I = [2\ 2\ 2;\ 1\ 1\ 1;\ 1\ 1\ 1]">A - 2I = [2\ 2\ 2;\ 1\ 1\ 1;\ 1\ 1\ 1]</span>: every row is a multiple of (1, 1, 1), rank 1 → singular. RREF <span class="m" data-tex="[1\ 1\ 1;\ 0\ 0\ 0;\ 0\ 0\ 0]">[1\ 1\ 1;\ 0\ 0\ 0;\ 0\ 0\ 0]</span> → basis {(−1, 1, 0), (−1, 0, 1)}.</li>
+      <li>(c) tr = 4 + 3 + 3 = 10 = 6 + 2 + 2: the eigenvalues are 6, 2, 2. Also det = 24 = 6 · 2 · 2.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Giving a single vector for the λ = 2 eigenspace; two free variables mean two basis vectors.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: a letter k and the discriminant</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E3.</b> For which k does <span class="m" data-tex="A = [1\ k;\ 1\ 1]">A = [1\ k;\ 1\ 1]</span> have (a) two distinct real eigenvalues, (b) a repeated eigenvalue, (c) complex eigenvalues? What are they?</p>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li><span class="m" data-tex="p(\lambda) = (1 - \lambda)^2 - k">p(\lambda) = (1 - \lambda)^2 - k</span>; the discriminant is <span class="m" data-tex="4k">4k</span>.</li>
+      <li>(a) k &gt; 0: <span class="m" data-tex="\lambda = 1 \pm \sqrt k">\lambda = 1 \pm \sqrt k</span>. (b) k = 0: λ = 1 (twice). (c) k &lt; 0: <span class="m" data-tex="\lambda = 1 \pm i\sqrt{-k}">\lambda = 1 \pm i\sqrt{-k}</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Claiming two independent eigenvectors in (b); <span class="m" data-tex="[1\ 0;\ 1\ 1]">[1\ 0;\ 1\ 1]</span> is a shear whose eigenspace is a single line.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: trace, det and related matrices</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E4.</b> A 2 × 2 matrix A has eigenvalues 3 and −2.</p>
+    <ol class="parts"><li>What are tr A and det A?</li><li>What is det(A − I)?</li><li>What are the eigenvalues of <span class="m" data-tex="A^2">A^2</span> and <span class="m" data-tex="A + 2I">A + 2I</span>? Is <span class="m" data-tex="A + 2I">A + 2I</span> invertible?</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) tr = 3 + (−2) = 1, det = 3 · (−2) = −6.</li>
+      <li>(b) <span class="m" data-tex="\det(A - I) = p(1) = (3 - 1)(-2 - 1) = -6">\det(A - I) = p(1) = (3 - 1)(-2 - 1) = -6</span>.</li>
+      <li>(c) <span class="m" data-tex="A^2\mathbf v = \lambda^2\mathbf v">A^2\mathbf v = \lambda^2\mathbf v</span> → 9, 4. <span class="m" data-tex="(A + 2I)\mathbf v = (\lambda + 2)\mathbf v">(A + 2I)\mathbf v = (\lambda + 2)\mathbf v</span> → 5, 0. Having the eigenvalue 0, it is singular: no inverse.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Computing (b) as det A − 1 = −7; det does not split over sums. Use <span class="m" data-tex="p(1) = (\lambda_1 - 1)(\lambda_2 - 1)">p(1) = (\lambda_1 - 1)(\lambda_2 - 1)</span>.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: the long run of a Markov matrix</span><span class="chip lvl">★★★</span><span class="chip">about 12 min</span></p>
+    <p class="q"><b>E5.</b> <span class="m" data-tex="A = [0.7\ 0.2;\ 0.3\ 0.8]">A = [0.7\ 0.2;\ 0.3\ 0.8]</span>, <span class="m" data-tex="\mathbf x_0 = (1, 0)">\mathbf x_0 = (1, 0)</span>.</p>
+    <ol class="parts"><li>Find the eigenvalues and eigenvectors.</li><li>Write <span class="m" data-tex="\mathbf x_0">\mathbf x_0</span> in terms of eigenvectors and give a formula for <span class="m" data-tex="\mathbf x_k">\mathbf x_k</span>.</li><li>What are <span class="m" data-tex="\mathbf x_3">\mathbf x_3</span> and the limit as <span class="m" data-tex="k \to \infty">k \to \infty</span>?</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) tr 1.5, det 0.5 → <span class="m" data-tex="\lambda^2 - 1.5\lambda + 0.5 = (\lambda - 1)(\lambda - 0.5)">\lambda^2 - 1.5\lambda + 0.5 = (\lambda - 1)(\lambda - 0.5)</span>. λ = 1: <span class="m" data-tex="[-0.3\ 0.2;\ 0.3\ {-0.2}]">[-0.3\ 0.2;\ 0.3\ {-0.2}]</span> → (2, 3); λ = 0.5: <span class="m" data-tex="[0.2\ 0.2;\ 0.3\ 0.3]">[0.2\ 0.2;\ 0.3\ 0.3]</span> → (1, −1).</li>
+      <li>(b) <span class="m" data-tex="(1, 0) = (0.4, 0.6) + 0.6(1, -1)">(1, 0) = (0.4, 0.6) + 0.6(1, -1)</span> → <span class="m" data-tex="\mathbf x_k = (0.4, 0.6) + 0.6 \cdot 0.5^k (1, -1)">\mathbf x_k = (0.4, 0.6) + 0.6 \cdot 0.5^k (1, -1)</span>.</li>
+      <li>(c) <span class="m" data-tex="\mathbf x_3 = (0.4 + 0.075,\ 0.6 - 0.075) = (0.475, 0.525)">\mathbf x_3 = (0.4 + 0.075,\ 0.6 - 0.075) = (0.475, 0.525)</span> (direct multiplication agrees). The limit is (0.4, 0.6).</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Answering the raw eigenvector (2, 3) as the steady state; the state is a set of shares, so scale it to the initial total 1: (0.4, 0.6).</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: true or false, with a reason</span><span class="chip lvl">★★</span><span class="chip">about 6 min</span></p>
+    <p class="q"><b>E6.</b> If true, give a reason; if false, give a counterexample.</p>
+    <ol class="parts"><li>Every real 2 × 2 matrix has a real eigenvalue.</li><li>0 is an eigenvalue ⇔ A is singular.</li><li>Eigenvectors for different eigenvalues are always perpendicular.</li><li>If <span class="m" data-tex="A\mathbf v = \lambda\mathbf v">A\mathbf v = \lambda\mathbf v</span> then <span class="m" data-tex="A^2\mathbf v = \lambda^2\mathbf v">A^2\mathbf v = \lambda^2\mathbf v</span>.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) False: the 90° rotation has λ = ±i.</li>
+      <li>(b) True: <span class="m" data-tex="\det(A - 0I) = \det A = 0">\det(A - 0I) = \det A = 0</span> ⇔ 0 is a root.</li>
+      <li>(c) False: for <span class="m" data-tex="A = [4\ 1;\ 2\ 3]">A = [4\ 1;\ 2\ 3]</span>, (1, 1) and (1, −2) have dot product −1 ≠ 0 (true only for symmetric matrices, chapter 14).</li>
+      <li>(d) True: <span class="m" data-tex="A^2\mathbf v = A(\lambda\mathbf v) = \lambda A\mathbf v = \lambda^2\mathbf v">A^2\mathbf v = A(\lambda\mathbf v) = \lambda A\mathbf v = \lambda^2\mathbf v</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Calling (c) true after seeing only symmetric examples like [2 1; 1 2]; for non-symmetric matrices the eigenvectors are slanted.</p></details></div>
+</section>
+
+<!-- 10 -->
+<section id="sm">
+  <h2 data-short="MATLAB practice"><span class="no">10</span>MATLAB practice</h2>
+  <p class="note">UMD MATH 240 uses MATLAB in every section. Copy the code below into MATLAB. The expected values were checked by doing the same calculation in Python (tools/ch13_numbers.py); MATLAB itself was not available here. The eigenvectors returned by eig have length 1, and their signs or order may differ.</p>
+  <div class="prob"><p class="q"><b>M1.</b> <b class="qt">Eigenvalues and eigenvectors with eig</b> V has the eigenvectors as columns, D the eigenvalues on its diagonal.</p>
+    <div class="codebox"><pre>A = [4 1; 2 3];
+[V, D] = eig(A)
+check = A*V - V*D          % should be 0
+V(:,2) / V(1,2)            % rescaled to the form (1, 1)</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">D = diag(2, 5)   (order may differ)
+V ≈ [-0.4472  0.7071;  0.8944  0.7071]
+check ≈ 0
+V(:,2)/V(1,2) = 1  1</p><p>The first column (−0.4472, 0.8944) is (1, −2) scaled to length 1 with the sign flipped.</p></details></div>
+  <div class="prob"><p class="q"><b>M2.</b> <b class="qt">The characteristic polynomial and its roots</b> poly gives the coefficients and roots the roots.</p>
+    <div class="codebox"><pre>p = poly([4 1; 2 3])                  % λ² − 7λ + 10
+r = roots(p)
+A3 = [2 1 0; 1 3 1; 0 1 2];
+p3 = poly(A3)                          % λ³ − 7λ² + 14λ − 8
+r3 = sort(roots(p3))
+[trace(A3), sum(r3); det(A3), prod(r3)] % sum = trace, product = det</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">p = 1  -7  10
+r = 5  2
+p3 = 1  -7  14  -8
+r3 = 1  2  4
+[7 7; 8 8]</p><p>MATLAB's poly gives the coefficients of <span class="m" data-tex="\det(\lambda I - A)">\det(\lambda I - A)</span>, so for 3 × 3 its signs are opposite to this page's <span class="m" data-tex="\det(A - \lambda I)">\det(A - \lambda I)</span>.</p></details></div>
+  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">Iteration and the steady state</b> Iterate the two shops of section 7 twenty times and compare with the eigenvector.</p>
+    <div class="codebox"><pre>A = [0.8 0.3; 0.2 0.7];
+x = [1; 0];
+for k = 1:20
+    x = A*x;                    % one year at a time
+end
+x
+[V, D] = eig(A);
+[~, i] = max(diag(D));          % the column for λ = 1
+v = V(:, i) / sum(V(:, i))      % scaled to sum 1</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">x = 0.6000  0.4000
+v = 0.6000  0.4000</p></details></div>
+</section>
+
+<!-- 11 -->
+<section id="s9">
+  <h2 data-short="Summary and dictionary"><span class="no">11</span>Summary and dictionary</h2>
+  <div class="tbl"><table>
+    <caption>At a glance</caption>
+    <thead><tr><th class="num">§</th><th>What to remember</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td><span class="m" data-tex="A\mathbf v = \lambda\mathbf v">A\mathbf v = \lambda\mathbf v</span>, v ≠ 0: a vector whose direction A keeps, and its stretch.</td></tr>
+      <tr><td class="num">2</td><td>λ is an eigenvalue ⇔ A − λI singular ⇔ <span class="m" data-tex="\det(A - \lambda I) = 0">\det(A - \lambda I) = 0</span>.</td></tr>
+      <tr><td class="num">3</td><td><span class="m" data-tex="p(\lambda)">p(\lambda)</span> has degree n; for a triangular matrix the diagonal entries are the eigenvalues.</td></tr>
+      <tr><td class="num">4</td><td><span class="m" data-tex="E_\lambda = \operatorname{Nul}(A - \lambda I)">E_\lambda = \operatorname{Nul}(A - \lambda I)</span>; dimension ≤ the root's multiplicity.</td></tr>
+      <tr><td class="num">5</td><td>Complex λ = <span class="m" data-tex="r(\cos\theta \pm i\sin\theta)">r(\cos\theta \pm i\sin\theta)</span>: turn + stretch, no real eigenvector.</td></tr>
+      <tr><td class="num">6</td><td>Sum = trace, product = det; for 2 × 2, <span class="m" data-tex="\lambda = \tfrac12(\operatorname{tr} \pm \sqrt{\operatorname{tr}^2 - 4\det})">\lambda = \tfrac12(\operatorname{tr} \pm \sqrt{\operatorname{tr}^2 - 4\det})</span>.</td></tr>
+      <tr><td class="num">7</td><td><span class="m" data-tex="A^k\mathbf x_0 = \sum c_i\lambda_i^k\mathbf v_i">A^k\mathbf x_0 = \sum c_i\lambda_i^k\mathbf v_i</span>: the largest |λ| wins; Markov → steady state.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl"><table>
+    <caption>Dictionary</caption>
+    <thead><tr><th>Term</th><th>Full name</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>λ</td><td>eigenvalue</td><td>the stretch along an eigenvector</td></tr>
+      <tr><td>v</td><td>eigenvector</td><td>a nonzero vector whose direction A keeps</td></tr>
+      <tr><td>p(λ)</td><td>characteristic polynomial</td><td>det(A − λI), whose roots are the eigenvalues</td></tr>
+      <tr><td>E_λ</td><td>eigenspace</td><td>Nul(A − λI)</td></tr>
+      <tr><td>alg., geo.</td><td>algebraic / geometric multiplicity</td><td>times a root repeats / dimension of the eigenspace</td></tr>
+      <tr><td>tr A</td><td>trace</td><td>diagonal sum = sum of the eigenvalues</td></tr>
+      <tr><td>a ± bi</td><td>complex conjugate pair</td><td>a pair of complex eigenvalues of a real matrix</td></tr>
+      <tr><td><span class="m" data-tex="\mathbf x_{k+1} = A\mathbf x_k">\mathbf x_{k+1} = A\mathbf x_k</span></td><td>discrete dynamical system</td><td>repeated multiplication by one matrix</td></tr>
+      <tr><td>dominant</td><td>dominant eigenvalue</td><td>the one with the largest |λ|</td></tr>
+      <tr><td>Markov</td><td>Markov (stochastic) matrix, steady state</td><td>columns sum to 1; the eigenvector for λ = 1</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Next: chapter 14, diagonalization and symmetric matrices. Using eigenvectors as a basis turns A into a diagonal matrix D (<span class="m" data-tex="A = PDP^{-1}">A = PDP^{-1}</span>), and for symmetric matrices the eigenvectors are perpendicular.</p>
+</section>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/plan.js"></script>
+<script src="assets/la.js"></script>
+<script src="assets/la3d.js"></script>
+<script src="assets/la2d.js"></script>
+<script src="ch13.js"></script>
+</body>
+</html>

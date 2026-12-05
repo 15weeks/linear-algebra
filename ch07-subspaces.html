@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MATH240 Ch 7 · Rⁿ and Subspaces</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/la.css">
+</head>
+<body data-chapter="7" data-base="ch07-subspaces">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">MATH240 LINEAR ALGEBRA · CHAPTER 7 · PART IV · WEEK 7</p>
+  <h1>Rⁿ and Subspaces</h1>
+  <p class="topic">Rⁿ (vectors with n numbers), linear combinations and span, is b in the span = can Ax = b be solved, the three subspace conditions, examples and non-examples, the column space and the null space, vector spaces of polynomials, matrices and functions</p>
+  <p class="lead">This chapter begins vector spaces. It starts from three pictures: a vector with n numbers seen as a bar chart; everything you can reach by stretching and adding a few vectors (their <b>span</b>), which is a line or plane through the origin; and the sets you cannot leave by adding and stretching (<b>subspaces</b>). At the end, two 3D pictures side by side show the two subspaces attached to every matrix: the <b>column space</b>, all the b it can produce, and the <b>null space</b>, all the x it sends to 0. Chapter 1's 'multiples of the columns that build b' becomes here 'is b in the span of the columns?'. Colours: the vectors being stretched, <span class="m" data-tex="\mathbf v_1, \mathbf v_2, \mathbf v_3">\mathbf v_1, \mathbf v_2, \mathbf v_3</span> (or the columns <span class="m" data-tex="\mathbf a_1, \mathbf a_2, \mathbf a_3">\mathbf a_1, \mathbf a_2, \mathbf a_3</span>), are <span class="c-miss"><span class="ck"></span>orange</span>, <span class="c-ok"><span class="ck"></span>green</span> and <span class="c-sig"><span class="ck"></span>blue</span>; the target b is <span class="c-fa"><span class="ck"></span>red</span>; the set being built (a span, a subspace) and points on it are <span class="c-vio"><span class="ck"></span>violet</span>. Every vector also carries a name label. Lines and dots called 'black' in the figures appear white in dark mode.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 214" role="img" aria-label="Chapter 7 map" style="font-family: var(--sans);">
+      <defs><marker id="m7a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">Chapter map (click a box to jump to its section)</text>
+      <text x="16" y="44" font-size="11.5" font-weight="700" fill="var(--sig)">Rⁿ and span</text>
+      <a href="#s1"><rect x="16" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">(<tspan font-style="italic">x</tspan><tspan dy="3.3" font-size="7.92">1</tspan><tspan dy="-3.3">, </tspan><tspan font-style="italic">x</tspan><tspan dy="3.3" font-size="7.92">2</tspan><tspan dy="-3.3">, …, xₙ)</tspan></text><text x="101" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">① Rⁿ</text></a>
+      <a href="#s2"><rect x="206" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="76" font-size="11" text-anchor="middle" fill="var(--muted)"><tspan font-style="italic">c</tspan><tspan dy="3.3" font-size="7.92">1</tspan><tspan dy="-3.3" font-style="italic">v</tspan><tspan dy="3.3" font-size="7.92">1</tspan><tspan dy="-3.3"> + </tspan><tspan font-style="italic">c</tspan><tspan dy="3.3" font-size="7.92">2</tspan><tspan dy="-3.3" font-style="italic">v</tspan><tspan dy="3.3" font-size="7.92">2</tspan><tspan dy="-3.3"></tspan></text><text x="291" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② Span</text></a>
+      <a href="#s3"><rect x="396" y="52" width="170" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="481" y="76" font-size="11" text-anchor="middle" fill="var(--ink)">[A | b]</text><text x="481" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">③ Is b in the span?</text></a>
+      <text x="16" y="136" font-size="11.5" font-weight="700" fill="var(--fa)">Subspace</text>
+      <a href="#s4"><rect x="16" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">0, sums, stretches</text><text x="101" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ Three conditions</text></a>
+      <a href="#s5"><rect x="206" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">✓ / ✗</text><text x="291" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ Examples</text></a>
+      <a href="#s6"><rect x="396" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">Ax = b, Ax = 0</text><text x="481" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑥ Col A, Nul A</text></a>
+      <text x="594" y="88" font-size="11.5" font-weight="700" fill="var(--ok)">Beyond arrows</text>
+      <a href="#s7"><rect x="594" y="96" width="170" height="62" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="679" y="120" font-size="11" text-anchor="middle" fill="var(--ink)">a + bt + ct²</text><text x="679" y="144" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑦ Polynomials too</text></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M186 81H204" marker-end="url(#m7a)"/><path d="M376 81H394" marker-end="url(#m7a)"/><path d="M186 173H204" marker-end="url(#m7a)"/><path d="M376 173H394" marker-end="url(#m7a)"/><path d="M566 173H580V127H592" marker-end="url(#m7a)"/><path d="M291 110V122H101V142" stroke-dasharray="3 3" marker-end="url(#m7a)"/></g>
+      <text x="306" y="134" font-size="10.5" fill="var(--muted)">a span is a subspace</text>
+    </svg>
+  </div>
+</header>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="Rⁿ"><span class="no">1</span>Rⁿ: vectors with n numbers</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Can vectors with 5 or 100 numbers be added, stretched and measured too? How do you think about them when no arrow can be drawn?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt><span class="m" data-tex="\mathbb R^n">\mathbb R^n</span></dt><dd>All lists <span class="m" data-tex="(x_1, \dots, x_n)">(x_1, \dots, x_n)</span> of n real numbers; <span class="m" data-tex="\mathbb R^2">\mathbb R^2</span> is the plane, <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span> is space.</dd>
+    <dt>entry, component</dt><dd>The i-th number <span class="m" data-tex="x_i">x_i</span> of the list; one bar in a bar chart.</dd>
+    <dt><span class="m" data-tex="\mathbf 0">\mathbf 0</span></dt><dd>The zero vector: every entry is 0.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Drag the tops of the orange bars (<span class="m" data-tex="\mathbf u">\mathbf u</span>) and the green bars (<span class="m" data-tex="\mathbf v">\mathbf v</span>) to change entries. One bar = one entry; here we are in <span class="m" data-tex="\mathbb R^5">\mathbb R^5</span>.</li>
+      <li>Use the sliders s and t to build the violet bars <span class="m" data-tex="s\mathbf u + t\mathbf v">s\mathbf u + t\mathbf v</span>; each entry is computed on its own.</li>
+      <li>Whether n is 5 or 100 the rule is the same: entry by entry.</li>
+    </ol></div>
+    <div class="ctl">
+      <label>s <input type="range" id="i1s" min="-2" max="2" step="0.5" value="1"><output id="o1s"></output></label>
+      <label>t <input type="range" id="i1t" min="-2" max="2" step="0.5" value="1"><output id="o1t"></output></label>
+    </div>
+    <canvas id="cv1" aria-label="Bar chart of two vectors in R⁵ and their combination"></canvas>
+    <div class="read tex" id="r1" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\mathbb R^n = \{(x_1, \dots, x_n)\} \qquad s\,\Co{\mathbf u} + t\,\Cg{\mathbf v} = (s u_1 + t v_1,\ \dots,\ s u_n + t v_n) \qquad |\mathbf u| = \sqrt{u_1^2 + \cdots + u_n^2}"></div>
+  <p class="say">In words: a vector of <span class="m" data-tex="\mathbb R^n">\mathbb R^n</span> is a list of n numbers. Up to 3D think of arrows; beyond that, bar charts or tables. Operations work entry by entry, so every rule learned in 2D and 3D (swapping, grouping, distributing, 0, <span class="m" data-tex="-\mathbf v">-\mathbf v</span>) carries over. Examples: temperature deviations over 5 days, the 100 brightness values in a row of a photo, the input of a neural network.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p><span class="m" data-tex="\mathbf u = (1, 2, 0, -1, 3)">\mathbf u = (1, 2, 0, -1, 3)</span>, <span class="m" data-tex="\mathbf v = (2, -1, 1, 0, 1)">\mathbf v = (2, -1, 1, 0, 1)</span>: <span class="m" data-tex="\mathbf u + \mathbf v = (3, 1, 1, -1, 4)">\mathbf u + \mathbf v = (3, 1, 1, -1, 4)</span>, <span class="m" data-tex="2\mathbf u - \mathbf v = (0, 5, -1, -2, 5)">2\mathbf u - \mathbf v = (0, 5, -1, -2, 5)</span>, <span class="m" data-tex="|\mathbf u| = \sqrt{15} \approx 3.873">|\mathbf u| = \sqrt{15} \approx 3.873</span>, <span class="m" data-tex="\mathbf u\cdot\mathbf v = 2 - 2 + 0 + 0 + 3 = 3">\mathbf u\cdot\mathbf v = 2 - 2 + 0 + 0 + 3 = 3</span>.</p></div>
+  <p class="ref">Read more: <b>ULA §2.1</b> (Vectors and linear combinations), <b>MIT 18.06 Lecture 5</b> (Transposes, permutations, spaces Rⁿ).</p>
+  <p class="key"><b>One line to remember.</b> <span class="m" data-tex="\mathbb R^n">\mathbb R^n</span> = lists of n numbers; adding, stretching and length all work entry by entry.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="Span"><span class="no">2</span>Linear combinations and span</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>What shape is the set of all places you can reach by stretching and adding a few vectors?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>linear combination</dt><dd>A linear combination <span class="m" data-tex="c_1\mathbf v_1 + \cdots + c_p\mathbf v_p">c_1\mathbf v_1 + \cdots + c_p\mathbf v_p</span> (any real weights <span class="m" data-tex="c_i">c_i</span>).</dd>
+    <dt><span class="m" data-tex="\operatorname{Span}\{\mathbf v_1, \dots, \mathbf v_p\}">\operatorname{Span}\{\mathbf v_1, \dots, \mathbf v_p\}</span></dt><dd>The set of all their linear combinations: 'the space the v's generate'.</dd>
+    <dt>span Rⁿ</dt><dd>If the span is all of <span class="m" data-tex="\mathbb R^n">\mathbb R^n</span>, the v's 'span <span class="m" data-tex="\mathbb R^n">\mathbb R^n</span>'.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>'<span class="m" data-tex="v_1">v₁</span> alone': moving <span class="m" data-tex="c_1">c_1</span> keeps the violet point on a line through the origin.</li>
+      <li>'<span class="m" data-tex="v_1">v₁</span>, <span class="m" data-tex="v_2">v₂</span>': with two sliders you can reach anywhere on the violet plane <span class="m" data-tex="x + y - z = 0">x + y - z = 0</span>.</li>
+      <li>Adding a vector with no new direction ('<span class="m" data-tex="v_2">v₂</span> = 2<span class="m" data-tex="v_1">v₁</span>', '<span class="m" data-tex="v_1">v₁</span> + <span class="m" data-tex="v_2">v₂</span> as a third') does not enlarge the span; only '<span class="m" data-tex="v_1">v₁</span>, <span class="m" data-tex="v_2">v₂</span>, <span class="m" data-tex="v_3">v₃</span>' fills space.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i2s"><span>Vectors</span>
+        <button type="button" data-v="one" aria-pressed="false"><span class="m" data-tex="v_1">v₁</span> alone</button>
+        <button type="button" data-v="two" aria-pressed="true"><span class="m" data-tex="v_1">v₁</span>, <span class="m" data-tex="v_2">v₂</span></button>
+        <button type="button" data-v="par" aria-pressed="false"><span class="m" data-tex="v_2">v₂</span> = 2<span class="m" data-tex="v_1">v₁</span></button>
+        <button type="button" data-v="dep" aria-pressed="false"><span class="m" data-tex="v_1">v₁</span>, <span class="m" data-tex="v_2">v₂</span>, <span class="m" data-tex="v_1">v₁</span> + <span class="m" data-tex="v_2">v₂</span></button>
+        <button type="button" data-v="all" aria-pressed="false"><span class="m" data-tex="v_1">v₁</span>, <span class="m" data-tex="v_2">v₂</span>, <span class="m" data-tex="v_3">v₃</span></button>
+      </div>
+    </div>
+    <div class="ctl">
+      <label><span class="m" data-tex="c_1">c_1</span> <input type="range" id="i2a" min="-2" max="2" step="0.25" value="1.5"><output id="o2a"></output></label>
+      <label><span class="m" data-tex="c_2">c_2</span> <input type="range" id="i2b" min="-2" max="2" step="0.25" value="1"><output id="o2b"></output></label>
+      <label><span class="m" data-tex="c_3">c_3</span> <input type="range" id="i2c" min="-2" max="2" step="0.25" value="0.5"><output id="o2c"></output></label>
+    </div>
+    <canvas id="cv2" aria-label="3D figure of the span of one to three vectors (line, plane, space) and a combination point"></canvas>
+    <div class="read tex" id="r2" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\operatorname{Span}\{\Co{\mathbf v_1}, \dots, \mathbf v_p\} = \{\,c_1\Co{\mathbf v_1} + c_2\Cg{\mathbf v_2} + \cdots + c_p\mathbf v_p \;:\; c_1, \dots, c_p \in \mathbb R\,\}"></div>
+  <p class="say">In words: a span always contains the origin (all weights 0). Only a vector that adds a new direction enlarges the span (linear independence, chapter 8). So in <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span> a span has one of four shapes: the point {0}, a line through the origin, a plane through the origin, or all of space.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="\operatorname{Span}\{(1, 0, 1)\}">\operatorname{Span}\{(1, 0, 1)\}</span> = the line <span class="m" data-tex="t\,(1, 0, 1)">t\,(1, 0, 1)</span>.</li>
+      <li><span class="m" data-tex="\operatorname{Span}\{(1, 0, 1), (0, 1, 1)\}">\operatorname{Span}\{(1, 0, 1), (0, 1, 1)\}</span> = a plane. Normal <span class="m" data-tex="\mathbf v_1\times\mathbf v_2 = (-1, -1, 1)">\mathbf v_1\times\mathbf v_2 = (-1, -1, 1)</span> (chapter 6) → <span class="m" data-tex="x + y - z = 0">x + y - z = 0</span>. For example <span class="m" data-tex="2\mathbf v_1 + 3\mathbf v_2 = (2, 3, 5)">2\mathbf v_1 + 3\mathbf v_2 = (2, 3, 5)</span> and <span class="m" data-tex="2 + 3 - 5 = 0">2 + 3 - 5 = 0</span>.</li>
+      <li>Adding <span class="m" data-tex="\mathbf v_3 = (1, 1, 0)">\mathbf v_3 = (1, 1, 0)</span> gives <span class="m" data-tex="\det[\mathbf v_1\ \mathbf v_2\ \mathbf v_3] = -2 \ne 0">\det[\mathbf v_1\ \mathbf v_2\ \mathbf v_3] = -2 \ne 0</span> (chapter 5), so the span is <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span>. With <span class="m" data-tex="\mathbf v_1 + \mathbf v_2 = (1, 1, 2)">\mathbf v_1 + \mathbf v_2 = (1, 1, 2)</span> as the third vector the span stays the plane.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §2.3</b> (The span of a set of vectors), <b>MIT 18.06 Lecture 6</b> (Column space and nullspace).</p>
+  <p class="key"><b>One line to remember.</b> A span = everywhere stretching and adding can reach = a line, plane, … through the origin.</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="Is b in the span?"><span class="no">3</span>Is b in the span? = Can Ax = b be solved?</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>How do you check by calculation whether a given b lies in the span of <span class="m" data-tex="\mathbf v_1">\mathbf v_1</span> and <span class="m" data-tex="\mathbf v_2">\mathbf v_2</span>?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>vector equation</dt><dd><span class="m" data-tex="x_1\mathbf v_1 + x_2\mathbf v_2 = \mathbf b">x_1\mathbf v_1 + x_2\mathbf v_2 = \mathbf b</span>, an equation whose unknowns are the weights.</dd>
+    <dt><span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span></dt><dd>The same equation as a matrix: the columns of A are <span class="m" data-tex="\mathbf v_1, \mathbf v_2">\mathbf v_1, \mathbf v_2</span> (chapter 2).</dd>
+    <dt>consistent</dt><dd>Has a solution (chapter 1): no row <span class="m" data-tex="[0 \cdots 0 \mid c \ne 0]">[0 \cdots 0 \mid c \ne 0]</span> in an echelon form.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Span-test derivation strip: picture, equations, matrix">
+    <div class="dstep"><span class="dn">1</span><canvas id="d3a" aria-label="The plane Span{v₁, v₂} and the point b"></canvas>
+      <p class="dt">Picture: the violet plane <span class="m" data-tex="\operatorname{Span}\{\mathbf v_1, \mathbf v_2\}">\operatorname{Span}\{\mathbf v_1, \mathbf v_2\}</span> and the red point b. Is b on the plane?</p>
+      <div class="dm" data-tex="\Cr{\mathbf b} \overset{?}{\in} \operatorname{Span}\{\Co{\mathbf v_1}, \Cg{\mathbf v_2}\}"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d3b" aria-label="Chaining x₁v₁ + x₂v₂ to reach b"></canvas>
+      <p class="dt">Equations: if b is on the plane, some <span class="m" data-tex="x_1, x_2">x_1, x_2</span> give <span class="m" data-tex="x_1\mathbf v_1 + x_2\mathbf v_2 = \mathbf b">x_1\mathbf v_1 + x_2\mathbf v_2 = \mathbf b</span>; component by component that is three equations.</p>
+      <div class="dm" data-tex="x_1\Co{\begin{bmatrix}1\\0\\1\end{bmatrix}} + x_2\Cg{\begin{bmatrix}0\\1\\1\end{bmatrix}} = \Cr{\begin{bmatrix}b_1\\b_2\\b_3\end{bmatrix}}"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d3c" aria-label="A b on the plane and a b off it"></canvas>
+      <p class="dt">Matrix: eliminating <span class="m" data-tex="[\mathbf v_1\ \mathbf v_2 \mid \mathbf b]">[\mathbf v_1\ \mathbf v_2 \mid \mathbf b]</span> leaves the last row <span class="m" data-tex="b_3 - b_1 - b_2">b_3 - b_1 - b_2</span>. Zero means inside the span (✓); otherwise outside (✗, the grey gap).</p>
+      <div class="dm" data-tex="\left[\begin{array}{rr|c} 1 & 0 & b_1 \\ 0 & 1 & b_2 \\ 0 & 0 & \Cv{b_3 - b_1 - b_2} \end{array}\right]"></div></div>
+  </div>
+  <p class="derive-cap">The three pictures rotate together. The question in ① (picture), the vector equation in ② (equations) and the echelon form in ③ (matrix) ask the same thing three ways. The two points in ③: <span class="m" data-tex="(2, 3, 5)">(2, 3, 5)</span> is on the plane, <span class="m" data-tex="(2, 3, 4)">(2, 3, 4)</span> is off it.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Change the entries of b. When b is on the plane (<span class="m" data-tex="b_3 = b_1 + b_2">b_3 = b_1 + b_2</span>), the orange <span class="m" data-tex="x_1\mathbf v_1">x_1\mathbf v_1</span> and the green <span class="m" data-tex="x_2\mathbf v_2">x_2\mathbf v_2</span> chain together to reach b.</li>
+      <li>Off the plane, the grey dashed segment is the gap to the plane; the last number <span class="m" data-tex="b_3 - b_1 - b_2">b_3 - b_1 - b_2</span> below is not 0, and there is no solution.</li>
+    </ol></div>
+    <div class="ctl">
+      <label><span class="m" data-tex="b_1">b_1</span> <input type="range" id="i3a" min="-2" max="3" step="0.5" value="2"><output id="o3a"></output></label>
+      <label><span class="m" data-tex="b_2">b_2</span> <input type="range" id="i3b" min="-2" max="3" step="0.5" value="3"><output id="o3b"></output></label>
+      <label><span class="m" data-tex="b_3">b_3</span> <input type="range" id="i3c" min="-3" max="5" step="0.5" value="4"><output id="o3c"></output></label>
+    </div>
+    <canvas id="cv3" aria-label="3D figure of the plane Span{v₁, v₂}, b, and either the combination or the gap"></canvas>
+    <div class="read tex" id="r3" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\Cr{\mathbf b}\in\operatorname{Span}\{\Co{\mathbf a_1}, \Cg{\mathbf a_2}, \dots, \mathbf a_n\} \iff x_1\Co{\mathbf a_1} + x_2\Cg{\mathbf a_2} + \cdots + x_n\mathbf a_n = \Cr{\mathbf b} \iff A\mathbf x = \Cr{\mathbf b}"></div>
+  <p class="say">In words: three sentences, one question: is b in the span of the columns / can the vector equation be solved / can <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span> be solved. The echelon form of <span class="m" data-tex="[A \mid \mathbf b]">[A \mid \mathbf b]</span> answers it: yes exactly when there is no false row <span class="m" data-tex="[0 \cdots 0 \mid c \ne 0]">[0 \cdots 0 \mid c \ne 0]</span>. So the columns of A span all of <span class="m" data-tex="\mathbb R^m">\mathbb R^m</span> exactly when every row of A has a pivot (then no b can produce a false row).</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="\mathbf b = (2, 3, 5)">\mathbf b = (2, 3, 5)</span>: RREF <span class="m" data-tex="[1\ 0 \mid 2;\ 0\ 1 \mid 3;\ 0\ 0 \mid 0]">[1\ 0 \mid 2;\ 0\ 1 \mid 3;\ 0\ 0 \mid 0]</span> → <span class="m" data-tex="\mathbf b = 2\mathbf v_1 + 3\mathbf v_2">\mathbf b = 2\mathbf v_1 + 3\mathbf v_2</span>, inside the span.</li>
+      <li><span class="m" data-tex="\mathbf b = (2, 3, 4)">\mathbf b = (2, 3, 4)</span>: <span class="m" data-tex="b_3 - b_1 - b_2 = -1 \ne 0">b_3 - b_1 - b_2 = -1 \ne 0</span> → no solution, outside the span. Its distance to the plane is <span class="m" data-tex="1/\sqrt3 \approx 0.577">1/\sqrt3 \approx 0.577</span> (chapter 6's point-to-plane distance).</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §2.2–2.3</b>, <b>MIT 18.06 Lecture 6</b>.</p>
+  <p class="key"><b>One line to remember.</b> b ∈ Span{columns} ⇔ <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span> is solvable ⇔ no false row in the echelon form.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="Three conditions"><span class="no">4</span>The three conditions for a subspace</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>What do lines and planes through the origin have in common? Which sets deserve to be called 'small vector spaces'?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>subspace H</dt><dd>A set in <span class="m" data-tex="\mathbb R^n">\mathbb R^n</span> that contains 0 and is closed under addition and scalar multiplication.</dd>
+    <dt>closed under …</dt><dd>Applying the operation never leads outside the set.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Derivation strip: why a subspace must contain 0">
+    <div class="dstep"><span class="dn">1</span><canvas id="d4a" aria-label="A vector v on a line through the origin and its multiples"></canvas>
+      <p class="dt">If H is closed under scalar multiples, every c v stays in H for v in H.</p>
+      <div class="dm" data-tex="\Co{\mathbf v}\in H \;\Rightarrow\; c\,\Co{\mathbf v}\in H"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d4b" aria-label="Shrinking c to 0 reaches the origin"></canvas>
+      <p class="dt">Choose c = 0: <span class="m" data-tex="0\mathbf v = \mathbf 0">0\mathbf v = \mathbf 0</span>, so 0 must be in H.</p>
+      <div class="dm" data-tex="0\cdot\Co{\mathbf v} = \Cv{\mathbf 0} \in H"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d4c" aria-label="The line y = x + 1, which misses the origin"></canvas>
+      <p class="dt">The line y = x + 1 misses the origin: v is on it but <span class="m" data-tex="0\mathbf v = \mathbf 0">0\mathbf v = \mathbf 0</span> is not, so it is not a subspace.</p>
+      <div class="dm" data-tex="\Cv{\mathbf 0}\notin\{\,y = x + 1\,\}"></div></div>
+  </div>
+  <p class="derive-cap">①②: on a line through the origin, shrinking v all the way to 0 stays on the line. ③: on a line that misses the origin, shrinking v leaves the line. So when checking 'is it a subspace?', look at 0 first.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Choose a set H (violet) and drag the orange u and the green v (they stay inside H). If the black <span class="m" data-tex="\mathbf u + \mathbf v">\mathbf u + \mathbf v</span> or the blue <span class="m" data-tex="c\,\mathbf u">c\,\mathbf u</span> leaves H, it is marked ✗.</li>
+      <li>With 'y = 2x' nothing ever leaves: a subspace.</li>
+      <li>'First quadrant' survives sums but fails for negative c; 'disk' fails for large c; 'two axes' fails for sums.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i4s"><span>H</span>
+        <button type="button" data-v="line" aria-pressed="true">y = 2x</button>
+        <button type="button" data-v="shift" aria-pressed="false">y = 2x + 1</button>
+        <button type="button" data-v="axes" aria-pressed="false">two axes</button>
+        <button type="button" data-v="quad" aria-pressed="false">first quadrant</button>
+        <button type="button" data-v="disk" aria-pressed="false">disk |x| ≤ 2</button>
+      </div>
+      <label>c <input type="range" id="i4c" min="-2" max="2.5" step="0.25" value="1.5"><output id="o4c"></output></label>
+    </div>
+    <canvas id="cv4" aria-label="Figure of a set H, vectors u and v in it, and whether u + v and c u stay in H"></canvas>
+    <div class="read tex" id="r4" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="(1)\ \ \Cv{\mathbf 0}\in H \qquad (2)\ \ \Co{\mathbf u}, \Cg{\mathbf v}\in H \;\Rightarrow\; \Co{\mathbf u} + \Cg{\mathbf v}\in H \qquad (3)\ \ \Co{\mathbf u}\in H,\ c\in\mathbb R \;\Rightarrow\; c\,\Co{\mathbf u}\in H"></div>
+  <p class="say">In words: a subspace is a set you cannot leave by adding and stretching, that is, a set closed under linear combinations. Condition (1) follows from (3) with c = 0 (for a nonempty set), but checking 0 first is quickest. Every span is a subspace: adding or stretching linear combinations gives linear combinations again.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li>H: y = 2x. <span class="m" data-tex="\mathbf u = (1, 2)">\mathbf u = (1, 2)</span>, <span class="m" data-tex="\mathbf v = (-2, -4)">\mathbf v = (-2, -4)</span> → <span class="m" data-tex="\mathbf u + \mathbf v = (-1, -2)">\mathbf u + \mathbf v = (-1, -2)</span>, again on <span class="m" data-tex="y = 2x">y = 2x</span>; stretching too → a subspace.</li>
+      <li>First quadrant: <span class="m" data-tex="-1\cdot(1, 2) = (-1, -2)">-1\cdot(1, 2) = (-1, -2)</span> ✗. Two axes: <span class="m" data-tex="(1, 0) + (0, 1) = (1, 1)">(1, 0) + (0, 1) = (1, 1)</span> ✗. Disk (radius 2): <span class="m" data-tex="3\cdot(1, 0) = (3, 0)">3\cdot(1, 0) = (3, 0)</span> ✗.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §3.5</b> (Subspaces), <b>MIT 18.06 Lectures 5–6</b>.</p>
+  <p class="key"><b>One line to remember.</b> A subspace contains 0 and is closed under sums and scalar multiples; missing the origin rules it out at once.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="Examples"><span class="no">5</span>Examples and non-examples</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Which sets in <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span> are subspaces and which are not? What counterexample shows a non-example?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>counterexample</dt><dd>One (or two) concrete vectors for which a condition fails.</dd>
+    <dt>{0}</dt><dd>The zero subspace, containing only 0; the smallest subspace.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Press each set (violet). For a ✓ set, the orange u, the green v and the black u + v all lie on it.</li>
+      <li>For a ✗ set, the vector marked with a red ✗ escapes: the origin is missing (plane = 3), stretching escapes (paraboloid), or a negative multiple escapes (half-space).</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i5s"><span>Set</span>
+        <button type="button" data-v="p0" aria-pressed="true">x − 2y + z = 0</button>
+        <button type="button" data-v="p3" aria-pressed="false">x − 2y + z = 3</button>
+        <button type="button" data-v="ln" aria-pressed="false">line t(1, 2, 2)</button>
+        <button type="button" data-v="par" aria-pressed="false">z = x² + y²</button>
+        <button type="button" data-v="half" aria-pressed="false">z ≥ 0</button>
+      </div>
+    </div>
+    <canvas id="cv5" aria-label="3D figure of five sets in R³ and the result of the subspace test"></canvas>
+    <div class="read tex" id="r5" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\{\mathbf 0\} \;\subset\; \underbrace{\operatorname{Span}\{\mathbf v\}}_{\text{line}} \;\subset\; \underbrace{\operatorname{Span}\{\mathbf v, \mathbf w\}}_{\text{plane}} \;\subset\; \mathbb R^3"></div>
+  <p class="say">In words: <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span> has only four kinds of subspaces: {0}, lines through the origin, planes through the origin, and <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span> itself. A set given by 'linear expressions = 0' is a subspace (a null space, section 6); a constant term, squares, products or inequalities usually break it. To show a set is not a subspace, one counterexample is enough.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="x - 2y + z = 0">x - 2y + z = 0</span> ✓: the null space of <span class="m" data-tex="[1\ {-2}\ 1]">[1\ {-2}\ 1]</span>, the plane <span class="m" data-tex="\operatorname{Span}\{(2, 1, 0), (-1, 0, 1)\}">\operatorname{Span}\{(2, 1, 0), (-1, 0, 1)\}</span>.</li>
+      <li><span class="m" data-tex="x - 2y + z = 3">x - 2y + z = 3</span> ✗: putting in (0, 0, 0) gives 0 ≠ 3.</li>
+      <li><span class="m" data-tex="z = x^2 + y^2">z = x^2 + y^2</span> ✗: (1, 0, 1) is on it, but <span class="m" data-tex="2\,(1, 0, 1) = (2, 0, 2)">2\,(1, 0, 1) = (2, 0, 2)</span> is not, since <span class="m" data-tex="4 \ne 2">4 \ne 2</span>.</li>
+      <li><span class="m" data-tex="z \ge 0">z \ge 0</span> ✗: <span class="m" data-tex="(0, 0, 1)">(0, 0, 1)</span> is inside but <span class="m" data-tex="(0, 0, -1) = -1\cdot(0, 0, 1)">(0, 0, -1) = -1\cdot(0, 0, 1)</span> is not. In <span class="m" data-tex="\mathbb R^2">\mathbb R^2</span>, <span class="m" data-tex="xy \ge 0">xy \ge 0</span> ✗: <span class="m" data-tex="(1, 2) + (-3, -1) = (-2, 1)">(1, 2) + (-3, -1) = (-2, 1)</span> with <span class="m" data-tex="xy = -2">xy = -2</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §3.5</b> (Subspaces).</p>
+  <p class="key"><b>One line to remember.</b> Subspaces of <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span>: {0}, lines and planes through 0, and <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span>; one counterexample shows a non-example.</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="Col A, Nul A"><span class="no">6</span>The column space and the null space</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Every matrix A carries two subspaces: all the b it can produce, and all the x it sends to 0. What do they look like?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>Col A</dt><dd>The column space: all possible values of <span class="m" data-tex="A\mathbf x">A\mathbf x</span> = the span of the columns; inside <span class="m" data-tex="\mathbb R^m">\mathbb R^m</span> (the output side) for an m × n matrix.</dd>
+    <dt>Nul A</dt><dd>The null space: all solutions of <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>; inside <span class="m" data-tex="\mathbb R^n">\mathbb R^n</span> (the input side).</dd>
+  </dl></div>
+  <div class="derive" aria-label="Column space and null space strip: input and output, Nul A, Col A">
+    <div class="dstep"><span class="dn">1</span><canvas id="d6a" aria-label="A maps the input space Rⁿ to the output space Rᵐ"></canvas>
+      <p class="dt">A sends an input x (in <span class="m" data-tex="\mathbb R^n">\mathbb R^n</span>) to an output <span class="m" data-tex="A\mathbf x">A\mathbf x</span> (in <span class="m" data-tex="\mathbb R^m">\mathbb R^m</span>). The inputs sent to 0 form Nul A; the possible outputs form Col A.</p>
+      <div class="dm" data-tex="A:\ \mathbb R^n \to \mathbb R^m,\quad \mathbf x \mapsto A\mathbf x"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d6b" aria-label="The null-space line in the input space"></canvas>
+      <p class="dt">Input side: solving <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span> leaves <span class="m" data-tex="x_3">x_3</span> free, and the solutions form the violet line (A is shown below).</p>
+      <div class="dm" data-tex="\operatorname{Nul}A = \operatorname{Span}\{\Cv{(-1, -1, 1)}\}"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d6c" aria-label="The column-space plane in the output space"></canvas>
+      <p class="dt">Output side: the span of the columns. Since <span class="m" data-tex="\mathbf a_3 = \mathbf a_1 + \mathbf a_2">\mathbf a_3 = \mathbf a_1 + \mathbf a_2</span>, all three lie in one plane: <span class="m" data-tex="x + y - z = 0">x + y - z = 0</span>.</p>
+      <div class="dm" data-tex="\operatorname{Col}A = \operatorname{Span}\{\Co{\mathbf a_1}, \Cg{\mathbf a_2}, \Cb{\mathbf a_3}\} = \{x + y - z = 0\}"></div></div>
+  </div>
+  <p class="derive-cap">② and ③ rotate together. Both use <span class="m" data-tex="A = [1\ 0\ 1;\ 0\ 1\ 1;\ 1\ 1\ 2]">A = [1\ 0\ 1;\ 0\ 1\ 1;\ 1\ 1\ 2]</span>, but ② is the input space and ③ the output space; both are <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span> and drawn with the same axes, yet they are different spaces.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Move the input x (left, black point) with the sliders; the output <span class="m" data-tex="A\mathbf x">A\mathbf x</span> (right, red point) follows and always stays on the violet plane Col A.</li>
+      <li>Press '+ null direction': x moves one step along the null-space direction <span class="m" data-tex="(-1, -1, 1)">(-1, -1, 1)</span>, yet <span class="m" data-tex="A\mathbf x">A\mathbf x</span> does not move.</li>
+      <li>Press 'x onto Nul A': x jumps onto the violet line and <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span> (the right point sits at the origin).</li>
+    </ol></div>
+    <div class="ctl">
+      <label><span class="m" data-tex="x_1">x_1</span> <input type="range" id="i6a" min="-2" max="2" step="0.25" value="1"><output id="o6a"></output></label>
+      <label><span class="m" data-tex="x_2">x_2</span> <input type="range" id="i6b" min="-2" max="2" step="0.25" value="2"><output id="o6b"></output></label>
+      <label><span class="m" data-tex="x_3">x_3</span> <input type="range" id="i6c" min="-2" max="2" step="0.25" value="0"><output id="o6c"></output></label>
+      <button type="button" id="b6n">+ null direction</button>
+      <button type="button" id="b6z">x onto Nul A</button>
+    </div>
+    <div class="row2">
+      <canvas id="cv6a" aria-label="Input space: x and the null-space line"></canvas>
+      <canvas id="cv6b" aria-label="Output space: Ax and the column-space plane"></canvas>
+    </div>
+    <div class="read tex" id="r6" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\operatorname{Col}A = \operatorname{Span}\{\Co{\mathbf a_1}, \Cg{\mathbf a_2}, \dots, \mathbf a_n\} \subseteq \mathbb R^m \qquad \operatorname{Nul}A = \{\,\mathbf x\in\mathbb R^n : A\mathbf x = \mathbf 0\,\}"></div>
+  <p class="say">In words: Col A is a span, hence a subspace. Nul A is a subspace too: if <span class="m" data-tex="A\mathbf u = \mathbf 0">A\mathbf u = \mathbf 0</span> and <span class="m" data-tex="A\mathbf v = \mathbf 0">A\mathbf v = \mathbf 0</span> then <span class="m" data-tex="A(\mathbf u + \mathbf v) = \mathbf 0">A(\mathbf u + \mathbf v) = \mathbf 0</span> and <span class="m" data-tex="A(c\mathbf u) = c\,A\mathbf u = \mathbf 0">A(c\mathbf u) = c\,A\mathbf u = \mathbf 0</span>. Col A collects the solvable b (output side, <span class="m" data-tex="\mathbb R^m">\mathbb R^m</span>), Nul A the vanishing x (input side, <span class="m" data-tex="\mathbb R^n">\mathbb R^n</span>); they live in different spaces. When <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span> is solvable, all solutions are 'one solution + Nul A' (chapter 4), which is exactly what the '+ null direction' button shows.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <ol>
+      <li><span class="m" data-tex="A = [1\ 0\ 1;\ 0\ 1\ 1;\ 1\ 1\ 2]">A = [1\ 0\ 1;\ 0\ 1\ 1;\ 1\ 1\ 2]</span>: RREF <span class="m" data-tex="[1\ 0\ 1;\ 0\ 1\ 1;\ 0\ 0\ 0]">[1\ 0\ 1;\ 0\ 1\ 1;\ 0\ 0\ 0]</span> → <span class="m" data-tex="x_3">x_3</span> free, <span class="m" data-tex="x_1 = -x_3">x_1 = -x_3</span>, <span class="m" data-tex="x_2 = -x_3">x_2 = -x_3</span> → <span class="m" data-tex="\operatorname{Nul}A = \operatorname{Span}\{(-1, -1, 1)\}">\operatorname{Nul}A = \operatorname{Span}\{(-1, -1, 1)\}</span>.</li>
+      <li><span class="m" data-tex="\operatorname{Col}A = \operatorname{Span}\{(1, 0, 1), (0, 1, 1)\}">\operatorname{Col}A = \operatorname{Span}\{(1, 0, 1), (0, 1, 1)\}</span> = the plane <span class="m" data-tex="x + y - z = 0">x + y - z = 0</span> (the same plane as in section 2). <span class="m" data-tex="\mathbf b = (1, 2, 3)">\mathbf b = (1, 2, 3)</span> has <span class="m" data-tex="1 + 2 - 3 = 0">1 + 2 - 3 = 0</span>, so it is in Col A: <span class="m" data-tex="\mathbf x = (1, 2, 0) + t\,(-1, -1, 1)">\mathbf x = (1, 2, 0) + t\,(-1, -1, 1)</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §3.5</b> (The column space of A, The null space of A), <b>MIT 18.06 Lecture 6</b> (Column space and nullspace).</p>
+  <p class="key"><b>One line to remember.</b> Col A = every b that can be produced (in <span class="m" data-tex="\mathbb R^m">\mathbb R^m</span>); Nul A = every x sent to 0 (in <span class="m" data-tex="\mathbb R^n">\mathbb R^n</span>).</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="Polynomials too"><span class="no">7</span>Polynomials, matrices and functions are vectors too</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Is everything that can be added and stretched a vector? Can the polynomial <span class="m" data-tex="1 + 2t - t^2">1 + 2t - t^2</span> be handled like a point of <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span>?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>vector space</dt><dd>A set with addition and scalar multiplication obeying the same 8 rules as <span class="m" data-tex="\mathbb R^n">\mathbb R^n</span> (order, grouping, 0, <span class="m" data-tex="-\mathbf v">-\mathbf v</span>, distributing, …).</dd>
+    <dt><span class="m" data-tex="\mathbb P_2">\mathbb P_2</span></dt><dd>All polynomials <span class="m" data-tex="a + bt + ct^2">a + bt + ct^2</span> of degree at most 2.</dd>
+    <dt>coefficient vector</dt><dd>The vector of coefficients <span class="m" data-tex="(a, b, c)">(a, b, c)</span>: the polynomial's 'coordinates' (chapter 8).</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Change the orange polynomial p with the sliders a, b, c; the bars on the right (its coefficient vector) change with it.</li>
+      <li>The coefficients of the violet <span class="m" data-tex="p + q">p + q</span> are the sum of the coefficient vectors (add the bars).</li>
+      <li>Make <span class="m" data-tex="p(1) = a + b + c = 0">p(1) = a + b + c = 0</span> (the graph passes through 0 at t = 1). All such p form a subspace: the plane <span class="m" data-tex="a + b + c = 0">a + b + c = 0</span> in coefficient space.</li>
+    </ol></div>
+    <div class="ctl">
+      <label>a <input type="range" id="i7a" min="-3" max="3" step="0.5" value="1"><output id="o7a"></output></label>
+      <label>b <input type="range" id="i7b" min="-3" max="3" step="0.5" value="2"><output id="o7b"></output></label>
+      <label>c <input type="range" id="i7c" min="-2" max="2" step="0.5" value="-1"><output id="o7c"></output></label>
+    </div>
+    <div class="row2">
+      <canvas id="cv7a" aria-label="Graphs of the polynomials p, q and p + q"></canvas>
+      <canvas id="cv7b" aria-label="Bar chart of the three coefficient vectors"></canvas>
+    </div>
+    <div class="read tex" id="r7" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\mathbb P_2 = \{\,a + bt + ct^2\,\} \;\longleftrightarrow\; (a, b, c)\in\mathbb R^3 \qquad \{\,p\in\mathbb P_2 : p(1) = 0\,\} \;\longleftrightarrow\; \{\,a + b + c = 0\,\}"></div>
+  <p class="say">In words: a vector space is a set with addition and scalar multiplication following the same rules as <span class="m" data-tex="\mathbb R^n">\mathbb R^n</span>. Polynomials, matrices and continuous functions all qualify. Writing coefficients as coordinates, <span class="m" data-tex="\mathbb P_2">\mathbb P_2</span> behaves exactly like <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span>, so span and subspace carry over. Example: the polynomials with <span class="m" data-tex="p(1) = 0">p(1) = 0</span> form a plane in coefficient space, a subspace; those with <span class="m" data-tex="p(0) = 1">p(0) = 1</span> do not, since the zero polynomial is missing.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="p = 1 + 2t - t^2">p = 1 + 2t - t^2</span>, <span class="m" data-tex="q = 3 - t + 2t^2">q = 3 - t + 2t^2</span>: <span class="m" data-tex="p + q = 4 + t + t^2">p + q = 4 + t + t^2</span> ↔ <span class="m" data-tex="(1, 2, -1) + (3, -1, 2) = (4, 1, 1)">(1, 2, -1) + (3, -1, 2) = (4, 1, 1)</span>. <span class="m" data-tex="3p - q = 7t - 5t^2">3p - q = 7t - 5t^2</span> ↔ <span class="m" data-tex="(0, 7, -5)">(0, 7, -5)</span>.</li>
+      <li><span class="m" data-tex="1 - t">1 - t</span>, <span class="m" data-tex="t - t^2">t - t^2</span> and <span class="m" data-tex="1 - t^2">1 - t^2</span> all have <span class="m" data-tex="p(1) = 0">p(1) = 0</span> (coefficients sum to 0). 2 × 2 matrices behave like <span class="m" data-tex="\mathbb R^4">\mathbb R^4</span>, and the symmetric ones form a subspace.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>MIT 18.06 Lecture 11</b> (Matrix spaces), <b>ULA §3.5</b>.</p>
+  <p class="key"><b>One line to remember.</b> Whatever can be added and stretched with the same rules is a vector; a polynomial = its coefficient vector.</p>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2 data-short="Problems"><span class="no">8</span>Problems</h2>
+  <div class="prob"><p class="q"><b>P1.</b> In <span class="m" data-tex="\mathbb R^4">\mathbb R^4</span>, with <span class="m" data-tex="\mathbf u = (1, 0, -2, 4)">\mathbf u = (1, 0, -2, 4)</span> and <span class="m" data-tex="\mathbf v = (2, 1, 1, 3)">\mathbf v = (2, 1, 1, 3)</span>, find <span class="m" data-tex="3\mathbf u - 2\mathbf v">3\mathbf u - 2\mathbf v</span> and <span class="m" data-tex="|\mathbf u|">|\mathbf u|</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="3\mathbf u - 2\mathbf v = (3 - 4,\ 0 - 2,\ -6 - 2,\ 12 - 6) = (-1, -2, -8, 6)">3\mathbf u - 2\mathbf v = (3 - 4,\ 0 - 2,\ -6 - 2,\ 12 - 6) = (-1, -2, -8, 6)</span>.</li><li><span class="m" data-tex="|\mathbf u| = \sqrt{1 + 0 + 4 + 16} = \sqrt{21} \approx 4.583">|\mathbf u| = \sqrt{1 + 0 + 4 + 16} = \sqrt{21} \approx 4.583</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P2.</b> Is <span class="m" data-tex="\mathbf b = (3, 1, 5)">\mathbf b = (3, 1, 5)</span> in <span class="m" data-tex="\operatorname{Span}\{(1, 1, 2), (1, -1, 1)\}">\operatorname{Span}\{(1, 1, 2), (1, -1, 1)\}</span>? If so, write it as a linear combination.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="c_1 + c_2 = 3">c_1 + c_2 = 3</span>, <span class="m" data-tex="c_1 - c_2 = 1">c_1 - c_2 = 1</span> → <span class="m" data-tex="c_1 = 2">c_1 = 2</span>, <span class="m" data-tex="c_2 = 1">c_2 = 1</span>.</li><li>Check the third entry: <span class="m" data-tex="2\cdot2 + 1\cdot1 = 5">2\cdot2 + 1\cdot1 = 5</span> ✓; RREF <span class="m" data-tex="[1\ 0 \mid 2;\ 0\ 1 \mid 1;\ 0\ 0 \mid 0]">[1\ 0 \mid 2;\ 0\ 1 \mid 1;\ 0\ 0 \mid 0]</span>.</li><li><span class="m" data-tex="\mathbf b = 2\,(1, 1, 2) + 1\,(1, -1, 1)">\mathbf b = 2\,(1, 1, 2) + 1\,(1, -1, 1)</span>: inside the span.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P3.</b> Is <span class="m" data-tex="\mathbf b = (1, 2, 3)">\mathbf b = (1, 2, 3)</span> in <span class="m" data-tex="\operatorname{Span}\{(1, 0, 1), (2, 0, 2)\}">\operatorname{Span}\{(1, 0, 1), (2, 0, 2)\}</span>? What shape is the span?</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>Both vectors have second entry 0, so every combination does too; b's second entry is 2 → outside.</li><li><span class="m" data-tex="(2, 0, 2) = 2\,(1, 0, 1)">(2, 0, 2) = 2\,(1, 0, 1)</span>, so the span is not a plane but the line <span class="m" data-tex="t\,(1, 0, 1)">t\,(1, 0, 1)</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P4.</b> Which of these sets in <span class="m" data-tex="\mathbb R^2">\mathbb R^2</span> are subspaces? (a) <span class="m" data-tex="y = 3x">y = 3x</span> (b) <span class="m" data-tex="y = 3x + 1">y = 3x + 1</span> (c) <span class="m" data-tex="x \ge 0">x \ge 0</span> (d) <span class="m" data-tex="x^2 = y^2">x^2 = y^2</span></p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>(a) ✓ a line through the origin = <span class="m" data-tex="\operatorname{Span}\{(1, 3)\}">\operatorname{Span}\{(1, 3)\}</span>.</li><li>(b) ✗ no 0. (c) ✗ <span class="m" data-tex="-1\cdot(1, 0) = (-1, 0)">-1\cdot(1, 0) = (-1, 0)</span>.</li><li>(d) ✗ the union of the lines <span class="m" data-tex="y = \pm x">y = \pm x</span>: <span class="m" data-tex="(1, 1) + (1, -1) = (2, 0)">(1, 1) + (1, -1) = (2, 0)</span> and <span class="m" data-tex="4 \ne 0">4 \ne 0</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P5.</b> Show that <span class="m" data-tex="H = \{(a - b,\ b,\ a + b) : a, b \in \mathbb R\}">H = \{(a - b,\ b,\ a + b) : a, b \in \mathbb R\}</span> is a subspace by writing it as a span.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="(a - b, b, a + b) = a\,(1, 0, 1) + b\,(-1, 1, 1)">(a - b, b, a + b) = a\,(1, 0, 1) + b\,(-1, 1, 1)</span>.</li><li>So <span class="m" data-tex="H = \operatorname{Span}\{(1, 0, 1), (-1, 1, 1)\}">H = \operatorname{Span}\{(1, 0, 1), (-1, 1, 1)\}</span>, and every span is a subspace (a plane through the origin).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P6.</b> Find Nul A and Col A for <span class="m" data-tex="A = [1\ 2\ {-1};\ 2\ 4\ 1]">A = [1\ 2\ {-1};\ 2\ 4\ 1]</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>RREF <span class="m" data-tex="[1\ 2\ 0;\ 0\ 0\ 1]">[1\ 2\ 0;\ 0\ 0\ 1]</span>: <span class="m" data-tex="x_2">x_2</span> free, <span class="m" data-tex="x_1 = -2x_2">x_1 = -2x_2</span>, <span class="m" data-tex="x_3 = 0">x_3 = 0</span> → <span class="m" data-tex="\operatorname{Nul}A = \operatorname{Span}\{(-2, 1, 0)\}">\operatorname{Nul}A = \operatorname{Span}\{(-2, 1, 0)\}</span> (a line in <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span>).</li><li>Both rows have pivots → Col A is all of <span class="m" data-tex="\mathbb R^2">\mathbb R^2</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P7.</b> Are <span class="m" data-tex="\{p\in\mathbb P_2 : p(0) = 1\}">\{p\in\mathbb P_2 : p(0) = 1\}</span> and <span class="m" data-tex="\{p\in\mathbb P_2 : p(0) = 0\}">\{p\in\mathbb P_2 : p(0) = 0\}</span> subspaces?</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="p(0) = 1">p(0) = 1</span>: the zero polynomial has <span class="m" data-tex="p(0) = 0">p(0) = 0</span>, so it is missing → ✗.</li><li><span class="m" data-tex="p(0) = 0">p(0) = 0</span>: the polynomials with <span class="m" data-tex="a = 0">a = 0</span> = <span class="m" data-tex="\operatorname{Span}\{t, t^2\}">\operatorname{Span}\{t, t^2\}</span> → ✓.</li></ol></details></div>
+</section>
+
+<!-- 9 exam-style problems -->
+<section id="sx">
+  <h2 data-short="Exam prep"><span class="no">9</span>Exam-style problems</h2>
+  <div class="tip"><p class="tag">WHAT EXAMS USUALLY ASK FROM THIS CHAPTER</p><ul class="plain">
+    <li>The value of a letter h that puts b in a span (the last row of the augmented matrix).</li>
+    <li>Do the columns of A span <span class="m" data-tex="\mathbb R^m">\mathbb R^m</span>? If not, find a b outside the span.</li>
+    <li>Proving that a set is a subspace, or giving a counterexample.</li>
+    <li>Nul A as a span from the parametric form; Col A from the pivot columns.</li>
+    <li>Subspaces of polynomial or matrix spaces, true/false.</li>
+  </ul></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: the h that puts b in a span</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E1.</b> With <span class="m" data-tex="\mathbf v_1 = (1, 2, -1)">\mathbf v_1 = (1, 2, -1)</span>, <span class="m" data-tex="\mathbf v_2 = (0, 1, 3)">\mathbf v_2 = (0, 1, 3)</span> and <span class="m" data-tex="\mathbf b = (2, 5, h)">\mathbf b = (2, 5, h)</span>, find the h that puts b in <span class="m" data-tex="\operatorname{Span}\{\mathbf v_1, \mathbf v_2\}">\operatorname{Span}\{\mathbf v_1, \mathbf v_2\}</span>, and write b as a linear combination for that h.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li><span class="m" data-tex="[\mathbf v_1\ \mathbf v_2 \mid \mathbf b] = [1\ 0 \mid 2;\ 2\ 1 \mid 5;\ {-1}\ 3 \mid h]">[\mathbf v_1\ \mathbf v_2 \mid \mathbf b] = [1\ 0 \mid 2;\ 2\ 1 \mid 5;\ {-1}\ 3 \mid h]</span>.</li>
+      <li><span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span> → <span class="m" data-tex="(0, 1 \mid 1)">(0, 1 \mid 1)</span>; <span class="m" data-tex="R_3 + R_1">R_3 + R_1</span> → <span class="m" data-tex="(0, 3 \mid h + 2)">(0, 3 \mid h + 2)</span>; <span class="m" data-tex="R_3 - 3R_2">R_3 - 3R_2</span> → <span class="m" data-tex="(0, 0 \mid h - 1)">(0, 0 \mid h - 1)</span>.</li>
+      <li><span class="m" data-tex="h - 1 = 0">h - 1 = 0</span> → <span class="m" data-tex="h = 1">h = 1</span>; then <span class="m" data-tex="c_1 = 2">c_1 = 2</span>, <span class="m" data-tex="c_2 = 1">c_2 = 1</span>: <span class="m" data-tex="\mathbf b = 2\mathbf v_1 + \mathbf v_2 = (2, 5, 1)">\mathbf b = 2\mathbf v_1 + \mathbf v_2 = (2, 5, 1)</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Forgetting to add 2 to h in <span class="m" data-tex="R_3 + R_1">R_3 + R_1</span>: a row operation acts on the whole row, including the right of the bar.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: do the columns span Rᵐ?</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E2.</b> Do the columns of <span class="m" data-tex="A = [1\ 2\ 0;\ 0\ 1\ 1;\ 1\ 3\ 1]">A = [1\ 2\ 0;\ 0\ 1\ 1;\ 1\ 3\ 1]</span> span <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span>? If not, describe Col A by an equation and give a b outside it.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li><span class="m" data-tex="[A \mid \mathbf b]">[A \mid \mathbf b]</span>: <span class="m" data-tex="R_3 - R_1">R_3 - R_1</span> → <span class="m" data-tex="(0, 1, 1 \mid b_3 - b_1)">(0, 1, 1 \mid b_3 - b_1)</span>; <span class="m" data-tex="R_3 - R_2">R_3 - R_2</span> → <span class="m" data-tex="(0, 0, 0 \mid b_3 - b_1 - b_2)">(0, 0, 0 \mid b_3 - b_1 - b_2)</span>.</li>
+      <li>The third row has no pivot → they do not span. Col A = <span class="m" data-tex="\{b_3 - b_1 - b_2 = 0\}">\{b_3 - b_1 - b_2 = 0\}</span>, the plane <span class="m" data-tex="x + y - z = 0">x + y - z = 0</span>.</li>
+      <li>For example <span class="m" data-tex="\mathbf b = (0, 0, 1)">\mathbf b = (0, 0, 1)</span> gives <span class="m" data-tex="1 - 0 - 0 = 1 \ne 0">1 - 0 - 0 = 1 \ne 0</span>, outside Col A (its RREF ends in <span class="m" data-tex="[0\ 0\ 0 \mid 1]">[0\ 0\ 0 \mid 1]</span>).</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Answering 'three columns, so they span <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span>'. What counts is a pivot in every row, not the number of columns.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: proving a subspace, or a counterexample</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E3.</b> Decide whether each set is a subspace of <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span>.</p>
+    <ol class="parts"><li><span class="m" data-tex="H = \{(x, y, z) : x + y + z = 0\}">H = \{(x, y, z) : x + y + z = 0\}</span></li><li><span class="m" data-tex="K = \{(x, y, z) : x + y + z = 1\}">K = \{(x, y, z) : x + y + z = 1\}</span></li><li><span class="m" data-tex="L = \{(x, y, z) : x = y^2\}">L = \{(x, y, z) : x = y^2\}</span></li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) ✓: <span class="m" data-tex="\mathbf 0">\mathbf 0</span> gives <span class="m" data-tex="0 + 0 + 0 = 0">0 + 0 + 0 = 0</span>; for <span class="m" data-tex="\mathbf u, \mathbf v\in H">\mathbf u, \mathbf v\in H</span> the entries of <span class="m" data-tex="\mathbf u + \mathbf v">\mathbf u + \mathbf v</span> sum to <span class="m" data-tex="0 + 0 = 0">0 + 0 = 0</span>; for <span class="m" data-tex="c\mathbf u">c\mathbf u</span> to <span class="m" data-tex="c\cdot0 = 0">c\cdot0 = 0</span>. (Or: <span class="m" data-tex="H = \operatorname{Nul}[1\ 1\ 1]">H = \operatorname{Nul}[1\ 1\ 1]</span>.)</li>
+      <li>(b) ✗: the entries of <span class="m" data-tex="\mathbf 0">\mathbf 0</span> sum to 0 ≠ 1.</li>
+      <li>(c) ✗: <span class="m" data-tex="(1, 1, 0)\in L">(1, 1, 0)\in L</span> (<span class="m" data-tex="1 = 1^2">1 = 1^2</span>), but <span class="m" data-tex="2\,(1, 1, 0) = (2, 2, 0)">2\,(1, 1, 0) = (2, 2, 0)</span> is not, since <span class="m" data-tex="2 \ne 4">2 \ne 4</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Concluding (c) is a subspace because it contains 0; containing 0 is necessary, not sufficient. Sums and scalar multiples must be checked too.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: Nul A and Col A</span><span class="chip lvl">★★</span><span class="chip">about 10 min</span></p>
+    <p class="q"><b>E4.</b> For <span class="m" data-tex="A = [1\ {-2}\ 1\ 0;\ 2\ {-4}\ 3\ 1]">A = [1\ {-2}\ 1\ 0;\ 2\ {-4}\ 3\ 1]</span></p>
+    <ol class="parts"><li>write Nul A as the span of two vectors;</li><li>what is Col A?</li><li>is <span class="m" data-tex="(1, 1, 1, 1)">(1, 1, 1, 1)</span> in Nul A?</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li><span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span> → <span class="m" data-tex="(0, 0, 1, 1)">(0, 0, 1, 1)</span>; <span class="m" data-tex="R_1 - R_2">R_1 - R_2</span> → <span class="m" data-tex="(1, -2, 0, -1)">(1, -2, 0, -1)</span>. RREF <span class="m" data-tex="[1\ {-2}\ 0\ {-1};\ 0\ 0\ 1\ 1]">[1\ {-2}\ 0\ {-1};\ 0\ 0\ 1\ 1]</span>.</li>
+      <li>(a) <span class="m" data-tex="x_2 = s">x_2 = s</span>, <span class="m" data-tex="x_4 = t">x_4 = t</span> free: <span class="m" data-tex="x_1 = 2s + t">x_1 = 2s + t</span>, <span class="m" data-tex="x_3 = -t">x_3 = -t</span> → <span class="m" data-tex="\operatorname{Nul}A = \operatorname{Span}\{(2, 1, 0, 0), (1, 0, -1, 1)\}">\operatorname{Nul}A = \operatorname{Span}\{(2, 1, 0, 0), (1, 0, -1, 1)\}</span>.</li>
+      <li>(b) Both rows have pivots → Col A = <span class="m" data-tex="\mathbb R^2">\mathbb R^2</span>.</li>
+      <li>(c) <span class="m" data-tex="A\,(1, 1, 1, 1) = (1 - 2 + 1 + 0,\ 2 - 4 + 3 + 1) = (0, 2) \ne \mathbf 0">A\,(1, 1, 1, 1) = (1 - 2 + 1 + 0,\ 2 - 4 + 3 + 1) = (0, 2) \ne \mathbf 0</span> → no.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Looking for Nul A in <span class="m" data-tex="\mathbb R^2">\mathbb R^2</span> (the number of rows). Inputs have one entry per column: here they live in <span class="m" data-tex="\mathbb R^4">\mathbb R^4</span>.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: a subspace of a polynomial space</span><span class="chip lvl">★★</span><span class="chip">about 6 min</span></p>
+    <p class="q"><b>E5.</b> Show that <span class="m" data-tex="W = \{p\in\mathbb P_2 : p(1) = p(2)\}">W = \{p\in\mathbb P_2 : p(1) = p(2)\}</span> is a subspace, and describe it by an equation in coefficient space and as a span.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li><span class="m" data-tex="p = a + bt + ct^2">p = a + bt + ct^2</span>: <span class="m" data-tex="p(1) = a + b + c">p(1) = a + b + c</span> and <span class="m" data-tex="p(2) = a + 2b + 4c">p(2) = a + 2b + 4c</span>; equality means <span class="m" data-tex="b + 3c = 0">b + 3c = 0</span>.</li>
+      <li>A linear expression = 0 → a plane in coefficient space (a null space) → a subspace.</li>
+      <li>a and c free, <span class="m" data-tex="b = -3c">b = -3c</span>: <span class="m" data-tex="p = a + c\,(t^2 - 3t)">p = a + c\,(t^2 - 3t)</span> → <span class="m" data-tex="W = \operatorname{Span}\{1,\ t^2 - 3t\}">W = \operatorname{Span}\{1,\ t^2 - 3t\}</span>. Check: <span class="m" data-tex="t^2 - 3t + 5">t^2 - 3t + 5</span> has <span class="m" data-tex="p(1) = 3 = p(2)">p(1) = 3 = p(2)</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Treating 'p(1) = p(2)' as a condition on one particular polynomial. Rewritten as an equation in a, b, c it becomes an Rⁿ problem.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: true or false, with a reason</span><span class="chip lvl">★★</span><span class="chip">about 6 min</span></p>
+    <p class="q"><b>E6.</b> If true, give a reason; if false, give a counterexample.</p>
+    <ol class="parts"><li><span class="m" data-tex="\operatorname{Span}\{\mathbf v_1, \mathbf v_2\}">\operatorname{Span}\{\mathbf v_1, \mathbf v_2\}</span> always contains <span class="m" data-tex="\mathbf v_1 + \mathbf v_2">\mathbf v_1 + \mathbf v_2</span> and <span class="m" data-tex="\mathbf 0">\mathbf 0</span>.</li><li>Every line in <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span> is a subspace.</li><li>If <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span> is solvable, then b is in Col A.</li><li>For <span class="m" data-tex="\mathbf b \ne \mathbf 0">\mathbf b \ne \mathbf 0</span>, the solution set of <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span> is a subspace.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) True: the combinations with weights (1, 1) and (0, 0).</li>
+      <li>(b) False: a line missing the origin, e.g. <span class="m" data-tex="(1, 0, 0) + t\,(0, 1, 0)">(1, 0, 0) + t\,(0, 1, 0)</span>.</li>
+      <li>(c) True: <span class="m" data-tex="\mathbf b = A\mathbf x = x_1\mathbf a_1 + \cdots + x_n\mathbf a_n">\mathbf b = A\mathbf x = x_1\mathbf a_1 + \cdots + x_n\mathbf a_n</span>, a combination of the columns.</li>
+      <li>(d) False: <span class="m" data-tex="A\mathbf 0 = \mathbf 0 \ne \mathbf b">A\mathbf 0 = \mathbf 0 \ne \mathbf b</span>, so 0 is not a solution (the solution set is a shifted copy of Nul A, chapter 4).</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Believing in (d) that 'sums of solutions are solutions': if <span class="m" data-tex="A\mathbf u = A\mathbf v = \mathbf b">A\mathbf u = A\mathbf v = \mathbf b</span> then <span class="m" data-tex="A(\mathbf u + \mathbf v) = 2\mathbf b \ne \mathbf b">A(\mathbf u + \mathbf v) = 2\mathbf b \ne \mathbf b</span>.</p></details></div>
+</section>
+
+<!-- 10 -->
+<section id="sm">
+  <h2 data-short="MATLAB practice"><span class="no">10</span>MATLAB practice</h2>
+  <p class="note">UMD MATH 240 uses MATLAB in every section. Copy the code below into MATLAB. The expected values were checked by doing the same calculation in Python (tools/ch07_numbers.py); MATLAB itself was not available here, so check the plots yourself.</p>
+  <div class="prob"><p class="q"><b>M1.</b> <b class="qt">Vector arithmetic in R⁵</b> Check that everything works entry by entry, and draw bars.</p>
+    <div class="codebox"><pre>u = [1 2 0 -1 3];  v = [2 -1 1 0 1];
+s = u + v
+w = 2*u - v
+nu = norm(u)
+uv = dot(u, v)
+bar([u; v; w]')                      % three bars per entry
+legend('u', 'v', '2u - v'); grid on</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">s = 3 1 1 -1 4
+w = 0 5 -1 -2 5
+nu = 3.8730
+uv = 3</p></details></div>
+  <div class="prob"><p class="q"><b>M2.</b> <b class="qt">Span tests with rank</b> If appending b does not raise the rank, b is in the span.</p>
+    <div class="codebox"><pre>A  = [1 0; 0 1; 1 1];              % columns v1, v2
+b1 = [2; 3; 5];  b2 = [2; 3; 4];
+[rank(A) rank([A b1]) rank([A b2])]  % 2 2 → inside, 3 → outside
+rref([A b2])                         % the last row is 0 0 1</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">ans = 2 2 3
+ans = 1 0 0
+      0 1 0
+      0 0 1</p><p>b1 is inside the span (<span class="m" data-tex="2\mathbf v_1 + 3\mathbf v_2">2\mathbf v_1 + 3\mathbf v_2</span>); b2 is outside.</p></details></div>
+  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">Null space and column space</b> null(A, 'r') gives the null-space basis read from the RREF.</p>
+    <div class="codebox"><pre>A = [1 0 1; 0 1 1; 1 1 2];
+N = null(A, 'r')                     % a vector spanning Nul A
+r = rank(A)                          % Col A is a plane (rank 2)
+y = A * [1; 2; 0]
+[1 1 -1] * y                         % on the plane x + y - z = 0
+A * ([1; 2; 0] + 3*N)                % adding null directions changes nothing</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">N = -1 -1 1
+r = 2
+y = 1 2 3
+ans = 0
+ans = 1 2 3</p></details></div>
+</section>
+
+<!-- 11 -->
+<section id="s9">
+  <h2 data-short="Summary and dictionary"><span class="no">11</span>Summary and dictionary</h2>
+  <div class="tbl"><table>
+    <caption>At a glance</caption>
+    <thead><tr><th class="num">§</th><th>What to remember</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td><span class="m" data-tex="\mathbb R^n">\mathbb R^n</span> = lists of n numbers; operations entry by entry (bar charts).</td></tr>
+      <tr><td class="num">2</td><td>A span = all linear combinations = a line, plane, … through 0; only new directions enlarge it.</td></tr>
+      <tr><td class="num">3</td><td>b ∈ Span{columns} ⇔ <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span> is solvable ⇔ no false row; a pivot in every row ⇔ the columns span <span class="m" data-tex="\mathbb R^m">\mathbb R^m</span>.</td></tr>
+      <tr><td class="num">4</td><td>A subspace contains 0 and is closed under sums and multiples; every span is one.</td></tr>
+      <tr><td class="num">5</td><td>Subspaces of <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span>: {0}, lines and planes through 0, <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span>; one counterexample refutes.</td></tr>
+      <tr><td class="num">6</td><td>Col A = span of the columns (in <span class="m" data-tex="\mathbb R^m">\mathbb R^m</span>); Nul A = solutions of <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span> (in <span class="m" data-tex="\mathbb R^n">\mathbb R^n</span>).</td></tr>
+      <tr><td class="num">7</td><td>Polynomials, matrices and functions form vector spaces; a polynomial = its coefficient vector.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl"><table>
+    <caption>Dictionary</caption>
+    <thead><tr><th>Term</th><th>Full name</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>Rⁿ</td><td>real n-space</td><td>all lists of n numbers</td></tr>
+      <tr><td><span class="m" data-tex="c_1v_1">c₁v₁</span> + ⋯ + cₚvₚ</td><td>linear combination</td><td>stretch and add</td></tr>
+      <tr><td>Span{<span class="m" data-tex="v_1">v₁</span>, …, vₚ}</td><td>span</td><td>all linear combinations</td></tr>
+      <tr><td>H</td><td>subspace</td><td>contains 0, closed under sums and multiples</td></tr>
+      <tr><td>{0}</td><td>zero subspace</td><td>the subspace containing only 0</td></tr>
+      <tr><td>Col A</td><td>column space</td><td>every b that can be produced</td></tr>
+      <tr><td>Nul A</td><td>null space</td><td>every x sent to 0</td></tr>
+      <tr><td>consistent</td><td>consistent system</td><td>has a solution</td></tr>
+      <tr><td><span class="m" data-tex="P_2">P₂</span></td><td>polynomials of degree ≤ 2</td><td>all a + bt + ct²</td></tr>
+      <tr><td>V</td><td>vector space</td><td>addition, scalar multiples and 8 rules</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Next: chapter 8, independence, basis and dimension. How many vectors are 'just enough' to build a span, and why that number (the dimension) never changes.</p>
+</section>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/plan.js"></script>
+<script src="assets/la.js"></script>
+<script src="assets/la3d.js"></script>
+<script src="assets/la2d.js"></script>
+<script src="ch07.js"></script>
+</body>
+</html>

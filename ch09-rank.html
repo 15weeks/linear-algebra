@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MATH240 Ch 9 · Row Space and Rank</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/la.css">
+</head>
+<body data-chapter="9" data-base="ch09-rank">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">MATH240 LINEAR ALGEBRA · CHAPTER 9 · PART IV · WEEK 9</p>
+  <h1>Row Space and Rank</h1>
+  <p class="topic">The row space, row operations keep the row space but change the column space, rank = number of pivots = dim Col = dim Row, the rank–nullity theorem, the four fundamental subspaces (Row ⟂ Nul), rank and the number of solutions, rank-one matrices and image compression</p>
+  <p class="lead">Chapter 8 found bases for the column space and the null space. This chapter adds the space built by a matrix's rows (the <b>row space</b>) and shows how the four subspaces attached to one matrix fit together. The key is one number, the <b>rank</b>: the number of pivots, the dimension of both the column space and the row space, and the number that fixes the size of the null space. Colours in this chapter: the first row (or column) is <span class="c-miss"><span class="ck"></span>orange</span>, the second <span class="c-ok"><span class="ck"></span>green</span>, the third <span class="c-sig"><span class="ck"></span>blue</span>. The four subspaces are drawn as Row A = a <span class="c-sig"><span class="ck"></span>blue</span> plane, Nul A = a <span class="c-vio"><span class="ck"></span>violet</span> line, Col A = a <span class="c-ok"><span class="ck"></span>green</span> plane and Nul Aᵀ = an <span class="c-miss"><span class="ck"></span>orange</span> line, always labelled; a right side b is <span class="c-fa"><span class="ck"></span>red</span>. Lines and dots called 'black' in the figures appear white in dark mode.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 214" role="img" aria-label="Chapter 9 map" style="font-family: var(--sans);">
+      <defs><marker id="m9a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">Chapter map (click a box to jump to its section)</text>
+      <text x="16" y="44" font-size="11.5" font-weight="700" fill="var(--sig)">The space of the rows</text>
+      <a href="#s1"><rect x="16" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">span of the rows</text><text x="101" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">① Row space</text></a>
+      <a href="#s2"><rect x="206" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">unchanged by row ops</text><text x="291" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② Row ops and Row A</text></a>
+      <a href="#s3"><rect x="396" y="52" width="170" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="481" y="76" font-size="11" text-anchor="middle" fill="var(--ink)">pivot = dim Col = dim Row</text><text x="481" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">③ Rank</text></a>
+      <text x="16" y="136" font-size="11.5" font-weight="700" fill="var(--fa)">The big picture</text>
+      <a href="#s4"><rect x="16" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">rank + nullity = n</text><text x="101" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ Rank–nullity</text></a>
+      <a href="#s5"><rect x="206" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">Row ⟂ Nul, Col ⟂ Nul Aᵀ</text><text x="291" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ Four subspaces</text></a>
+      <a href="#s6"><rect x="396" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">rank A vs rank [A | b]</text><text x="481" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑥ Number of solutions</text></a>
+      <text x="594" y="88" font-size="11.5" font-weight="700" fill="var(--ok)">Application</text>
+      <a href="#s7"><rect x="594" y="96" width="170" height="62" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="679" y="120" font-size="11" text-anchor="middle" fill="var(--ink)">u vᵀ + u vᵀ + ⋯</text><text x="679" y="144" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑦ Image compression</text></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M186 81H204" marker-end="url(#m9a)"/><path d="M376 81H394" marker-end="url(#m9a)"/><path d="M186 173H204" marker-end="url(#m9a)"/><path d="M376 173H394" marker-end="url(#m9a)"/><path d="M566 173H580V127H592" marker-end="url(#m9a)"/><path d="M481 110V122H101V142" stroke-dasharray="3 3" marker-end="url(#m9a)"/></g>
+      <text x="300" y="134" font-size="10.5" fill="var(--muted)">one number fixes every size</text>
+    </svg>
+  </div>
+</header>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="Row space"><span class="no">1</span>The row space</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Just as the columns of a matrix build a space (Col A), the rows, read as vectors, build one too. What does it look like, and how does it relate to the solutions of <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt><span class="m" data-tex="r_1">r₁</span>, <span class="m" data-tex="r_2">r₂</span>, <span class="m" data-tex="r_3">r₃</span></dt><dd>The rows of A read as vectors in <span class="m" data-tex="\mathbb R^n">\mathbb R^n</span> (n = number of columns).</dd>
+    <dt>Row A</dt><dd>The row space: the span of the rows; <span class="m" data-tex="\text{Row } A = \text{Col } A^T">\text{Row } A = \text{Col } A^T</span>.</dd>
+    <dt>Aᵀ</dt><dd>The transpose: rows and columns swapped (chapter 2).</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>All three rows <span class="m" data-tex="\mathbf r_1, \mathbf r_2, \mathbf r_3">\mathbf r_1, \mathbf r_2, \mathbf r_3</span> lie in the blue plane (Row A). Since <span class="m" data-tex="\mathbf r_3 = \mathbf r_1 + \mathbf r_2">\mathbf r_3 = \mathbf r_1 + \mathbf r_2</span>, the third row adds no new direction.</li>
+      <li>Press 'show Nul A' for the violet line, at a right angle to the plane: the solutions of <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span> are perpendicular to every row.</li>
+      <li>Rotate until the plane looks edge-on, a single line; the violet line then looks perpendicular to it.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i1s"><span>Show</span>
+        <button type="button" data-v="row" aria-pressed="true">rows and Row A</button>
+        <button type="button" data-v="nul" aria-pressed="false">show Nul A</button>
+      </div>
+    </div>
+    <canvas id="cv1" aria-label="3D figure of three rows, the row-space plane and the null-space line"></canvas>
+    <div class="read tex" id="r1" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="A = \begin{bmatrix}\Co{1} & \Co{2} & \Co{1}\\ \Cg{2} & \Cg{4} & \Cg{3}\\ \Cb{3} & \Cb{6} & \Cb{4}\end{bmatrix},\qquad \text{Row } A = \text{span}\{\Co{\mathbf r_1}, \Cg{\mathbf r_2}, \Cb{\mathbf r_3}\} = \text{span}\{(1, 2, 0),\ (0, 0, 1)\}"></div>
+  <p class="say">In words: each entry of <span class="m" data-tex="A\mathbf x">A\mathbf x</span> is the dot product of a row with x (the row way of chapter 2). So <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span> says 'x is perpendicular to every row', and therefore to every combination of rows, the whole row space. A basis for the row space is read straight off the nonzero rows of the RREF (section 2 explains why).</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <ol>
+      <li>The A above: RREF <span class="m" data-tex="[1\ 2\ 0;\ 0\ 0\ 1;\ 0\ 0\ 0]">[1\ 2\ 0;\ 0\ 0\ 1;\ 0\ 0\ 0]</span>. A basis for Row A is <span class="m" data-tex="\{(1, 2, 0), (0, 0, 1)\}">\{(1, 2, 0), (0, 0, 1)\}</span>, <span class="m" data-tex="\dim\text{Row } A = 2">\dim\text{Row } A = 2</span>: the plane <span class="m" data-tex="2x - y = 0">2x - y = 0</span>.</li>
+      <li>Nul A = <span class="m" data-tex="\text{span}\{(-2, 1, 0)\}">\text{span}\{(-2, 1, 0)\}</span>. Check: <span class="m" data-tex="\mathbf r_1\cdot(-2, 1, 0) = -2 + 2 + 0 = 0">\mathbf r_1\cdot(-2, 1, 0) = -2 + 2 + 0 = 0</span>, <span class="m" data-tex="\mathbf r_2\cdot(-2, 1, 0) = -4 + 4 + 0 = 0">\mathbf r_2\cdot(-2, 1, 0) = -4 + 4 + 0 = 0</span>, <span class="m" data-tex="\mathbf r_3\cdot(-2, 1, 0) = -6 + 6 + 0 = 0">\mathbf r_3\cdot(-2, 1, 0) = -6 + 6 + 0 = 0</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>MIT 18.06 Lecture 10</b> (The four fundamental subspaces), <b>ULA §3.5</b>.</p>
+  <p class="key"><b>One line to remember.</b> Row A = the span of the rows (inside <span class="m" data-tex="\mathbb R^n">\mathbb R^n</span>); the solutions of <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span> are perpendicular to every row.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="Row ops and Row A"><span class="no">2</span>Row operations keep the row space</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Elimination changes the rows. Why may we still read a basis of the row space off the RREF? And why not the column space?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>row equivalent</dt><dd>Two matrices turned into each other by row operations; they share their row space and null space.</dd>
+    <dt><span class="m" data-tex="R_2">R₂</span> − 2<span class="m" data-tex="R_1">R₁</span></dt><dd>Replacement: swapping a row for a combination of rows (chapter 1).</dd>
+  </dl></div>
+  <div class="derive" aria-label="Row-space derivation strip: the plane of two rows, the new row in the same plane, the rows of the RREF">
+    <div class="dstep"><span class="dn">1</span><canvas id="d2a" aria-label="Two rows and their plane"></canvas>
+      <p class="dt">The two rows of <span class="m" data-tex="A = [1\ 2\ 1;\ 2\ 4\ 3]">A = [1\ 2\ 1;\ 2\ 4\ 3]</span> span a plane.</p>
+      <div class="dm" data-tex="\text{Row } A = \text{span}\{\Co{\mathbf r_1}, \Cg{\mathbf r_2}\}"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d2b" aria-label="The new row r₂ − 2r₁ in the same plane"></canvas>
+      <p class="dt">The new row from <span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span> is a combination of the old rows, so it lies in the same plane; conversely <span class="m" data-tex="\mathbf r_2 = (\text{new}) + 2\mathbf r_1">\mathbf r_2 = (\text{new}) + 2\mathbf r_1</span>, so no direction is lost.</p>
+      <div class="dm" data-tex="\Cg{\mathbf r_2} - 2\Co{\mathbf r_1} = \Cv{(0, 0, 1)}"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d2c" aria-label="The rows of the RREF: a cleaner basis of the same plane"></canvas>
+      <p class="dt">Going all the way gives the RREF rows <span class="m" data-tex="(1, 2, 0)">(1, 2, 0)</span>, <span class="m" data-tex="(0, 0, 1)">(0, 0, 1)</span>: a cleaner basis of the same plane.</p>
+      <div class="dm" data-tex="\text{Row } A = \text{span}\{\Cv{(1, 2, 0)}, \Cv{(0, 0, 1)}\}"></div></div>
+  </div>
+  <p class="derive-cap">The three pictures rotate together. Each row operation is a reversible combination, so the span neither shrinks nor grows. Columns are another story: a row operation mixes the entries inside every column, so the column space itself moves (right panel below).</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Apply the row operations one by one with 'next'. Left (rows): the rows change, but the blue plane Row A stays put.</li>
+      <li>Right (columns): the green plane of the columns tilts at every step and ends up as the floor z = 0.</li>
+      <li>The two pictures rotate together. All the way through, the rank (the plane's dimension, 2) is the same on both sides.</li>
+    </ol></div>
+    <div class="ctl stepbar">
+      <button type="button" id="b2r">⏮ Start</button>
+      <button type="button" id="b2b">◀ Back</button>
+      <button type="button" id="b2n">Next ▶</button>
+      <span class="slab" id="l2"></span>
+      <span class="sop" id="o2"></span>
+    </div>
+    <div class="mats2"><div id="m2"></div></div>
+    <div class="row2"><canvas id="cv2a" aria-label="Row vectors and the row-space plane"></canvas><canvas id="cv2b" aria-label="Column vectors and the column-space plane"></canvas></div>
+    <div class="read tex" id="r2" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="A \sim R\ (\text{row equivalent}) \;\Longrightarrow\; \text{Row } A = \text{Row } R,\quad \text{Nul } A = \text{Nul } R,\quad \text{but } \text{Col } A \ne \text{Col } R \text{ in general}"></div>
+  <p class="say">In words: row operations mix rows with rows, so the span of the rows is unchanged, and so are the solutions of <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span> (chapter 1, section 4). The columns, however, change their entries at every step and span a different space. Hence the two reading rules: Row A from the nonzero rows of the RREF, Col A from A's own pivot columns (chapter 8).</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p><span class="m" data-tex="A = [1\ 2\ 1;\ 2\ 4\ 3;\ 3\ 6\ 4]">A = [1\ 2\ 1;\ 2\ 4\ 3;\ 3\ 6\ 4]</span>: the RREF's columns <span class="m" data-tex="(1, 0, 0), (2, 0, 0), (0, 1, 0)">(1, 0, 0), (2, 0, 0), (0, 1, 0)</span> span the floor <span class="m" data-tex="z = 0">z = 0</span>, while A's column space is the plane <span class="m" data-tex="-x - y + z = 0">-x - y + z = 0</span> with normal <span class="m" data-tex="(-1, -1, 1)">(-1, -1, 1)</span>. Both have dimension 2.</p></div>
+  <p class="ref">Read more: <b>MIT 18.06 Lecture 10</b>, <b>ULA §3.5</b>.</p>
+  <p class="key"><b>One line to remember.</b> Row operations keep Row A and Nul A; Col A moves (its dimension does not).</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="Rank"><span class="no">3</span>Rank: one number, three meanings</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>The number of pivots, the dimension of the column space, the dimension of the row space: are these three numbers always equal?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>rank A</dt><dd>The number of pivots = dim Col A = dim Row A.</dd>
+    <dt>β, γ</dt><dd>The figure's handles: how far the second row leaves the first, and how far the third leaves the plane of the first two.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>β = γ = 0: all three rows are multiples of <span class="m" data-tex="\mathbf r_1">\mathbf r_1</span>, on one line: rank 1.</li>
+      <li>Raise β alone and the rows form a plane (rank 2); raise γ too and the violet box gets volume: all of <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span> (rank 3).</li>
+      <li>Check in the box below that the pivot count, dim Row and dim Col always agree; <span class="m" data-tex="\det = 5\beta\gamma">\det = 5\beta\gamma</span>.</li>
+    </ol></div>
+    <div class="ctl">
+      <label>β <input type="range" id="i3b" min="0" max="1.5" step="0.25" value="1"><output id="o3b"></output></label>
+      <label>γ <input type="range" id="i3g" min="0" max="1.5" step="0.25" value="0"><output id="o3g"></output></label>
+    </div>
+    <canvas id="cv3" aria-label="3D figure of the line, plane or box spanned by three rows"></canvas>
+    <div class="read tex" id="r3" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\operatorname{rank} A = \#\text{pivots} = \dim\text{Col } A = \dim\text{Row } A,\qquad \operatorname{rank} A = \operatorname{rank} A^T"></div>
+  <p class="say">In words: each pivot is one pivot column (one basis vector of Col A) and at the same time one nonzero row of the RREF (one basis vector of Row A), so the three numbers count the same thing. The surprising consequence: the number of independent directions counted with columns always equals the number counted with rows. With m rows and n columns, rank ≤ min(m, n).</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="\mathbf r_1 = (1, 2, 1)">\mathbf r_1 = (1, 2, 1)</span>, <span class="m" data-tex="\mathbf r_2 = (2, 4, 2 + \beta)">\mathbf r_2 = (2, 4, 2 + \beta)</span>, <span class="m" data-tex="\mathbf r_3 = (3 + 2\gamma, 6 - \gamma, 3 + \beta)">\mathbf r_3 = (3 + 2\gamma, 6 - \gamma, 3 + \beta)</span>: <span class="m" data-tex="\det = 5\beta\gamma">\det = 5\beta\gamma</span>. β = 0, γ = 0 → rank 1; β = 1, γ = 0 → rank 2 (the A of section 1); β = 1, γ = 1 → rank 3.</li>
+      <li>A 4×7 matrix has rank at most 4 (at most one pivot per row).</li>
+    </ol></div>
+  <p class="ref">Read more: <b>MIT 18.06 Lecture 10</b>, <b>ULA §3.5</b>.</p>
+  <p class="key"><b>One line to remember.</b> rank = number of pivots = dim Col A = dim Row A ≤ min(m, n).</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="Rank–nullity"><span class="no">4</span>The rank–nullity theorem</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Does the rank also fix the dimension of the null space? If so, by what rule?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>nullity</dt><dd><span class="m" data-tex="\dim\text{Nul } A">\dim\text{Nul } A</span>: the number of free variables.</dd>
+    <dt>n</dt><dd>The number of columns of A = the number of unknowns.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Rank–nullity derivation strip: each column is pivot or free, the pivot columns, the special solutions">
+    <div class="dstep"><span class="dn">1</span><canvas id="d4a" aria-label="The RREF's columns tagged pivot or free"></canvas>
+      <p class="dt">Every column of the RREF is either a pivot column or a free column.</p>
+      <div class="dm" data-tex="n = \Cb{\#\text{pivot}} + \Cv{\#\text{free}}"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d4b" aria-label="The pivot columns as a basis of Col A"></canvas>
+      <p class="dt">One basis vector of Col A per pivot column (chapter 8): their number is the rank.</p>
+      <div class="dm" data-tex="\Cb{\#\text{pivot}} = \operatorname{rank} A"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d4c" aria-label="One special solution per free column"></canvas>
+      <p class="dt">One special solution per free column; the 1 in its own slot makes them independent, so their number is the nullity.</p>
+      <div class="dm" data-tex="\operatorname{rank} A + \Cv{\dim\text{Nul } A} = n"></div></div>
+  </div>
+  <p class="derive-cap">The pictured example is <span class="m" data-tex="A = [1\ 2\ 0\ 1;\ 2\ 4\ 1\ 4;\ 3\ 6\ 1\ 5]">A = [1\ 2\ 0\ 1;\ 2\ 4\ 1\ 4;\ 3\ 6\ 1\ 5]</span> from chapter 8, section 6: pivot columns 1, 3 (rank 2), free columns 2, 4 (nullity 2), total 4 = n.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Switch matrices. On top is the RREF (blue boxes = pivots); the bar below marks each column as pivot (blue) or free (violet).</li>
+      <li>The blue cells plus the violet cells always make n. The box below lists the special solutions.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i4s"><span>Matrix</span>
+        <button type="button" data-v="0" aria-pressed="true">3×4</button>
+        <button type="button" data-v="1" aria-pressed="false">3×5</button>
+        <button type="button" data-v="2" aria-pressed="false">2×3</button>
+        <button type="button" data-v="3" aria-pressed="false">4×3</button>
+      </div>
+    </div>
+    <canvas id="cv4" aria-label="The RREF and the pivot / free bar"></canvas>
+    <div class="read tex" id="r4" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\underbrace{\operatorname{rank} A}_{\dim\text{Col } A} + \underbrace{\dim\text{Nul } A}_{\text{nullity}} = n \quad (\text{number of columns})"></div>
+  <p class="say">In words: the n unknowns split into those fixed by pivots (basic variables) and those chosen freely (free variables). The first count is the rank, the second the nullity, and together they make n. As a transformation: of the n input dimensions, rank of them survive into the output (Col A) and nullity of them are squashed to 0.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li>The 3×5 <span class="m" data-tex="[1\ 2\ 0\ 1\ 0;\ 0\ 0\ 1\ 1\ 0;\ 2\ 4\ 1\ 3\ 1]">[1\ 2\ 0\ 1\ 0;\ 0\ 0\ 1\ 1\ 0;\ 2\ 4\ 1\ 3\ 1]</span>: rank 3, nullity 2, <span class="m" data-tex="3 + 2 = 5">3 + 2 = 5</span>.</li>
+      <li>The 2×3 <span class="m" data-tex="[1\ 2\ 3;\ 2\ 4\ 6]">[1\ 2\ 3;\ 2\ 4\ 6]</span>: rank 1, nullity 2 (special solutions <span class="m" data-tex="(-2, 1, 0)">(-2, 1, 0)</span>, <span class="m" data-tex="(-3, 0, 1)">(-3, 0, 1)</span>). The 4×3 <span class="m" data-tex="[1\ 0\ 1;\ 0\ 1\ 1;\ 1\ 1\ 0;\ 1\ 1\ 1]">[1\ 0\ 1;\ 0\ 1\ 1;\ 1\ 1\ 0;\ 1\ 1\ 1]</span>: rank 3, nullity 0.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>MIT 18.06 Lecture 10</b>, <b>ULA §3.5</b>.</p>
+  <p class="key"><b>One line to remember.</b> rank + nullity = n: pivot columns + free columns = all columns.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="Four subspaces"><span class="no">5</span>The four fundamental subspaces</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>An m×n matrix A carries four subspaces: Row A and Nul A inside <span class="m" data-tex="\mathbb R^n">\mathbb R^n</span>, Col A and Nul Aᵀ inside <span class="m" data-tex="\mathbb R^m">\mathbb R^m</span>. How do they fit together?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>Nul Aᵀ</dt><dd>The left null space: the solutions of <span class="m" data-tex="A^T\mathbf y = \mathbf 0">A^T\mathbf y = \mathbf 0</span> (inside <span class="m" data-tex="\mathbb R^m">\mathbb R^m</span>), the coefficients of combinations of rows that give 0.</dd>
+    <dt>W⊥</dt><dd>The orthogonal complement: every vector perpendicular to all of W (more in chapter 10).</dd>
+  </dl></div>
+  <div class="derive" aria-label="Perpendicularity derivation strip: entries of Ax are dot products, solutions are perpendicular to the rows, then to the whole plane">
+    <div class="dstep"><span class="dn">1</span><canvas id="d5a" aria-label="The rows and the row-space plane"></canvas>
+      <p class="dt">Each entry of <span class="m" data-tex="A\mathbf x">A\mathbf x</span> is the dot product of a row with x.</p>
+      <div class="dm" data-tex="A\mathbf x = \begin{bmatrix}\Co{\mathbf r_1}\cdot\mathbf x\\ \Cg{\mathbf r_2}\cdot\mathbf x\\ \Cb{\mathbf r_3}\cdot\mathbf x\end{bmatrix}"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d5b" aria-label="A solution x is perpendicular to each row"></canvas>
+      <p class="dt">If <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>, every dot product is 0: x is perpendicular to each row (right-angle marks).</p>
+      <div class="dm" data-tex="A\mathbf x = \mathbf 0 \iff \mathbf r_i \cdot \Cv{\mathbf x} = 0"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d5c" aria-label="The solution line perpendicular to the whole plane"></canvas>
+      <p class="dt">Perpendicular to every combination of rows, hence to the whole plane; the dimensions add to 2 + 1 = 3 = n.</p>
+      <div class="dm" data-tex="\Cv{\text{Nul } A} = (\text{Row } A)^{\perp}"></div></div>
+  </div>
+  <p class="derive-cap">The same argument applied to <span class="m" data-tex="A^T">A^T</span> gives <span class="m" data-tex="\text{Nul } A^T = (\text{Col } A)^{\perp}">\text{Nul } A^T = (\text{Col } A)^{\perp}</span>. The three pictures rotate together.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Switch matrices and the cell sizes (dimensions) of the big picture change: on the left <span class="m" data-tex="\mathbb R^n">\mathbb R^n</span> = Row A ⊕ Nul A, on the right <span class="m" data-tex="\mathbb R^m">\mathbb R^m</span> = Col A ⊕ Nul Aᵀ.</li>
+      <li>A sends Row A onto Col A one to one and sends all of Nul A to 0.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i5s"><span>Matrix</span>
+        <button type="button" data-v="0" aria-pressed="true">3×3, rank 2</button>
+        <button type="button" data-v="1" aria-pressed="false">3×4, rank 2</button>
+        <button type="button" data-v="2" aria-pressed="false">2×3, rank 1</button>
+        <button type="button" data-v="3" aria-pressed="false">4×3, rank 3</button>
+      </div>
+    </div>
+    <canvas id="cv5" aria-label="The big picture of the four subspaces"></canvas>
+    <div class="read tex" id="r5" aria-live="polite"></div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Move t: x slides only along Nul A (violet), and Ax on the right does not budge. A erases the null-space part.</li>
+      <li>Move s: the row-space part of x changes and Ax moves across the green plane Col A.</li>
+    </ol></div>
+    <div class="ctl">
+      <label>s <input type="range" id="i5a" min="-0.4" max="0.4" step="0.05" value="0.2"><output id="o5a"></output></label>
+      <label>t <input type="range" id="i5t" min="-1" max="1" step="0.1" value="0.5"><output id="o5t"></output></label>
+    </div>
+    <div class="row2"><canvas id="cv5d" aria-label="Input space: the Row A plane, the Nul A line and the point x"></canvas><canvas id="cv5c" aria-label="Output space: the Col A plane, the Nul Aᵀ line and the point Ax"></canvas></div>
+    <div class="read tex" id="r5b" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\mathbb R^n = \underbrace{\text{Row } A}_{\dim r} \oplus \underbrace{\Cv{\text{Nul } A}}_{\dim n - r},\qquad \mathbb R^m = \underbrace{\Cg{\text{Col } A}}_{\dim r} \oplus \underbrace{\Co{\text{Nul } A^T}}_{\dim m - r},\qquad \text{Row} \perp \text{Nul},\ \ \text{Col} \perp \text{Nul } A^T"></div>
+  <p class="say">In words: the input space <span class="m" data-tex="\mathbb R^n">\mathbb R^n</span> splits into two perpendicular pieces, Row A (dim r) and Nul A (dim n − r); the output space <span class="m" data-tex="\mathbb R^m">\mathbb R^m</span> splits into Col A (dim r) and Nul Aᵀ (dim m − r). An input x = (row-space part) + (null-space part); A erases the null-space part and carries the row-space part into Col A. That is why Ax = b has only one solution inside Row A.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <ol>
+      <li>The A of section 1 (3×3, rank 2): Row A = <span class="m" data-tex="\text{span}\{(1, 2, 0), (0, 0, 1)\}">\text{span}\{(1, 2, 0), (0, 0, 1)\}</span>, Nul A = <span class="m" data-tex="\text{span}\{(-2, 1, 0)\}">\text{span}\{(-2, 1, 0)\}</span>, Col A = <span class="m" data-tex="\text{span}\{(1, 2, 3), (1, 3, 4)\}">\text{span}\{(1, 2, 3), (1, 3, 4)\}</span>, Nul Aᵀ = <span class="m" data-tex="\text{span}\{(-1, -1, 1)\}">\text{span}\{(-1, -1, 1)\}</span>. Dimensions 2 + 1 = 3 = n and 2 + 1 = 3 = m.</li>
+      <li>With <span class="m" data-tex="\mathbf x = s(1, 2, 0) + (0, 0, 1) + t(-2, 1, 0)">\mathbf x = s(1, 2, 0) + (0, 0, 1) + t(-2, 1, 0)</span>, <span class="m" data-tex="A\mathbf x = (5s + 1,\ 10s + 3,\ 15s + 4)">A\mathbf x = (5s + 1,\ 10s + 3,\ 15s + 4)</span>: t disappears. The <span class="m" data-tex="(-1, -1, 1)">(-1, -1, 1)</span> in Nul Aᵀ records 'third row − first − second = 0'.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>MIT 18.06 Lecture 10</b> (The four fundamental subspaces), <b>MIT 18.06 Lecture 14</b> (Orthogonal vectors and subspaces), <b>ULA §6.2</b>.</p>
+  <p class="key"><b>One line to remember.</b> <span class="m" data-tex="\mathbb R^n">\mathbb R^n</span> = Row A ⊥ Nul A (r + (n − r)), <span class="m" data-tex="\mathbb R^m">\mathbb R^m</span> = Col A ⊥ Nul Aᵀ (r + (m − r)).</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="Number of solutions"><span class="no">6</span>Rank and the number of solutions</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Can two ranks, of A and of [A | b], tell whether <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span> has a solution, and how many?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>rank [A | b]</dt><dd>The rank of the augmented matrix; it is one more than rank A exactly when b lies outside Col A.</dd>
+    <dt>h</dt><dd>The figure's handle: how far b leaves the Col A plane (along the normal <span class="m" data-tex="(-1, -1, 1)">(-1, -1, 1)</span>).</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>At h = 0 the red b lies on the green plane Col A, so a solution exists: rank A = rank [A | b] = 2.</li>
+      <li>Change h: b leaves the plane (dashed = its distance to the plane) and rank [A | b] becomes 3: no solution.</li>
+    </ol></div>
+    <div class="ctl">
+      <label>h <input type="range" id="i6h" min="-1.5" max="1.5" step="0.25" value="0"><output id="o6h"></output></label>
+    </div>
+    <canvas id="cv6" aria-label="3D figure of the column-space plane and b"></canvas>
+    <div class="read tex" id="r6" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="A\mathbf x = \mathbf b \text{ is consistent} \iff \Cr{\mathbf b} \in \Cg{\text{Col } A} \iff \operatorname{rank} A = \operatorname{rank}[A \mid \Cr{\mathbf b}]"></div>
+  <div class="tbl"><table>
+    <caption>Number of solutions for an m×n matrix of rank r</caption>
+    <thead><tr><th>Case</th><th>Depending on b</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>r = m = n</td><td>always exactly one</td><td>Col A = Rᵐ, no free variable</td></tr>
+      <tr><td>r = n &lt; m</td><td>0 or 1</td><td>b may miss Col A; no free variable</td></tr>
+      <tr><td>r = m &lt; n</td><td>always infinitely many</td><td>Col A = Rᵐ; n − r free variables</td></tr>
+      <tr><td>r &lt; m, r &lt; n</td><td>0 or infinitely many</td><td>both can happen</td></tr>
+    </tbody>
+  </table></div>
+  <p class="say">In words: whether a solution exists depends only on whether b lies in Col A, and that is tested by whether attaching b leaves the rank unchanged. If solutions exist, the nullity (= n − r) decides how many: 0 gives exactly one, 1 or more gives infinitely many.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p>The A of section 1 with <span class="m" data-tex="\mathbf b = (2, 5, 7) + h(-1, -1, 1)">\mathbf b = (2, 5, 7) + h(-1, -1, 1)</span>. At h = 0, <span class="m" data-tex="\mathbf b = \mathbf a_1 + \mathbf a_3">\mathbf b = \mathbf a_1 + \mathbf a_3</span> (first + third column), inside Col A; the solutions are <span class="m" data-tex="\mathbf x = (1, 0, 1) + t(-2, 1, 0)">\mathbf x = (1, 0, 1) + t(-2, 1, 0)</span> (infinitely many, nullity 1). At h = 1, rank [A | b] = 3: no solution. The distance from b to the plane is <span class="m" data-tex="|h|\sqrt3 \approx 1.732|h|">|h|\sqrt3 \approx 1.732|h|</span>.</p></div>
+  <p class="ref">Read more: <b>MIT 18.06 Lecture 8</b> (Solving Ax = b), <b>ULA §1.4</b>.</p>
+  <p class="key"><b>One line to remember.</b> A solution exists ⇔ rank A = rank [A | b]; then n − r = 0 gives one, otherwise infinitely many.</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="Image compression"><span class="no">7</span>Application: compressing an image with rank-one pieces</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>What does a rank-one matrix look like? If an image (a table of numbers) is written as a sum of a few rank-one pieces, how many numbers does that save?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>u vᵀ</dt><dd>The outer product: column u times row vᵀ; its (i, j) entry is <span class="m" data-tex="u_i v_j">u_i v_j</span>; rank 1.</dd>
+    <dt><span class="m" data-tex="A_k">A_k</span></dt><dd>A rank-k approximation: the sum of the k most important rank-one pieces (they are chosen by the SVD, a step beyond this course).</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Change the shapes of u (left column) and v (top row). Every row of the board is a multiple of vᵀ and every column a multiple of u: a plaid pattern.</li>
+      <li>Blue = positive, red = negative, background = 0. The 144 cells are fixed by 24 numbers (12 in u + 12 in v).</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i7u"><span>u</span>
+        <button type="button" data-v="wave" aria-pressed="true">wave</button>
+        <button type="button" data-v="ramp" aria-pressed="false">ramp</button>
+        <button type="button" data-v="step" aria-pressed="false">step</button>
+      </div>
+      <div class="seg" id="i7v"><span>v</span>
+        <button type="button" data-v="wave" aria-pressed="false">wave</button>
+        <button type="button" data-v="ramp" aria-pressed="true">ramp</button>
+        <button type="button" data-v="step" aria-pressed="false">step</button>
+      </div>
+    </div>
+    <canvas id="cv7a" aria-label="The pattern of a rank-one matrix u vᵀ"></canvas>
+    <div class="read tex" id="r7a" aria-live="polite"></div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Left: a picture drawn as a 32×32 table of numbers (a house and a sun). Right: the rank-k approximation. At k = 1 there is a single horizontal-times-vertical pattern.</li>
+      <li>Raise k. Each piece costs 65 numbers (32 in u + 32 in v + 1 size). At k = 4 that is 260 numbers (25% of the original 1024) with 15.6% error.</li>
+    </ol></div>
+    <div class="ctl">
+      <label>k <input type="range" id="i7k" min="1" max="13" step="1" value="4"><output id="o7k"></output></label>
+    </div>
+    <canvas id="cv7b" aria-label="The original picture and its rank-k approximation"></canvas>
+    <div class="read tex" id="r7b" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\mathbf u\mathbf v^T = \begin{bmatrix}u_1\\ u_2\\ \vdots\end{bmatrix}\begin{bmatrix}v_1 & v_2 & \cdots\end{bmatrix} = \begin{bmatrix}u_1v_1 & u_1v_2 & \cdots\\ u_2v_1 & u_2v_2 & \cdots\\ \vdots & & \ddots\end{bmatrix},\qquad A \approx A_k = \sum_{i=1}^{k} \sigma_i\,\mathbf u_i\mathbf v_i^T"></div>
+  <p class="say">In words: a rank-one matrix is 'one column times one row', so every row is a multiple of the same shape vᵀ. Any matrix of rank r is a sum of r rank-one pieces; keeping only the largest few cuts the numbers sharply while keeping the picture's large shapes. Real compression picks the pieces with the SVD, the next step after this course.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="\mathbf u = (1, 2, 3)">\mathbf u = (1, 2, 3)</span>, <span class="m" data-tex="\mathbf v = (1, 0, -1)">\mathbf v = (1, 0, -1)</span>: <span class="m" data-tex="\mathbf u\mathbf v^T = [1\ 0\ {-1};\ 2\ 0\ {-2};\ 3\ 0\ {-3}]">\mathbf u\mathbf v^T = [1\ 0\ {-1};\ 2\ 0\ {-2};\ 3\ 0\ {-3}]</span>; every row is a multiple of <span class="m" data-tex="(1, 0, -1)">(1, 0, -1)</span>, rank 1.</li>
+      <li>The picture's 32×32 table: rank 13. Error (ratio of Frobenius norms): 41.9% at k = 1, 15.6% at k = 4, 5.4% at k = 8, 1.6% at k = 12.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>MIT 18.06 Lecture 11</b> (Matrix spaces; rank 1), <b>ULA §3.3</b> (Image compression), <b>ULA §7.5</b> (rank k approximations).</p>
+  <p class="key"><b>One line to remember.</b> Rank one = column × row (uvᵀ); a rank-r matrix = r rank-one pieces; keep the big ones to compress.</p>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2 data-short="Problems"><span class="no">8</span>Problems</h2>
+  <div class="prob"><p class="q"><b>P1.</b> Find a basis of the row space and the rank of <span class="m" data-tex="A = [1\ 2\ 1;\ 2\ 4\ 3;\ 3\ 6\ 4]">A = [1\ 2\ 1;\ 2\ 4\ 3;\ 3\ 6\ 4]</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>RREF <span class="m" data-tex="[1\ 2\ 0;\ 0\ 0\ 1;\ 0\ 0\ 0]">[1\ 2\ 0;\ 0\ 0\ 1;\ 0\ 0\ 0]</span>.</li><li>A basis for Row A: <span class="m" data-tex="\{(1, 2, 0), (0, 0, 1)\}">\{(1, 2, 0), (0, 0, 1)\}</span>; rank 2.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P2.</b> Is <span class="m" data-tex="(3, 6, 1)">(3, 6, 1)</span> in the row space of the A in P1?</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="(3, 6, 1) = 3(1, 2, 0) + 1(0, 0, 1)">(3, 6, 1) = 3(1, 2, 0) + 1(0, 0, 1)</span>: yes.</li><li>Another check: its dot product with <span class="m" data-tex="(-2, 1, 0)">(-2, 1, 0)</span> from Nul A is <span class="m" data-tex="-6 + 6 + 0 = 0">-6 + 6 + 0 = 0</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P3.</b> A 4×7 matrix A has rank 3. Find dim Nul A, dim Col A, dim Row A and dim Nul Aᵀ.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>dim Col A = dim Row A = 3.</li><li>dim Nul A = 7 − 3 = 4, dim Nul Aᵀ = 4 − 3 = 1.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P4.</b> Can a 5×3 matrix have rank 2 and a two-dimensional null space?</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>rank + nullity must equal n = 3, but 2 + 2 = 4.</li><li>Impossible; nullity 2 would force rank 1.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P5.</b> Find a basis of Nul A for <span class="m" data-tex="A = [1\ 1\ 1;\ 1\ 2\ 3]">A = [1\ 1\ 1;\ 1\ 2\ 3]</span> and check that it is perpendicular to both rows.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>RREF <span class="m" data-tex="[1\ 0\ {-1};\ 0\ 1\ 2]">[1\ 0\ {-1};\ 0\ 1\ 2]</span>, <span class="m" data-tex="x_3 = t">x_3 = t</span>: <span class="m" data-tex="\mathbf x = t(1, -2, 1)">\mathbf x = t(1, -2, 1)</span>.</li><li><span class="m" data-tex="(1, 1, 1)\cdot(1, -2, 1) = 0">(1, 1, 1)\cdot(1, -2, 1) = 0</span>, <span class="m" data-tex="(1, 2, 3)\cdot(1, -2, 1) = 1 - 4 + 3 = 0">(1, 2, 3)\cdot(1, -2, 1) = 1 - 4 + 3 = 0</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P6.</b> For <span class="m" data-tex="A = [1\ 2;\ 2\ 4]">A = [1\ 2;\ 2\ 4]</span>, find rank A, rank [A | b] and the number of solutions when <span class="m" data-tex="\mathbf b = (3, 7)">\mathbf b = (3, 7)</span> and when <span class="m" data-tex="\mathbf b = (3, 6)">\mathbf b = (3, 6)</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>rank A = 1. <span class="m" data-tex="\mathbf b = (3, 7)">\mathbf b = (3, 7)</span>: rank [A | b] = 2 → no solution.</li><li><span class="m" data-tex="\mathbf b = (3, 6)">\mathbf b = (3, 6)</span>: rank [A | b] = 1 → consistent, and nullity 1 gives infinitely many (<span class="m" data-tex="x_1 + 2x_2 = 3">x_1 + 2x_2 = 3</span>).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P7.</b> Write <span class="m" data-tex="[2\ 4\ 6;\ 1\ 2\ 3;\ 3\ 6\ 9]">[2\ 4\ 6;\ 1\ 2\ 3;\ 3\ 6\ 9]</span> as <span class="m" data-tex="\mathbf u\mathbf v^T">\mathbf u\mathbf v^T</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>Every row is a multiple of <span class="m" data-tex="(1, 2, 3)">(1, 2, 3)</span> (2, 1 and 3 times).</li><li><span class="m" data-tex="\mathbf u = (2, 1, 3)">\mathbf u = (2, 1, 3)</span>, <span class="m" data-tex="\mathbf v = (1, 2, 3)">\mathbf v = (1, 2, 3)</span>; rank 1.</li></ol></details></div>
+</section>
+
+<!-- 9 exam-style problems -->
+<section id="sx">
+  <h2 data-short="Exam prep"><span class="no">9</span>Exam-style problems</h2>
+  <div class="tip"><p class="tag">WHAT EXAMS USUALLY ASK FROM THIS CHAPTER</p><ul class="plain">
+    <li>Bases and dimensions of the four subspaces (Row, Col, Nul, Nul Aᵀ) of one matrix.</li>
+    <li>Inferring dimensions with rank–nullity from the size and the rank alone.</li>
+    <li>Deciding existence and number of solutions with rank A and rank [A | b], with a letter h in b.</li>
+    <li>The perpendicularity of row space and null space; rank-one matrices.</li>
+  </ul></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: bases of the four subspaces</span><span class="chip lvl">★★★</span><span class="chip">about 12 min</span></p>
+    <p class="q"><b>E1.</b> Find bases and dimensions of the four subspaces of A and check the dimension relations.</p>
+    <div class="eq" data-tex="A = \begin{bmatrix}1 & 2 & 0 & 1\\ 2 & 4 & 1 & 4\\ 3 & 6 & 1 & 5\end{bmatrix}"></div>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>RREF <span class="m" data-tex="[1\ 2\ 0\ 1;\ 0\ 0\ 1\ 2;\ 0\ 0\ 0\ 0]">[1\ 2\ 0\ 1;\ 0\ 0\ 1\ 2;\ 0\ 0\ 0\ 0]</span>, rank 2.</li>
+      <li>Row A: <span class="m" data-tex="(1, 2, 0, 1), (0, 0, 1, 2)">(1, 2, 0, 1), (0, 0, 1, 2)</span> (dim 2). Col A: columns 1 and 3 of A, <span class="m" data-tex="(1, 2, 3), (0, 1, 1)">(1, 2, 3), (0, 1, 1)</span> (dim 2).</li>
+      <li>Nul A: <span class="m" data-tex="(-2, 1, 0, 0), (-1, 0, -2, 1)">(-2, 1, 0, 0), (-1, 0, -2, 1)</span> (dim 2). Nul Aᵀ: the third row = first + second, so <span class="m" data-tex="(-1, -1, 1)">(-1, -1, 1)</span> (dim 1).</li>
+      <li>Check: 2 + 2 = 4 = n and 2 + 1 = 3 = m.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Using rows 1 and 2 of A as the Row A basis is fine (they are independent), but using the RREF's columns for Col A is wrong.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: reasoning with rank–nullity</span><span class="chip lvl">★★</span><span class="chip">about 6 min</span></p>
+    <p class="q"><b>E2.</b> Answer with reasons.</p>
+    <ol class="parts"><li>A 6×9 matrix A has rank 6. Is <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span> solvable for every b? What is the dimension of the solution set?</li><li>A 9×6 matrix A has rank 6. At most how many solutions can there be?</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) rank = m = 6, so Col A = <span class="m" data-tex="\mathbb R^6">\mathbb R^6</span>: solvable for every b. Nullity = 9 − 6 = 3, so the solution set is 3-dimensional (a shifted copy of Nul A).</li>
+      <li>(b) Nullity = 6 − 6 = 0: at most one solution; if b lies outside Col A (6-dimensional, inside <span class="m" data-tex="\mathbb R^9">\mathbb R^9</span>), none.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Mixing up m and n: nullity subtracts from the number of columns n, dim Nul Aᵀ from the number of rows m.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: when b lies in Col A</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E3.</b> <span class="m" data-tex="A = [1\ 2;\ 2\ 5;\ 1\ 3]">A = [1\ 2;\ 2\ 5;\ 1\ 3]</span>, <span class="m" data-tex="\mathbf b = (1, 3, h)">\mathbf b = (1, 3, h)</span>. Find the h for which a solution exists, then the solution. How many are there?</p>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li><span class="m" data-tex="[A \mid \mathbf b]">[A \mid \mathbf b]</span>: <span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span> → <span class="m" data-tex="(0, 1 \mid 1)">(0, 1 \mid 1)</span>; <span class="m" data-tex="R_3 - R_1">R_3 - R_1</span> → <span class="m" data-tex="(0, 1 \mid h - 1)">(0, 1 \mid h - 1)</span>; <span class="m" data-tex="R_3 - R_2">R_3 - R_2</span> → <span class="m" data-tex="(0, 0 \mid h - 2)">(0, 0 \mid h - 2)</span>.</li>
+      <li>rank A = 2. With h = 2, rank [A | b] = 2 and a solution exists; otherwise the rank is 3 and there is none.</li>
+      <li>h = 2: <span class="m" data-tex="x_2 = 1">x_2 = 1</span>, <span class="m" data-tex="x_1 = 1 - 2 = -1">x_1 = 1 - 2 = -1</span>. Nullity 0, so the solution <span class="m" data-tex="(-1, 1)">(-1, 1)</span> is unique.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Answering 'no solution' just because there are 3 equations and 2 unknowns. When b is in Col A, a solution exists.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: all vectors perpendicular to two vectors</span><span class="chip lvl">★★</span><span class="chip">about 6 min</span></p>
+    <p class="q"><b>E4.</b> Find all vectors perpendicular to both <span class="m" data-tex="(1, 2, 1)">(1, 2, 1)</span> and <span class="m" data-tex="(2, 4, 3)">(2, 4, 3)</span>. Which subspace is that set?</p>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>Take <span class="m" data-tex="A = [1\ 2\ 1;\ 2\ 4\ 3]">A = [1\ 2\ 1;\ 2\ 4\ 3]</span> with the two vectors as rows and find Nul A (<span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span> ⇔ perpendicular to both rows).</li>
+      <li>RREF <span class="m" data-tex="[1\ 2\ 0;\ 0\ 0\ 1]">[1\ 2\ 0;\ 0\ 0\ 1]</span> → <span class="m" data-tex="\mathbf x = t(-2, 1, 0)">\mathbf x = t(-2, 1, 0)</span>.</li>
+      <li>Nul A = (Row A)⊥, a line through the origin (dim 3 − 2 = 1).</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Putting the two vectors in columns. Perpendicularity is a dot product with the rows.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: a rank-one matrix</span><span class="chip lvl">★</span><span class="chip">about 5 min</span></p>
+    <p class="q"><b>E5.</b> Find the rank of <span class="m" data-tex="M = [1\ 2;\ 3\ 6;\ 2\ 4]">M = [1\ 2;\ 3\ 6;\ 2\ 4]</span> and write it as <span class="m" data-tex="\mathbf u\mathbf v^T">\mathbf u\mathbf v^T</span>. How many numbers does that storage need?</p>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>Every row is a multiple of <span class="m" data-tex="(1, 2)">(1, 2)</span> (1, 3 and 2 times): rank 1.</li>
+      <li><span class="m" data-tex="\mathbf u = (1, 3, 2)">\mathbf u = (1, 3, 2)</span>, <span class="m" data-tex="\mathbf v = (1, 2)">\mathbf v = (1, 2)</span>: 3 + 2 = 5 numbers (instead of 6).</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Swapping the sizes: u has as many entries as rows (3), v as many as columns (2).</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: true or false, with a reason</span><span class="chip lvl">★★</span><span class="chip">about 6 min</span></p>
+    <p class="q"><b>E6.</b> If true, give a reason; if false, give a counterexample.</p>
+    <ol class="parts"><li>rank A = rank Aᵀ.</li><li>Row operations do not change the column space.</li><li>If A is 3×5, then dim Nul A ≥ 2.</li><li>If <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span> has only the zero solution, the columns of A span <span class="m" data-tex="\mathbb R^m">\mathbb R^m</span>.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) True: dim Row A = dim Col A, and Row A = Col Aᵀ.</li>
+      <li>(b) False: for the A of section 1, Col A is <span class="m" data-tex="-x - y + z = 0">-x - y + z = 0</span> while the RREF's column space is <span class="m" data-tex="z = 0">z = 0</span> (section 2).</li>
+      <li>(c) True: rank ≤ 3, so nullity = 5 − rank ≥ 2.</li>
+      <li>(d) False: <span class="m" data-tex="A = [1\ 0;\ 0\ 1;\ 0\ 0]">A = [1\ 0;\ 0\ 1;\ 0\ 0]</span> has only the zero solution, yet its columns span only a plane in <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Treating 'independent' and 'spanning' as the same in (d). For non-square matrices they come apart.</p></details></div>
+</section>
+
+<!-- 10 -->
+<section id="sm">
+  <h2 data-short="MATLAB practice"><span class="no">10</span>MATLAB practice</h2>
+  <p class="note">UMD MATH 240 uses MATLAB in every section. Copy the code below into MATLAB. The expected values were checked by doing the same calculation in Python (tools/ch09_numbers.py); MATLAB itself was not available here, so check the plots yourself.</p>
+  <div class="prob"><p class="q"><b>M1.</b> <b class="qt">Rank and the four subspaces</b> Find bases and check the perpendicularity.</p>
+    <div class="codebox"><pre>A = [1 2 1; 2 4 3; 3 6 4];
+r = rank(A)
+R = rref(A);
+rowbasis = R(1:r, :)          % the nonzero rows of the RREF
+N = null(A, 'r')              % Nul A
+L = null(A', 'r')             % Nul A^T (the left null space)
+check1 = rowbasis * N         % 0: Row ⟂ Nul
+check2 = A' * L               % 0: Col ⟂ Nul A^T</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">r = 2
+rowbasis = [1 2 0; 0 0 1]
+N = -2 1 0
+L = -1 -1 1
+check1 = 0 0,  check2 = 0 0 0</p></details></div>
+  <div class="prob"><p class="q"><b>M2.</b> <b class="qt">Checking rank–nullity</b> Try it several times with random integer matrices.</p>
+    <div class="codebox"><pre>for trial = 1:5
+  A = randi([-3 3], 4, 6);        % a random 4×6
+  r = rank(A);
+  k = size(null(A), 2);           % nullity
+  fprintf('rank %d + nullity %d = %d\n', r, k, r + k)
+end</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">rank 4 + nullity 2 = 6   (almost always)</p><p>A random 4×6 matrix almost always has rank 4; whatever happens, the sum is always 6 (the number of columns).</p></details></div>
+  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">Image compression with rank-k approximations</b> Build the house picture of section 7 and approximate it with svd.</p>
+    <div class="codebox"><pre>N = 32;  [J, I] = meshgrid(0:N-1, 0:N-1);   % I = row, J = column (from 0)
+A = 0.15 + 0.30*(I >= 22);                   % sky and ground
+A(I >= 14 & I <= 27 & J >= 5 & J <= 20) = 0.85;                       % house
+A(I >= 5 & I <= 13 & J >= 12-(I-5) & J <= 13+(I-5)) = 0.6;            % roof
+A(I >= 20 & I <= 27 & J >= 11 & J <= 14) = 0.35;                      % door
+A(I >= 16 & I <= 19 & ((J >= 7 & J <= 9) | (J >= 16 & J <= 18))) = 0.35;  % windows
+A((I-6).^2 + (J-26).^2 <= 12.25) = 0.95;     % sun
+[U, S, V] = svd(A);
+for k = [1 4 8]
+  Ak = U(:,1:k) * S(1:k,1:k) * V(:,1:k)';
+  err = norm(A - Ak, 'fro') / norm(A, 'fro');
+  fprintf('k = %d: error %.4f\n', k, err)
+end
+rank(A)
+imagesc(Ak); colormap gray; axis image</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">k = 1: error 0.4187
+k = 4: error 0.1556
+k = 8: error 0.0543
+ans = 13</p></details></div>
+</section>
+
+<!-- 11 -->
+<section id="s9">
+  <h2 data-short="Summary and dictionary"><span class="no">11</span>Summary and dictionary</h2>
+  <div class="tbl"><table>
+    <caption>At a glance</caption>
+    <thead><tr><th class="num">§</th><th>What to remember</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>Row A = the span of the rows; solutions of <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span> are perpendicular to every row.</td></tr>
+      <tr><td class="num">2</td><td>Row operations keep Row A and Nul A; Col A moves.</td></tr>
+      <tr><td class="num">3</td><td>rank = pivots = dim Col A = dim Row A ≤ min(m, n).</td></tr>
+      <tr><td class="num">4</td><td>rank + nullity = n.</td></tr>
+      <tr><td class="num">5</td><td>Rⁿ = Row ⊥ Nul, Rᵐ = Col ⊥ Nul Aᵀ; A erases the null part.</td></tr>
+      <tr><td class="num">6</td><td>Consistent ⇔ rank A = rank [A | b]; the nullity decides how many.</td></tr>
+      <tr><td class="num">7</td><td>Rank one = uvᵀ; a few large rank-one pieces compress a picture.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl"><table>
+    <caption>Dictionary</caption>
+    <thead><tr><th>Term</th><th>Full name</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>Row A</td><td>row space</td><td>the span of the rows (in Rⁿ)</td></tr>
+      <tr><td>Col A</td><td>column space</td><td>the span of the columns (in Rᵐ)</td></tr>
+      <tr><td>Nul A</td><td>null space</td><td>solutions of Ax = 0 (in Rⁿ)</td></tr>
+      <tr><td>Nul Aᵀ</td><td>left null space</td><td>solutions of Aᵀy = 0 (in Rᵐ)</td></tr>
+      <tr><td>rank A</td><td>rank</td><td>number of pivots = dim Col = dim Row</td></tr>
+      <tr><td>nullity</td><td>nullity</td><td>dim Nul A = number of free variables</td></tr>
+      <tr><td>A ∼ R</td><td>row equivalent</td><td>matrices related by row operations</td></tr>
+      <tr><td>W⊥</td><td>orthogonal complement</td><td>everything perpendicular to W</td></tr>
+      <tr><td>u vᵀ</td><td>outer product</td><td>column times row, rank one</td></tr>
+      <tr><td><span class="m" data-tex="A_k">A_k</span></td><td>rank-k approximation</td><td>a sum of k rank-one pieces</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Next: chapter 10, orthogonality and Gram–Schmidt. The perpendicularity of this chapter widens into lengths and angles in Rⁿ, and a slanted basis is turned into a perpendicular one.</p>
+</section>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/plan.js"></script>
+<script src="assets/la.js"></script>
+<script src="assets/la3d.js"></script>
+<script src="assets/la2d.js"></script>
+<script src="ch09.js"></script>
+</body>
+</html>

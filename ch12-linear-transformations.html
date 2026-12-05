@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MATH240 Ch 12 · Linear Transformations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/la.css">
+</head>
+<body data-chapter="12" data-base="ch12-linear-transformations">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">MATH240 LINEAR ALGEBRA · CHAPTER 12 · PART V · WEEK 12</p>
+  <h1>Linear Transformations</h1>
+  <p class="topic">What makes a transformation linear (it keeps sums and scalar multiples), the standard matrix (columns = T(<span class="m" data-tex="e_1">e₁</span>), T(<span class="m" data-tex="e_2">e₂</span>)), rotations, reflections, stretches, shears and projections, kernel and range, one-to-one and onto, composition and inverses, the matrix in another basis</p>
+  <p class="lead">Chapter 2 saw a matrix as something that moves the plane. This chapter goes the other way: start from a rule T that moves vectors, ask which rules are linear, and derive why every linear transformation is written by one matrix. The key picture is the grid: a linear transformation keeps the origin fixed and sends grid lines to lines that stay straight, parallel and evenly spaced. So knowing where the two basis vectors <span class="m" data-tex="\mathbf e_1">\mathbf e_1</span>, <span class="m" data-tex="\mathbf e_2">\mathbf e_2</span> go fixes the whole plane. Colours in this chapter: <span class="m" data-tex="T(\mathbf e_1)">T(\mathbf e_1)</span> and the first column <span class="c-miss"><span class="ck"></span>orange</span>, <span class="m" data-tex="T(\mathbf e_2)">T(\mathbf e_2)</span> and the second column <span class="c-ok"><span class="ck"></span>green</span>, the third in 3D <span class="c-sig"><span class="ck"></span>blue</span>, the input x black, the output T(x) and the range <span class="c-fa"><span class="ck"></span>red</span>, and special directions such as the kernel <span class="c-vio"><span class="ck"></span>violet</span>. A moved grid is drawn in light blue lines. Lines and dots called 'black' in the figures appear white in dark mode.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 214" role="img" aria-label="Chapter 12 map" style="font-family: var(--sans);">
+      <defs><marker id="m12a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">Chapter map (click a box to jump to its section)</text>
+      <text x="16" y="44" font-size="11.5" font-weight="700" fill="var(--sig)">Definition and matrix</text>
+      <a href="#s1"><rect x="16" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">the grid test</text><text x="101" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">① What is linear</text></a>
+      <a href="#s2"><rect x="206" y="52" width="170" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="291" y="76" font-size="11" text-anchor="middle" fill="var(--ink)">A = [ T(<tspan font-style="italic">e</tspan><tspan dy="3.3" font-size="7.92">1</tspan><tspan dy="-3.3">)  T(</tspan><tspan font-style="italic">e</tspan><tspan dy="3.3" font-size="7.92">2</tspan><tspan dy="-3.3">) ]</tspan></text><text x="291" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② Standard matrix</text></a>
+      <a href="#s3"><rect x="396" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">rotate · reflect · shear</text><text x="481" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">③ Gallery</text></a>
+      <text x="16" y="136" font-size="11.5" font-weight="700" fill="var(--fa)">What is lost, what is reached</text>
+      <a href="#s4"><rect x="16" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">Ax = 0, { Ax }</text><text x="101" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ Kernel, range</text></a>
+      <a href="#s5"><rect x="206" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">count pivots</text><text x="291" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ One-to-one, onto</text></a>
+      <a href="#s6"><rect x="396" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">S∘T = BA</text><text x="481" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑥ Composition, inverse</text></a>
+      <text x="594" y="44" font-size="11.5" font-weight="700" fill="var(--ok)">Change the coordinates</text>
+      <a href="#s7"><rect x="594" y="96" width="170" height="62" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="679" y="120" font-size="11" text-anchor="middle" fill="var(--ink)">B⁻¹ A B</text><text x="679" y="144" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑦ Another basis</text></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M186 81H204" marker-end="url(#m12a)"/><path d="M376 81H394" marker-end="url(#m12a)"/><path d="M186 173H204" marker-end="url(#m12a)"/><path d="M376 173H394" marker-end="url(#m12a)"/><path d="M566 81H580V112H592" marker-end="url(#m12a)"/><path d="M566 173H580V142H592" marker-end="url(#m12a)"/><path d="M291 110V122H101V142" stroke-dasharray="3 3" marker-end="url(#m12a)"/></g>
+      <text x="150" y="134" font-size="10.5" fill="var(--muted)">read off the matrix</text>
+    </svg>
+  </div>
+</header>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="What is linear"><span class="no">1</span>What makes a transformation linear</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>A rule T assigns a new point to every point of the plane. Which rules are called 'linear', and can you tell from the picture alone?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>T: ℝⁿ → ℝᵐ</dt><dd>A transformation (mapping): one output vector with m entries for every input vector with n entries; T(x) is the image of x.</dd>
+    <dt>linear transformation</dt><dd>A T that keeps sums and scalar multiples: <span class="m" data-tex="T(\mathbf u + \mathbf v) = T(\mathbf u) + T(\mathbf v)">T(\mathbf u + \mathbf v) = T(\mathbf u) + T(\mathbf v)</span>, <span class="m" data-tex="T(c\mathbf u) = cT(\mathbf u)">T(c\mathbf u) = cT(\mathbf u)</span>.</dd>
+    <dt>domain, codomain</dt><dd>The space of inputs ℝⁿ and the space of outputs ℝᵐ.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Choose a map. The grey grid is the original plane, the light blue lines the moved grid. For a linear map the moved grid lines stay straight, parallel and evenly spaced.</li>
+      <li>Drag the points u (orange) and v (green). If the red dot T(u + v) sits inside the black ring T(u) + T(v), the map kept the sum.</li>
+      <li>'Shift' moves the origin (T(0) ≠ 0) and 'bend' curves the grid lines: neither is linear.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i1s"><span>Map</span>
+        <button type="button" data-v="shear" aria-pressed="true">shear</button>
+        <button type="button" data-v="rot" aria-pressed="false">rotate 30°</button>
+        <button type="button" data-v="shift" aria-pressed="false">shift</button>
+        <button type="button" data-v="bend" aria-pressed="false">bend</button>
+      </div>
+    </div>
+    <canvas id="cv1" aria-label="Figure of the original and the moved grid, with u, v and their images"></canvas>
+    <div class="read tex" id="r1" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="T(\Co{\mathbf u} + \Cg{\mathbf v}) = T(\Co{\mathbf u}) + T(\Cg{\mathbf v}), \qquad T(c\,\mathbf u) = c\,T(\mathbf u) \qquad\Longrightarrow\qquad T(\mathbf 0) = \mathbf 0"></div>
+  <p class="say">In words: together the two conditions say <span class="m" data-tex="T(c\mathbf u + d\mathbf v) = cT(\mathbf u) + dT(\mathbf v)">T(c\mathbf u + d\mathbf v) = cT(\mathbf u) + dT(\mathbf v)</span>: mixing then moving equals moving then mixing. With c = 0 the origin goes to the origin. So lines go to lines (or to a point), and parallel, evenly spaced grid lines go to parallel, evenly spaced lines. The picture test: if the origin moves or the grid lines bend, the map is not linear.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="T(x, y) = (2x - y,\ x + 3y)">T(x, y) = (2x - y,\ x + 3y)</span>: each output entry is a linear expression in the inputs with no constant term, so it is linear (matrix <span class="m" data-tex="[2\ {-1};\ 1\ 3]">[2\ {-1};\ 1\ 3]</span>).</li>
+      <li><span class="m" data-tex="T(x, y) = (x + 1,\ y + \tfrac12)">T(x, y) = (x + 1,\ y + \tfrac12)</span>: <span class="m" data-tex="T(\mathbf 0) = (1, \tfrac12) \ne \mathbf 0">T(\mathbf 0) = (1, \tfrac12) \ne \mathbf 0</span>, so it is not linear (a translation).</li>
+      <li><span class="m" data-tex="T(x, y) = (xy,\ y)">T(x, y) = (xy,\ y)</span>: <span class="m" data-tex="T(2\cdot(1, 1)) = T(2, 2) = (4, 2)">T(2\cdot(1, 1)) = T(2, 2) = (4, 2)</span> but <span class="m" data-tex="2T(1, 1) = (2, 2)">2T(1, 1) = (2, 2)</span>; scalar multiples are not kept.</li>
+      <li>Bend <span class="m" data-tex="T(x, y) = (x,\ y + x^2/4)">T(x, y) = (x,\ y + x^2/4)</span> with <span class="m" data-tex="\mathbf u = (2, 0)">\mathbf u = (2, 0)</span>, <span class="m" data-tex="\mathbf v = (1, \tfrac32)">\mathbf v = (1, \tfrac32)</span>: <span class="m" data-tex="T(\mathbf u + \mathbf v) = (3, \tfrac{15}{4})">T(\mathbf u + \mathbf v) = (3, \tfrac{15}{4})</span> but <span class="m" data-tex="T(\mathbf u) + T(\mathbf v) = (2, 1) + (1, \tfrac74) = (3, \tfrac{11}{4})">T(\mathbf u) + T(\mathbf v) = (2, 1) + (1, \tfrac74) = (3, \tfrac{11}{4})</span>; they differ, so it is not linear.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §2.5</b> (Matrix transformations), <b>MIT 18.06 Lecture 30</b> (Linear transformations and their matrices).</p>
+  <p class="key"><b>One line to remember.</b> Linear = keeps sums and scalar multiples = the origin stays, grid lines stay straight, parallel and evenly spaced.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="Standard matrix"><span class="no">2</span><span class="ht">The standard matrix: columns are T(<span class="m" data-tex="e_1">e₁</span>), T(<span class="m" data-tex="e_2">e₂</span>)</span></h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>What do you need to know to move any point by a linear transformation T? The two vectors <span class="m" data-tex="T(\mathbf e_1)">T(\mathbf e_1)</span>, <span class="m" data-tex="T(\mathbf e_2)">T(\mathbf e_2)</span> are enough. Why?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt><span class="m" data-tex="e_1">e₁</span>, <span class="m" data-tex="e_2">e₂</span></dt><dd>The standard basis <span class="m" data-tex="\mathbf e_1 = (1, 0)">\mathbf e_1 = (1, 0)</span>, <span class="m" data-tex="\mathbf e_2 = (0, 1)">\mathbf e_2 = (0, 1)</span>: the two edges of one grid cell.</dd>
+    <dt>standard matrix</dt><dd><span class="m" data-tex="A = [\,T(\mathbf e_1)\ \ T(\mathbf e_2)\,]">A = [\,T(\mathbf e_1)\ \ T(\mathbf e_2)\,]</span>, the matrix whose columns are where the basis vectors go; then <span class="m" data-tex="T(\mathbf x) = A\mathbf x">T(\mathbf x) = A\mathbf x</span>.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Standard-matrix derivation strip: steps of the input, moved steps, the matrix">
+    <div class="dstep"><span class="dn">1</span><canvas id="d2a" aria-label="The input x as two steps of e₁ and one step of e₂"></canvas>
+      <p class="dt">Input: <span class="m" data-tex="\mathbf x = (2, 1)">\mathbf x = (2, 1)</span> is 2 steps along <span class="m" data-tex="\mathbf e_1">\mathbf e_1</span> and 1 step along <span class="m" data-tex="\mathbf e_2">\mathbf e_2</span>.</p>
+      <div class="dm" data-tex="\mathbf x = 2\,\Co{\mathbf e_1} + 1\,\Cg{\mathbf e_2}"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d2b" aria-label="The same step counts in the moved grid"></canvas>
+      <p class="dt">Linearity keeps the step counts and changes only the steps: 2 steps of <span class="m" data-tex="T(\mathbf e_1) = (2, 1)">T(\mathbf e_1) = (2, 1)</span>, 1 step of <span class="m" data-tex="T(\mathbf e_2) = (-1, 2)">T(\mathbf e_2) = (-1, 2)</span>.</p>
+      <div class="dm" data-tex="T(\mathbf x) = 2\,\Co{T(\mathbf e_1)} + 1\,\Cg{T(\mathbf e_2)} = \Cr{(3,\ 4)}"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d2c" aria-label="The parallelogram of the two columns and T(x)"></canvas>
+      <p class="dt">Stand the two steps up as columns and you have the matrix; multiply by the step counts (2, 1).</p>
+      <div class="dm" data-tex="\begin{bmatrix}\Co{2} & \Cg{-1}\\ \Co{1} & \Cg{2}\end{bmatrix}\begin{bmatrix}2\\ 1\end{bmatrix} = \Cr{\begin{bmatrix}3\\ 4\end{bmatrix}}"></div></div>
+  </div>
+  <p class="derive-cap">The grey grid of ① becomes the slanted blue grid of ②. Read the point x as 'how many cells in each direction'; after the map it sits at the same cell counts in the moved grid. The two edges of one moved cell are the columns of the matrix.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Drag the tips of the orange <span class="m" data-tex="T(\mathbf e_1)">T(\mathbf e_1)</span> and the green <span class="m" data-tex="T(\mathbf e_2)">T(\mathbf e_2)</span>. The whole plane (the blue grid) follows, and the matrix below changes.</li>
+      <li>Choose the input x (black dashed) with the sliders <span class="m" data-tex="x_1">x₁</span>, <span class="m" data-tex="x_2">x₂</span>; the red T(x) is drawn as the steps <span class="m" data-tex="x_1 T(\mathbf e_1) + x_2 T(\mathbf e_2)">x_1 T(\mathbf e_1) + x_2 T(\mathbf e_2)</span>.</li>
+      <li>Put both tips on one line through the origin: the plane collapses onto a line (section 4, the kernel).</li>
+    </ol></div>
+    <div class="ctl">
+      <label><span class="m" data-tex="x_1">x₁</span> <input type="range" id="i2a" min="-2" max="3" step="0.5" value="2"><output id="o2a"></output></label>
+      <label><span class="m" data-tex="x_2">x₂</span> <input type="range" id="i2b" min="-2" max="3" step="0.5" value="1"><output id="o2b"></output></label>
+    </div>
+    <canvas id="cv2" aria-label="Figure where dragging T(e₁) and T(e₂) moves the whole plane"></canvas>
+    <div class="read tex" id="r2" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="T(\mathbf x) = x_1\,\Co{T(\mathbf e_1)} + x_2\,\Cg{T(\mathbf e_2)} = \underbrace{\begin{bmatrix} \Co{T(\mathbf e_1)} & \Cg{T(\mathbf e_2)} \end{bmatrix}}_{A}\begin{bmatrix} x_1\\ x_2 \end{bmatrix} = A\mathbf x"></div>
+  <p class="say">In words: one linear transformation = one matrix. Column j of the matrix is <span class="m" data-tex="T(\mathbf e_j)">T(\mathbf e_j)</span>, 'where the j-th basis vector goes'; in 3D there are three columns <span class="m" data-tex="T(\mathbf e_1)">T(\mathbf e_1)</span>, <span class="m" data-tex="T(\mathbf e_2)">T(\mathbf e_2)</span>, <span class="m" data-tex="T(\mathbf e_3)">T(\mathbf e_3)</span>. Conversely every matrix A defines a linear transformation <span class="m" data-tex="T(\mathbf x) = A\mathbf x">T(\mathbf x) = A\mathbf x</span> (chapter 2). 'Linear transformation' and 'matrix' are two words for one thing.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li>Rotation by 90°: <span class="m" data-tex="T(\mathbf e_1) = (0, 1)">T(\mathbf e_1) = (0, 1)</span> and <span class="m" data-tex="T(\mathbf e_2) = (-1, 0)">T(\mathbf e_2) = (-1, 0)</span>, so <span class="m" data-tex="A = [0\ {-1};\ 1\ 0]">A = [0\ {-1};\ 1\ 0]</span>.</li>
+      <li>Projection onto the x axis: <span class="m" data-tex="T(\mathbf e_1) = (1, 0)">T(\mathbf e_1) = (1, 0)</span> and <span class="m" data-tex="T(\mathbf e_2) = (0, 0)">T(\mathbf e_2) = (0, 0)</span>, so <span class="m" data-tex="A = [1\ 0;\ 0\ 0]">A = [1\ 0;\ 0\ 0]</span>.</li>
+      <li>With <span class="m" data-tex="T(\mathbf e_1) = (2, 1)">T(\mathbf e_1) = (2, 1)</span> and <span class="m" data-tex="T(\mathbf e_2) = (-1, 2)">T(\mathbf e_2) = (-1, 2)</span>: <span class="m" data-tex="T(2, 1) = 2(2, 1) + 1(-1, 2) = (3, 4)">T(2, 1) = 2(2, 1) + 1(-1, 2) = (3, 4)</span>; with the matrix, <span class="m" data-tex="A(2, 1) = (4 - 1,\ 2 + 2) = (3, 4)">A(2, 1) = (4 - 1,\ 2 + 2) = (3, 4)</span> too.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §2.5</b>, <b>MIT 18.06 Lecture 30</b>.</p>
+  <p class="key"><b>One line to remember.</b> The columns of A = where the basis vectors go; know them and you know all of T.</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="Gallery"><span class="no">3</span>A gallery of geometric transformations</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Which matrices turn, mirror (reflect), stretch in one direction, push sideways (shear) and drop a shadow (projection)?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>R_θ</dt><dd>Rotation counterclockwise by θ about the origin.</dd>
+    <dt>reflection, projection</dt><dd>Reflection (mirror image) across the line at angle φ, and projection (dropping straight down) onto it.</dd>
+    <dt>shear, stretch</dt><dd>Shear: push sideways in proportion to height, <span class="m" data-tex="(x, y) \to (x + ky, y)">(x, y) \to (x + ky, y)</span>. Stretch: multiply the x direction by k.</dd>
+    <dt>det</dt><dd>How much areas are multiplied (the sign says whether orientation flips); details in chapter 5.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Rotation-matrix derivation strip: where e₁ goes, where e₂ goes, the matrix">
+    <div class="dstep"><span class="dn">1</span><canvas id="d3a" aria-label="e₁ turned by θ"></canvas>
+      <p class="dt">Turning <span class="m" data-tex="\mathbf e_1">\mathbf e_1</span> by θ lands on the unit circle at <span class="m" data-tex="(\cos\theta, \sin\theta)">(\cos\theta, \sin\theta)</span>.</p>
+      <div class="dm" data-tex="R_\theta\mathbf e_1 = \Co{(\cos\theta,\ \sin\theta)}"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d3b" aria-label="e₂ turned by θ"></canvas>
+      <p class="dt"><span class="m" data-tex="\mathbf e_2">\mathbf e_2</span> is 90° ahead of <span class="m" data-tex="\mathbf e_1">\mathbf e_1</span>, so it lands at angle θ + 90°: <span class="m" data-tex="(-\sin\theta, \cos\theta)">(-\sin\theta, \cos\theta)</span>.</p>
+      <div class="dm" data-tex="R_\theta\mathbf e_2 = \Cg{(-\sin\theta,\ \cos\theta)}"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d3c" aria-label="The turned unit square and the two columns"></canvas>
+      <p class="dt">The two destinations as columns give the rotation matrix. The picture uses θ = 30°: (0.866, 0.5) and (−0.5, 0.866).</p>
+      <div class="dm" data-tex="R_\theta = \begin{bmatrix} \Co{\cos\theta} & \Cg{-\sin\theta} \\ \Co{\sin\theta} & \Cg{\cos\theta} \end{bmatrix}"></div></div>
+  </div>
+  <p class="derive-cap">The key to ②: at angle θ + 90°, <span class="m" data-tex="\cos(\theta + 90°) = -\sin\theta">\cos(\theta + 90°) = -\sin\theta</span> and <span class="m" data-tex="\sin(\theta + 90°) = \cos\theta">\sin(\theta + 90°) = \cos\theta</span>. So the second column is the first column turned by 90°.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Choose a map and move the sliders. The dashed house is the original, the shaded house its image. The violet door sits at the lower left, so you can see when the picture flips.</li>
+      <li>For reflection and projection the violet dashed line is the mirror line (angle φ). Reflection leaves the line's points in place; projection flattens the whole house onto the line.</li>
+      <li>Watch det below: 1 for rotations and shears, −1 for reflections, 0 for projections.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i3s"><span>Map</span>
+        <button type="button" data-v="rot" aria-pressed="true">rotate</button>
+        <button type="button" data-v="ref" aria-pressed="false">reflect</button>
+        <button type="button" data-v="str" aria-pressed="false">stretch</button>
+        <button type="button" data-v="shr" aria-pressed="false">shear</button>
+        <button type="button" data-v="prj" aria-pressed="false">projection</button>
+      </div>
+      <label>θ, φ (deg) <input type="range" id="i3t" min="0" max="180" step="5" value="30"><output id="o3t"></output></label>
+      <label>k <input type="range" id="i3k" min="-2" max="2" step="0.1" value="1.5"><output id="o3k"></output></label>
+    </div>
+    <canvas id="cv3" aria-label="Figure of a house shape moved by rotations, reflections, stretches, shears and projections"></canvas>
+    <div class="read tex" id="r3" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\underbrace{\begin{bmatrix}\cos\theta & -\sin\theta\\ \sin\theta & \cos\theta\end{bmatrix}}_{\text{rotation}}\ \ \underbrace{\begin{bmatrix}\cos 2\varphi & \sin 2\varphi\\ \sin 2\varphi & -\cos 2\varphi\end{bmatrix}}_{\text{reflection}}\ \ \underbrace{\begin{bmatrix}k & 0\\ 0 & 1\end{bmatrix}}_{\text{stretch}}\ \ \underbrace{\begin{bmatrix}1 & k\\ 0 & 1\end{bmatrix}}_{\text{shear}}\ \ \underbrace{\begin{bmatrix}\cos^2\varphi & \cos\varphi\sin\varphi\\ \cos\varphi\sin\varphi & \sin^2\varphi\end{bmatrix}}_{\text{projection}}"></div>
+  <p class="say">In words: read the columns of any of the five matrices and you see the picture. A reflection keeps vectors on the mirror line and flips vectors perpendicular to it (so doing it twice returns everything: <span class="m" data-tex="F^2 = I">F^2 = I</span>). A projection keeps vectors on the line and sends perpendicular ones to 0 (doing it twice changes nothing: <span class="m" data-tex="P^2 = P">P^2 = P</span>; it destroys area, so det = 0). Rotations and shears keep area (det = 1); reflections keep area but flip orientation (det = −1).</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li>Moving the point (3, 1): rotation by 90° → (−1, 3); reflection across y = x (<span class="m" data-tex="\varphi = 45°">\varphi = 45°</span>, matrix <span class="m" data-tex="[0\ 1;\ 1\ 0]">[0\ 1;\ 1\ 0]</span>) → (1, 3); projection onto the x axis → (3, 0); shear with k = 1 → (4, 1).</li>
+      <li>Projection onto y = x (<span class="m" data-tex="\varphi = 45°">\varphi = 45°</span>): <span class="m" data-tex="\cos^2 45° = \sin^2 45° = \cos 45°\sin 45° = \tfrac12">\cos^2 45° = \sin^2 45° = \cos 45°\sin 45° = \tfrac12</span>, so <span class="m" data-tex="P = [\tfrac12\ \tfrac12;\ \tfrac12\ \tfrac12]">P = [\tfrac12\ \tfrac12;\ \tfrac12\ \tfrac12]</span> and <span class="m" data-tex="P(3, 1) = (2, 2)">P(3, 1) = (2, 2)</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §2.6</b> (The geometry of matrix transformations), <b>MIT 18.06 Lecture 30</b>.</p>
+  <p class="key"><b>One line to remember.</b> Rotation <span class="m" data-tex="\det = 1">\det = 1</span>, reflection <span class="m" data-tex="\det = -1">\det = -1</span>, shear <span class="m" data-tex="\det = 1">\det = 1</span>, stretch <span class="m" data-tex="\det = k">\det = k</span>, projection <span class="m" data-tex="\det = 0">\det = 0</span>; read the columns and you see the picture.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="Kernel, range"><span class="no">4</span>Kernel and range</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Which inputs does T send to 0, and how far can its outputs reach?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>ker T</dt><dd>The kernel: all inputs x with <span class="m" data-tex="T(\mathbf x) = \mathbf 0">T(\mathbf x) = \mathbf 0</span>; for the matrix, the null space <span class="m" data-tex="\operatorname{Nul} A">\operatorname{Nul} A</span> (chapter 4).</dd>
+    <dt>range T</dt><dd>The range: all outputs T(x); for the matrix, the column space <span class="m" data-tex="\operatorname{Col} A">\operatorname{Col} A</span> (chapter 7).</dd>
+    <dt>x + ker T</dt><dd>All points obtained by moving x along the kernel; they all go to the same output T(x).</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Drag the black point x on the left (inputs). The red point T(x) on the right (outputs) always stays on the red line, the range.</li>
+      <li>Move x parallel to the violet kernel line, along the dashed line, and T(x) does not move at all: motion in that direction vanishes.</li>
+      <li>Raise the slider a from 0: A = [1 2; 2 4 + a] then has det = a ≠ 0. The kernel shrinks to the origin, the dashed line's image opens into a line, and the range becomes the whole plane.</li>
+    </ol></div>
+    <div class="ctl">
+      <label>a <input type="range" id="i4a" min="0" max="2" step="0.1" value="0"><output id="o4a"></output></label>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px">
+      <div><p class="note" style="margin:0 0 4px">Inputs (domain ℝ²)</p><canvas id="cv4a" aria-label="Input plane: the kernel line and the draggable point x"></canvas></div>
+      <div><p class="note" style="margin:0 0 4px">Outputs (codomain ℝ²)</p><canvas id="cv4b" aria-label="Output plane: the range line and T(x)"></canvas></div>
+    </div>
+    <div class="read tex" id="r4" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\Cv{\ker T} = \{\mathbf x : A\mathbf x = \mathbf 0\} = \operatorname{Nul} A, \qquad \Cr{\operatorname{range} T} = \{A\mathbf x : \mathbf x \in \R^n\} = \operatorname{Col} A"></div>
+  <p class="say">In words: the kernel is 'the inputs that vanish', the range 'the outputs that are reached'. The kernel is a subspace of the input space, the range a subspace of the output space (chapter 7). For <span class="m" data-tex="A = [1\ 2;\ 2\ 4]">A = [1\ 2;\ 2\ 4]</span> the second column is twice the first, so every output lies on the line along (1, 2), and inputs along (−2, 1) go to 0. Two inputs give the same output exactly when their difference lies in the kernel: <span class="m" data-tex="T(\mathbf x) = T(\mathbf y) \iff \mathbf x - \mathbf y \in \ker T">T(\mathbf x) = T(\mathbf y) \iff \mathbf x - \mathbf y \in \ker T</span>.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="A = [1\ 2;\ 2\ 4]">A = [1\ 2;\ 2\ 4]</span>: <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span> is just <span class="m" data-tex="x + 2y = 0">x + 2y = 0</span>, so <span class="m" data-tex="\ker T = \{t(-2, 1)\}">\ker T = \{t(-2, 1)\}</span>; the range is the multiples of the column, <span class="m" data-tex="\{s(1, 2)\}">\{s(1, 2)\}</span>.</li>
+      <li><span class="m" data-tex="T(1, 1) = (3, 6)">T(1, 1) = (3, 6)</span> and <span class="m" data-tex="T(3, 0) = (3, 6)">T(3, 0) = (3, 6)</span>; their difference <span class="m" data-tex="(1, 1) - (3, 0) = (-2, 1)">(1, 1) - (3, 0) = (-2, 1)</span> lies in the kernel.</li>
+      <li><span class="m" data-tex="a = \tfrac12">a = \tfrac12</span>: <span class="m" data-tex="A = [1\ 2;\ 2\ 4.5]">A = [1\ 2;\ 2\ 4.5]</span> has <span class="m" data-tex="\det A = \tfrac12 \ne 0">\det A = \tfrac12 \ne 0</span>, so <span class="m" data-tex="\ker T = \{\mathbf 0\}">\ker T = \{\mathbf 0\}</span> and the range is <span class="m" data-tex="\R^2">\R^2</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §3.5</b> (column space, null space), <b>MIT 18.06 Lecture 6</b> (Column space and nullspace).</p>
+  <p class="key"><b>One line to remember.</b> <span class="m" data-tex="\ker T = \operatorname{Nul} A">\ker T = \operatorname{Nul} A</span> (inputs sent to 0), <span class="m" data-tex="\operatorname{range} T = \operatorname{Col} A">\operatorname{range} T = \operatorname{Col} A</span> (outputs reached).</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="One-to-one, onto"><span class="no">5</span>One-to-one and onto</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Do different inputs always go to different outputs? Is every point of the output space reached? How do you decide from the matrix?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>one-to-one</dt><dd><span class="m" data-tex="T(\mathbf x) = T(\mathbf y)">T(\mathbf x) = T(\mathbf y)</span> only when <span class="m" data-tex="\mathbf x = \mathbf y">\mathbf x = \mathbf y</span>: at most one input per output.</dd>
+    <dt>onto</dt><dd>Every b in the output space ℝᵐ has an x with <span class="m" data-tex="T(\mathbf x) = \mathbf b">T(\mathbf x) = \mathbf b</span>.</dd>
+    <dt>m × n</dt><dd>The matrix shape: m rows (output entries), n columns (input entries).</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>'ℝ² → ℝ³': the grey floor grid (the inputs ℝ²) goes to the slanted red plane. Different points go to different points (one-to-one), but the point b off the plane is never reached (not onto).</li>
+      <li>'ℝ³ → ℝ²': all points on a vertical line drop to one floor point (not one-to-one; the kernel is the z axis). Any floor point can be hit from above (onto).</li>
+      <li>Drag an empty spot to rotate.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i5s"><span>Case</span>
+        <button type="button" data-v="emb" aria-pressed="true">ℝ² → ℝ³</button>
+        <button type="button" data-v="prj" aria-pressed="false">ℝ³ → ℝ²</button>
+      </div>
+    </div>
+    <canvas id="cv5" aria-label="3D figure of maps from ℝ² to ℝ³ and from ℝ³ to ℝ²"></canvas>
+    <div class="read tex" id="r5" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\text{one-to-one} \iff \ker T = \{\mathbf 0\} \iff \text{a pivot in every column} \qquad \text{onto} \iff \operatorname{range} T = \R^m \iff \text{a pivot in every row}"></div>
+  <p class="say">In words: one-to-one means 'the kernel is only 0', i.e. <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span> has no free variable, so every column needs a pivot. Onto means '<span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span> is solvable for every b', so no row <span class="m" data-tex="[\,0 \cdots 0 \mid c\,]">[\,0 \cdots 0 \mid c\,]</span> may appear in the echelon form, which needs a pivot in every row. A row or a column holds at most one pivot, so a matrix with more columns than rows (<span class="m" data-tex="n &gt; m">n &gt; m</span>) cannot be one-to-one, and one with more rows (<span class="m" data-tex="m &gt; n">m &gt; n</span>) cannot be onto. A square matrix is both or neither.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="A = [1\ 0;\ 0\ 1;\ 1\ 1]">A = [1\ 0;\ 0\ 1;\ 1\ 1]</span> (3 × 2): rank 2 = the number of columns → one-to-one. Only 2 pivots for 3 rows → not onto; indeed <span class="m" data-tex="\mathbf b = (-1, -1, 1)">\mathbf b = (-1, -1, 1)</span> is not on the plane <span class="m" data-tex="z = x + y">z = x + y</span> (<span class="m" data-tex="-1 + (-1) = -2 \ne 1">-1 + (-1) = -2 \ne 1</span>).</li>
+      <li><span class="m" data-tex="P = [1\ 0\ 0;\ 0\ 1\ 0]">P = [1\ 0\ 0;\ 0\ 1\ 0]</span> (2 × 3): both rows have pivots → onto. Column 3 has no pivot, so the kernel is the z axis → not one-to-one.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §2.5, §3.5</b>, <b>MIT 18.06 Lecture 30</b>.</p>
+  <p class="key"><b>One line to remember.</b> One-to-one ⇔ a pivot in every column (kernel = 0); onto ⇔ a pivot in every row (range = everything).</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="Composition, inverse"><span class="no">6</span>Composition and inverses</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Is turning by 90° and then pushing sideways the same as pushing and then turning? What is the matrix of two maps done in a row?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>S ∘ T</dt><dd>Composition: first T, then S; <span class="m" data-tex="(S \circ T)(\mathbf x) = S(T(\mathbf x))">(S \circ T)(\mathbf x) = S(T(\mathbf x))</span>.</dd>
+    <dt>R, H</dt><dd>Here R = rotation by 90°, <span class="m" data-tex="[0\ {-1};\ 1\ 0]">[0\ {-1};\ 1\ 0]</span>, and H = the shear <span class="m" data-tex="[1\ 1;\ 0\ 1]">[1\ 1;\ 0\ 1]</span>.</dd>
+    <dt>T⁻¹</dt><dd>The inverse: the map that undoes T; its matrix is <span class="m" data-tex="A^{-1}">A^{-1}</span> (chapter 3).</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Choose 'rotate → shear' and press ▶. The F first turns by 90°, then gets pushed sideways; the slider shows it frame by frame.</li>
+      <li>Compare with 'shear → rotate'. The final shapes differ (the grey dashed F is the other order's result).</li>
+      <li>Below: in the matrix of a composition the later map stands on the left (HR versus RH).</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i6s"><span>Order</span>
+        <button type="button" data-v="rh" aria-pressed="true">rotate → shear</button>
+        <button type="button" data-v="hr" aria-pressed="false">shear → rotate</button>
+      </div>
+      <label>progress <input type="range" id="i6t" min="0" max="2" step="0.02" value="2"><output id="o6t"></output></label>
+      <button type="button" id="b6p">▶</button>
+    </div>
+    <canvas id="cv6" aria-label="Figure of an F shape going through two maps in turn"></canvas>
+    <div class="read tex" id="r6" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="(S \circ T)(\mathbf x) = S\big(T(\mathbf x)\big) = B\,(A\mathbf x) = (BA)\,\mathbf x, \qquad (BA)^{-1} = A^{-1}B^{-1}"></div>
+  <p class="say">In words: composition is matrix multiplication, read from right to left: the map done first stands right next to x. Changing the order usually gives a different map (chapter 2, <span class="m" data-tex="AB \ne BA">AB \ne BA</span>). Undoing goes in reverse: what was done last is undone first, so <span class="m" data-tex="(BA)^{-1} = A^{-1}B^{-1}">(BA)^{-1} = A^{-1}B^{-1}</span> (socks on, then shoes; shoes off first).</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li>Rotate → shear: <span class="m" data-tex="HR = [1\ {-1};\ 1\ 0]">HR = [1\ {-1};\ 1\ 0]</span>. Shear → rotate: <span class="m" data-tex="RH = [0\ {-1};\ 1\ 1]">RH = [0\ {-1};\ 1\ 1]</span>. They differ: <span class="m" data-tex="HR(1, 0) = (1, 1)">HR(1, 0) = (1, 1)</span> but <span class="m" data-tex="RH(1, 0) = (0, 1)">RH(1, 0) = (0, 1)</span>.</li>
+      <li>Undoing: <span class="m" data-tex="R^{-1} = [0\ 1;\ {-1}\ 0]">R^{-1} = [0\ 1;\ {-1}\ 0]</span> (rotate by −90°) and <span class="m" data-tex="H^{-1} = [1\ {-1};\ 0\ 1]">H^{-1} = [1\ {-1};\ 0\ 1]</span> (push back). <span class="m" data-tex="(HR)^{-1} = R^{-1}H^{-1} = [0\ 1;\ {-1}\ 1]">(HR)^{-1} = R^{-1}H^{-1} = [0\ 1;\ {-1}\ 1]</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §2.5</b> (composing matrix transformations), <b>MIT 18.06 Lecture 30</b>.</p>
+  <p class="key"><b>One line to remember.</b> The matrix of S∘T is BA (the first map T on the right); undo in reverse order, <span class="m" data-tex="A^{-1}B^{-1}">A^{-1}B^{-1}</span>.</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="Another basis"><span class="no">7</span>The same transformation in another basis</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>The same transformation gets a different matrix when coordinates are read in a different basis. In which basis does it look simplest?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>B = {<span class="m" data-tex="b_1">b₁</span>, <span class="m" data-tex="b_2">b₂</span>}</dt><dd>A new basis; <span class="m" data-tex="B = [\,\mathbf b_1\ \ \mathbf b_2\,]">B = [\,\mathbf b_1\ \ \mathbf b_2\,]</span> is the matrix with those vectors as columns (chapter 8).</dd>
+    <dt><span class="m" data-tex="[\mathbf x]_B">[\mathbf x]_B</span></dt><dd>B-coordinates: if <span class="m" data-tex="\mathbf x = c_1\mathbf b_1 + c_2\mathbf b_2">\mathbf x = c_1\mathbf b_1 + c_2\mathbf b_2</span> then <span class="m" data-tex="[\mathbf x]_B = (c_1, c_2)">[\mathbf x]_B = (c_1, c_2)</span>, and <span class="m" data-tex="\mathbf x = B[\mathbf x]_B">\mathbf x = B[\mathbf x]_B</span>.</dd>
+    <dt><span class="m" data-tex="[T]_B">[T]_B</span></dt><dd>The matrix of T written in B-coordinates: <span class="m" data-tex="[T(\mathbf x)]_B = [T]_B\,[\mathbf x]_B">[T(\mathbf x)]_B = [T]_B\,[\mathbf x]_B</span>.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Change-of-basis derivation strip: from B-coordinates to standard, apply A, back to B-coordinates">
+    <div class="dstep"><span class="dn">1</span><canvas id="d7a" aria-label="Finding x on the B grid"></canvas>
+      <p class="dt">B-coordinates <span class="m" data-tex="[\mathbf x]_B = (1, \tfrac12)">[\mathbf x]_B = (1, \tfrac12)</span> into standard ones: <span class="m" data-tex="\mathbf x = 1\,\mathbf b_1 + \tfrac12\mathbf b_2 = (\tfrac12, \tfrac32)">\mathbf x = 1\,\mathbf b_1 + \tfrac12\mathbf b_2 = (\tfrac12, \tfrac32)</span>.</p>
+      <div class="dm" data-tex="\mathbf x = B\,[\mathbf x]_B"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d7b" aria-label="Applying A in standard coordinates"></canvas>
+      <p class="dt">Apply A in standard coordinates: <span class="m" data-tex="A\mathbf x = (\tfrac52, \tfrac72)">A\mathbf x = (\tfrac52, \tfrac72)</span>.</p>
+      <div class="dm" data-tex="T(\mathbf x) = A\mathbf x = AB\,[\mathbf x]_B"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d7c" aria-label="Reading T(x) on the B grid again"></canvas>
+      <p class="dt">Back to B-coordinates: multiplying by <span class="m" data-tex="B^{-1}">B^{-1}</span> gives <span class="m" data-tex="(3, \tfrac12)">(3, \tfrac12)</span>. The three steps combined are the matrix <span class="m" data-tex="[T]_B">[T]_B</span>.</p>
+      <div class="dm" data-tex="[T(\mathbf x)]_B = \Cv{B^{-1}AB}\,[\mathbf x]_B"></div></div>
+  </div>
+  <p class="derive-cap">With <span class="m" data-tex="A = [2\ 1;\ 1\ 2]">A = [2\ 1;\ 1\ 2]</span>, <span class="m" data-tex="\mathbf b_1 = (1, 1)">\mathbf b_1 = (1, 1)</span> and <span class="m" data-tex="\mathbf b_2 = (-1, 1)">\mathbf b_2 = (-1, 1)</span>: <span class="m" data-tex="B^{-1}AB = [3\ 0;\ 0\ 1]">B^{-1}AB = [3\ 0;\ 0\ 1]</span>, triple along <span class="m" data-tex="\mathbf b_1">\mathbf b_1</span>, nothing along <span class="m" data-tex="\mathbf b_2">\mathbf b_2</span>; the B-coordinates (1, ½) became (3, ½). In this basis the same A only stretches along each axis. Finding such directions is chapter 13's eigenvectors.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Choose 'B grid' to see the slanted grid built from <span class="m" data-tex="\mathbf b_1">\mathbf b_1</span>, <span class="m" data-tex="\mathbf b_2">\mathbf b_2</span>; read the B-coordinates of x and T(x) as cell counts.</li>
+      <li>Drag the tips of <span class="m" data-tex="\mathbf b_1">\mathbf b_1</span> (orange) and <span class="m" data-tex="\mathbf b_2">\mathbf b_2</span> (green). A stays the same but <span class="m" data-tex="[T]_B">[T]_B</span> below changes; with <span class="m" data-tex="\mathbf b_1 = (1, 1)">\mathbf b_1 = (1, 1)</span>, <span class="m" data-tex="\mathbf b_2 = (-1, 1)">\mathbf b_2 = (-1, 1)</span> it becomes diagonal.</li>
+      <li>The black point x can be dragged too; the red T(x) follows.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i7s"><span>Grid</span>
+        <button type="button" data-v="std" aria-pressed="false">standard grid</button>
+        <button type="button" data-v="b" aria-pressed="true">B grid</button>
+      </div>
+    </div>
+    <canvas id="cv7" aria-label="Figure that reads x and T(x) on the grid built from the basis b₁, b₂"></canvas>
+    <div class="read tex" id="r7" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="[T]_B = B^{-1}AB, \qquad B = \begin{bmatrix}\Co{\mathbf b_1} & \Cg{\mathbf b_2}\end{bmatrix}, \qquad \begin{bmatrix}1 & -1\\ 1 & 1\end{bmatrix}^{-1}\begin{bmatrix}2 & 1\\ 1 & 2\end{bmatrix}\begin{bmatrix}1 & -1\\ 1 & 1\end{bmatrix} = \Cv{\begin{bmatrix}3 & 0\\ 0 & 1\end{bmatrix}}"></div>
+  <p class="say">In words: a matrix records 'a transformation + a coordinate system'. Recording the same map in another basis gives <span class="m" data-tex="B^{-1}AB">B^{-1}AB</span>: convert B-coordinates to standard (B), transform (A), convert back (B⁻¹). A and <span class="m" data-tex="B^{-1}AB">B^{-1}AB</span> are called similar (chapter 14) and share det, trace and eigenvalues. Pick a good basis and the matrix turns diagonal: the map looks like stretching along each axis.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p><span class="m" data-tex="B^{-1} = \tfrac12[1\ 1;\ {-1}\ 1]">B^{-1} = \tfrac12[1\ 1;\ {-1}\ 1]</span>, <span class="m" data-tex="AB = [3\ {-1};\ 3\ 1]">AB = [3\ {-1};\ 3\ 1]</span>, <span class="m" data-tex="B^{-1}AB = \tfrac12[6\ 0;\ 0\ 2] = [3\ 0;\ 0\ 1]">B^{-1}AB = \tfrac12[6\ 0;\ 0\ 2] = [3\ 0;\ 0\ 1]</span>. Check: <span class="m" data-tex="A\mathbf b_1 = (3, 3) = 3\mathbf b_1">A\mathbf b_1 = (3, 3) = 3\mathbf b_1</span>, <span class="m" data-tex="A\mathbf b_2 = (-1, 1) = \mathbf b_2">A\mathbf b_2 = (-1, 1) = \mathbf b_2</span>. <span class="m" data-tex="[\mathbf x]_B = (1, \tfrac12)">[\mathbf x]_B = (1, \tfrac12)</span> → <span class="m" data-tex="\mathbf x = (\tfrac12, \tfrac32)">\mathbf x = (\tfrac12, \tfrac32)</span> → <span class="m" data-tex="A\mathbf x = (\tfrac52, \tfrac72)">A\mathbf x = (\tfrac52, \tfrac72)</span> → <span class="m" data-tex="[A\mathbf x]_B = (3, \tfrac12)">[A\mathbf x]_B = (3, \tfrac12)</span>.</p></div>
+  <p class="ref">Read more: <b>ULA §3.2</b> (Bases and coordinate systems), <b>MIT 18.06 Lecture 31</b> (Change of basis; image compression).</p>
+  <p class="key"><b>One line to remember.</b> Same T, another basis → <span class="m" data-tex="[T]_B = B^{-1}AB">[T]_B = B^{-1}AB</span>; in the right basis it is diagonal.</p>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2 data-short="Problems"><span class="no">8</span>Problems</h2>
+  <div class="prob"><p class="q"><b>P1.</b> Is <span class="m" data-tex="T(x, y) = (x + y,\ 2y - 1)">T(x, y) = (x + y,\ 2y - 1)</span> linear?</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="T(0, 0) = (0, -1) \ne \mathbf 0">T(0, 0) = (0, -1) \ne \mathbf 0</span>.</li><li>A linear transformation must send the origin to the origin, so T is not linear (because of the constant −1).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P2.</b> A linear T sends <span class="m" data-tex="\mathbf e_1">\mathbf e_1</span> to (3, 1) and <span class="m" data-tex="\mathbf e_2">\mathbf e_2</span> to (−2, 4). Find its standard matrix and <span class="m" data-tex="T(2, -1)">T(2, -1)</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="A = [3\ {-2};\ 1\ 4]">A = [3\ {-2};\ 1\ 4]</span> (columns = destinations).</li><li><span class="m" data-tex="T(2, -1) = 2(3, 1) - 1(-2, 4) = (8, -2)">T(2, -1) = 2(3, 1) - 1(-2, 4) = (8, -2)</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P3.</b> Write the matrix of rotation by 60° and find the image of the point (2, 0).</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="R_{60°} = [\tfrac12\ {-\tfrac{\sqrt3}{2}};\ \tfrac{\sqrt3}{2}\ \tfrac12] \approx [0.5\ {-0.866};\ 0.866\ 0.5]">R_{60°} = [\tfrac12\ {-\tfrac{\sqrt3}{2}};\ \tfrac{\sqrt3}{2}\ \tfrac12] \approx [0.5\ {-0.866};\ 0.866\ 0.5]</span>.</li><li><span class="m" data-tex="R(2, 0) = 2 \cdot">R(2, 0) = 2 \cdot</span> (first column) <span class="m" data-tex="= (1, \sqrt3) \approx (1, 1.732)">= (1, \sqrt3) \approx (1, 1.732)</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P4.</b> Find the matrix and the formula of the map that first reflects across y = x and then projects onto the x axis.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>Reflection <span class="m" data-tex="F = [0\ 1;\ 1\ 0]">F = [0\ 1;\ 1\ 0]</span>, projection <span class="m" data-tex="P = [1\ 0;\ 0\ 0]">P = [1\ 0;\ 0\ 0]</span>.</li><li>F comes first, so the matrix is <span class="m" data-tex="PF = [0\ 1;\ 0\ 0]">PF = [0\ 1;\ 0\ 0]</span>: <span class="m" data-tex="T(x, y) = (y, 0)">T(x, y) = (y, 0)</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P5.</b> For <span class="m" data-tex="T: \R^3 \to \R^2">T: \R^3 \to \R^2</span> with <span class="m" data-tex="A = [1\ {-1}\ 2;\ {-2}\ 2\ {-4}]">A = [1\ {-1}\ 2;\ {-2}\ 2\ {-4}]</span>, find the kernel and the range, and say whether T is one-to-one or onto.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="R_2 + 2R_1">R_2 + 2R_1</span> → a zero row; one pivot (rank 1).</li><li>Kernel: <span class="m" data-tex="x - y + 2z = 0">x - y + 2z = 0</span>, the plane <span class="m" data-tex="\{s(1, 1, 0) + t(-2, 0, 1)\}">\{s(1, 1, 0) + t(-2, 0, 1)\}</span>. Range: the line along <span class="m" data-tex="(1, -2)">(1, -2)</span>.</li><li>Not one-to-one (kernel ≠ 0), not onto (the range is a line).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P6.</b> Is <span class="m" data-tex="T: \R^3 \to \R^3">T: \R^3 \to \R^3</span> with <span class="m" data-tex="A = [1\ 2\ 0;\ 0\ 1\ 1;\ 1\ 3\ 1]">A = [1\ 2\ 0;\ 0\ 1\ 1;\ 1\ 3\ 1]</span> one-to-one? Find its kernel.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="R_3 = R_1 + R_2">R_3 = R_1 + R_2</span>, so the rank is 2: a column lacks a pivot, so T is not one-to-one (and, being square, not onto).</li><li><span class="m" data-tex="x + 2y = 0">x + 2y = 0</span>, <span class="m" data-tex="y + z = 0">y + z = 0</span> → kernel <span class="m" data-tex="= \{t(2, -1, 1)\}">= \{t(2, -1, 1)\}</span>. Check: <span class="m" data-tex="A(2, -1, 1) = (0, 0, 0)">A(2, -1, 1) = (0, 0, 0)</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P7.</b> For <span class="m" data-tex="A = [3\ 1;\ 1\ 3]">A = [3\ 1;\ 1\ 3]</span> and <span class="m" data-tex="B = \{(1, 1), (1, -1)\}">B = \{(1, 1), (1, -1)\}</span> find <span class="m" data-tex="[T]_B = B^{-1}AB">[T]_B = B^{-1}AB</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="A(1, 1) = (4, 4) = 4(1, 1)">A(1, 1) = (4, 4) = 4(1, 1)</span> and <span class="m" data-tex="A(1, -1) = (2, -2) = 2(1, -1)">A(1, -1) = (2, -2) = 2(1, -1)</span>.</li><li>So <span class="m" data-tex="[T]_B = [4\ 0;\ 0\ 2]">[T]_B = [4\ 0;\ 0\ 2]</span>: stretch by 4 and by 2 along the B directions.</li></ol></details></div>
+</section>
+
+<!-- 9 exam-style problems -->
+<section id="sx">
+  <h2 data-short="Exam prep"><span class="no">9</span>Exam-style problems</h2>
+  <div class="tip"><p class="tag">WHAT EXAMS USUALLY ASK FROM THIS CHAPTER</p><ul class="plain">
+    <li>Deciding whether a rule is linear (finding where T(0) = 0, sums or scalar multiples fail).</li>
+    <li>Building the standard matrix from T(<span class="m" data-tex="e_1">e₁</span>), T(<span class="m" data-tex="e_2">e₂</span>) or from the images of two other vectors.</li>
+    <li>Matrices of rotations, reflections, projections and shears, and their compositions (mind the order).</li>
+    <li>Finding kernel and range; deciding one-to-one and onto by counting pivots.</li>
+    <li>The matrix in another basis, <span class="m" data-tex="B^{-1}AB">B^{-1}AB</span>.</li>
+  </ul></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: linear or not</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E1.</b> Which of these are linear transformations? Give a reason or a counterexample.</p>
+    <ol class="parts"><li><span class="m" data-tex="T(x, y) = (3x - y,\ x)">T(x, y) = (3x - y,\ x)</span></li><li><span class="m" data-tex="T(x, y) = (x^2,\ y)">T(x, y) = (x^2,\ y)</span></li><li><span class="m" data-tex="T(x, y, z) = (x + z,\ 0)">T(x, y, z) = (x + z,\ 0)</span></li><li><span class="m" data-tex="T(x, y) = (x + 2,\ y)">T(x, y) = (x + 2,\ y)</span></li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) Linear: it is the matrix <span class="m" data-tex="[3\ {-1};\ 1\ 0]">[3\ {-1};\ 1\ 0]</span> (check: <span class="m" data-tex="T(2(1, 1)) = (4, 2) = 2T(1, 1)">T(2(1, 1)) = (4, 2) = 2T(1, 1)</span>).</li>
+      <li>(b) Not linear: <span class="m" data-tex="T(2(1, 1)) = (4, 2)">T(2(1, 1)) = (4, 2)</span> but <span class="m" data-tex="2T(1, 1) = (2, 2)">2T(1, 1) = (2, 2)</span>.</li>
+      <li>(c) Linear: the matrix <span class="m" data-tex="[1\ 0\ 1;\ 0\ 0\ 0]">[1\ 0\ 1;\ 0\ 0\ 0]</span>; an output entry that is always 0 is fine.</li>
+      <li>(d) Not linear: <span class="m" data-tex="T(\mathbf 0) = (2, 0) \ne \mathbf 0">T(\mathbf 0) = (2, 0) \ne \mathbf 0</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Calling (c) non-linear because of the 0 entry; only a nonzero constant, as in (d), breaks linearity.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: standard matrix from two images</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E2.</b> A linear T satisfies <span class="m" data-tex="T(1, 1) = (3, 1)">T(1, 1) = (3, 1)</span> and <span class="m" data-tex="T(1, -1) = (1, 5)">T(1, -1) = (1, 5)</span>. Find its standard matrix.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li><span class="m" data-tex="\mathbf e_1 = \tfrac12[(1, 1) + (1, -1)]">\mathbf e_1 = \tfrac12[(1, 1) + (1, -1)]</span> and <span class="m" data-tex="\mathbf e_2 = \tfrac12[(1, 1) - (1, -1)]">\mathbf e_2 = \tfrac12[(1, 1) - (1, -1)]</span>.</li>
+      <li>By linearity <span class="m" data-tex="T(\mathbf e_1) = \tfrac12[(3, 1) + (1, 5)] = (2, 3)">T(\mathbf e_1) = \tfrac12[(3, 1) + (1, 5)] = (2, 3)</span> and <span class="m" data-tex="T(\mathbf e_2) = \tfrac12[(3, 1) - (1, 5)] = (1, -2)">T(\mathbf e_2) = \tfrac12[(3, 1) - (1, 5)] = (1, -2)</span>.</li>
+      <li><span class="m" data-tex="A = [2\ 1;\ 3\ {-2}]">A = [2\ 1;\ 3\ {-2}]</span>. Check: <span class="m" data-tex="A(1, 1) = (3, 1)">A(1, 1) = (3, 1)</span> and <span class="m" data-tex="A(1, -1) = (1, 5)">A(1, -1) = (1, 5)</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Using (3, 1) and (1, 5) directly as columns; the columns must be the images of <span class="m" data-tex="\mathbf e_1">\mathbf e_1</span> and <span class="m" data-tex="\mathbf e_2">\mathbf e_2</span>.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: kernel, range, is b in the range</span><span class="chip lvl">★★</span><span class="chip">about 10 min</span></p>
+    <p class="q"><b>E3.</b> <span class="m" data-tex="T(\mathbf x) = A\mathbf x">T(\mathbf x) = A\mathbf x</span> with <span class="m" data-tex="A = [1\ 2\ {-1};\ 2\ 4\ 1;\ 3\ 6\ 0]">A = [1\ 2\ {-1};\ 2\ 4\ 1;\ 3\ 6\ 0]</span>.</p>
+    <ol class="parts"><li>Find a basis of the kernel.</li><li>Find a basis of the range.</li><li>Is <span class="m" data-tex="\mathbf b = (0, 3, 3)">\mathbf b = (0, 3, 3)</span> in the range?</li><li>Is T one-to-one? Onto?</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>RREF <span class="m" data-tex="[1\ 2\ 0;\ 0\ 0\ 1;\ 0\ 0\ 0]">[1\ 2\ 0;\ 0\ 0\ 1;\ 0\ 0\ 0]</span>: pivots in columns 1 and 3.</li>
+      <li>(a) <span class="m" data-tex="z = 0">z = 0</span>, <span class="m" data-tex="x = -2y">x = -2y</span> → kernel basis <span class="m" data-tex="\{(-2, 1, 0)\}">\{(-2, 1, 0)\}</span>.</li>
+      <li>(b) The pivot columns of the original A, columns 1 and 3: <span class="m" data-tex="\{(1, 2, 3),\ (-1, 1, 0)\}">\{(1, 2, 3),\ (-1, 1, 0)\}</span>.</li>
+      <li>(c) <span class="m" data-tex="(1, 2, 3) + (-1, 1, 0) = (0, 3, 3)">(1, 2, 3) + (-1, 1, 0) = (0, 3, 3)</span>, so yes (x = (1, 0, 1)).</li>
+      <li>(d) Rank 2 &lt; 3: neither one-to-one nor onto.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Taking the RREF's columns as a range basis. Row operations change the column space, so use the pivot columns of the original A.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: order of a composition</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E4.</b> T = rotation by 90°, S = reflection across the x axis. Find the matrices of <span class="m" data-tex="S \circ T">S \circ T</span> and <span class="m" data-tex="T \circ S">T \circ S</span> and say what each map is.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li><span class="m" data-tex="R = [0\ {-1};\ 1\ 0]">R = [0\ {-1};\ 1\ 0]</span>, <span class="m" data-tex="F = [1\ 0;\ 0\ {-1}]">F = [1\ 0;\ 0\ {-1}]</span>.</li>
+      <li><span class="m" data-tex="S \circ T">S \circ T</span>: R first → <span class="m" data-tex="FR = [0\ {-1};\ {-1}\ 0]">FR = [0\ {-1};\ {-1}\ 0]</span>, the reflection across y = −x.</li>
+      <li><span class="m" data-tex="T \circ S">T \circ S</span>: F first → <span class="m" data-tex="RF = [0\ 1;\ 1\ 0]">RF = [0\ 1;\ 1\ 0]</span>, the reflection across y = x. They differ.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Writing <span class="m" data-tex="S \circ T">S \circ T</span> as RF (multiplying in reading order). The map done first, T = R, goes on the right: FR.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: the matrix in another basis</span><span class="chip lvl">★★★</span><span class="chip">about 12 min</span></p>
+    <p class="q"><b>E5.</b> <span class="m" data-tex="A = [1\ 2;\ 2\ 1]">A = [1\ 2;\ 2\ 1]</span> and <span class="m" data-tex="B = \{(1, 1), (1, -1)\}">B = \{(1, 1), (1, -1)\}</span>.</p>
+    <ol class="parts"><li>Find <span class="m" data-tex="[T]_B = B^{-1}AB">[T]_B = B^{-1}AB</span>.</li><li>Describe what T does along the B directions.</li><li>If <span class="m" data-tex="[\mathbf x]_B = (2, 1)">[\mathbf x]_B = (2, 1)</span>, what are <span class="m" data-tex="[T(\mathbf x)]_B">[T(\mathbf x)]_B</span> and <span class="m" data-tex="T(\mathbf x)">T(\mathbf x)</span>?</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li><span class="m" data-tex="A(1, 1) = (3, 3) = 3(1, 1)">A(1, 1) = (3, 3) = 3(1, 1)</span> and <span class="m" data-tex="A(1, -1) = (-1, 1) = -1 \cdot (1, -1)">A(1, -1) = (-1, 1) = -1 \cdot (1, -1)</span> → (a) <span class="m" data-tex="[T]_B = [3\ 0;\ 0\ {-1}]">[T]_B = [3\ 0;\ 0\ {-1}]</span>.</li>
+      <li>(b) It stretches the (1, 1) direction by 3 and flips the (1, −1) direction (factor −1).</li>
+      <li>(c) <span class="m" data-tex="[T(\mathbf x)]_B = (6, -1)">[T(\mathbf x)]_B = (6, -1)</span>, so <span class="m" data-tex="T(\mathbf x) = 6(1, 1) - (1, -1) = (5, 7)">T(\mathbf x) = 6(1, 1) - (1, -1) = (5, 7)</span>. Check: <span class="m" data-tex="\mathbf x = 2(1, 1) + (1, -1) = (3, 1)">\mathbf x = 2(1, 1) + (1, -1) = (3, 1)</span> and <span class="m" data-tex="A(3, 1) = (5, 7)">A(3, 1) = (5, 7)</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Writing <span class="m" data-tex="BAB^{-1}">BAB^{-1}</span>. B-coordinates go to standard first (B), then A, then back (B⁻¹): read from the right, <span class="m" data-tex="B^{-1}AB">B^{-1}AB</span>.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: true or false, with a reason</span><span class="chip lvl">★★</span><span class="chip">about 6 min</span></p>
+    <p class="q"><b>E6.</b> If true, give a reason; if false, give a counterexample.</p>
+    <ol class="parts"><li>A linear map ℝ² → ℝ² sends every line to a line.</li><li>A one-to-one linear map ℝ³ → ℝ³ is onto.</li><li>A linear map ℝ² → ℝ³ can be onto.</li><li>Every linear map has <span class="m" data-tex="T(\mathbf 0) = \mathbf 0">T(\mathbf 0) = \mathbf 0</span>.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) False: <span class="m" data-tex="A = [1\ 1;\ 1\ 1]">A = [1\ 1;\ 1\ 1]</span> sends the whole line y = −x to the point 0 (<span class="m" data-tex="A(1, -1) = \mathbf 0">A(1, -1) = \mathbf 0</span>); lines go to lines or points.</li>
+      <li>(b) True: for a square matrix, a pivot in every column means a pivot in every row.</li>
+      <li>(c) False: a 3 × 2 matrix has at most 2 pivots, not enough for three rows.</li>
+      <li>(d) True: <span class="m" data-tex="T(\mathbf 0) = T(0 \cdot \mathbf 0) = 0 \cdot T(\mathbf 0) = \mathbf 0">T(\mathbf 0) = T(0 \cdot \mathbf 0) = 0 \cdot T(\mathbf 0) = \mathbf 0</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Using (b) for non-square matrices; 'one-to-one ⇔ onto' holds only for square matrices.</p></details></div>
+</section>
+
+<!-- 10 -->
+<section id="sm">
+  <h2 data-short="MATLAB practice"><span class="no">10</span>MATLAB practice</h2>
+  <p class="note">UMD MATH 240 uses MATLAB in every section. Copy the code below into MATLAB. The expected values were checked by doing the same calculation in Python (tools/ch12_numbers.py); MATLAB itself was not available here, so check the plots yourself.</p>
+  <div class="prob"><p class="q"><b>M1.</b> <b class="qt">Moving a house shape</b> Collect the corners as columns and multiply by the transformation matrix.</p>
+    <div class="codebox"><pre>H = [0 1 1 0.5 0 0;      % x coordinates
+     0 0 1 1.5 1 0];     % y coordinates
+A = [1 0.5; 0 1];        % shear
+AH = A * H
+plot(H(1,:), H(2,:), 'k--', AH(1,:), AH(2,:), 'r', 'LineWidth', 2)
+axis equal; grid on</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">AH = 0  1  1.5  1.25  0.5  0
+     0  0  1    1.5   1    0</p><p>The roof top (0.5, 1.5) moves to (1.25, 1.5): pushed right in proportion to its height.</p></details></div>
+  <div class="prob"><p class="q"><b>M2.</b> <b class="qt">The order of a composition</b> Multiply the 90° rotation R and the shear H in both orders.</p>
+    <div class="codebox"><pre>R = [0 -1; 1 0];  H = [1 1; 0 1];
+HR = H * R          % rotate, then shear
+RH = R * H          % shear, then rotate
+same = isequal(HR, RH)
+inv(HR) - inv(R) * inv(H)   % (HR)^-1 = R^-1 H^-1</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">HR = 1 -1
+     1  0
+RH = 0 -1
+     1  1
+same = 0 (false)
+ans = 0 0; 0 0</p></details></div>
+  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">Kernel and range</b> Check the kernel, the rank, and whether b is in the range for the matrix of E3.</p>
+    <div class="codebox"><pre>A = [1 2 -1; 2 4 1; 3 6 0];
+K = null(A, 'r')                % kernel basis, rational form
+r = rank(A)
+b = [0; 3; 3];
+inRange = rank([A b]) == rank(A) % equal means b is in the range
+x = A(:, [1 3]) \ b             % solve with the pivot columns</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">K = -2  1  0  (column)
+r = 2
+inRange = 1 (true)
+x = 1  1   (b = column 1 + column 3)</p></details></div>
+</section>
+
+<!-- 11 -->
+<section id="s9">
+  <h2 data-short="Summary and dictionary"><span class="no">11</span>Summary and dictionary</h2>
+  <div class="tbl"><table>
+    <caption>At a glance</caption>
+    <thead><tr><th class="num">§</th><th>What to remember</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>Linear = keeps sums and scalar multiples; origin fixed, grid lines straight, parallel, evenly spaced.</td></tr>
+      <tr><td class="num">2</td><td>Standard matrix <span class="m" data-tex="A = [\,T(\mathbf e_1)\ \ T(\mathbf e_2)\,]">A = [\,T(\mathbf e_1)\ \ T(\mathbf e_2)\,]</span>, <span class="m" data-tex="T(\mathbf x) = A\mathbf x">T(\mathbf x) = A\mathbf x</span>.</td></tr>
+      <tr><td class="num">3</td><td>Rotation (det 1), reflection (det −1, <span class="m" data-tex="F^2 = I">F^2 = I</span>), shear (det 1), stretch (det k), projection (det 0, <span class="m" data-tex="P^2 = P">P^2 = P</span>).</td></tr>
+      <tr><td class="num">4</td><td><span class="m" data-tex="\ker T = \operatorname{Nul} A">\ker T = \operatorname{Nul} A</span>, <span class="m" data-tex="\operatorname{range} T = \operatorname{Col} A">\operatorname{range} T = \operatorname{Col} A</span>; same output ⇔ difference in the kernel.</td></tr>
+      <tr><td class="num">5</td><td>One-to-one ⇔ a pivot per column; onto ⇔ a pivot per row; for square matrices they coincide.</td></tr>
+      <tr><td class="num">6</td><td><span class="m" data-tex="S \circ T">S \circ T</span> ↔ BA (the first map on the right); <span class="m" data-tex="(BA)^{-1} = A^{-1}B^{-1}">(BA)^{-1} = A^{-1}B^{-1}</span>.</td></tr>
+      <tr><td class="num">7</td><td>Another basis: <span class="m" data-tex="[T]_B = B^{-1}AB">[T]_B = B^{-1}AB</span>; diagonal in the right basis.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl"><table>
+    <caption>Dictionary</caption>
+    <thead><tr><th>Term</th><th>Full name</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>T: ℝⁿ → ℝᵐ</td><td>transformation, mapping</td><td>one output vector per input vector</td></tr>
+      <tr><td>linear</td><td>linear transformation</td><td>keeps sums and scalar multiples</td></tr>
+      <tr><td><span class="m" data-tex="e_1">e₁</span>, <span class="m" data-tex="e_2">e₂</span></td><td>standard basis</td><td>the two edges of a grid cell</td></tr>
+      <tr><td>[T(<span class="m" data-tex="e_1">e₁</span>) T(<span class="m" data-tex="e_2">e₂</span>)]</td><td>standard matrix</td><td>columns = where the basis vectors go</td></tr>
+      <tr><td>R_θ</td><td>rotation matrix</td><td>counterclockwise rotation by θ</td></tr>
+      <tr><td>F, P</td><td>reflection, projection</td><td>mirror image, shadow on a line</td></tr>
+      <tr><td>ker T</td><td>kernel</td><td>all inputs sent to 0 (Nul A)</td></tr>
+      <tr><td>range T</td><td>range, image</td><td>all outputs reached (Col A)</td></tr>
+      <tr><td>1-1, onto</td><td>one-to-one (injective), onto (surjective)</td><td>at most one input per output; every output reached</td></tr>
+      <tr><td>S ∘ T</td><td>composition</td><td>T then S, matrix BA</td></tr>
+      <tr><td><span class="m" data-tex="[\mathbf x]_B">[\mathbf x]_B</span>, <span class="m" data-tex="[T]_B">[T]_B</span></td><td>coordinate vector, matrix relative to B</td><td>B-coordinates, the matrix in B-coordinates</td></tr>
+      <tr><td>B⁻¹AB</td><td>similar matrix</td><td>the same map in another basis</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Next: chapter 13, eigenvalues and eigenvectors. How to find the 'stretch-only directions' of section 7, <span class="m" data-tex="A\mathbf v = \lambda\mathbf v">A\mathbf v = \lambda\mathbf v</span> and <span class="m" data-tex="\det(A - \lambda I) = 0">\det(A - \lambda I) = 0</span>, derived from pictures.</p>
+</section>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/plan.js"></script>
+<script src="assets/la.js"></script>
+<script src="assets/la3d.js"></script>
+<script src="assets/la2d.js"></script>
+<script src="ch12.js"></script>
+</body>
+</html>

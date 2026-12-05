@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MATH240 Ch 4 · Solution Spaces</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/la.css">
+</head>
+<body data-chapter="4" data-base="ch04-solution-spaces">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">MATH240 LINEAR ALGEBRA · CHAPTER 4 · PART I · WEEK 4</p>
+  <h1>Solution Spaces</h1>
+  <p class="topic">Homogeneous systems Ax = 0, the null space (lines and planes of solutions), parametric vector form, solutions of Ax = b = a particular solution + the null space, when a solution exists (b in the column space), counting solutions with pivots, balancing chemical equations</p>
+  <p class="lead">In chapter 1 we found solutions one at a time. This chapter looks at the shape of <b>all</b> of them. The solutions of a system with zero right side, <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>, always form a line or plane through the origin (the <b>null space</b>); the solutions of <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span> are that same set shifted as a whole (a particular solution + the null space). Whether there is any solution depends on whether b lies in the plane made by the columns of A (the <b>column space</b>). Colours in this chapter: the first, second and third equation (or column, or free variable) are <span class="c-miss"><span class="ck"></span>orange</span>, <span class="c-ok"><span class="ck"></span>green</span> and <span class="c-sig"><span class="ck"></span>blue</span>, the right side b is <span class="c-fa"><span class="ck"></span>red</span>, the null space and solutions are <span class="c-vio"><span class="ck"></span>violet</span>; a particular solution p is drawn as a black dot. Lines and dots called 'black' appear white in dark mode.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 214" role="img" aria-label="Chapter 4 map" style="font-family: var(--sans);">
+      <defs><marker id="m4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">Chapter map (click a box to jump to its section)</text>
+      <text x="16" y="44" font-size="11.5" font-weight="700" fill="var(--sig)">Ax = 0: solutions through the origin</text>
+      <a href="#s1"><rect x="16" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">planes through 0</text><text x="101" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">① 0 always solves</text></a>
+      <a href="#s2"><rect x="206" y="52" width="170" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="291" y="76" font-size="11" text-anchor="middle" fill="var(--ink)">what A sends to 0</text><text x="291" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② Null space</text></a>
+      <a href="#s3"><rect x="396" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">x = s <tspan font-style="italic">v</tspan><tspan dy="3.3" font-size="7.92">1</tspan><tspan dy="-3.3"> + t </tspan><tspan font-style="italic">v</tspan><tspan dy="3.3" font-size="7.92">2</tspan><tspan dy="-3.3"></tspan></text><text x="481" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">③ Parametric form</text></a>
+      <text x="16" y="136" font-size="11.5" font-weight="700" fill="var(--fa)">Ax = b: shifted solutions, existence</text>
+      <a href="#s4"><rect x="16" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">x = p + h</text><text x="101" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ Particular + null</text></a>
+      <a href="#s5"><rect x="206" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">b on the plane?</text><text x="291" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ Column space</text></a>
+      <a href="#s6"><rect x="396" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">m, n, r</text><text x="481" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑥ Counting pivots</text></a>
+      <text x="594" y="44" font-size="11.5" font-weight="700" fill="var(--ok)">Application</text>
+      <a href="#s7"><rect x="594" y="96" width="170" height="62" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="679" y="120" font-size="11" text-anchor="middle" fill="var(--ink)">atoms = null space</text><text x="679" y="144" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑦ Chemical equations</text></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M186 81H204" marker-end="url(#m4a)"/><path d="M376 81H394" marker-end="url(#m4a)"/><path d="M186 173H204" marker-end="url(#m4a)"/><path d="M376 173H394" marker-end="url(#m4a)"/><path d="M566 81H580V120H592" marker-end="url(#m4a)"/><path d="M566 173H580V140H592" marker-end="url(#m4a)"/><path d="M291 110V124H101V142" stroke-dasharray="3 3" marker-end="url(#m4a)"/></g>
+      <text x="300" y="121" font-size="10.5" fill="var(--muted)">shift when b ≠ 0</text>
+    </svg>
+  </div>
+</header>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="Zero always solves"><span class="no">1</span>Ax = 0: zero is always a solution</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>A system whose right sides are all 0, <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>, always has a solution. Why? And when are there solutions other than 0?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>homogeneous system</dt><dd>A system whose right sides are all 0, <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>.</dd>
+    <dt>trivial solution</dt><dd>The solution that is always there, <span class="m" data-tex="\mathbf x = \mathbf 0">\mathbf x = \mathbf 0</span> (every unknown 0).</dd>
+    <dt>nontrivial solution</dt><dd>A solution other than 0; it exists exactly when there is a free variable.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Drag an empty spot to rotate. Every plane passes through the origin: with zero right sides, <span class="m" data-tex="x = y = z = 0">x = y = z = 0</span> always works.</li>
+      <li>Add equations one at a time: the whole solution set (violet) shrinks from a plane to a line to the origin alone.</li>
+      <li>Count the free variables in the RREF below: 2 → a plane, 1 → a line, 0 → a single point.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i1s"><span>Equations</span>
+        <button type="button" data-v="1" aria-pressed="true">one</button>
+        <button type="button" data-v="2" aria-pressed="false">two</button>
+        <button type="button" data-v="3" aria-pressed="false">three</button>
+      </div>
+    </div>
+    <canvas id="cv1" aria-label="3D figure of one, two or three planes through the origin and their solution set (a plane, a line, a point)"></canvas>
+    <div class="read tex" id="r1" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="A\mathbf 0 = \mathbf 0 \ \ (\text{trivial solution}),\qquad A\mathbf x = \mathbf 0 \text{ has a nontrivial solution} \iff \text{at least one free variable}"></div>
+  <p class="say">In words: with zero right sides, putting in <span class="m" data-tex="\mathbf x = \mathbf 0">\mathbf x = \mathbf 0</span> turns every equation into <span class="m" data-tex="0 = 0">0 = 0</span>, so a solution always exists; in the picture, every plane passes through the origin. A solution other than 0 needs at least one free variable after elimination. With more unknowns than equations there are not enough pivots, so a free variable, and therefore a nonzero solution, must exist.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="x + 2y - z = 0">x + 2y - z = 0</span>, <span class="m" data-tex="2x + 4y + z = 0">2x + 4y + z = 0</span>: <span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span> → <span class="m" data-tex="3z = 0">3z = 0</span> → <span class="m" data-tex="z = 0">z = 0</span>, <span class="m" data-tex="x = -2y">x = -2y</span>. y is free, so nonzero solutions exist, for example <span class="m" data-tex="(-2, 1, 0)">(-2, 1, 0)</span>.</li>
+      <li>Adding a third equation <span class="m" data-tex="x - y + z = 0">x - y + z = 0</span> gives three pivots (the determinant of the three rows is 9 ≠ 0, chapter 5), so there is no free variable and the only solution is <span class="m" data-tex="\mathbf x = \mathbf 0">\mathbf x = \mathbf 0</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §2.4</b> (Linear independence, homogeneous equations), <b>MIT 18.06 Lecture 7</b> (Solving Ax = 0: pivot variables, special solutions).</p>
+  <p class="key"><b>One line to remember.</b> <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span> always has the solution <span class="m" data-tex="\mathbf x = \mathbf 0">\mathbf x = \mathbf 0</span>; nonzero solutions ⇔ a free variable.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="Null space"><span class="no">2</span>The null space: every vector A sends to 0</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Collect every solution of <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>: what shape is that? If a matrix is a transformation of the plane, what is this set?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>Nul A</dt><dd>The null space: every x with <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>.</dd>
+    <dt>closed</dt><dd>Sums of solutions and multiples of a solution are again solutions, so the null space is a line, plane, … through the origin (a subspace, chapter 7).</dd>
+    <dt>input, output</dt><dd>The left and right pictures when A is a transformation taking x to Ax.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Drag the black point x on the left; Ax moves on the right. This A flattens the whole plane onto a single blue line.</li>
+      <li>When x lands on the violet line (<span class="m" data-tex="x + 2y = 0">x + 2y = 0</span>), Ax is the origin: the violet line is the null space.</li>
+      <li>Every point of the black dashed line goes to the same Ax, and that dashed line runs parallel to the null space.</li>
+    </ol></div>
+    <div class="ctl">
+      <button type="button" id="b2n">Onto the violet line</button>
+      <button type="button" id="b2r">Back to the start</button>
+    </div>
+    <canvas id="cv2" aria-label="Left: the input x and the null-space line; right: the output Ax and the flattened plane"></canvas>
+    <div class="read tex" id="r2" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\operatorname{Nul} A = \{\,\mathbf x : A\mathbf x = \mathbf 0\,\},\qquad A\Cv{\mathbf u} = \mathbf 0,\ A\Cv{\mathbf v} = \mathbf 0 \;\Longrightarrow\; A(\Cv{\mathbf u} + \Cv{\mathbf v}) = \mathbf 0,\ \ A(c\,\Cv{\mathbf u}) = \mathbf 0"></div>
+  <p class="say">In words: the null space is every input that A makes 'vanish' to 0. Sums and multiples of solutions are again solutions (the right side is 0), so the null space is always a line or plane through the origin. The example <span class="m" data-tex="A = \begin{bmatrix}2 &amp; 4\\ 1 &amp; 2\end{bmatrix}">A = \begin{bmatrix}2 &amp; 4\\ 1 &amp; 2\end{bmatrix}</span> has proportional rows, so it flattens the plane onto one line, and the direction <span class="m" data-tex="(-2, 1)">(-2, 1)</span> that falls onto the origin is the null space.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p><span class="m" data-tex="A(-2, 1) = (0, 0)">A(-2, 1) = (0, 0)</span> and <span class="m" data-tex="A(2, -1) = (0, 0)">A(2, -1) = (0, 0)</span>: both are in the null space. <span class="m" data-tex="A(1, 1) = (6, 3)">A(1, 1) = (6, 3)</span>, and <span class="m" data-tex="A(3, 0) = (6, 3)">A(3, 0) = (6, 3)</span> as well. The difference of two inputs with the same output, <span class="m" data-tex="(1, 1) - (3, 0) = (-2, 1)">(1, 1) - (3, 0) = (-2, 1)</span>, lies in the null space (the basis of section 4).</p></div>
+  <p class="ref">Read more: <b>ULA §3.5</b> (The null space of A), <b>MIT 18.06 Lecture 6</b> (Column space and nullspace).</p>
+  <p class="key"><b>One line to remember.</b> Nul A = every vector A sends to 0, a line or plane through the origin; two inputs with the same output differ by a vector of Nul A.</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="Parametric form"><span class="no">3</span>Parametric vector form: one vector per free variable</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>If the null space is a plane, how do you write the whole plane down? How do you read it straight off the RREF?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>s, t</dt><dd>Names given to the free variables (any numbers).</dd>
+    <dt><span class="m" data-tex="v_1">v₁</span>, <span class="m" data-tex="v_2">v₂</span></dt><dd>Solution vectors: the solution obtained by setting one free variable to 1 and the others to 0 (special solutions).</dd>
+    <dt>parametric vector form</dt><dd>The whole solution set written as combinations of solution vectors, like <span class="m" data-tex="\mathbf x = s\,\mathbf v_1 + t\,\mathbf v_2">\mathbf x = s\,\mathbf v_1 + t\,\mathbf v_2</span>.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Derivation strip from free variables to solution vectors: the plane, two solution vectors, the slanted grid">
+    <div class="dstep"><span class="dn">1</span><canvas id="d3a" aria-label="The solution plane through the origin"></canvas>
+      <p class="dt">RREF <span class="m" data-tex="[\,1\ \ 2\ \ {-1} \mid 0\,]">[\,1\ \ 2\ \ {-1} \mid 0\,]</span>: the pivot variable is <span class="m" data-tex="x_1">x₁</span>; the free variables are <span class="m" data-tex="x_2">x₂</span> and <span class="m" data-tex="x_3">x₃</span>. Write the pivot variable in terms of the free ones.</p>
+      <div class="dm" data-tex="x_1 = -2\,\Co{x_2} + \Cg{x_3}"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d3b" aria-label="The two solution vectors in the plane"></canvas>
+      <p class="dt">Set one free variable to 1 and the other to 0: <span class="m" data-tex="x_2 = 1">x_2 = 1</span> gives <span class="m" data-tex="\mathbf v_1">\mathbf v_1</span>, <span class="m" data-tex="x_3 = 1">x_3 = 1</span> gives <span class="m" data-tex="\mathbf v_2">\mathbf v_2</span>; both lie in the plane.</p>
+      <div class="dm" data-tex="\Co{\mathbf v_1} = \begin{bmatrix}-2\\1\\0\end{bmatrix},\quad \Cg{\mathbf v_2} = \begin{bmatrix}1\\0\\1\end{bmatrix}"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d3c" aria-label="The slanted grid of the two solution vectors covering the plane"></canvas>
+      <p class="dt">Every solution = <span class="m" data-tex="s\,\mathbf v_1 + t\,\mathbf v_2">s\,\mathbf v_1 + t\,\mathbf v_2</span>: the slanted grid laid by the two vectors covers the whole plane.</p>
+      <div class="dm" data-tex="\Cv{\mathbf x} = s\,\Co{\mathbf v_1} + t\,\Cg{\mathbf v_2}"></div></div>
+  </div>
+  <p class="derive-cap">The three pictures rotate together. Colour means 'which free variable': <span class="m" data-tex="x_2">x₂</span> and <span class="m" data-tex="v_1">v₁</span> are orange, <span class="m" data-tex="x_3">x₃</span> and <span class="m" data-tex="v_2">v₂</span> green. The number of free variables = the number of solution vectors = the number of directions the solution set spreads in.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Move s and t: the violet point <span class="m" data-tex="s\,\mathbf v_1 + t\,\mathbf v_2">s\,\mathbf v_1 + t\,\mathbf v_2</span> wanders over the plane. The orange arrow is <span class="m" data-tex="s\,\mathbf v_1">s\,\mathbf v_1</span>, the green one <span class="m" data-tex="t\,\mathbf v_2">t\,\mathbf v_2</span>.</li>
+      <li>The check line below: for every s and t, <span class="m" data-tex="x_1 + 2x_2 - x_3 = 0">x_1 + 2x_2 - x_3 = 0</span>.</li>
+    </ol></div>
+    <div class="ctl">
+      <label>s <input type="range" id="i3s" min="-1" max="1" step="0.25" value="1"><output id="o3s"></output></label>
+      <label>t <input type="range" id="i3t" min="-2" max="2" step="0.25" value="1"><output id="o3t"></output></label>
+    </div>
+    <canvas id="cv3" aria-label="3D figure of a point moving over the plane as a combination of two solution vectors"></canvas>
+    <div class="read tex" id="r3" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix} = \begin{bmatrix}-2x_2 + x_3\\ x_2\\ x_3\end{bmatrix} = \Co{x_2}\Co{\begin{bmatrix}-2\\1\\0\end{bmatrix}} + \Cg{x_3}\Cg{\begin{bmatrix}1\\0\\1\end{bmatrix}}"></div>
+  <p class="say">In words: the parametric vector form is a sum 'solution = (free variable) × (solution vector)'. The number of solution vectors = the number of free variables = (number of unknowns) − (number of pivots). All combinations of these vectors are the null space; chapter 7 calls this their span.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="s = 1">s = 1</span>, <span class="m" data-tex="t = 2">t = 2</span>: <span class="m" data-tex="\mathbf x = (-2, 1, 0) + 2(1, 0, 1) = (0, 1, 2)">\mathbf x = (-2, 1, 0) + 2(1, 0, 1) = (0, 1, 2)</span>. Check: <span class="m" data-tex="0 + 2 - 2 = 0">0 + 2 - 2 = 0</span>.</li>
+      <li>Four unknowns: RREF <span class="m" data-tex="[1\ 2\ 0\ 3;\ 0\ 0\ 1\ {-1}]">[1\ 2\ 0\ 3;\ 0\ 0\ 1\ {-1}]</span> → <span class="m" data-tex="x_1 = -2x_2 - 3x_4">x_1 = -2x_2 - 3x_4</span>, <span class="m" data-tex="x_3 = x_4">x_3 = x_4</span>, with <span class="m" data-tex="x_2">x₂</span>, <span class="m" data-tex="x_4">x₄</span> free. <span class="m" data-tex="\mathbf x = x_2(-2, 1, 0, 0) + x_4(-3, 0, 1, 1)">\mathbf x = x_2(-2, 1, 0, 0) + x_4(-3, 0, 1, 1)</span>. Check (<span class="m" data-tex="x_2 = x_4 = 1">x_2 = x_4 = 1</span>): <span class="m" data-tex="(-5, 1, 1, 1)">(-5, 1, 1, 1)</span> → <span class="m" data-tex="-5 + 2 + 3 = 0">-5 + 2 + 3 = 0</span>, <span class="m" data-tex="1 - 1 = 0">1 - 1 = 0</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §1.4</b>, <b>MIT 18.06 Lecture 7</b> (special solutions).</p>
+  <p class="key"><b>One line to remember.</b> One free variable = one solution vector; Nul A = all combinations of the solution vectors.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="Particular + null space"><span class="no">4</span>Solutions of Ax = b = particular + null space</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>How is the solution set of <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span> related to that of <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>particular solution p</dt><dd>One solution with <span class="m" data-tex="A\mathbf p = \mathbf b">A\mathbf p = \mathbf b</span> (usually found by setting the free variables to 0).</dd>
+    <dt>h</dt><dd>A vector of the null space (<span class="m" data-tex="A\mathbf h = \mathbf 0">A\mathbf h = \mathbf 0</span>), a homogeneous solution.</dd>
+    <dt>general solution</dt><dd>All solutions: <span class="m" data-tex="\mathbf x = \mathbf p + \mathbf h">\mathbf x = \mathbf p + \mathbf h</span> with h running over all of Nul A.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Particular-plus-homogeneous derivation strip: one solution, adding a null vector, the shifted line">
+    <div class="dstep"><span class="dn">1</span><canvas id="d4a" aria-label="One solution p on the line x + 2y = 4"></canvas>
+      <p class="dt">One equation <span class="m" data-tex="x + 2y = 4">x + 2y = 4</span> (A = [1 2], b = 4). Set the free variable y to 0: one solution p = (4, 0).</p>
+      <div class="dm" data-tex="A\mathbf p = 4 + 2\cdot 0 = \Cr{4}"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d4b" aria-label="p plus a null-space vector h"></canvas>
+      <p class="dt">Add a null-space vector h = (−2, 1) of <span class="m" data-tex="x + 2y = 0">x + 2y = 0</span> and it is still a solution: <span class="m" data-tex="A(\mathbf p + \mathbf h) = A\mathbf p + A\mathbf h = 4 + 0">A(\mathbf p + \mathbf h) = A\mathbf p + A\mathbf h = 4 + 0</span>.</p>
+      <div class="dm" data-tex="A(\mathbf p + \Cv{\mathbf h}) = \Cr{4} + 0"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d4c" aria-label="The solution line: the null-space line shifted by p"></canvas>
+      <p class="dt">Conversely, any solution x has <span class="m" data-tex="A(\mathbf x - \mathbf p) = 4 - 4 = 0">A(\mathbf x - \mathbf p) = 4 - 4 = 0</span>, so <span class="m" data-tex="\mathbf x - \mathbf p">\mathbf x - \mathbf p</span> is in the null space. All solutions = the violet line through the origin shifted by p.</p>
+      <div class="dm" data-tex="\mathbf x = \mathbf p + \Cv{\mathbf h},\ \ \Cv{\mathbf h} \in \operatorname{Nul} A"></div></div>
+  </div>
+  <p class="derive-cap">② says no solution is lost (every p + h solves), ③ says none is missed (every solution has that form); together, 'all solutions = p + Nul A'.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Change <span class="m" data-tex="b_1">b₁</span> and <span class="m" data-tex="b_2">b₂</span>: the two planes slide parallel to themselves and the solution line (solid violet) moves with them, always in the direction of the null space (dashed violet, through the origin).</li>
+      <li>The black dot p is the particular solution with y = 0; the black dashed arrow is the shift from the origin to p.</li>
+      <li>Set b = (0, 0) and the solution line falls onto the null space.</li>
+    </ol></div>
+    <div class="ctl">
+      <label><span class="m" data-tex="b_1">b₁</span> <input type="range" id="i4a" min="-2" max="3" step="0.5" value="3"><output id="o4a"></output></label>
+      <label><span class="m" data-tex="b_2">b₂</span> <input type="range" id="i4b" min="-3" max="9" step="0.5" value="9"><output id="o4b"></output></label>
+    </div>
+    <canvas id="cv4" aria-label="3D figure of the solution line shifting with b and the null-space line through the origin"></canvas>
+    <div class="read tex" id="r4" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\Cv{\mathbf x} = \underbrace{\begin{bmatrix}4\\0\\1\end{bmatrix}}_{\mathbf p} + t\,\Cv{\begin{bmatrix}-2\\1\\0\end{bmatrix}},\qquad A\mathbf p = \Cr{\mathbf b},\quad A\Cv{\mathbf h} = \mathbf 0"></div>
+  <p class="say">In words: all solutions of <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span> = (one solution) + (all solutions of <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>). In the picture, the null space (a line or plane through the origin) shifted by p. Changing b only moves the solution set; its shape and direction stay. So once <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span> is solved, any b needs just one more particular solution.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="A = \begin{bmatrix}1 &amp; 2 &amp; -1\\ 2 &amp; 4 &amp; 1\end{bmatrix}">A = \begin{bmatrix}1 &amp; 2 &amp; -1\\ 2 &amp; 4 &amp; 1\end{bmatrix}</span>, <span class="m" data-tex="\mathbf b = (3, 9)">\mathbf b = (3, 9)</span>: RREF <span class="m" data-tex="[1\ 2\ 0 \mid 4;\ 0\ 0\ 1 \mid 1]">[1\ 2\ 0 \mid 4;\ 0\ 0\ 1 \mid 1]</span> → <span class="m" data-tex="\mathbf x = (4, 0, 1) + t(-2, 1, 0)">\mathbf x = (4, 0, 1) + t(-2, 1, 0)</span> (the answer of chapter 1, section 7).</li>
+      <li>Same A, <span class="m" data-tex="\mathbf b = (0, 3)">\mathbf b = (0, 3)</span>: <span class="m" data-tex="\mathbf x = (1, 0, 1) + t(-2, 1, 0)">\mathbf x = (1, 0, 1) + t(-2, 1, 0)</span>. Only the particular solution changes; the direction <span class="m" data-tex="(-2, 1, 0)">(-2, 1, 0)</span> stays. In general <span class="m" data-tex="\mathbf p = \big(\tfrac{b_1 + b_2}{3},\ 0,\ \tfrac{b_2 - 2b_1}{3}\big)">\mathbf p = \big(\tfrac{b_1 + b_2}{3},\ 0,\ \tfrac{b_2 - 2b_1}{3}\big)</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §1.4</b>, <b>ULA §2.4</b>, <b>MIT 18.06 Lecture 8</b> (Solving Ax = b: row reduced form R).</p>
+  <p class="key"><b>One line to remember.</b> All solutions = a particular solution + the null space; changing b only translates the solution set.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="Column space"><span class="no">5</span>When is there a solution: b in the column space</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>With more equations than unknowns (3×2) there is often no solution. For which b is there one?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>Col A</dt><dd>The column space: all combinations of the columns of A = everywhere Ax can reach.</dd>
+    <dt>consistent</dt><dd>Has a solution; <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span> is consistent exactly when b ∈ Col A.</dd>
+    <dt><span class="m" data-tex="a_1">a₁</span>, <span class="m" data-tex="a_2">a₂</span></dt><dd>Here <span class="m" data-tex="\mathbf a_1 = (1, 0, 1)">\mathbf a_1 = (1, 0, 1)</span> and <span class="m" data-tex="\mathbf a_2 = (0, 1, 1)">\mathbf a_2 = (0, 1, 1)</span>; the plane they make is <span class="m" data-tex="z = x + y">z = x + y</span>.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Column-space derivation strip: the plane of two columns, b on the plane, b off the plane">
+    <div class="dstep"><span class="dn">1</span><canvas id="d5a" aria-label="The plane made by two columns"></canvas>
+      <p class="dt">All combinations <span class="m" data-tex="x_1\mathbf a_1 + x_2\mathbf a_2">x_1\mathbf a_1 + x_2\mathbf a_2</span> of the two columns = a plane through the origin (Col A).</p>
+      <div class="dm" data-tex="\operatorname{Col} A = \{\,x_1\Co{\mathbf a_1} + x_2\Cg{\mathbf a_2}\,\}"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d5b" aria-label="A combination reaching b on the plane"></canvas>
+      <p class="dt">b = (2, 3, 5) is on the plane (<span class="m" data-tex="5 = 2 + 3">5 = 2 + 3</span>); the combination 2<span class="m" data-tex="a_1">a₁</span> + 3<span class="m" data-tex="a_2">a₂</span> lands exactly on b: a solution exists.</p>
+      <div class="dm" data-tex="\Cr{\mathbf b} = 2\,\Co{\mathbf a_1} + 3\,\Cg{\mathbf a_2}"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d5c" aria-label="b off the plane and the nearest point on it"></canvas>
+      <p class="dt">b = (2, 3, 4) is off the plane: the plane point right above it is (2, 3, 5). No combination reaches b, and elimination ends with <span class="m" data-tex="0 = b_3 - b_1 - b_2 = -1">0 = b_3 - b_1 - b_2 = -1</span>.</p>
+      <div class="dm" data-tex="\left[\begin{array}{rr|r} 1 & 0 & b_1\\ 0 & 1 & b_2 \\ 0 & 0 & \Cr{b_3 - b_1 - b_2} \end{array}\right]"></div></div>
+  </div>
+  <p class="derive-cap">The three pictures rotate together; turn them until the plane is seen edge-on and the gap between b and the plane in ③ is plain to see.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Move <span class="m" data-tex="b_3">b₃</span> to put the red b onto the violet plane (Col A); at that moment the chain <span class="m" data-tex="x_1\mathbf a_1 + x_2\mathbf a_2">x_1\mathbf a_1 + x_2\mathbf a_2</span> reaches b.</li>
+      <li>Off the plane, the red dashed segment joins b to the point of the plane directly above or below it, (<span class="m" data-tex="b_1">b₁</span>, <span class="m" data-tex="b_2">b₂</span>, <span class="m" data-tex="b_1">b₁</span> + <span class="m" data-tex="b_2">b₂</span>); its length |<span class="m" data-tex="b_3">b₃</span> − <span class="m" data-tex="b_1">b₁</span> − <span class="m" data-tex="b_2">b₂</span>| is the number in the last row of elimination (the shortest distance to the plane comes in chapter 11, least squares).</li>
+    </ol></div>
+    <div class="ctl">
+      <label><span class="m" data-tex="b_1">b₁</span> <input type="range" id="i5a" min="-1" max="3" step="0.5" value="2"><output id="o5a"></output></label>
+      <label><span class="m" data-tex="b_2">b₂</span> <input type="range" id="i5b" min="-1" max="3" step="0.5" value="3"><output id="o5b"></output></label>
+      <label><span class="m" data-tex="b_3">b₃</span> <input type="range" id="i5c" min="-2" max="6" step="0.5" value="4"><output id="o5c"></output></label>
+      <button type="button" id="b5p">Onto the plane (<span class="m" data-tex="b_3">b₃</span> = <span class="m" data-tex="b_1">b₁</span> + <span class="m" data-tex="b_2">b₂</span>)</button>
+    </div>
+    <canvas id="cv5" aria-label="3D figure of the column-space plane, b, and the combination when a solution exists"></canvas>
+    <div class="read tex" id="r5" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="A = \begin{bmatrix}\Co{1} & \Cg{0}\\ \Co{0} & \Cg{1}\\ \Co{1} & \Cg{1}\end{bmatrix}:\qquad A\mathbf x = \Cr{\mathbf b}\ \text{is consistent} \iff \Cr{\mathbf b} \in \operatorname{Col} A \iff b_3 = b_1 + b_2"></div>
+  <p class="say">In words: Ax is always a combination of the columns of A, so everywhere Ax can reach = the column space; a solution exists ⇔ b is in the column space. Elimination turns this into the condition 'a row that became 0 must have 0 on the right' (here <span class="m" data-tex="b_3 - b_1 - b_2 = 0">b_3 - b_1 - b_2 = 0</span>). If every row has a pivot (pivots = rows), the column space is the whole space and every b has a solution.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li>b = (2, 3, 5): <span class="m" data-tex="5 = 2 + 3">5 = 2 + 3</span>, so there is a solution, <span class="m" data-tex="\mathbf x = (2, 3)">\mathbf x = (2, 3)</span>: <span class="m" data-tex="2\mathbf a_1 + 3\mathbf a_2 = (2, 3, 5)">2\mathbf a_1 + 3\mathbf a_2 = (2, 3, 5)</span>.</li>
+      <li>b = (2, 3, 4): the last row says <span class="m" data-tex="0 = 4 - 5 = -1">0 = 4 - 5 = -1</span> → no solution. The distance from b to the plane is <span class="m" data-tex="|2 + 3 - 4|/\sqrt 3 = 1/\sqrt 3 \approx 0.577">|2 + 3 - 4|/\sqrt 3 = 1/\sqrt 3 \approx 0.577</span>; the nearest point is <span class="m" data-tex="(5/3, 8/3, 13/3)">(5/3, 8/3, 13/3)</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §3.5</b> (The column space of A), <b>MIT 18.06 Lecture 6</b>.</p>
+  <p class="key"><b>One line to remember.</b> <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span> has a solution ⇔ b ∈ Col A ⇔ the echelon form has no row '0 = (nonzero)'.</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="Counting pivots"><span class="no">6</span>What the number of pivots tells you</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Knowing only the size m × n and the number of pivots r, can you tell how many solutions there are before solving?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>m, n</dt><dd>The number of rows (equations) and of columns (unknowns).</dd>
+    <dt>r</dt><dd>The number of pivots (the rank, chapter 9); <span class="m" data-tex="r \le m">r \le m</span> and <span class="m" data-tex="r \le n">r \le n</span>.</dd>
+    <dt>existence / uniqueness</dt><dd>Is there a solution (for every b)? If so, is it the only one?</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Change m, n and r to draw the shape of the echelon form: blue boxes are pivots, violet columns are free variables, faded rows are zero rows.</li>
+      <li>The '?' on the right of a zero row must be 0. When r = m there is no such row, so every b has a solution.</li>
+      <li>When r = n there is no violet column, so a solution, if any, is unique.</li>
+    </ol></div>
+    <div class="ctl">
+      <label>m <input type="range" id="i6m" min="1" max="4" step="1" value="3"><output id="o6m"></output></label>
+      <label>n <input type="range" id="i6n" min="1" max="5" step="1" value="4"><output id="o6n"></output></label>
+      <label>r <input type="range" id="i6r" min="0" max="4" step="1" value="2"><output id="o6r"></output></label>
+    </div>
+    <canvas id="cv6" aria-label="Figure of the echelon-form shape for given m, n and number of pivots r"></canvas>
+    <div class="read tex" id="r6" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\text{free variables} = n - r,\qquad r = m \Rightarrow \text{a solution for every } \Cr{\mathbf b},\qquad r = n \Rightarrow \text{at most one solution}"></div>
+  <div class="tbl"><table>
+    <caption>The four cases by the number of pivots r</caption>
+    <thead><tr><th>Case</th><th>Solution for every b?</th><th>Number of solutions (if any)</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td>r = m = n</td><td>yes</td><td>exactly one</td><td>3×3, r = 3 (invertible, chapter 3)</td></tr>
+      <tr><td>r = m &lt; n</td><td>yes</td><td>infinitely many (n − r free)</td><td>3×4, r = 3: one free</td></tr>
+      <tr><td>r = n &lt; m</td><td>no</td><td>exactly one</td><td>4×3, r = 3</td></tr>
+      <tr><td>r &lt; m, r &lt; n</td><td>no</td><td>infinitely many</td><td>3×4, r = 2: two free</td></tr>
+    </tbody>
+  </table></div>
+  <p class="say">In words: the one number r decides three things. (1) There are n − r free variables = the number of solution vectors of <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>. (2) If r = m, every row has a pivot, so no row '0 = c' can appear and every b has a solution (existence). (3) If r = n, there are no free variables, so a solution, if any, is unique (uniqueness). Since r ≤ m, 'more unknowns than equations (<span class="m" data-tex="n &gt; m">n &gt; m</span>) forces a nonzero solution of <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>' follows too.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li>3×4, r = 3: one free variable; every b has solutions, always infinitely many (a line of them).</li>
+      <li>4×3, r = 3: no free variable, so at most one solution; but there is one zero row, so some b have none (as in section 5).</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §1.4</b> (The existence of solutions, the uniqueness of solutions), <b>MIT 18.06 Lecture 8</b>.</p>
+  <p class="key"><b>One line to remember.</b> r = m → always a solution; r = n → at most one; free variables = n − r.</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="Application: chemistry"><span class="no">7</span>Application: balancing chemical equations</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>When propane burns, <span class="m" data-tex="\mathrm{C_3H_8} + \mathrm{O_2} \to \mathrm{CO_2} + \mathrm{H_2O}">\mathrm{C_3H_8} + \mathrm{O_2} \to \mathrm{CO_2} + \mathrm{H_2O}</span>. Which numbers in front of the molecules balance the atoms on both sides? Why is this a null-space problem?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt><span class="m" data-tex="x_1">x₁</span> … <span class="m" data-tex="x_4">x₄</span></dt><dd>The number of each molecule (the coefficients): <span class="m" data-tex="x_1\,\mathrm{C_3H_8} + x_2\,\mathrm{O_2} \to x_3\,\mathrm{CO_2} + x_4\,\mathrm{H_2O}">x_1\,\mathrm{C_3H_8} + x_2\,\mathrm{O_2} \to x_3\,\mathrm{CO_2} + x_4\,\mathrm{H_2O}</span>.</dd>
+    <dt>atom equation</dt><dd>For each element, 'count on the left = count on the right'; moving the right side over gives an equation with 0 on the right.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Change the molecule counts with the sliders: the orange (left) and green (right) atom bars change for each element. When all three pairs match, the equation is balanced.</li>
+      <li>Press 'from the null space' for (1, 5, 3, 4); '× 2' still balances (a multiple in the null space).</li>
+    </ol></div>
+    <div class="ctl">
+      <label><span class="m" data-tex="x_1">x₁</span> <input type="range" id="i7a" min="0" max="10" step="1" value="1"><output id="o7a"></output></label>
+      <label><span class="m" data-tex="x_2">x₂</span> <input type="range" id="i7b" min="0" max="10" step="1" value="3"><output id="o7b"></output></label>
+      <label><span class="m" data-tex="x_3">x₃</span> <input type="range" id="i7c" min="0" max="10" step="1" value="3"><output id="o7c"></output></label>
+      <label><span class="m" data-tex="x_4">x₄</span> <input type="range" id="i7d" min="0" max="10" step="1" value="2"><output id="o7d"></output></label>
+      <button type="button" id="b7n">From the null space</button>
+      <button type="button" id="b7x">× 2</button>
+    </div>
+    <canvas id="cv7" aria-label="Bar figure comparing left and right atom counts for each element"></canvas>
+    <div class="read tex" id="r7" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\begin{bmatrix} 3 & 0 & -1 & 0\\ 8 & 0 & 0 & -2\\ 0 & 2 & -2 & -1 \end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\\x_4\end{bmatrix} = \mathbf 0 \;\Longrightarrow\; \Cv{\mathbf x} = t\,\Cv{\begin{bmatrix}1/4\\5/4\\3/4\\1\end{bmatrix}},\quad t = 4:\ \Cv{(1,\ 5,\ 3,\ 4)}"></div>
+  <p class="say">In words: for each element, 'left count − right count = 0' is one equation, so balancing is <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>. Three elements and four molecules leave one free variable, so the null space is one line (multiples of t). The smallest positive integer vector on that line gives the balanced equation: <span class="m" data-tex="\mathrm{C_3H_8} + 5\,\mathrm{O_2} \to 3\,\mathrm{CO_2} + 4\,\mathrm{H_2O}">\mathrm{C_3H_8} + 5\,\mathrm{O_2} \to 3\,\mathrm{CO_2} + 4\,\mathrm{H_2O}</span>.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p>C: <span class="m" data-tex="3x_1 = x_3">3x_1 = x_3</span>, H: <span class="m" data-tex="8x_1 = 2x_4">8x_1 = 2x_4</span>, O: <span class="m" data-tex="2x_2 = 2x_3 + x_4">2x_2 = 2x_3 + x_4</span>. The RREF gives <span class="m" data-tex="x_1 = x_4/4">x_1 = x_4/4</span>, <span class="m" data-tex="x_2 = 5x_4/4">x_2 = 5x_4/4</span>, <span class="m" data-tex="x_3 = 3x_4/4">x_3 = 3x_4/4</span> (<span class="m" data-tex="x_4">x₄</span> free). With <span class="m" data-tex="x_4 = 4">x_4 = 4</span>: (1, 5, 3, 4). Check: C 3 = 3, H 8 = 8, O 10 = 6 + 4.</p></div>
+  <p class="ref">Read more: <b>ULA §2.4</b> (homogeneous equations), <b>MIT 18.06 Lecture 7</b>.</p>
+  <p class="key"><b>One line to remember.</b> Balancing a reaction = finding the smallest positive integer vector in the null space of the atom-count matrix.</p>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2 data-short="Problems"><span class="no">8</span>Problems</h2>
+  <div class="prob"><p class="q"><b>P1.</b> Write all solutions of <span class="m" data-tex="x + 3y - 2z = 0">x + 3y - 2z = 0</span>, <span class="m" data-tex="2x + 6y - 4z = 0">2x + 6y - 4z = 0</span> in parametric vector form and say what shape they form.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span> → a zero row; only one equation remains: <span class="m" data-tex="x = -3y + 2z">x = -3y + 2z</span> with y and z free.</li><li><span class="m" data-tex="\mathbf x = s(-3, 1, 0) + t(2, 0, 1)">\mathbf x = s(-3, 1, 0) + t(2, 0, 1)</span>: a plane through the origin.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P2.</b> Find the null space of <span class="m" data-tex="A = \begin{bmatrix}1 &amp; -1 &amp; 2\\ 2 &amp; -1 &amp; 5\end{bmatrix}">A = \begin{bmatrix}1 &amp; -1 &amp; 2\\ 2 &amp; -1 &amp; 5\end{bmatrix}</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span> → <span class="m" data-tex="(0, 1, 1)">(0, 1, 1)</span>; <span class="m" data-tex="R_1 + R_2">R_1 + R_2</span> → <span class="m" data-tex="(1, 0, 3)">(1, 0, 3)</span>. RREF <span class="m" data-tex="[1\ 0\ 3;\ 0\ 1\ 1]">[1\ 0\ 3;\ 0\ 1\ 1]</span>.</li><li><span class="m" data-tex="x = -3z">x = -3z</span>, <span class="m" data-tex="y = -z">y = -z</span> → Nul A = <span class="m" data-tex="\{t(-3, -1, 1)\}">\{t(-3, -1, 1)\}</span>, a line through the origin.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P3.</b> With the A of P2, solve <span class="m" data-tex="A\mathbf x = (1, 3)">A\mathbf x = (1, 3)</span> and write the solutions as particular + null space.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>RREF <span class="m" data-tex="[1\ 0\ 3 \mid 2;\ 0\ 1\ 1 \mid 1]">[1\ 0\ 3 \mid 2;\ 0\ 1\ 1 \mid 1]</span> → <span class="m" data-tex="x = 2 - 3z">x = 2 - 3z</span>, <span class="m" data-tex="y = 1 - z">y = 1 - z</span>.</li><li><span class="m" data-tex="\mathbf x = (2, 1, 0) + t(-3, -1, 1)">\mathbf x = (2, 1, 0) + t(-3, -1, 1)</span>: the line of P2 shifted by (2, 1, 0).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P4.</b> For <span class="m" data-tex="A = \begin{bmatrix}1 &amp; 2\\ 3 &amp; 4\\ 5 &amp; 6\end{bmatrix}">A = \begin{bmatrix}1 &amp; 2\\ 3 &amp; 4\\ 5 &amp; 6\end{bmatrix}</span>, find the condition on b for <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span> to be solvable, and test <span class="m" data-tex="\mathbf b = (1, 1, 1)">\mathbf b = (1, 1, 1)</span> and <span class="m" data-tex="(1, 0, 0)">(1, 0, 0)</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="R_2 - 3R_1">R_2 - 3R_1</span>, <span class="m" data-tex="R_3 - 5R_1">R_3 - 5R_1</span>, <span class="m" data-tex="R_3 - 2R_2">R_3 - 2R_2</span> → last row <span class="m" data-tex="[\,0\ \ 0 \mid b_1 - 2b_2 + b_3\,]">[\,0\ \ 0 \mid b_1 - 2b_2 + b_3\,]</span>. Condition: <span class="m" data-tex="b_1 - 2b_2 + b_3 = 0">b_1 - 2b_2 + b_3 = 0</span>.</li><li>(1, 1, 1): <span class="m" data-tex="1 - 2 + 1 = 0">1 - 2 + 1 = 0</span> → solvable, <span class="m" data-tex="\mathbf x = (-1, 1)">\mathbf x = (-1, 1)</span>. (1, 0, 0): <span class="m" data-tex="1 \ne 0">1 \ne 0</span> → no solution.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P5.</b> The echelon form of a 3×5 matrix A has 3 pivots. (a) How many free variables? (b) Is <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span> solvable for every b? (c) How many solutions?</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>(a) <span class="m" data-tex="5 - 3 = 2">5 - 3 = 2</span>.</li><li>(b) Yes: r = m = 3, a pivot in every row.</li><li>(c) Always infinitely many (a plane of solutions).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P6.</b> A 5×3 matrix A has 3 pivots. What are the solutions of <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>? Is <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span> solvable for every b?</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>r = n = 3: no free variable, so <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span> has only <span class="m" data-tex="\mathbf x = \mathbf 0">\mathbf x = \mathbf 0</span>.</li><li>r = 3 &lt; m = 5: two zero rows, so some b have no solution (and when there is one, it is unique).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P7.</b> Balance <span class="m" data-tex="x_1\,\mathrm{H_2} + x_2\,\mathrm{O_2} \to x_3\,\mathrm{H_2O}">x_1\,\mathrm{H_2} + x_2\,\mathrm{O_2} \to x_3\,\mathrm{H_2O}</span> with the null space.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>H: <span class="m" data-tex="2x_1 = 2x_3">2x_1 = 2x_3</span>, O: <span class="m" data-tex="2x_2 = x_3">2x_2 = x_3</span> → null space <span class="m" data-tex="t(1, \tfrac12, 1)">t(1, \tfrac12, 1)</span>.</li><li><span class="m" data-tex="t = 2">t = 2</span>: <span class="m" data-tex="2\,\mathrm{H_2} + \mathrm{O_2} \to 2\,\mathrm{H_2O}">2\,\mathrm{H_2} + \mathrm{O_2} \to 2\,\mathrm{H_2O}</span>.</li></ol></details></div>
+</section>
+
+<!-- 9 exam-style problems -->
+<section id="sx">
+  <h2 data-short="Exam prep"><span class="no">9</span>Exam-style problems</h2>
+  <div class="tip"><p class="tag">WHAT EXAMS USUALLY ASK FROM THIS CHAPTER</p><ul class="plain">
+    <li>Writing the solutions of <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span> and <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span> in parametric vector form and explaining their relation (a translation) with a picture.</li>
+    <li>The condition on b for <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span> to be solvable (the column space) and the plane it describes.</li>
+    <li>Existence and number of solutions from m, n and the number of pivots (often as true/false).</li>
+    <li>The values of letters such as h, k that give nonzero solutions.</li>
+    <li>Applications: chemical equations, networks.</li>
+  </ul></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: parametric forms of Ax = 0 and Ax = b</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E1.</b> For <span class="m" data-tex="A = \begin{bmatrix}1 &amp; 2 &amp; -3 &amp; 1\\ 2 &amp; 4 &amp; -5 &amp; 4\end{bmatrix}">A = \begin{bmatrix}1 &amp; 2 &amp; -3 &amp; 1\\ 2 &amp; 4 &amp; -5 &amp; 4\end{bmatrix}</span> and <span class="m" data-tex="\mathbf b = (1, 4)">\mathbf b = (1, 4)</span>,</p>
+    <ol class="parts"><li>write the solutions of <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span> in parametric vector form;</li><li>write the solutions of <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>;</li><li>relate the two solution sets in one sentence.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li><span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span> → <span class="m" data-tex="(0, 0, 1, 2 \mid 2)">(0, 0, 1, 2 \mid 2)</span>; <span class="m" data-tex="R_1 + 3R_2">R_1 + 3R_2</span> → <span class="m" data-tex="(1, 2, 0, 7 \mid 7)">(1, 2, 0, 7 \mid 7)</span>. Pivots in columns 1 and 3; <span class="m" data-tex="x_2">x₂</span> and <span class="m" data-tex="x_4">x₄</span> are free.</li>
+      <li>(a) <span class="m" data-tex="\mathbf x = s(-2, 1, 0, 0) + t(-7, 0, -2, 1)">\mathbf x = s(-2, 1, 0, 0) + t(-7, 0, -2, 1)</span>.</li>
+      <li>(b) <span class="m" data-tex="\mathbf x = (7, 0, 2, 0) + s(-2, 1, 0, 0) + t(-7, 0, -2, 1)">\mathbf x = (7, 0, 2, 0) + s(-2, 1, 0, 0) + t(-7, 0, -2, 1)</span>.</li>
+      <li>(c) The solution set of <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span> is the null space (a plane through the origin) translated by <span class="m" data-tex="\mathbf p = (7, 0, 2, 0)">\mathbf p = (7, 0, 2, 0)</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Mixing the right-hand column into the null-space vectors in (b). The right-hand numbers go only into the particular solution; the direction vectors are exactly those of (a).</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: conditions on b and the column space</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E2.</b> For <span class="m" data-tex="A = \begin{bmatrix}1 &amp; -2 &amp; 1\\ 2 &amp; -3 &amp; 4\\ -1 &amp; 3 &amp; 1\end{bmatrix}">A = \begin{bmatrix}1 &amp; -2 &amp; 1\\ 2 &amp; -3 &amp; 4\\ -1 &amp; 3 &amp; 1\end{bmatrix}</span>,</p>
+    <ol class="parts"><li>find the condition on b for <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span> to be solvable;</li><li>describe Col A geometrically;</li><li>for <span class="m" data-tex="\mathbf b = (1, 2, -1)">\mathbf b = (1, 2, -1)</span> find all solutions.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li><span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span> → <span class="m" data-tex="(0, 1, 2 \mid b_2 - 2b_1)">(0, 1, 2 \mid b_2 - 2b_1)</span>; <span class="m" data-tex="R_3 + R_1">R_3 + R_1</span> → <span class="m" data-tex="(0, 1, 2 \mid b_3 + b_1)">(0, 1, 2 \mid b_3 + b_1)</span>; <span class="m" data-tex="R_3 - R_2">R_3 - R_2</span> → <span class="m" data-tex="(0, 0, 0 \mid 3b_1 - b_2 + b_3)">(0, 0, 0 \mid 3b_1 - b_2 + b_3)</span>.</li>
+      <li>(a) <span class="m" data-tex="3b_1 - b_2 + b_3 = 0">3b_1 - b_2 + b_3 = 0</span>. (b) A plane through the origin with normal (3, −1, 1) (only two pivots, so Col A is not all of R³).</li>
+      <li>(c) <span class="m" data-tex="3 - 2 - 1 = 0">3 - 2 - 1 = 0</span>, so it is solvable. RREF <span class="m" data-tex="[1\ 0\ 5 \mid 1;\ 0\ 1\ 2 \mid 0;\ 0\ 0\ 0 \mid 0]">[1\ 0\ 5 \mid 1;\ 0\ 1\ 2 \mid 0;\ 0\ 0\ 0 \mid 0]</span> → <span class="m" data-tex="\mathbf x = (1, 0, 0) + t(-5, -2, 1)">\mathbf x = (1, 0, 0) + t(-5, -2, 1)</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Eliminating without carrying <span class="m" data-tex="b_1">b₁</span>, <span class="m" data-tex="b_2">b₂</span>, <span class="m" data-tex="b_3">b₃</span> on the right, which loses the condition; apply every row operation to the right-hand column too.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: true or false (homogeneous systems)</span><span class="chip lvl">★</span><span class="chip">about 5 min</span></p>
+    <p class="q"><b>E3.</b> If true, give a reason; if false, give a counterexample.</p>
+    <ol class="parts"><li><span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span> is always consistent.</li><li>If <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span> has only <span class="m" data-tex="\mathbf x = \mathbf 0">\mathbf x = \mathbf 0</span>, then <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span> has at most one solution.</li><li>A 3×4 homogeneous system always has a nonzero solution.</li><li>The solution set of <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span> (<span class="m" data-tex="\mathbf b \ne \mathbf 0">\mathbf b \ne \mathbf 0</span>) passes through the origin.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) True: <span class="m" data-tex="\mathbf x = \mathbf 0">\mathbf x = \mathbf 0</span> is always a solution.</li>
+      <li>(b) True: solutions = p + Nul A, and Nul A = {0}, so if there is a solution it is p alone.</li>
+      <li>(c) True: at most 3 pivots for 4 unknowns, so at least one free variable.</li>
+      <li>(d) False: <span class="m" data-tex="A\mathbf 0 = \mathbf 0 \ne \mathbf b">A\mathbf 0 = \mathbf 0 \ne \mathbf b</span>, so the origin is not a solution (it is the null space shifted away).</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Reading (b) as 'there is exactly one solution'; uniqueness does not guarantee existence (if b is outside Col A there is none).</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: balancing a reaction</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E4.</b> Balance the combustion of ethane <span class="m" data-tex="x_1\,\mathrm{C_2H_6} + x_2\,\mathrm{O_2} \to x_3\,\mathrm{CO_2} + x_4\,\mathrm{H_2O}">x_1\,\mathrm{C_2H_6} + x_2\,\mathrm{O_2} \to x_3\,\mathrm{CO_2} + x_4\,\mathrm{H_2O}</span>: the atom equations, the null space, the smallest integer coefficients.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>C: <span class="m" data-tex="2x_1 = x_3">2x_1 = x_3</span>, H: <span class="m" data-tex="6x_1 = 2x_4">6x_1 = 2x_4</span>, O: <span class="m" data-tex="2x_2 = 2x_3 + x_4">2x_2 = 2x_3 + x_4</span>.</li>
+      <li>With <span class="m" data-tex="x_4">x₄</span> free: <span class="m" data-tex="x_1 = x_4/3">x_1 = x_4/3</span>, <span class="m" data-tex="x_3 = 2x_4/3">x_3 = 2x_4/3</span>, <span class="m" data-tex="x_2 = 7x_4/6">x_2 = 7x_4/6</span> → null space <span class="m" data-tex="t(\tfrac13, \tfrac76, \tfrac23, 1)">t(\tfrac13, \tfrac76, \tfrac23, 1)</span>.</li>
+      <li>Multiply by the common denominator 6: (2, 7, 4, 6), <span class="m" data-tex="2\,\mathrm{C_2H_6} + 7\,\mathrm{O_2} \to 4\,\mathrm{CO_2} + 6\,\mathrm{H_2O}">2\,\mathrm{C_2H_6} + 7\,\mathrm{O_2} \to 4\,\mathrm{CO_2} + 6\,\mathrm{H_2O}</span>. Check: O is 14 = 8 + 6.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Dropping the oxygen of <span class="m" data-tex="\mathrm{H_2O}">\mathrm{H_2O}</span> and writing the O equation as <span class="m" data-tex="2x_2 = 2x_3">2x_2 = 2x_3</span>; scan every molecule for each element.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: the h that gives nonzero solutions</span><span class="chip lvl">★★</span><span class="chip">about 6 min</span></p>
+    <p class="q"><b>E5.</b> For <span class="m" data-tex="A = \begin{bmatrix}1 &amp; 2 &amp; 3\\ 2 &amp; 5 &amp; 7\\ 1 &amp; 4 &amp; h\end{bmatrix}">A = \begin{bmatrix}1 &amp; 2 &amp; 3\\ 2 &amp; 5 &amp; 7\\ 1 &amp; 4 &amp; h\end{bmatrix}</span>, find the h for which <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span> has nonzero solutions, and the null space for that h.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li><span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span> → <span class="m" data-tex="(0, 1, 1)">(0, 1, 1)</span>; <span class="m" data-tex="R_3 - R_1">R_3 - R_1</span> → <span class="m" data-tex="(0, 2, h - 3)">(0, 2, h - 3)</span>; <span class="m" data-tex="R_3 - 2R_2">R_3 - 2R_2</span> → <span class="m" data-tex="(0, 0, h - 5)">(0, 0, h - 5)</span>.</li>
+      <li>The third pivot vanishes, creating a free variable, exactly when <span class="m" data-tex="h = 5">h = 5</span>.</li>
+      <li><span class="m" data-tex="h = 5">h = 5</span>: <span class="m" data-tex="y = -z">y = -z</span>, <span class="m" data-tex="x = -2y - 3z = -z">x = -2y - 3z = -z</span> → Nul A <span class="m" data-tex="= \{t(-1, -1, 1)\}">= \{t(-1, -1, 1)\}</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Stopping at <span class="m" data-tex="h - 5 = 0">h - 5 = 0</span> without the null space; when asked for the nonzero solutions, give the direction vector too.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: using particular + null space</span><span class="chip lvl">★★</span><span class="chip">about 6 min</span></p>
+    <p class="q"><b>E6.</b> <span class="m" data-tex="\mathbf p = (1, 2, -1)">\mathbf p = (1, 2, -1)</span> solves <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>, and Nul A <span class="m" data-tex="= \{t(1, 0, 2)\}">= \{t(1, 0, 2)\}</span>.</p>
+    <ol class="parts"><li>Write all solutions.</li><li>Is (3, 2, 3) a solution?</li><li>Is (2, 2, 0) a solution?</li><li>What are all solutions of <span class="m" data-tex="A\mathbf x = 2\mathbf b">A\mathbf x = 2\mathbf b</span>?</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) <span class="m" data-tex="\mathbf x = (1, 2, -1) + t(1, 0, 2)">\mathbf x = (1, 2, -1) + t(1, 0, 2)</span>.</li>
+      <li>(b) <span class="m" data-tex="(3, 2, 3) - \mathbf p = (2, 0, 4) = 2(1, 0, 2)">(3, 2, 3) - \mathbf p = (2, 0, 4) = 2(1, 0, 2)</span> → yes.</li>
+      <li>(c) <span class="m" data-tex="(2, 2, 0) - \mathbf p = (1, 0, 1)">(2, 2, 0) - \mathbf p = (1, 0, 1)</span> is not a multiple of (1, 0, 2) → no.</li>
+      <li>(d) <span class="m" data-tex="A(2\mathbf p) = 2\mathbf b">A(2\mathbf p) = 2\mathbf b</span>, so <span class="m" data-tex="\mathbf x = (2, 4, -2) + t(1, 0, 2)">\mathbf x = (2, 4, -2) + t(1, 0, 2)</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Doubling the null space too in (d); multiples of the direction give the same line, so the null space is unchanged.</p></details></div>
+</section>
+
+<!-- 10 -->
+<section id="sm">
+  <h2 data-short="MATLAB practice"><span class="no">10</span>MATLAB practice</h2>
+  <p class="note">UMD MATH 240 uses MATLAB in every section. Copy the code below into MATLAB. The expected values were checked by doing the same calculation in Python (tools/ch04_numbers.py); MATLAB itself was not available here, so check the plots yourself.</p>
+  <div class="prob"><p class="q"><b>M1.</b> <b class="qt">Finding a null space</b> null(A, 'r') returns the solution vectors with each free variable set to 1.</p>
+    <div class="codebox"><pre>A = [1 2 -1; 2 4 1];
+R = rref(A)            % pivots in columns 1 and 3
+N = null(A, 'r')       % rational basis
+A*N                    % should be 0</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">R = 1 2 0
+    0 0 1
+N = -2
+     1
+     0
+A*N = 0 0</p></details></div>
+  <div class="prob"><p class="q"><b>M2.</b> <b class="qt">Particular + null space</b> Read a particular solution from rref and check that adding null-space vectors keeps it a solution.</p>
+    <div class="codebox"><pre>A = [1 2 -1; 2 4 1];  b = [3; 9];
+R = rref([A b])        % read p from the last column
+p = [4; 0; 1];         % free variable y = 0
+n = null(A, 'r');
+for t = [-1 0 3]
+    disp((A*(p + t*n) - b)')   % always 0
+end</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">R = 1 2 0 4
+    0 0 1 1
+0 0   (×3)</p></details></div>
+  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">Balancing a reaction</b> Turn the null space of the atom-count matrix into integers.</p>
+    <div class="codebox"><pre>% columns: C3H8, O2, CO2, H2O; rows: C, H, O
+M = [3 0 -1 0; 8 0 0 -2; 0 2 -2 -1];
+v = null(M, 'r')       % the solution with x4 = 1
+x = 4*v                % smallest integers
+M*x                    % atom differences 0</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">v = 0.2500 1.2500 0.7500 1.0000
+x = 1 5 3 4
+M*x = 0 0 0</p></details></div>
+</section>
+
+<!-- 11 -->
+<section id="s9">
+  <h2 data-short="Summary and dictionary"><span class="no">11</span>Summary and dictionary</h2>
+  <div class="tbl"><table>
+    <caption>At a glance</caption>
+    <thead><tr><th class="num">§</th><th>What to remember</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td><span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span> always has <span class="m" data-tex="\mathbf x = \mathbf 0">\mathbf x = \mathbf 0</span>; nonzero solutions ⇔ a free variable.</td></tr>
+      <tr><td class="num">2</td><td>Nul A = what A sends to 0, a line or plane through the origin (closed under sums and multiples).</td></tr>
+      <tr><td class="num">3</td><td>One free variable = one solution vector; <span class="m" data-tex="\mathbf x = s\,\mathbf v_1 + t\,\mathbf v_2">\mathbf x = s\,\mathbf v_1 + t\,\mathbf v_2</span>.</td></tr>
+      <tr><td class="num">4</td><td>Solutions of <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span> = <span class="m" data-tex="\mathbf p">\mathbf p</span> + Nul A (a translation).</td></tr>
+      <tr><td class="num">5</td><td>A solution exists ⇔ b ∈ Col A ⇔ no row '0 = c'.</td></tr>
+      <tr><td class="num">6</td><td>free = n − r; r = m → always a solution, r = n → at most one.</td></tr>
+      <tr><td class="num">7</td><td>Balancing a reaction = an integer vector of a null space.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl"><table>
+    <caption>Dictionary</caption>
+    <thead><tr><th>Term</th><th>Full name</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>Ax = 0</td><td>homogeneous system</td><td>a system with all right sides 0</td></tr>
+      <tr><td>x = 0</td><td>trivial solution</td><td>the solution that is always there</td></tr>
+      <tr><td>Nul A</td><td>null space</td><td>all solutions of Ax = 0</td></tr>
+      <tr><td>Col A</td><td>column space</td><td>all combinations of the columns = where Ax can reach</td></tr>
+      <tr><td>s <span class="m" data-tex="v_1">v₁</span> + t <span class="m" data-tex="v_2">v₂</span></td><td>parametric vector form</td><td>all solutions as combinations of solution vectors</td></tr>
+      <tr><td><span class="m" data-tex="v_1">v₁</span>, <span class="m" data-tex="v_2">v₂</span></td><td>special solutions</td><td>the solution with one free variable set to 1</td></tr>
+      <tr><td>p</td><td>particular solution</td><td>one solution of Ax = b</td></tr>
+      <tr><td>p + h</td><td>general solution</td><td>a particular solution + the null space</td></tr>
+      <tr><td>m, n, r</td><td>rows, columns, number of pivots</td><td>rows, columns, pivots (the rank)</td></tr>
+      <tr><td>existence, uniqueness</td><td>existence, uniqueness</td><td>is there a solution / only one?</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Next: chapter 5, determinants. One number measuring how much a square matrix scales areas and volumes decides at once whether the solution is unique (whether there are n pivots).</p>
+</section>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/plan.js"></script>
+<script src="assets/la.js"></script>
+<script src="assets/la3d.js"></script>
+<script src="assets/la2d.js"></script>
+<script src="ch04.js"></script>
+</body>
+</html>

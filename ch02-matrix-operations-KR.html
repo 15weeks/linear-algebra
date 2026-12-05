@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MATH240 2장 · 행렬 연산</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/la.css">
+</head>
+<body data-chapter="2" data-base="ch02-matrix-operations">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">MATH240 LINEAR ALGEBRA · 2장 · PART I · WEEK 2</p>
+  <h1>행렬 연산</h1>
+  <p class="topic">행렬과 vector, Ax를 column의 조합과 행의 dot product로, 행렬 = 평면을 옮기는 변환, AB = 변환을 차례로, 곱의 규칙 (결합 O, 교환 X), 전치와 특별한 행렬, 인구 이동 행렬</p>
+  <p class="lead">1장의 column 그림에서 '재료 column을 몇 배씩 섞는다'는 생각이 나왔습니다. 이 장은 그 섞기를 행렬과 vector의 곱 Ax로 쓰고, 행렬을 <b>평면 전체를 옮기는 기계</b>로 봅니다. 그러면 행렬 곱 AB는 외울 규칙이 아니라 '두 기계를 차례로 돌리기'가 되고, 왜 AB와 BA가 다른지도 그림에서 바로 보입니다. 색은 1장과 같이 '몇 번째'를 뜻합니다: 첫째 column (과 그 가중치 <span class="m" data-tex="x_1">x₁</span>)은 <span class="c-miss"><span class="ck"></span>주황</span>, 둘째는 <span class="c-ok"><span class="ck"></span>초록</span>, 셋째는 <span class="c-sig"><span class="ck"></span>파랑</span>, 오른쪽 b는 <span class="c-fa"><span class="ck"></span>빨강</span>, 특별한 vector나 옮겨진 모양은 <span class="c-vio"><span class="ck"></span>보라</span>, 결과 Ax는 검정입니다. 그림에서 '검정'이라 부르는 선과 점은 어두운 화면에서는 흰색으로 보입니다.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 214" role="img" aria-label="2장 지도" style="font-family: var(--sans);">
+      <defs><marker id="m2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">2장 지도 (상자를 누르면 그 절로 갑니다)</text>
+      <text x="16" y="44" font-size="11.5" font-weight="700" fill="var(--sig)">Ax: 두 가지 읽기</text>
+      <a href="#s1"><rect x="16" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="76" font-size="11" text-anchor="middle" fill="var(--muted)"><tspan font-style="italic">a</tspan><tspan dy="3.3" font-size="7.92">ij</tspan><tspan dy="-3.3">, A + B, cA</tspan></text><text x="101" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">① 행렬이란</text></a>
+      <a href="#s2"><rect x="206" y="52" width="170" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="291" y="76" font-size="11" text-anchor="middle" fill="var(--ink)"><tspan font-style="italic">x</tspan><tspan dy="3.3" font-size="7.92">1</tspan><tspan dy="-3.3" font-style="italic">a</tspan><tspan dy="3.3" font-size="7.92">1</tspan><tspan dy="-3.3"> + </tspan><tspan font-style="italic">x</tspan><tspan dy="3.3" font-size="7.92">2</tspan><tspan dy="-3.3" font-style="italic">a</tspan><tspan dy="3.3" font-size="7.92">2</tspan><tspan dy="-3.3"> + </tspan><tspan font-style="italic">x</tspan><tspan dy="3.3" font-size="7.92">3</tspan><tspan dy="-3.3" font-style="italic">a</tspan><tspan dy="3.3" font-size="7.92">3</tspan><tspan dy="-3.3"></tspan></text><text x="291" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② column 조합</text></a>
+      <a href="#s3"><rect x="396" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">i번째 성분 = 행 · x</text><text x="481" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">③ 행으로 계산</text></a>
+      <text x="16" y="136" font-size="11.5" font-weight="700" fill="var(--fa)">변환과 곱</text>
+      <a href="#s4"><rect x="16" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">격자 → 격자</text><text x="101" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ 평면 옮기기</text></a>
+      <a href="#s5"><rect x="206" y="144" width="170" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="291" y="168" font-size="11" text-anchor="middle" fill="var(--ink)">AB x = A(Bx)</text><text x="291" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ AB = 차례로</text></a>
+      <a href="#s6"><rect x="396" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">AB의 칸 = i행 · j열</text><text x="481" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑥ 행 × column</text></a>
+      <text x="594" y="44" font-size="11.5" font-weight="700" fill="var(--ok)">더</text>
+      <a href="#s7"><rect x="594" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="679" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">Aᵀ: 대각선 뒤집기</text><text x="679" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑦ 전치</text></a>
+      <a href="#s8"><rect x="594" y="144" width="170" height="58" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="679" y="168" font-size="11" text-anchor="middle" fill="var(--ink)"><tspan font-style="italic">x</tspan><tspan dy="3.3" font-size="7.92">k+1</tspan><tspan dy="-3.3"> = M </tspan><tspan font-style="italic">x</tspan><tspan dy="3.3" font-size="7.92" font-style="italic">k</tspan><tspan dy="-3.3"></tspan></text><text x="679" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑧ 응용: 인구 이동</text></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M186 81H204" marker-end="url(#m2a)"/><path d="M376 81H394" marker-end="url(#m2a)"/><path d="M186 173H204" marker-end="url(#m2a)"/><path d="M376 173H394" marker-end="url(#m2a)"/><path d="M566 173H580V81H592" marker-end="url(#m2a)"/><path d="M679 110V142" marker-end="url(#m2a)"/><path d="M291 110V122H101V142" stroke-dasharray="3 3" marker-end="url(#m2a)"/></g>
+      <text x="300" y="134" font-size="10.5" fill="var(--muted)">모든 x에 한꺼번에</text>
+    </svg>
+  </div>
+</header>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="행렬이란"><span class="no">1</span>행렬과 vector: 표 하나, 두 가지 읽기</h2>
+  <div class="ask"><p class="tag">질문</p><p>행렬은 숫자를 직사각형으로 늘어놓은 표입니다. 그 표를 행 (가로)으로 읽을 때와 column (세로)으로 읽을 때 무엇이 보일까요? 크기가 같은 두 표는 어떻게 더할까요?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt>m × n</dt><dd>행 m개, column n개인 행렬의 크기. 언제나 '행 먼저, column 나중'.</dd>
+    <dt><span class="m" data-tex="a_{ij}">a_ij</span></dt><dd>i번째 행, j번째 column에 있는 수 (entry). 예: <span class="m" data-tex="a_{23}">a_{23}</span> = 2행 3열.</dd>
+    <dt>A + B, cA</dt><dd>같은 자리끼리 더하기, 모든 칸에 c 곱하기 (entrywise). 덧셈은 크기가 같을 때만.</dd>
+    <dt>row / column vector</dt><dd>1 × n 행렬과 n × 1 행렬. 이 page에서 vector는 보통 column vector입니다.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>표의 칸을 누르세요. 그 칸의 행 (파란 띠)과 column (초록 띠)이 칠해지고, 세 표에서 같은 자리가 함께 표시됩니다.</li>
+      <li>'A + B', 'A − B', 'cA'를 바꿔 보세요. 계산은 언제나 같은 자리끼리만 합니다.</li>
+      <li>c를 움직이면 cA의 모든 칸이 c배가 됩니다.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i1s"><span>연산</span>
+        <button type="button" data-v="sum" aria-pressed="true">A + B</button>
+        <button type="button" data-v="diff" aria-pressed="false">A − B</button>
+        <button type="button" data-v="scale" aria-pressed="false">cA</button>
+      </div>
+      <label>c <input type="range" id="i1c" min="-2" max="3" step="0.5" value="2"><output id="o1c"></output></label>
+    </div>
+    <canvas id="cv1" aria-label="두 행렬과 그 합 (또는 scalar 곱)의 표, 고른 칸의 행과 column이 칠해짐"></canvas>
+    <div class="read tex" id="r1" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="A = \begin{bmatrix} 1 & 2 & 0 \\ 3 & -1 & \Cb{4} \end{bmatrix}_{2\times 3},\quad a_{23} = \Cb{4} \qquad (A + B)_{ij} = a_{ij} + b_{ij}, \quad (cA)_{ij} = c\,a_{ij}"></div>
+  <p class="say">말로 하면: 행렬의 크기는 '행 × column' 순서로 말합니다. 덧셈과 scalar 곱은 같은 자리끼리 (entrywise) 하므로 크기가 같아야 합니다. 같은 표를 column vector들을 나란히 세운 것 (<span class="m" data-tex="A = [\,\mathbf a_1\ \mathbf a_2\ \mathbf a_3\,]">A = [\,\mathbf a_1\ \mathbf a_2\ \mathbf a_3\,]</span>)으로도, row vector들을 쌓은 것으로도 볼 수 있습니다. 2절과 3절에서 이 두 읽기가 곱셈 Ax의 두 방법이 됩니다.</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <ol>
+      <li><span class="m" data-tex="A = [1\ 2\ 0;\ 3\ {-1}\ 4]">A = [1\ 2\ 0;\ 3\ {-1}\ 4]</span>, <span class="m" data-tex="B = [2\ 0\ {-1};\ 1\ 5\ 2]">B = [2\ 0\ {-1};\ 1\ 5\ 2]</span>: <span class="m" data-tex="A + B = [3\ 2\ {-1};\ 4\ 4\ 6]">A + B = [3\ 2\ {-1};\ 4\ 4\ 6]</span>, <span class="m" data-tex="A - B = [-1\ 2\ 1;\ 2\ {-6}\ 2]">A - B = [-1\ 2\ 1;\ 2\ {-6}\ 2]</span>, <span class="m" data-tex="2A = [2\ 4\ 0;\ 6\ {-2}\ 8]">2A = [2\ 4\ 0;\ 6\ {-2}\ 8]</span>.</li>
+      <li>A (2 × 3)에 2 × 2 행렬은 더할 수 없습니다: 짝이 없는 칸이 생깁니다.</li>
+    </ol></div>
+  <p class="ref">더 읽기: <b>ULA §2.2</b> (Matrix multiplication and linear combinations), <b>MIT 18.06 Lecture 3</b>.</p>
+  <p class="key"><b>기억할 한 줄.</b> 행렬 = m × n 표. 덧셈과 scalar 곱은 같은 자리끼리, 크기가 같을 때만.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="column 조합"><span class="no">2</span>Ax = column의 조합</h2>
+  <div class="ask"><p class="tag">질문</p><p>1장에서는 <span class="m" data-tex="x\mathbf a_1 + y\mathbf a_2 = \mathbf b">x\mathbf a_1 + y\mathbf a_2 = \mathbf b</span>를 '재료 섞기'로 보았습니다. 이것을 행렬 하나와 vector 하나의 곱 Ax로 쓰면? column이 셋이면?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt>A = [<span class="m" data-tex="a_1">a₁</span> <span class="m" data-tex="a_2">a₂</span> <span class="m" data-tex="a_3">a₃</span>]</dt><dd>행렬을 column vector들이 나란히 선 것으로 본 것.</dd>
+    <dt>x = (<span class="m" data-tex="x_1">x₁</span>, <span class="m" data-tex="x_2">x₂</span>, <span class="m" data-tex="x_3">x₃</span>)</dt><dd>column마다 곱할 가중치 (weight).</dd>
+    <dt>matrix-vector product</dt><dd><span class="m" data-tex="A\mathbf x = x_1\mathbf a_1 + x_2\mathbf a_2 + x_3\mathbf a_3">A\mathbf x = x_1\mathbf a_1 + x_2\mathbf a_2 + x_3\mathbf a_3</span> (column의 linear combination).</dd>
+    <dt>크기 규칙</dt><dd>(m × n)(n × 1) = m × 1: column 수와 x의 성분 수가 같아야 합니다.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Ax 유도 띠: 행마다의 식, column으로 묶기, 그림">
+    <div class="dstep"><span class="dn">1</span><canvas id="d2a" aria-label="행렬과 x, 행마다의 곱의 합"></canvas>
+      <p class="dt">성분으로: Ax의 각 성분은 '그 행의 수 × x의 수'를 더한 것 (3절에서 다시).</p>
+      <div class="dm" data-tex="A\mathbf x = \begin{bmatrix} 2\cdot\Co{2} + (-1)\cdot\Cg{1} \\ 1\cdot\Co{2} + 1\cdot\Cg{1} \end{bmatrix}"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d2b" aria-label="x₁이 곱해진 수와 x₂가 곱해진 수를 column으로 묶은 그림"></canvas>
+      <p class="dt"><span class="m" data-tex="x_1">x₁</span> (=2)이 곱해진 항끼리, <span class="m" data-tex="x_2">x₂</span> (=1)가 곱해진 항끼리 세로로 묶으면 column이 나옵니다.</p>
+      <div class="dm" data-tex="= \Co{2}\begin{bmatrix} 2 \\ 1 \end{bmatrix} + \Cg{1}\begin{bmatrix} -1 \\ 1 \end{bmatrix}"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d2c" aria-label="a₁ 두 번과 a₂ 한 번을 이은 화살표"></canvas>
+      <p class="dt">그림으로: <span class="m" data-tex="\mathbf a_1">\mathbf a_1</span>을 2번, <span class="m" data-tex="\mathbf a_2">\mathbf a_2</span>를 1번 이으면 (3, 3).</p>
+      <div class="dm" data-tex="= \begin{bmatrix} 3 \\ 3 \end{bmatrix}"></div></div>
+  </div>
+  <p class="derive-cap">①과 ③은 같은 곱들을 순서만 바꿔 더한 것입니다: ①은 행 하나씩, ③은 column 하나씩. 행렬 곱의 정의는 ③, 'Ax = column의 조합'입니다.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>slider로 세 column의 가중치를 바꾸세요. 주황 → 초록 → 파랑 화살표가 이어지고, 검은 끝점이 Ax입니다.</li>
+      <li>세 column이 모두 평면 위에 있으니 Ax도 늘 평면 위: 2 × 3 행렬은 숫자 3개짜리 x를 숫자 2개짜리 Ax로 보냅니다.</li>
+      <li>(<span class="m" data-tex="x_1">x₁</span>, <span class="m" data-tex="x_2">x₂</span>, <span class="m" data-tex="x_3">x₃</span>) = (1, −1.5, −2)로 맞추면 화살표가 원점으로 돌아옵니다: 0이 아닌 x인데 Ax = 0 (4장의 null space).</li>
+    </ol></div>
+    <div class="ctl">
+      <label><span class="m" data-tex="x_1">x₁</span> <input type="range" id="i2a" min="-2" max="3" step="0.25" value="2"><output id="o2a"></output></label>
+      <label><span class="m" data-tex="x_2">x₂</span> <input type="range" id="i2b" min="-2" max="3" step="0.25" value="1"><output id="o2b"></output></label>
+      <label><span class="m" data-tex="x_3">x₃</span> <input type="range" id="i2c" min="-2" max="3" step="0.25" value="1"><output id="o2c"></output></label>
+    </div>
+    <canvas id="cv2" aria-label="2 × 3 행렬의 세 column을 가중치만큼 이어 Ax를 만드는 그림"></canvas>
+    <div class="read tex" id="r2" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="A\mathbf x = \begin{bmatrix} \Co{\mathbf a_1} & \Cg{\mathbf a_2} & \Cb{\mathbf a_3} \end{bmatrix}\begin{bmatrix} \Co{x_1} \\ \Cg{x_2} \\ \Cb{x_3} \end{bmatrix} = \Co{x_1}\Co{\mathbf a_1} + \Cg{x_2}\Cg{\mathbf a_2} + \Cb{x_3}\Cb{\mathbf a_3}"></div>
+  <p class="say">말로 하면: 행렬 × vector = 행렬의 column들을 vector의 성분만큼 늘여 더한 것. 그래서 column 수 = vector의 성분 수여야 하고, 결과의 크기는 행의 수입니다. 1장의 연립방정식 <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>는 'b를 A의 column으로 만들 수 있나, 어떤 가중치로?'라는 질문입니다.</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <ol>
+      <li><span class="m" data-tex="A = [1\ 2\ {-1};\ 2\ 0\ 1]">A = [1\ 2\ {-1};\ 2\ 0\ 1]</span>, <span class="m" data-tex="\mathbf x = (2, 1, 1)">\mathbf x = (2, 1, 1)</span>: <span class="m" data-tex="2(1, 2) + 1(2, 0) + 1(-1, 1) = (3, 5)">2(1, 2) + 1(2, 0) + 1(-1, 1) = (3, 5)</span>. 크기: (2 × 3)(3 × 1) = 2 × 1.</li>
+      <li>같은 A에 <span class="m" data-tex="\mathbf x = (1, -1.5, -2)">\mathbf x = (1, -1.5, -2)</span>: <span class="m" data-tex="(1 - 3 + 2,\ 2 + 0 - 2) = (0, 0)">(1 - 3 + 2,\ 2 + 0 - 2) = (0, 0)</span>.</li>
+    </ol></div>
+  <p class="ref">더 읽기: <b>ULA §2.2</b>, <b>MIT 18.06 Lecture 3</b> (Multiplication and inverse matrices).</p>
+  <p class="key"><b>기억할 한 줄.</b> <span class="m" data-tex="A\mathbf x = x_1\mathbf a_1 + \cdots + x_n\mathbf a_n">A\mathbf x = x_1\mathbf a_1 + \cdots + x_n\mathbf a_n</span>: column의 조합. (m × n)(n × 1) → m × 1.</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="행으로 계산"><span class="no">3</span>Ax를 행으로: dot product</h2>
+  <div class="ask"><p class="tag">질문</p><p>손으로 Ax를 계산할 때는 보통 '행 × vector'로 합니다. 그렇게 나온 숫자 하나하나는 그림에서 무엇일까요?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt><span class="m" data-tex="r_1">r₁</span>, <span class="m" data-tex="r_2">r₂</span></dt><dd>A의 첫째, 둘째 행을 vector로 본 것. 여기서는 <span class="m" data-tex="\mathbf r_1 = (2, -1)">\mathbf r_1 = (2, -1)</span>, <span class="m" data-tex="\mathbf r_2 = (1, 1)">\mathbf r_2 = (1, 1)</span>.</dd>
+    <dt>dot product</dt><dd>성분끼리 곱해 더한 수: <span class="m" data-tex="\mathbf r\cdot\mathbf x = r_1x_1 + r_2x_2">\mathbf r\cdot\mathbf x = r_1x_1 + r_2x_2</span> (6장에서 그림의 뜻).</dd>
+    <dt>level line</dt><dd><span class="m" data-tex="\mathbf r\cdot\mathbf x">\mathbf r\cdot\mathbf x</span>가 같은 값인 점 전체: 직선 하나 (1장의 '식 하나 = 직선').</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>검은 점 x를 끌어 보세요. 주황 선들은 <span class="m" data-tex="\mathbf r_1\cdot\mathbf x">\mathbf r_1\cdot\mathbf x</span>가 같은 값인 직선, 초록 선들은 <span class="m" data-tex="\mathbf r_2\cdot\mathbf x">\mathbf r_2\cdot\mathbf x</span>가 같은 값인 직선입니다.</li>
+      <li>x가 지나는 주황 선의 번호와 초록 선의 번호가 바로 Ax의 두 성분입니다.</li>
+      <li><span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>를 푸는 것 = 주황 선 '<span class="m" data-tex="b_1">b_1</span>'과 초록 선 '<span class="m" data-tex="b_2">b_2</span>'의 교점 찾기. 1장의 row 그림 그대로입니다.</li>
+    </ol></div>
+    <canvas id="cv3" aria-label="두 행의 level line 묶음과 끌 수 있는 점 x"></canvas>
+    <div class="read tex" id="r3" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="A\mathbf x = \begin{bmatrix} \mathbf r_1 \\ \mathbf r_2 \end{bmatrix}\mathbf x = \begin{bmatrix} \mathbf r_1\cdot\mathbf x \\ \mathbf r_2\cdot\mathbf x \end{bmatrix}, \qquad (A\mathbf x)_i = a_{i1}x_1 + a_{i2}x_2 + \cdots + a_{in}x_n"></div>
+  <p class="say">말로 하면: 행 방식에서는 Ax의 i번째 성분 = A의 i번째 행과 x의 dot product. column 방식과 같은 곱들을 다른 순서로 더할 뿐이라 답은 같습니다. 그림으로는 'x가 어느 level line 위에 있나'를 읽는 것이고, <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>를 푸는 것은 level line 두 개의 교점을 찾는 것, 곧 1장의 row 그림입니다. 계산 손은 행 방식이 빠르고, 이해는 column 방식이 쉽습니다.</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <ol>
+      <li><span class="m" data-tex="A = [2\ {-1};\ 1\ 1]">A = [2\ {-1};\ 1\ 1]</span>, <span class="m" data-tex="\mathbf x = (2, 1)">\mathbf x = (2, 1)</span>: <span class="m" data-tex="\mathbf r_1\cdot\mathbf x = 2\cdot2 + (-1)\cdot1 = 3">\mathbf r_1\cdot\mathbf x = 2\cdot2 + (-1)\cdot1 = 3</span>, <span class="m" data-tex="\mathbf r_2\cdot\mathbf x = 1\cdot2 + 1\cdot1 = 3">\mathbf r_2\cdot\mathbf x = 1\cdot2 + 1\cdot1 = 3</span> → <span class="m" data-tex="A\mathbf x = (3, 3)">A\mathbf x = (3, 3)</span> (2절 띠와 같은 답).</li>
+      <li><span class="m" data-tex="\mathbf x = (1, 3)">\mathbf x = (1, 3)</span>: <span class="m" data-tex="(2 - 3,\ 1 + 3) = (-1, 4)">(2 - 3,\ 1 + 3) = (-1, 4)</span>.</li>
+    </ol></div>
+  <p class="ref">더 읽기: <b>ULA §2.2</b>, <b>MIT 18.06 Lecture 3</b>.</p>
+  <p class="key"><b>기억할 한 줄.</b> <span class="m" data-tex="(A\mathbf x)_i">(A\mathbf x)_i</span> = (A의 i번째 행) · x. 행 방식 = row 그림, column 방식 = column 그림, 답은 같다.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="평면 옮기기"><span class="no">4</span>행렬은 평면을 옮긴다</h2>
+  <div class="ask"><p class="tag">질문</p><p>모든 x에 한꺼번에 Ax를 적용하면 평면 전체가 어떻게 움직일까요? 행렬을 보고 그 움직임을 바로 그릴 수 있을까요?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt><span class="m" data-tex="e_1">e₁</span>, <span class="m" data-tex="e_2">e₂</span></dt><dd>표준 basis vector (1, 0)과 (0, 1): x축, y축으로 한 걸음.</dd>
+    <dt>x ↦ Ax</dt><dd>행렬 변환 (matrix transformation): 점 x를 점 Ax로 보내는 규칙.</dd>
+    <dt>image</dt><dd>옮겨진 모양 (예: 단위 정사각형의 image = 평행사변형).</dd>
+  </dl></div>
+  <div class="derive" aria-label="평면 옮기기 유도 띠: 표준 격자의 걸음, column으로 옮겨진 격자, 같은 걸음 수">
+    <div class="dstep"><span class="dn">1</span><canvas id="d4a" aria-label="표준 격자에서 e₁으로 2걸음, e₂로 1걸음"></canvas>
+      <p class="dt">x = (2, 1)은 <span class="m" data-tex="e_1">e₁</span> 방향으로 2걸음, <span class="m" data-tex="e_2">e₂</span> 방향으로 1걸음.</p>
+      <div class="dm" data-tex="\mathbf x = \Co{2}\,\mathbf e_1 + \Cg{1}\,\mathbf e_2"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d4b" aria-label="A가 e₁, e₂를 두 column으로 보내고 격자가 따라옴"></canvas>
+      <p class="dt">A는 <span class="m" data-tex="e_1">e₁</span>을 첫 column <span class="m" data-tex="\mathbf a_1 = (2, 1)">\mathbf a_1 = (2, 1)</span>로, <span class="m" data-tex="e_2">e₂</span>를 둘째 column <span class="m" data-tex="\mathbf a_2 = (-1, 1)">\mathbf a_2 = (-1, 1)</span>로 보내고, 격자 전체가 따라옵니다.</p>
+      <div class="dm" data-tex="A\mathbf e_1 = \Co{\mathbf a_1},\qquad A\mathbf e_2 = \Cg{\mathbf a_2}"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d4c" aria-label="옮겨진 격자에서 a₁으로 2걸음, a₂로 1걸음"></canvas>
+      <p class="dt">걸음 수는 그대로, 걸음의 방향만 바뀝니다: <span class="m" data-tex="A\mathbf x = 2\mathbf a_1 + 1\mathbf a_2 = (3, 3)">A\mathbf x = 2\mathbf a_1 + 1\mathbf a_2 = (3, 3)</span>.</p>
+      <div class="dm" data-tex="A\mathbf x = \Co{2}\,\mathbf a_1 + \Cg{1}\,\mathbf a_2 = (3,\ 3)"></div></div>
+  </div>
+  <p class="derive-cap">격자선은 곧고, 평행하고, 간격이 같은 채로 옮겨지며 원점은 그대로입니다. 그래서 <span class="m" data-tex="e_1">e₁</span>과 <span class="m" data-tex="e_2">e₂</span>가 어디로 가는지 (= A의 column)만 알면 평면 전체의 움직임이 정해집니다 (12장에서 다시).</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>주황·초록 화살표의 끝을 끌어 A의 두 column을 바꾸세요. 격자, 단위 정사각형, 글자 F가 함께 움직입니다.</li>
+      <li>단추로 대표적인 변환을 골라 보세요. 반사에서는 F가 거울상으로 뒤집히고, projection에서는 평면 전체가 직선 하나로 납작해집니다.</li>
+      <li>아래 칸의 '넓이 배율'은 단위 정사각형이 된 평행사변형의 넓이입니다 (5장의 determinant).</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i4s"><span>변환</span>
+        <button type="button" data-v="A" aria-pressed="true">A</button>
+        <button type="button" data-v="rot" aria-pressed="false">90° 회전</button>
+        <button type="button" data-v="shear" aria-pressed="false">shear</button>
+        <button type="button" data-v="stretch" aria-pressed="false">늘이기</button>
+        <button type="button" data-v="refl" aria-pressed="false">반사 y = x</button>
+        <button type="button" data-v="proj" aria-pressed="false">projection</button>
+      </div>
+    </div>
+    <canvas id="cv4" aria-label="두 column을 끌어 평면 전체 (격자, 단위 정사각형, 글자 F)를 옮기는 그림"></canvas>
+    <div class="read tex" id="r4" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="A = \begin{bmatrix} \Co{a} & \Cg{b} \\ \Co{c} & \Cg{d} \end{bmatrix}:\qquad \mathbf e_1 \mapsto \Co{(a,\ c)},\qquad \mathbf e_2 \mapsto \Cg{(b,\ d)},\qquad \mathbf x \mapsto x_1\Co{(a,\ c)} + x_2\Cg{(b,\ d)}"></div>
+  <p class="say">말로 하면: 행렬 하나 = 평면 (또는 공간)을 옮기는 규칙 하나. 원점은 움직이지 않고, 직선은 직선으로, 평행선은 평행선으로, 같은 간격은 같은 간격으로 갑니다. 그래서 A의 column만 보면 그림을 그릴 수 있습니다: 첫 column은 <span class="m" data-tex="e_1">e₁</span>의 행선지, 둘째 column은 <span class="m" data-tex="e_2">e₂</span>의 행선지.</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <ol>
+      <li>90° 회전 <span class="m" data-tex="[0\ {-1};\ 1\ 0]">[0\ {-1};\ 1\ 0]</span>: <span class="m" data-tex="\mathbf e_1 \mapsto (0, 1)">\mathbf e_1 \mapsto (0, 1)</span>, <span class="m" data-tex="\mathbf e_2 \mapsto (-1, 0)">\mathbf e_2 \mapsto (-1, 0)</span>, <span class="m" data-tex="(1, 1) \mapsto (-1, 1)">(1, 1) \mapsto (-1, 1)</span>, 넓이 배율 1.</li>
+      <li>shear <span class="m" data-tex="[1\ 1;\ 0\ 1]">[1\ 1;\ 0\ 1]</span>: <span class="m" data-tex="(1, 1) \mapsto (2, 1)">(1, 1) \mapsto (2, 1)</span>; 반사 <span class="m" data-tex="[0\ 1;\ 1\ 0]">[0\ 1;\ 1\ 0]</span>: 넓이 배율 −1 (뒤집힘); x축 위로 projection <span class="m" data-tex="[1\ 0;\ 0\ 0]">[1\ 0;\ 0\ 0]</span>: 넓이 배율 0.</li>
+      <li><span class="m" data-tex="A = [2\ {-1};\ 1\ 1]">A = [2\ {-1};\ 1\ 1]</span>: <span class="m" data-tex="(1, 1) \mapsto (1, 2)">(1, 1) \mapsto (1, 2)</span>, 넓이 배율 <span class="m" data-tex="2\cdot1 - (-1)\cdot1 = 3">2\cdot1 - (-1)\cdot1 = 3</span>.</li>
+    </ol></div>
+  <p class="ref">더 읽기: <b>ULA §2.5–2.6</b> (Matrix transformations; The geometry of matrix transformations).</p>
+  <p class="key"><b>기억할 한 줄.</b> A의 column = <span class="m" data-tex="e_1">e₁</span>, <span class="m" data-tex="e_2">e₂</span>의 행선지. 그것만 알면 평면 전체의 움직임이 정해진다.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="AB = 차례로"><span class="no">5</span>AB = 변환을 차례로</h2>
+  <div class="ask"><p class="tag">질문</p><p>x에 먼저 B를, 그다음 A를 적용하면 A(Bx)입니다. 이 두 동작을 행렬 하나로 쓸 수 있을까요? 그 행렬의 column은 무엇일까요?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt>composition</dt><dd>합성: 변환을 차례로 하기.</dd>
+    <dt>AB</dt><dd>'B 먼저, 그다음 A'. 오른쪽부터 읽습니다: <span class="m" data-tex="AB\mathbf x = A(B\mathbf x)">AB\mathbf x = A(B\mathbf x)</span>.</dd>
+    <dt>크기 규칙</dt><dd>(m × n)(n × p) = m × p: A의 column 수 = B의 행 수.</dd>
+  </dl></div>
+  <div class="derive" aria-label="AB 유도 띠: B가 e₁, e₂를 옮김, A가 그 결과를 옮김, AB의 column">
+    <div class="dstep"><span class="dn">1</span><canvas id="d5a" aria-label="shear B가 옮긴 격자와 b₁, b₂"></canvas>
+      <p class="dt">B (shear)는 <span class="m" data-tex="e_1">e₁</span>을 <span class="m" data-tex="\mathbf b_1 = (1, 0)">\mathbf b_1 = (1, 0)</span>, <span class="m" data-tex="e_2">e₂</span>를 <span class="m" data-tex="\mathbf b_2 = (1, 1)">\mathbf b_2 = (1, 1)</span>로 보냅니다.</p>
+      <div class="dm" data-tex="B = \begin{bmatrix} \Co{\mathbf b_1} & \Cg{\mathbf b_2} \end{bmatrix} = \begin{bmatrix} \Co{1} & \Cg{1} \\ \Co{0} & \Cg{1} \end{bmatrix}"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d5b" aria-label="A (90° 회전)가 b₁, b₂를 다시 옮김"></canvas>
+      <p class="dt">그다음 A (90° 회전)가 <span class="m" data-tex="\mathbf b_1">\mathbf b_1</span>, <span class="m" data-tex="\mathbf b_2">\mathbf b_2</span>를 옮깁니다: <span class="m" data-tex="A\mathbf b_1 = (0, 1)">A\mathbf b_1 = (0, 1)</span>, <span class="m" data-tex="A\mathbf b_2 = (-1, 1)">A\mathbf b_2 = (-1, 1)</span>.</p>
+      <div class="dm" data-tex="A\Co{\mathbf b_1} = (0,\ 1),\qquad A\Cg{\mathbf b_2} = (-1,\ 1)"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d5c" aria-label="e₁, e₂가 바로 Ab₁, Ab₂로 가는 AB의 격자"></canvas>
+      <p class="dt"><span class="m" data-tex="e_1">e₁</span>은 결국 <span class="m" data-tex="A\mathbf b_1">A\mathbf b_1</span>로, <span class="m" data-tex="e_2">e₂</span>는 <span class="m" data-tex="A\mathbf b_2">A\mathbf b_2</span>로 갔으니 그것이 AB의 column입니다.</p>
+      <div class="dm" data-tex="AB = \begin{bmatrix} A\Co{\mathbf b_1} & A\Cg{\mathbf b_2} \end{bmatrix} = \begin{bmatrix} 0 & -1 \\ 1 & 1 \end{bmatrix}"></div></div>
+  </div>
+  <p class="derive-cap">AB를 계산하는 가장 그림다운 방법: B의 column 하나하나에 A를 곱합니다. 읽는 순서는 오른쪽부터: <span class="m" data-tex="AB\mathbf x = A(B\mathbf x)">AB\mathbf x = A(B\mathbf x)</span>, B가 먼저입니다.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>A와 B를 고르세요. 왼쪽부터: 처음 F → B를 적용 → 그 결과에 A를 적용. 주황·초록 화살표는 <span class="m" data-tex="e_1">e₁</span>, <span class="m" data-tex="e_2">e₂</span>가 간 곳입니다.</li>
+      <li>'BA'로 바꾸면 순서가 바뀌어 (A 먼저, B 나중) 끝 모양이 달라집니다: 보통 AB ≠ BA.</li>
+      <li>회전과 회전, 또는 늘이기와 늘이기는 순서를 바꿔도 같습니다 (교환되는 드문 경우).</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i5a"><span>A</span>
+        <button type="button" data-v="rot" aria-pressed="true">90° 회전</button>
+        <button type="button" data-v="shear" aria-pressed="false">shear</button>
+        <button type="button" data-v="stretch" aria-pressed="false">늘이기</button>
+        <button type="button" data-v="flip" aria-pressed="false">x축 반사</button>
+      </div>
+      <div class="seg" id="i5b"><span>B</span>
+        <button type="button" data-v="rot" aria-pressed="false">90° 회전</button>
+        <button type="button" data-v="shear" aria-pressed="true">shear</button>
+        <button type="button" data-v="stretch" aria-pressed="false">늘이기</button>
+        <button type="button" data-v="flip" aria-pressed="false">x축 반사</button>
+      </div>
+      <div class="seg" id="i5o"><span>순서</span>
+        <button type="button" data-v="AB" aria-pressed="true">AB</button>
+        <button type="button" data-v="BA" aria-pressed="false">BA</button>
+      </div>
+    </div>
+    <canvas id="cv5" aria-label="세 칸 그림: 처음 F, 첫 변환 뒤, 두 변환 뒤"></canvas>
+    <div class="read tex" id="r5" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="(AB)\mathbf x = A(B\mathbf x), \qquad AB = A\begin{bmatrix} \Co{\mathbf b_1} & \Cg{\mathbf b_2} & \cdots & \mathbf b_p \end{bmatrix} = \begin{bmatrix} A\Co{\mathbf b_1} & A\Cg{\mathbf b_2} & \cdots & A\mathbf b_p \end{bmatrix}"></div>
+  <p class="say">말로 하면: AB = 'B를 한 다음 A를 하는' 한 번의 변환이고, 그 column은 B의 column에 A를 곱한 것입니다. 크기는 (m × n)(n × p) = m × p: B가 내보낸 vector (성분 n개)를 A가 받아야 하니 A의 column 수 = B의 행 수여야 합니다.</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <p>A = 90° 회전, B = shear: <span class="m" data-tex="AB = [0\ {-1};\ 1\ 1]">AB = [0\ {-1};\ 1\ 1]</span>, <span class="m" data-tex="BA = [1\ {-1};\ 1\ 0]">BA = [1\ {-1};\ 1\ 0]</span>. F의 모서리 (1, 2)는 AB로 (1, 2) → B → (3, 2) → A → (−2, 3), BA로는 (1, 2) → A → (−2, 1) → B → (−1, 1).</p></div>
+  <p class="ref">더 읽기: <b>ULA §2.2</b> (Matrix-matrix products), <b>ULA §2.5</b> (Composing matrix transformations), <b>MIT 18.06 Lecture 3</b>.</p>
+  <p class="key"><b>기억할 한 줄.</b> AB = B 먼저, A 나중. AB의 column = A × (B의 column).</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="행 × column"><span class="no">6</span>행 × column 규칙과 곱의 성질</h2>
+  <div class="ask"><p class="tag">질문</p><p>AB의 칸 하나만 필요할 때는 어떻게 빨리 구할까요? 그리고 행렬 곱은 숫자 곱처럼 묶음과 순서를 바꿔도 될까요?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt>(AB)_ij</dt><dd>AB의 i행 j열 칸 = (A의 i번째 행) · (B의 j번째 column).</dd>
+    <dt>associative, distributive</dt><dd><span class="m" data-tex="(AB)C = A(BC)">(AB)C = A(BC)</span>, <span class="m" data-tex="A(B + C) = AB + AC">A(B + C) = AB + AC</span>: 성립합니다.</dd>
+    <dt>commutative</dt><dd><span class="m" data-tex="AB = BA">AB = BA</span>: 보통은 성립하지 않습니다.</dd>
+    <dt>I</dt><dd>identity matrix: 대각선이 1, 나머지 0. <span class="m" data-tex="AI = IA = A">AI = IA = A</span> (아무것도 옮기지 않는 변환).</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>결과 행렬의 칸을 누르세요. A의 그 행 (파랑)과 B의 그 column (초록)이 칠해지고, 아래에 곱해서 더하는 과정이 나옵니다.</li>
+      <li>'BA'를 누르면 크기부터 달라집니다: (3 × 2)(2 × 3) = 3 × 3. AB와 BA는 비교조차 할 수 없을 때가 많습니다.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i6o"><span>곱</span>
+        <button type="button" data-v="AB" aria-pressed="true">AB</button>
+        <button type="button" data-v="BA" aria-pressed="false">BA</button>
+      </div>
+    </div>
+    <canvas id="cv6" aria-label="A, B, 곱의 표와 고른 칸의 행·column 강조"></canvas>
+    <div class="read tex" id="r6" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="(AB)_{ij} = \Cb{\mathbf r_i(A)}\cdot\Cg{\mathbf c_j(B)} = a_{i1}b_{1j} + a_{i2}b_{2j} + \cdots + a_{in}b_{nj} \qquad (AB)C = A(BC),\quad A(B + C) = AB + AC,\quad AB \ne BA"></div>
+  <p class="say">말로 하면: 칸 하나만 구할 때는 '행 × column' (dot product)이 빠르고, 전체 구조를 볼 때는 column 방식 (5절)이 좋습니다. 행렬 곱은 결합법칙과 분배법칙이 성립하지만 교환법칙은 보통 성립하지 않습니다: 변환의 순서를 바꾸면 결과가 다르니까요. 결합법칙도 변환으로 보면 당연합니다. <span class="m" data-tex="(AB)C">(AB)C</span>와 <span class="m" data-tex="A(BC)">A(BC)</span> 모두 'C, 그다음 B, 그다음 A'입니다.</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <ol>
+      <li><span class="m" data-tex="A = [1\ 0\ 2;\ {-1}\ 3\ 1]">A = [1\ 0\ 2;\ {-1}\ 3\ 1]</span> (2 × 3), <span class="m" data-tex="B = [3\ 1;\ 2\ 1;\ 1\ 0]">B = [3\ 1;\ 2\ 1;\ 1\ 0]</span> (3 × 2): <span class="m" data-tex="AB = [5\ 1;\ 4\ 2]">AB = [5\ 1;\ 4\ 2]</span>, 예를 들어 <span class="m" data-tex="(AB)_{21} = (-1)(3) + 3\cdot2 + 1\cdot1 = 4">(AB)_{21} = (-1)(3) + 3\cdot2 + 1\cdot1 = 4</span>. <span class="m" data-tex="BA">BA</span>는 3 × 3: <span class="m" data-tex="[2\ 3\ 7;\ 1\ 3\ 5;\ 1\ 0\ 2]">[2\ 3\ 7;\ 1\ 3\ 5;\ 1\ 0\ 2]</span>.</li>
+      <li><span class="m" data-tex="P = [1\ 2;\ 3\ 4]">P = [1\ 2;\ 3\ 4]</span>, <span class="m" data-tex="Q = [2\ 0;\ 1\ 3]">Q = [2\ 0;\ 1\ 3]</span>: <span class="m" data-tex="PQ = [4\ 6;\ 10\ 12]">PQ = [4\ 6;\ 10\ 12]</span>이지만 <span class="m" data-tex="QP = [2\ 4;\ 10\ 14]">QP = [2\ 4;\ 10\ 14]</span>. <span class="m" data-tex="C = [1\ 1;\ 0\ 2]">C = [1\ 1;\ 0\ 2]</span>이면 <span class="m" data-tex="(PQ)C = P(QC) = [4\ 16;\ 10\ 34]">(PQ)C = P(QC) = [4\ 16;\ 10\ 34]</span>, <span class="m" data-tex="P(Q + C) = PQ + PC = [5\ 11;\ 13\ 23]">P(Q + C) = PQ + PC = [5\ 11;\ 13\ 23]</span>.</li>
+    </ol></div>
+  <p class="ref">더 읽기: <b>ULA §2.2</b>, <b>MIT 18.06 Lecture 3</b>.</p>
+  <p class="key"><b>기억할 한 줄.</b> <span class="m" data-tex="(AB)_{ij}">(AB)_{ij}</span> = i행 · j열. 결합·분배는 되지만 <span class="m" data-tex="AB \ne BA">AB \ne BA</span>가 보통.</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="전치, 특별한 행렬"><span class="no">7</span>전치와 특별한 행렬</h2>
+  <div class="ask"><p class="tag">질문</p><p>행렬을 대각선을 따라 뒤집으면 무엇이 될까요? 두 행렬의 곱을 뒤집으면 곱하는 순서는 어떻게 될까요?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt><span class="m" data-tex="A^T">A^T</span></dt><dd>transpose: <span class="m" data-tex="(A^T)_{ij} = a_{ji}">(A^T)_{ij} = a_{ji}</span>. 행이 column이 되고 column이 행이 됩니다. m × n → n × m.</dd>
+    <dt>symmetric</dt><dd><span class="m" data-tex="S^T = S">S^T = S</span>: 대각선을 거울로 양쪽이 같은 행렬.</dd>
+    <dt>diagonal, triangular</dt><dd>대각선 밖이 모두 0 (diagonal), 대각선 아래 (위)가 모두 0 (upper / lower triangular).</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>slider t를 움직이거나 '뒤집기'를 누르면 각 수가 대각선 (점선) 건너편 자리로 날아갑니다. 색을 보세요: 한 column의 수들이 한 행이 됩니다.</li>
+      <li>'symmetric'은 뒤집어도 그대로 (<span class="m" data-tex="S^T = S">S^T = S</span>), 'triangular'는 위쪽 삼각형이 아래쪽으로 갑니다.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i7s"><span>행렬</span>
+        <button type="button" data-v="gen" aria-pressed="true">2 × 3</button>
+        <button type="button" data-v="sym" aria-pressed="false">symmetric</button>
+        <button type="button" data-v="tri" aria-pressed="false">triangular</button>
+        <button type="button" data-v="diag" aria-pressed="false">diagonal</button>
+      </div>
+      <label>t <input type="range" id="i7t" min="0" max="1" step="0.05" value="0"><output id="o7t"></output></label>
+      <button type="button" id="b7p">뒤집기 ▶</button>
+    </div>
+    <canvas id="cv7" aria-label="행렬의 수들이 대각선 건너편으로 움직이는 전치 animation"></canvas>
+    <div class="read tex" id="r7" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="(A^T)_{ij} = a_{ji}, \qquad (A^T)^T = A, \qquad (A + B)^T = A^T + B^T, \qquad (AB)^T = B^T A^T, \qquad S^T = S"></div>
+  <p class="say">말로 하면: 전치는 행과 column을 바꾸는 것: A의 i번째 행이 <span class="m" data-tex="A^T">A^T</span>의 i번째 column이 됩니다. 곱을 뒤집으면 순서도 뒤집혀 <span class="m" data-tex="(AB)^T = B^TA^T">(AB)^T = B^TA^T</span>입니다. 크기를 맞춰 보아도 이 순서가 맞습니다: A가 2 × 3, B가 3 × 2이면 AB는 2 × 2이고 <span class="m" data-tex="B^TA^T">B^TA^T</span>도 (2 × 3)(3 × 2) = 2 × 2이지만, <span class="m" data-tex="A^TB^T">A^TB^T</span>는 3 × 3입니다. <span class="m" data-tex="A^TA">A^TA</span>는 늘 symmetric이라 10–11장 (projection, least squares)과 14장 (symmetric 행렬)에서 계속 나옵니다.</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <ol>
+      <li><span class="m" data-tex="A = [1\ 2\ 3;\ 4\ 5\ 6]">A = [1\ 2\ 3;\ 4\ 5\ 6]</span> → <span class="m" data-tex="A^T = [1\ 4;\ 2\ 5;\ 3\ 6]">A^T = [1\ 4;\ 2\ 5;\ 3\ 6]</span> (2 × 3 → 3 × 2).</li>
+      <li>6절의 A, B: <span class="m" data-tex="(AB)^T = [5\ 4;\ 1\ 2] = B^TA^T">(AB)^T = [5\ 4;\ 1\ 2] = B^TA^T</span>.</li>
+      <li><span class="m" data-tex="A = [1\ 2;\ 0\ 1;\ 1\ 0]">A = [1\ 2;\ 0\ 1;\ 1\ 0]</span>: <span class="m" data-tex="A^TA = [2\ 2;\ 2\ 5]">A^TA = [2\ 2;\ 2\ 5]</span> (2 × 2, symmetric), <span class="m" data-tex="AA^T = [5\ 2\ 1;\ 2\ 1\ 0;\ 1\ 0\ 1]">AA^T = [5\ 2\ 1;\ 2\ 1\ 0;\ 1\ 0\ 1]</span> (3 × 3, symmetric).</li>
+    </ol></div>
+  <p class="ref">더 읽기: <b>ULA §6.2</b> (Orthogonal complements and the matrix transpose), <b>MIT 18.06 Lecture 5</b> (Transposes, permutations, spaces Rⁿ).</p>
+  <p class="key"><b>기억할 한 줄.</b> <span class="m" data-tex="A^T">A^T</span> = 대각선을 따라 뒤집기; <span class="m" data-tex="(AB)^T = B^TA^T">(AB)^T = B^TA^T</span>; <span class="m" data-tex="A^T = A">A^T = A</span>이면 symmetric.</p>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2 data-short="응용: 인구 이동"><span class="no">8</span>응용: 도시와 교외의 인구 이동</h2>
+  <div class="ask"><p class="tag">질문</p><p>해마다 도시 인구의 5%가 교외로, 교외 인구의 3%가 도시로 옮깁니다. 지금 도시 600, 교외 400 (천 명)이면 10년 뒤, 50년 뒤에는 어떻게 될까요?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt>M</dt><dd>이동 행렬 (migration, transition matrix): column 하나 = 한 지역 사람들이 1년 뒤 어디에 있나. column의 합은 1.</dd>
+    <dt><span class="m" data-tex="x_k">x_k</span> = (<span class="m" data-tex="c_k">c_k</span>, <span class="m" data-tex="s_k">s_k</span>)</dt><dd>k년 뒤 도시 인구 c와 교외 인구 s (state vector).</dd>
+    <dt>steady state</dt><dd><span class="m" data-tex="M\mathbf x = \mathbf x">M\mathbf x = \mathbf x</span>: 더 곱해도 변하지 않는 인구.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>k를 움직이면 k년 뒤 인구 <span class="m" data-tex="\mathbf x_k = M^k\mathbf x_0">\mathbf x_k = M^k\mathbf x_0</span>가 나옵니다. 주황 = 도시, 초록 = 교외.</li>
+      <li>출발점을 바꿔 보세요 (단추). 어디서 출발해도 결국 보라 점선, 375 : 625로 갑니다.</li>
+      <li>합은 늘 1000입니다: M의 column 합이 1이라 사람이 사라지거나 새로 생기지 않습니다.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i8s"><span><span class="m" data-tex="x_0">x₀</span></span>
+        <button type="button" data-v="a" aria-pressed="true">600 / 400</button>
+        <button type="button" data-v="b" aria-pressed="false">1000 / 0</button>
+        <button type="button" data-v="c" aria-pressed="false">0 / 1000</button>
+      </div>
+      <label>k <input type="range" id="i8k" min="0" max="50" step="1" value="10"><output id="o8k"></output></label>
+    </div>
+    <canvas id="cv8" aria-label="해마다 같은 행렬을 곱한 도시·교외 인구의 그래프"></canvas>
+    <div class="read tex" id="r8" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\begin{bmatrix} \Co{c_{k+1}} \\ \Cg{s_{k+1}} \end{bmatrix} = \underbrace{\begin{bmatrix} 0.95 & 0.03 \\ 0.05 & 0.97 \end{bmatrix}}_{M}\begin{bmatrix} \Co{c_k} \\ \Cg{s_k} \end{bmatrix}, \qquad \mathbf x_k = M^k\,\mathbf x_0"></div>
+  <p class="say">말로 하면: M의 첫 column (0.95, 0.05)은 '도시 사람 한 명이 1년 뒤 어디에 있나', 둘째 column (0.03, 0.97)은 교외 사람의 행선지입니다. <span class="m" data-tex="M\mathbf x_k">M\mathbf x_k</span>는 이 두 column을 지금 인구만큼 섞은 것 (2절!). 해마다 같은 M을 곱하므로 k년 뒤는 <span class="m" data-tex="M^k\mathbf x_0">M^k\mathbf x_0</span>이고, 결국 <span class="m" data-tex="M\mathbf x = \mathbf x">M\mathbf x = \mathbf x</span>인 상태 (375, 625)에 가까워집니다. 왜 꼭 그곳으로 가는지, 왜 남은 차이가 해마다 0.92배로 줄어드는지는 13장 eigenvalue가 설명합니다.</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <ol>
+      <li><span class="m" data-tex="\mathbf x_1 = (0.95\cdot600 + 0.03\cdot400,\ 0.05\cdot600 + 0.97\cdot400) = (582, 418)">\mathbf x_1 = (0.95\cdot600 + 0.03\cdot400,\ 0.05\cdot600 + 0.97\cdot400) = (582, 418)</span>, <span class="m" data-tex="\mathbf x_2 = (565.44, 434.56)">\mathbf x_2 = (565.44, 434.56)</span>.</li>
+      <li><span class="m" data-tex="\mathbf x_{10} \approx (472.74, 527.26)">\mathbf x_{10} \approx (472.74, 527.26)</span>, <span class="m" data-tex="\mathbf x_{50} \approx (378.48, 621.52)">\mathbf x_{50} \approx (378.48, 621.52)</span>.</li>
+      <li>steady state: <span class="m" data-tex="0.95c + 0.03s = c">0.95c + 0.03s = c</span> → <span class="m" data-tex="0.03s = 0.05c">0.03s = 0.05c</span>, <span class="m" data-tex="c + s = 1000">c + s = 1000</span> → <span class="m" data-tex="(c, s) = (375, 625)">(c, s) = (375, 625)</span>.</li>
+    </ol></div>
+  <p class="ref">더 읽기: <b>ULA §2.5</b> (discrete dynamical systems), <b>ULA §4.5</b> (Markov chains), <b>MIT 18.06 Lecture 24</b> (Markov matrices).</p>
+  <p class="key"><b>기억할 한 줄.</b> <span class="m" data-tex="\mathbf x_{k+1} = M\mathbf x_k">\mathbf x_{k+1} = M\mathbf x_k</span> → <span class="m" data-tex="\mathbf x_k = M^k\mathbf x_0">\mathbf x_k = M^k\mathbf x_0</span>. column 합이 1이면 총인구가 보존되고, 결국 <span class="m" data-tex="M\mathbf x = \mathbf x">M\mathbf x = \mathbf x</span>인 상태로 간다.</p>
+</section>
+
+<!-- 9 -->
+<section id="s9">
+  <h2 data-short="연습 문제"><span class="no">9</span>연습 문제</h2>
+  <div class="prob"><p class="q"><b>P1.</b> <span class="m" data-tex="A = [2\ {-1};\ 0\ 3]">A = [2\ {-1};\ 0\ 3]</span>, <span class="m" data-tex="B = [1\ 4;\ {-2}\ 5]">B = [1\ 4;\ {-2}\ 5]</span>일 때 <span class="m" data-tex="A + B">A + B</span>와 <span class="m" data-tex="3A - B">3A - B</span>를 구하세요.</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li>같은 자리끼리: <span class="m" data-tex="A + B = [3\ 3;\ {-2}\ 8]">A + B = [3\ 3;\ {-2}\ 8]</span>.</li><li><span class="m" data-tex="3A = [6\ {-3};\ 0\ 9]">3A = [6\ {-3};\ 0\ 9]</span>, <span class="m" data-tex="3A - B = [5\ {-7};\ 2\ 4]">3A - B = [5\ {-7};\ 2\ 4]</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P2.</b> <span class="m" data-tex="A = [1\ {-2}\ 3;\ 0\ 4\ {-1}]">A = [1\ {-2}\ 3;\ 0\ 4\ {-1}]</span>, <span class="m" data-tex="\mathbf x = (2, 1, -1)">\mathbf x = (2, 1, -1)</span>: Ax를 행 방식과 column 방식으로 각각 구하세요.</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li>행: <span class="m" data-tex="1\cdot2 + (-2)\cdot1 + 3\cdot(-1) = -3">1\cdot2 + (-2)\cdot1 + 3\cdot(-1) = -3</span>, <span class="m" data-tex="0\cdot2 + 4\cdot1 + (-1)(-1) = 5">0\cdot2 + 4\cdot1 + (-1)(-1) = 5</span>.</li><li>column: <span class="m" data-tex="2(1, 0) + 1(-2, 4) - 1(3, -1) = (-3, 5)">2(1, 0) + 1(-2, 4) - 1(3, -1) = (-3, 5)</span>. 같은 답.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P3.</b> A는 2 × 3, B는 3 × 4, C는 4 × 2입니다. AB, BA, BC, CA, ABC, CB 중 정의되는 것과 그 크기는?</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li>AB: (2 × 3)(3 × 4) = 2 × 4. BC: (3 × 4)(4 × 2) = 3 × 2. CA: (4 × 2)(2 × 3) = 4 × 3. ABC: 2 × 2.</li><li>BA (4 ≠ 2), CB (2 ≠ 3)는 정의되지 않습니다: 가운데 두 수가 같아야 합니다.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P4.</b> <span class="m" data-tex="A = [1\ 2;\ 0\ 1]">A = [1\ 2;\ 0\ 1]</span>, <span class="m" data-tex="B = [1\ 0;\ 3\ 1]">B = [1\ 0;\ 3\ 1]</span>: AB와 BA를 구하고 같은지 보세요.</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="AB = [1 + 6\ \ 0 + 2;\ 0 + 3\ \ 1] = [7\ 2;\ 3\ 1]">AB = [1 + 6\ \ 0 + 2;\ 0 + 3\ \ 1] = [7\ 2;\ 3\ 1]</span>.</li><li><span class="m" data-tex="BA = [1\ 2;\ 3\ 7]">BA = [1\ 2;\ 3\ 7]</span>. 다릅니다 (두 shear를 다른 순서로).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P5.</b> shear <span class="m" data-tex="A = [1\ 2;\ 0\ 1]">A = [1\ 2;\ 0\ 1]</span>은 단위 정사각형의 네 꼭짓점을 어디로 보내나요? 넓이는?</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li>(0, 0) → (0, 0), (1, 0) → (1, 0), (1, 1) → (3, 1), (0, 1) → (2, 1). 바닥 변은 그대로, 윗변이 오른쪽으로 2 밀림.</li><li>밑변 1, 높이 1인 평행사변형이라 넓이 1 (<span class="m" data-tex="1\cdot1 - 2\cdot0 = 1">1\cdot1 - 2\cdot0 = 1</span>).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P6.</b> <span class="m" data-tex="A = [1\ 2;\ 3\ 4]">A = [1\ 2;\ 3\ 4]</span>, <span class="m" data-tex="B = [0\ 1;\ 1\ 0]">B = [0\ 1;\ 1\ 0]</span>: <span class="m" data-tex="(AB)^T">(AB)^T</span>, <span class="m" data-tex="B^TA^T">B^TA^T</span>, <span class="m" data-tex="A^TB^T">A^TB^T</span>를 비교하세요.</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="AB = [2\ 1;\ 4\ 3]">AB = [2\ 1;\ 4\ 3]</span> (B가 column을 바꿈), <span class="m" data-tex="(AB)^T = [2\ 4;\ 1\ 3]">(AB)^T = [2\ 4;\ 1\ 3]</span>.</li><li><span class="m" data-tex="B^TA^T = [2\ 4;\ 1\ 3]">B^TA^T = [2\ 4;\ 1\ 3]</span> (같음), <span class="m" data-tex="A^TB^T = [3\ 1;\ 4\ 2]">A^TB^T = [3\ 1;\ 4\ 2]</span> (다름).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P7.</b> 8절의 M과 <span class="m" data-tex="\mathbf x_0 = (600, 400)">\mathbf x_0 = (600, 400)</span>으로 <span class="m" data-tex="\mathbf x_1">\mathbf x_1</span>을 손으로 구하고, 합이 1000인지 확인하세요.</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="c_1 = 0.95\cdot600 + 0.03\cdot400 = 570 + 12 = 582">c_1 = 0.95\cdot600 + 0.03\cdot400 = 570 + 12 = 582</span>, <span class="m" data-tex="s_1 = 0.05\cdot600 + 0.97\cdot400 = 30 + 388 = 418">s_1 = 0.05\cdot600 + 0.97\cdot400 = 30 + 388 = 418</span>.</li><li><span class="m" data-tex="582 + 418 = 1000">582 + 418 = 1000</span>.</li></ol></details></div>
+</section>
+
+<!-- 10 exam-style problems -->
+<section id="sx">
+  <h2 data-short="시험 대비"><span class="no">10</span>시험 대비 문제</h2>
+  <div class="tip"><p class="tag">이 장에서 시험에 잘 나오는 것</p><ul class="plain">
+    <li>곱이 정의되는지와 결과의 크기, 행렬 곱을 손으로 계산하기.</li>
+    <li>linear combination을 Ax로 쓰기, 또는 Ax = b의 x 찾기.</li>
+    <li>회전·반사·shear를 행렬로 쓰고 합성하기 (순서!).</li>
+    <li>AB ≠ BA인 예, A와 교환되는 행렬 찾기, 전치의 규칙.</li>
+    <li>이동 (Markov) 행렬로 몇 단계 계산과 steady state.</li>
+  </ul></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 정의되는 곱과 계산</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
+    <p class="q"><b>E1.</b> <span class="m" data-tex="A = [1\ 0\ 2;\ {-1}\ 3\ 1]">A = [1\ 0\ 2;\ {-1}\ 3\ 1]</span>, <span class="m" data-tex="B = [3\ 1;\ 2\ 1;\ 1\ 0]">B = [3\ 1;\ 2\ 1;\ 1\ 0]</span>, <span class="m" data-tex="C = [1\ 1;\ 0\ 2]">C = [1\ 1;\ 0\ 2]</span>일 때</p>
+    <ol class="parts"><li>AB, BA, AC, CA, A + C, <span class="m" data-tex="A^TC">A^TC</span> 중 정의되는 것과 크기는?</li><li>AB와 CA를 계산하세요.</li></ol>
+    <details><summary>풀이 보기</summary><ol class="stepsol">
+      <li>A는 2 × 3, B는 3 × 2, C는 2 × 2. AB: 2 × 2, BA: 3 × 3, CA: 2 × 3, <span class="m" data-tex="A^TC">A^TC</span>: (3 × 2)(2 × 2) = 3 × 2. AC (3 ≠ 2), A + C (크기가 다름)는 정의되지 않습니다.</li>
+      <li><span class="m" data-tex="AB = [1\cdot3 + 0\cdot2 + 2\cdot1\ \ 1\cdot1 + 0 + 0;\ -3 + 6 + 1\ \ -1 + 3 + 0] = [5\ 1;\ 4\ 2]">AB = [1\cdot3 + 0\cdot2 + 2\cdot1\ \ 1\cdot1 + 0 + 0;\ -3 + 6 + 1\ \ -1 + 3 + 0] = [5\ 1;\ 4\ 2]</span>.</li>
+      <li><span class="m" data-tex="CA = [1 - 1\ \ 0 + 3\ \ 2 + 1;\ 0 - 2\ \ 0 + 6\ \ 0 + 2] = [0\ 3\ 3;\ {-2}\ 6\ 2]">CA = [1 - 1\ \ 0 + 3\ \ 2 + 1;\ 0 - 2\ \ 0 + 6\ \ 0 + 2] = [0\ 3\ 3;\ {-2}\ 6\ 2]</span>.</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> 크기를 확인하지 않고 곱부터 하는 것. (m × n)(n × p)의 가운데 두 수를 먼저 보세요.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: linear combination = Ax</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
+    <p class="q"><b>E2.</b> 다음에 답하세요.</p>
+    <ol class="parts"><li><span class="m" data-tex="3(1, 2, 1) - 2(0, 1, 4) + (5, -1, 2)">3(1, 2, 1) - 2(0, 1, 4) + (5, -1, 2)</span>를 행렬과 vector의 곱 Ax로 쓰고 계산하세요.</li><li><span class="m" data-tex="x_1(1, 2) + x_2(3, 4) = (5, 6)">x_1(1, 2) + x_2(3, 4) = (5, 6)</span>인 <span class="m" data-tex="x_1, x_2">x_1, x_2</span>를 구하세요.</li></ol>
+    <details><summary>풀이 보기</summary><ol class="stepsol">
+      <li>(a) vector들이 column: <span class="m" data-tex="A = [1\ 0\ 5;\ 2\ 1\ {-1};\ 1\ 4\ 2]">A = [1\ 0\ 5;\ 2\ 1\ {-1};\ 1\ 4\ 2]</span>, <span class="m" data-tex="\mathbf x = (3, -2, 1)">\mathbf x = (3, -2, 1)</span>. <span class="m" data-tex="A\mathbf x = (3 + 0 + 5,\ 6 - 2 - 1,\ 3 - 8 + 2) = (8, 3, -3)">A\mathbf x = (3 + 0 + 5,\ 6 - 2 - 1,\ 3 - 8 + 2) = (8, 3, -3)</span>.</li>
+      <li>(b) <span class="m" data-tex="x_1 + 3x_2 = 5">x_1 + 3x_2 = 5</span>, <span class="m" data-tex="2x_1 + 4x_2 = 6">2x_1 + 4x_2 = 6</span> → <span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span>: <span class="m" data-tex="-2x_2 = -4">-2x_2 = -4</span> → <span class="m" data-tex="x_2 = 2">x_2 = 2</span>, <span class="m" data-tex="x_1 = -1">x_1 = -1</span>.</li>
+      <li>확인: <span class="m" data-tex="-1(1, 2) + 2(3, 4) = (5, 6)">-1(1, 2) + 2(3, 4) = (5, 6)</span>.</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> (a)에서 vector를 행으로 쌓는 것. 가중치가 곱해지는 것은 column입니다.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 기하 변환의 합성</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
+    <p class="q"><b>E3.</b> 평면에서 먼저 x축에 대해 반사하고, 그다음 원점을 중심으로 90° (반시계) 회전합니다.</p>
+    <ol class="parts"><li>이 합성의 행렬을 구하세요.</li><li>(2, 1)은 어디로 가나요?</li><li>순서를 바꾸면 행렬은? 두 결과는 어떤 변환인가요?</li></ol>
+    <details><summary>풀이 보기</summary><ol class="stepsol">
+      <li>반사 <span class="m" data-tex="F = [1\ 0;\ 0\ {-1}]">F = [1\ 0;\ 0\ {-1}]</span>, 회전 <span class="m" data-tex="R = [0\ {-1};\ 1\ 0]">R = [0\ {-1};\ 1\ 0]</span>. 'F 먼저, R 나중'이므로 <span class="m" data-tex="RF = [0\ 1;\ 1\ 0]">RF = [0\ 1;\ 1\ 0]</span>.</li>
+      <li><span class="m" data-tex="RF(2, 1) = (1, 2)">RF(2, 1) = (1, 2)</span>.</li>
+      <li><span class="m" data-tex="FR = [0\ {-1};\ {-1}\ 0]">FR = [0\ {-1};\ {-1}\ 0]</span>, <span class="m" data-tex="(2, 1) \mapsto (-1, -2)">(2, 1) \mapsto (-1, -2)</span>. RF는 직선 y = x에 대한 반사, FR은 y = −x에 대한 반사: 순서가 중요합니다.</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> '먼저 F'를 FR로 쓰는 것. 먼저 하는 변환이 x에 가장 가까이, 곧 오른쪽에 옵니다.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 교환되는 행렬 찾기</span><span class="chip lvl">★★</span><span class="chip">약 10분</span></p>
+    <p class="q"><b>E4.</b> <span class="m" data-tex="A = [1\ 1;\ 0\ 1]">A = [1\ 1;\ 0\ 1]</span>과 교환되는 (<span class="m" data-tex="AB = BA">AB = BA</span>) 2 × 2 행렬 <span class="m" data-tex="B = [a\ b;\ c\ d]">B = [a\ b;\ c\ d]</span>를 모두 구하세요.</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol">
+      <li><span class="m" data-tex="AB = [a + c\ \ b + d;\ c\ \ d]">AB = [a + c\ \ b + d;\ c\ \ d]</span>, <span class="m" data-tex="BA = [a\ \ a + b;\ c\ \ c + d]">BA = [a\ \ a + b;\ c\ \ c + d]</span>.</li>
+      <li>칸끼리: <span class="m" data-tex="a + c = a">a + c = a</span> → <span class="m" data-tex="c = 0">c = 0</span>; <span class="m" data-tex="b + d = a + b">b + d = a + b</span> → <span class="m" data-tex="d = a">d = a</span>; 나머지는 자동.</li>
+      <li><span class="m" data-tex="B = [a\ b;\ 0\ a]">B = [a\ b;\ 0\ a]</span> (a, b는 아무 수). 예: I, A 자신, A²는 모두 이 꼴.</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> 한 예 (예: B = I)만 보이고 끝내는 것. '모두'를 묻는 문제는 a, b, c, d에 대한 식으로 푸세요.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 전치와 symmetric</span><span class="chip lvl">★</span><span class="chip">약 6분</span></p>
+    <p class="q"><b>E5.</b> <span class="m" data-tex="A = [1\ 2;\ 0\ 1;\ 1\ 0]">A = [1\ 2;\ 0\ 1;\ 1\ 0]</span>일 때 <span class="m" data-tex="A^TA">A^TA</span>와 <span class="m" data-tex="AA^T">AA^T</span>를 구하고, 아무 A에 대해서나 <span class="m" data-tex="A^TA">A^TA</span>가 symmetric인 이유를 쓰세요.</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol">
+      <li><span class="m" data-tex="A^TA = [2\ 2;\ 2\ 5]">A^TA = [2\ 2;\ 2\ 5]</span> (2 × 2), <span class="m" data-tex="AA^T = [5\ 2\ 1;\ 2\ 1\ 0;\ 1\ 0\ 1]">AA^T = [5\ 2\ 1;\ 2\ 1\ 0;\ 1\ 0\ 1]</span> (3 × 3).</li>
+      <li><span class="m" data-tex="(A^TA)^T = A^T(A^T)^T = A^TA">(A^TA)^T = A^T(A^T)^T = A^TA</span>: 전치해도 그대로이니 symmetric.</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> <span class="m" data-tex="(A^TA)^T = A^TA^T">(A^TA)^T = A^TA^T</span>처럼 순서를 그대로 두는 것. 곱의 전치는 순서가 뒤집힙니다.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 이동 행렬과 steady state</span><span class="chip lvl">★★</span><span class="chip">약 10분</span></p>
+    <p class="q"><b>E6.</b> 두 통신사 X, Y의 고객이 해마다 이렇게 움직입니다: X 고객의 90%는 X에 남고 10%는 Y로, Y 고객의 80%는 남고 20%는 X로. 지금 점유율은 (0.5, 0.5)입니다.</p>
+    <ol class="parts"><li>이동 행렬 M을 쓰세요.</li><li>1년 뒤, 2년 뒤 점유율은?</li><li>steady state를 구하세요.</li></ol>
+    <details><summary>풀이 보기</summary><ol class="stepsol">
+      <li>column = 출발 회사: <span class="m" data-tex="M = [0.9\ 0.2;\ 0.1\ 0.8]">M = [0.9\ 0.2;\ 0.1\ 0.8]</span> (column 합 1).</li>
+      <li><span class="m" data-tex="\mathbf x_1 = M(0.5, 0.5) = (0.55, 0.45)">\mathbf x_1 = M(0.5, 0.5) = (0.55, 0.45)</span>, <span class="m" data-tex="\mathbf x_2 = M\mathbf x_1 = (0.585, 0.415)">\mathbf x_2 = M\mathbf x_1 = (0.585, 0.415)</span>.</li>
+      <li><span class="m" data-tex="M\mathbf x = \mathbf x">M\mathbf x = \mathbf x</span>: <span class="m" data-tex="0.9p + 0.2q = p">0.9p + 0.2q = p</span> → <span class="m" data-tex="0.2q = 0.1p">0.2q = 0.1p</span> → <span class="m" data-tex="p = 2q">p = 2q</span>; <span class="m" data-tex="p + q = 1">p + q = 1</span> → <span class="m" data-tex="(p, q) = (2/3, 1/3)">(p, q) = (2/3, 1/3)</span>.</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> 행과 column을 바꿔 쓰는 것 (행 합이 1이 되게). 이 page의 약속은 column = 출발점이고, 그래야 <span class="m" data-tex="M\mathbf x_k">M\mathbf x_k</span>가 다음 해입니다.</p></details></div>
+</section>
+
+<!-- 11 -->
+<section id="sm">
+  <h2 data-short="MATLAB 실습"><span class="no">11</span>MATLAB 실습</h2>
+  <p class="note">UMD MATH 240은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. 기대값은 같은 계산을 Python (tools/ch02_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
+  <div class="prob"><p class="q"><b>M1.</b> <b class="qt">Ax = column의 조합</b> MATLAB의 곱과 column을 직접 섞은 결과를 비교합니다.</p>
+    <div class="codebox"><pre>A = [1 2 -1; 2 0 1];  x = [2; 1; 1];
+y1 = A*x                                          % 행렬 곱 / matrix product
+y2 = x(1)*A(:,1) + x(2)*A(:,2) + x(3)*A(:,3)      % column 섞기 / mixing columns
+z  = A*[1; -1.5; -2]                              % 0이 되는 x / an x giving 0</pre></div>
+    <details><summary>기대값</summary><p class="mlout">y1 = 3 5
+y2 = 3 5
+z = 0 0</p></details></div>
+  <div class="prob"><p class="q"><b>M2.</b> <b class="qt">AB와 BA, 옮긴 정사각형</b> 회전과 shear를 두 순서로 합성해 단위 정사각형을 그립니다.</p>
+    <div class="codebox"><pre>R = [0 -1; 1 0];  S = [1 1; 0 1];
+RS = R*S, SR = S*R                     % 순서가 다르면 다른 행렬 / different orders, different matrices
+sq = [0 1 1 0 0; 0 0 1 1 0];           % 단위 정사각형 꼭짓점 (column) / unit-square corners as columns
+P1 = RS*sq;  P2 = SR*sq;
+plot(sq(1,:), sq(2,:), 'k--', P1(1,:), P1(2,:), 'r', P2(1,:), P2(2,:), 'b'); axis equal; grid on
+legend('square', 'R*S', 'S*R')</pre></div>
+    <details><summary>기대값</summary><p class="mlout">RS = 0 -1
+     1  1
+SR = 1 -1
+     1  0</p><p>빨간 평행사변형 (R*S)과 파란 평행사변형 (S*R)이 다른 곳에 놓입니다.</p></details></div>
+  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">인구 이동 50년</b> 같은 M을 50번 곱하고, <span class="m" data-tex="M^{50}">M^{50}</span>과 steady state를 비교합니다.</p>
+    <div class="codebox"><pre>M = [0.95 0.03; 0.05 0.97];  x = [600; 400];
+for k = 1:50
+    x = M*x;                    % 해마다 한 번 / once a year
+end
+x
+y = M^50 * [600; 400]           % 같은 답 / the same answer
+v = null(M - eye(2));  v = v / sum(v) * 1000    % Mx = x, 합 1000 / Mx = x with total 1000</pre></div>
+    <details><summary>기대값</summary><p class="mlout">x = 378.4800  621.5200   (소수 둘째 자리까지)
+y = 378.4800  621.5200
+v = 375  625</p></details></div>
+</section>
+
+<!-- 12 -->
+<section id="s10">
+  <h2 data-short="정리와 기호 사전"><span class="no">12</span>정리와 기호 사전</h2>
+  <div class="tbl"><table>
+    <caption>한눈에</caption>
+    <thead><tr><th class="num">§</th><th>기억할 것</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>m × n 표; 덧셈·scalar 곱은 같은 자리끼리.</td></tr>
+      <tr><td class="num">2</td><td><span class="m" data-tex="A\mathbf x = x_1\mathbf a_1 + \cdots + x_n\mathbf a_n">A\mathbf x = x_1\mathbf a_1 + \cdots + x_n\mathbf a_n</span> (column의 조합).</td></tr>
+      <tr><td class="num">3</td><td><span class="m" data-tex="(A\mathbf x)_i">(A\mathbf x)_i</span> = i번째 행 · x; level line 그림 = row 그림.</td></tr>
+      <tr><td class="num">4</td><td>A의 column = <span class="m" data-tex="e_1">e₁</span>, <span class="m" data-tex="e_2">e₂</span>의 행선지; 격자는 격자로.</td></tr>
+      <tr><td class="num">5</td><td>AB = B 먼저, A 나중; AB의 column = A(B의 column).</td></tr>
+      <tr><td class="num">6</td><td><span class="m" data-tex="(AB)_{ij}">(AB)_{ij}</span> = i행 · j열; 결합·분배 O, 교환 X.</td></tr>
+      <tr><td class="num">7</td><td><span class="m" data-tex="(A^T)_{ij} = a_{ji}">(A^T)_{ij} = a_{ji}</span>, <span class="m" data-tex="(AB)^T = B^TA^T">(AB)^T = B^TA^T</span>, <span class="m" data-tex="A^TA">A^TA</span>는 symmetric.</td></tr>
+      <tr><td class="num">8</td><td><span class="m" data-tex="\mathbf x_k = M^k\mathbf x_0">\mathbf x_k = M^k\mathbf x_0</span>; column 합 1 → 총량 보존, steady state <span class="m" data-tex="M\mathbf x = \mathbf x">M\mathbf x = \mathbf x</span>.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl"><table>
+    <caption>기호 사전</caption>
+    <thead><tr><th>기호·용어</th><th>영어 이름</th><th>뜻</th></tr></thead>
+    <tbody>
+      <tr><td>m × n</td><td>size of a matrix</td><td>행 m개, column n개</td></tr>
+      <tr><td><span class="m" data-tex="a_{ij}">a_ij</span></td><td>entry</td><td>i행 j열의 수</td></tr>
+      <tr><td>Ax</td><td>matrix-vector product</td><td>column을 x의 성분만큼 섞기</td></tr>
+      <tr><td>r · x</td><td>dot product</td><td>성분끼리 곱해 더하기</td></tr>
+      <tr><td><span class="m" data-tex="e_1">e₁</span>, <span class="m" data-tex="e_2">e₂</span></td><td>standard basis vectors</td><td>x축, y축으로 한 걸음</td></tr>
+      <tr><td>x ↦ Ax</td><td>matrix transformation</td><td>평면을 옮기는 규칙</td></tr>
+      <tr><td>AB</td><td>matrix product, composition</td><td>B 먼저, 그다음 A</td></tr>
+      <tr><td>I</td><td>identity matrix</td><td>아무것도 옮기지 않음</td></tr>
+      <tr><td><span class="m" data-tex="A^T">A^T</span></td><td>transpose</td><td>행 ↔ column</td></tr>
+      <tr><td><span class="m" data-tex="S = S^T">S = S^T</span></td><td>symmetric matrix</td><td>대각선 거울 대칭</td></tr>
+      <tr><td>D, U, L</td><td>diagonal, upper / lower triangular</td><td>대각선 밖 0, 아래쪽 0, 위쪽 0</td></tr>
+      <tr><td>M</td><td>transition (migration) matrix</td><td>column = 출발점별 행선지 비율, 합 1</td></tr>
+      <tr><td>Mx = x</td><td>steady state</td><td>더 변하지 않는 상태</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">다음 장: 3장 역행렬. 변환을 되돌리는 행렬 A⁻¹을 2×2 공식과 Gauss–Jordan ([A | I] → [I | A⁻¹])으로 구하고, 행 연산이 곧 행렬 곱 (elementary matrix)임을 봅니다.</p>
+</section>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/plan.js"></script>
+<script src="assets/la.js"></script>
+<script src="assets/la3d.js"></script>
+<script src="assets/la2d.js"></script>
+<script src="ch02.js"></script>
+</body>
+</html>

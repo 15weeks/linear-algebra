@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MATH240 Linear Algebra · Contents</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/la.css">
+</head>
+<body data-chapter="0" data-base="index">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">MATH240 LINEAR ALGEBRA · CONTENTS</p>
+  <h1>Linear algebra, drawn</h1>
+  <p class="lead">Study pages that turn a US university introductory linear algebra course into a 15-chapter book. The topics follow the seven groups on the University of Maryland's MATH 240 (Introduction to Linear Algebra) course page (systems of linear equations · determinants · vectors in 2- and 3-space · vector spaces · linear transformations · eigenvalues and eigenvectors · applications), spread over 15 weeks. Two principles: <b>the picture comes first</b> (drag points and vectors, rotate 3D figures, step through elimination one operation at a time), and <b>every formula is derived from the concept</b> (numbered step pictures with formulas coloured to match). Each chapter runs question → picture → derivation → in words → worked example → problems → exam-style problems → MATLAB practice.</p>
+  <div class="stage mapstage" id="homeMap"></div>
+</header>
+
+<section id="plan">
+  <h2 data-short="The 15-chapter plan"><span class="no">§</span>The 15-chapter plan</h2>
+  <p class="note">Click a chapter name to see what it covers, its goal, the week and further reading, the MATLAB practice, and its sections and figures.</p>
+  <div class="ctl"><button id="toggleAll" type="button">Expand all</button></div>
+  <div class="plan" id="planList"></div>
+</section>
+
+<section id="umd">
+  <h2 data-short="UMD topics and chapters"><span class="no">§</span>UMD MATH 240 topics and chapters</h2>
+  <p>Each line of the topic list on the UMD course page (read 2026-12-05) is mapped to the chapter that covers it. That page says every section uses MATLAB, so each chapter ends with a short MATLAB practice. The UMD page names no textbook, so further reading points to section numbers of the free textbook <i>Understanding Linear Algebra</i> (David Austin, CC BY 4.0; ULA in the table) and to the video lecture numbers of MIT OpenCourseWare 18.06 (Gilbert Strang).</p>
+  <div class="tbl"><table>
+    <thead><tr><th>UMD topic</th><th>Items</th><th>Chapter</th><th>ULA</th><th>MIT 18.06</th></tr></thead>
+    <tbody>
+      <tr><td>Systems of Linear Equations</td><td>Gaussian elimination</td><td>1</td><td>1.1–1.2, 1.4</td><td>L1–2</td></tr>
+      <tr><td></td><td>Matrix operations</td><td>2</td><td>2.1–2.2, 2.5</td><td>L3, L5</td></tr>
+      <tr><td></td><td>Finding the inverse</td><td>3</td><td>3.1, 5.1</td><td>L3–4</td></tr>
+      <tr><td></td><td>Solution spaces</td><td>4</td><td>1.4, 2.4, 3.5</td><td>L6–8</td></tr>
+      <tr><td>Determinants</td><td>Definition · Evaluation · Minors · Cramer's Rule</td><td>5</td><td>3.4</td><td>L18–20</td></tr>
+      <tr><td>Vectors in 2- and 3-space</td><td>Geometric and algebraic definitions · Dot product · Projections</td><td>6</td><td>6.1, 6.3</td><td>L14–15</td></tr>
+      <tr><td>Vector Spaces</td><td>Euclidean space · Subspaces</td><td>7</td><td>2.3, 3.5</td><td>L5–6</td></tr>
+      <tr><td></td><td>Linear independence · Basis and dimension</td><td>8</td><td>2.4, 3.2</td><td>L9</td></tr>
+      <tr><td></td><td>Row space, rank</td><td>9</td><td>3.5</td><td>L10–11</td></tr>
+      <tr><td></td><td>Length and angle · Gram-Schmidt</td><td>10</td><td>6.1–6.4</td><td>L14, L17</td></tr>
+      <tr><td></td><td>Least squares</td><td>11</td><td>6.5</td><td>L15–16</td></tr>
+      <tr><td>Linear Transformations</td><td>Definition · Kernel and range · Representation as matrices</td><td>12</td><td>2.5–2.6</td><td>L30–31</td></tr>
+      <tr><td>Eigenvalues and Eigenvectors</td><td>Definition</td><td>13</td><td>4.1–4.2, 4.4</td><td>L21</td></tr>
+      <tr><td></td><td>Diagonalization · Orthogonal diagonalization · Symmetric matrices</td><td>14</td><td>4.3, 7.1</td><td>L22, L25, L28</td></tr>
+      <tr><td>Applications</td><td>Differential equations · Quadratic forms · Numerical methods</td><td>15</td><td>7.2, 5.1–5.2</td><td>L23, L25, L27</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="pattern">
+  <h2 data-short="How a section reads"><span class="no">§</span>How a section reads</h2>
+  <div class="cmp">
+    <div><h4>① Question</h4><p>The one question the section answers.</p></div>
+    <div><h4>② Picture</h4><p>Drag points and vectors, rotate 3D figures, step through elimination with the buttons. Follow the 'things to try' list.</p></div>
+    <div><h4>③ Derivation strip</h4><p>The way to a formula as numbered step pictures; each step's piece has the same colour in the full formula.</p></div>
+    <div><h4>④ In words</h4><p>The formula read back as sentences.</p></div>
+    <div><h4>⑤ Worked example</h4><p>A calculation with numbers. Every number was recomputed with <code>tools/chNN_numbers.py</code> (Python).</p></div>
+    <div><h4>⑥ One line to remember</h4><p>The section's conclusion, collected again in the chapter summary.</p></div>
+  </div>
+  <p class="note">Colour code (every chapter): the first equation, column or unknown is orange, the second green, the third blue, the right side b red, a solution or special vector violet, results black (white in dark mode). A blue box inside a matrix marks a pivot; a shaded row is the row just changed.</p>
+</section>
+
+<section id="howto">
+  <h2 data-short="Using these pages"><span class="no">§</span>Using these pages</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>To do this</th><th>How</th></tr></thead>
+    <tbody>
+      <tr><td>Move points and vectors</td><td>Drag a point with a halo (fingers work too).</td></tr>
+      <tr><td>Rotate a 3D figure</td><td>Drag an empty spot (sideways with a finger); double-click for the starting view. After clicking a figure, the arrow keys work too.</td></tr>
+      <tr><td>Step through elimination</td><td>The 'Next ▶', '◀ Back' and '⏮ Start' buttons; the matrix, the equations and the 3D figure change together.</td></tr>
+      <tr><td>Switch language</td><td>The English / 한국어 button at the top of the left menu.</td></tr>
+      <tr><td>Worked solutions</td><td>Click 'Show the solution' under a problem. Try it first.</td></tr>
+      <tr><td>MATLAB practice</td><td>Use the 'Copy' button and paste into MATLAB. Expected results are under the code (checked by doing the same calculation in Python).</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">All figures are drawn new; no textbook or web figures were copied. Vectors are bold (<b>a</b>), matrices are capitals (A), and row operations are written like <span class="m" data-tex="R_2 \to R_2 - 2R_1">R_2 \to R_2 - 2R_1</span>.</p>
+</section>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/plan.js"></script>
+<script src="assets/la.js"></script>
+<script src="assets/home.js"></script>
+</body>
+</html>

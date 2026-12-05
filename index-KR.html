@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MATH240 Linear Algebra · 차례</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/la.css">
+</head>
+<body data-chapter="0" data-base="index">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">MATH240 LINEAR ALGEBRA · 차례</p>
+  <h1>선형대수를 그림으로</h1>
+  <p class="lead">미국 대학의 선형대수 입문 과목을 15장짜리 책으로 만든 공부 page입니다. 다루는 주제는 University of Maryland의 MATH 240 (Introduction to Linear Algebra) 강의 소개 page에 있는 주제 목록 일곱 묶음 (연립일차방정식 · determinant · 2·3차원 vector · vector space · 선형변환 · eigenvalue와 eigenvector · 응용)을 15주로 나눈 것입니다. 원칙은 두 가지입니다: <b>그림이 먼저</b> (점과 vector는 끌고, 3D 그림은 돌리고, 소거는 한 단계씩 넘겨 봅니다), 그리고 <b>식은 개념에서 유도</b> (번호 붙은 단계 그림과 같은 색으로 칠한 식). 장마다 질문 → 그림 → 유도 → 말로 하면 → 계산 예제 → 연습 문제 → 시험 대비 문제 → MATLAB 실습 순서입니다.</p>
+  <div class="stage mapstage" id="homeMap"></div>
+</header>
+
+<section id="plan">
+  <h2 data-short="15장 계획"><span class="no">§</span>15장 계획</h2>
+  <p class="note">장 이름을 누르면 다루는 것, 목표, 주와 더 읽을 곳, MATLAB 실습, 절과 그림 목록이 펼쳐집니다.</p>
+  <div class="ctl"><button id="toggleAll" type="button">모두 펼치기</button></div>
+  <div class="plan" id="planList"></div>
+</section>
+
+<section id="umd">
+  <h2 data-short="UMD 주제와 장"><span class="no">§</span>UMD MATH 240 주제와 장</h2>
+  <p>UMD 강의 소개 page의 주제 목록 (2026-12-05 읽음)을 줄마다 어느 장에서 다루는지 적었습니다. 그 page에 따르면 모든 반이 MATLAB을 쓰므로 장마다 짧은 MATLAB 실습을 넣었습니다. UMD page는 교과서 이름을 적지 않아, 더 읽을 곳은 무료 교과서 <i>Understanding Linear Algebra</i> (David Austin, CC BY 4.0; 표의 ULA)의 절 번호와 MIT OpenCourseWare 18.06 (Gilbert Strang) 강의 video 번호로 적었습니다.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>UMD 주제</th><th>세부 주제</th><th>장</th><th>ULA</th><th>MIT 18.06</th></tr></thead>
+    <tbody>
+      <tr><td>Systems of Linear Equations</td><td>Gaussian elimination</td><td>1</td><td>1.1–1.2, 1.4</td><td>L1–2</td></tr>
+      <tr><td></td><td>Matrix operations</td><td>2</td><td>2.1–2.2, 2.5</td><td>L3, L5</td></tr>
+      <tr><td></td><td>Finding the inverse</td><td>3</td><td>3.1, 5.1</td><td>L3–4</td></tr>
+      <tr><td></td><td>Solution spaces</td><td>4</td><td>1.4, 2.4, 3.5</td><td>L6–8</td></tr>
+      <tr><td>Determinants</td><td>Definition · Evaluation · Minors · Cramer's Rule</td><td>5</td><td>3.4</td><td>L18–20</td></tr>
+      <tr><td>Vectors in 2- and 3-space</td><td>Geometric and algebraic definitions · Dot product · Projections</td><td>6</td><td>6.1, 6.3</td><td>L14–15</td></tr>
+      <tr><td>Vector Spaces</td><td>Euclidean space · Subspaces</td><td>7</td><td>2.3, 3.5</td><td>L5–6</td></tr>
+      <tr><td></td><td>Linear independence · Basis and dimension</td><td>8</td><td>2.4, 3.2</td><td>L9</td></tr>
+      <tr><td></td><td>Row space, rank</td><td>9</td><td>3.5</td><td>L10–11</td></tr>
+      <tr><td></td><td>Length and angle · Gram-Schmidt</td><td>10</td><td>6.1–6.4</td><td>L14, L17</td></tr>
+      <tr><td></td><td>Least squares</td><td>11</td><td>6.5</td><td>L15–16</td></tr>
+      <tr><td>Linear Transformations</td><td>Definition · Kernel and range · Representation as matrices</td><td>12</td><td>2.5–2.6</td><td>L30–31</td></tr>
+      <tr><td>Eigenvalues and Eigenvectors</td><td>Definition</td><td>13</td><td>4.1–4.2, 4.4</td><td>L21</td></tr>
+      <tr><td></td><td>Diagonalization · Orthogonal diagonalization · Symmetric matrices</td><td>14</td><td>4.3, 7.1</td><td>L22, L25, L28</td></tr>
+      <tr><td>Applications</td><td>Differential equations · Quadratic forms · Numerical methods</td><td>15</td><td>7.2, 5.1–5.2</td><td>L23, L25, L27</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="pattern">
+  <h2 data-short="한 절을 읽는 법"><span class="no">§</span>한 절을 읽는 법</h2>
+  <div class="cmp">
+    <div><h4>① 질문</h4><p>이 절이 답하는 물음 하나.</p></div>
+    <div><h4>② 그림</h4><p>점과 vector는 끌고, 3D 그림은 돌리고, 소거는 단추로 한 단계씩. '해 볼 것' 목록을 따라가세요.</p></div>
+    <div><h4>③ 유도 띠</h4><p>식이 나오는 길을 ①②③ 단계 그림으로. 단계마다의 식 조각이 큰 식에서 같은 색입니다.</p></div>
+    <div><h4>④ 말로 하면</h4><p>식을 문장으로 다시 읽습니다.</p></div>
+    <div><h4>⑤ 계산 예제</h4><p>숫자를 넣은 계산. 모든 숫자는 <code>tools/chNN_numbers.py</code> (Python)로 다시 계산했습니다.</p></div>
+    <div><h4>⑥ 기억할 한 줄</h4><p>절의 결론. 장 끝의 정리에 다시 모읍니다.</p></div>
+  </div>
+  <p class="note">색 약속 (모든 장): 첫째 식·column·미지수는 주황, 둘째는 초록, 셋째는 파랑, 오른쪽 b는 빨강, 해나 특별한 vector는 보라, 결과는 검정 (어두운 화면에서는 흰색). 행렬 안의 파란 테두리는 pivot, 칠한 행은 방금 바뀐 행입니다.</p>
+</section>
+
+<section id="howto">
+  <h2 data-short="page 쓰는 법"><span class="no">§</span>page 쓰는 법</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>하려는 것</th><th>방법</th></tr></thead>
+    <tbody>
+      <tr><td>점·vector 옮기기</td><td>둥근 테두리가 있는 점을 끕니다 (손가락도 됨).</td></tr>
+      <tr><td>3D 그림 돌리기</td><td>빈 곳을 마우스로 끌기 (손가락은 옆으로), 두 번 누르면 처음 각도. 그림을 누른 뒤 화살표 key도 됩니다.</td></tr>
+      <tr><td>소거 한 단계씩</td><td>'다음 ▶', '◀ 이전', '⏮ 처음' 단추. 행렬, 식, 3D 그림이 함께 바뀝니다.</td></tr>
+      <tr><td>언어 바꾸기</td><td>왼쪽 메뉴 맨 위의 English / 한국어 단추.</td></tr>
+      <tr><td>연습 문제 풀이</td><td>문제 아래 '풀이 보기'를 누릅니다. 먼저 풀어 보고 여세요.</td></tr>
+      <tr><td>MATLAB 실습</td><td>code 상자의 '복사' 단추로 MATLAB에 붙여 넣습니다. 기대값은 code 아래에 있습니다 (Python으로 같은 계산을 해서 확인).</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">그림은 모두 새로 그렸습니다. 교과서나 web의 그림은 복사하지 않았습니다. vector는 굵은 글자 (<b>a</b>), 행렬은 대문자 (A), 행 연산은 <span class="m" data-tex="R_2 \to R_2 - 2R_1">R_2 \to R_2 - 2R_1</span>처럼 씁니다.</p>
+</section>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/plan.js"></script>
+<script src="assets/la.js"></script>
+<script src="assets/home.js"></script>
+</body>
+</html>

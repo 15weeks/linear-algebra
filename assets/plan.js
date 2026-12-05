@@ -1,0 +1,546 @@
+/* MATH240 Linear Algebra 15장 계획. 차례 page, 왼쪽 메뉴, wiki 장 page (tools/study_import.py)가 모두 이 파일 하나에서 나온다
+   MATH240 Linear Algebra 15-chapter plan. The home pages, the left menu and the wiki chapter pages (tools/study_import.py) all come from this one file
+   주제 출처: UMD MATH 240 강의 소개 page의 주제 목록 7묶음 (2026-12-05 읽음). 더 읽기: Understanding Linear Algebra (D. Austin, CC BY 4.0) 절 번호, MIT OCW 18.06 (G. Strang) 강의 번호
+   Topic source: the seven topic groups on UMD's MATH 240 course page (read 2026-12-05). Further reading: section numbers of Understanding Linear Algebra (D. Austin, CC BY 4.0) and lecture numbers of MIT OCW 18.06 (G. Strang) */
+"use strict";
+
+/* Part: 차례 page 지도의 줄. "|"는 줄바꿈. col = wiki 개념도 (tools/study_import.py --maps)에서 놓일 열 / Parts: the rows of the home-page map. "|" is a line break. col = the column in the wiki concept map (tools/study_import.py --maps) */
+const LA_PARTS = [
+  { ko: "Part I|연립방정식과 행렬", en: "Part I|Linear systems", ch: [1, 2, 3, 4], col: 0 },
+  { ko: "Part II|Determinant", en: "Part II|Determinants", ch: [5], col: 1 },
+  { ko: "Part III|2·3차원 vector", en: "Part III|Vectors in 2D, 3D", ch: [6], col: 1 },
+  { ko: "Part IV|Vector space", en: "Part IV|Vector spaces", ch: [7, 8, 9], col: 2 },
+  { ko: "Part IV (계속)|길이와 각", en: "Part IV (cont.)|Length, angle", ch: [10, 11], col: 3 },
+  { ko: "Part V|선형변환", en: "Part V|Transformations", ch: [12], col: 3 },
+  { ko: "Part VI|Eigenvalue", en: "Part VI|Eigenvalues", ch: [13, 14], col: 4 },
+  { ko: "Part VII|응용", en: "Part VII|Applications", ch: [15], col: 4 }
+];
+
+/* 장마다: file (언어 표시 없는 이름), name (짧은 장 이름), week, topic, goal, lab (MATLAB 실습), ref (더 읽기 + UMD 주제), sections, figures, src (UMD 주제 줄)
+   Per chapter: file (base name), name (short), week, topic, goal, lab (MATLAB practice), ref (further reading + UMD topic), sections, figures, src (UMD topic line)
+   절과 그림은 [한글, 영어] 짝 / sections and figures are [Korean, English] pairs
+   ULA = Understanding Linear Algebra (Austin), L = MIT 18.06 Spring 2010 강의 번호 / lecture number */
+const LA_PLAN = [
+  {
+    n: 1, file: "ch01-linear-systems", ready: true, week: 1,
+    name: { ko: "연립방정식과 소거", en: "Linear Systems and Elimination" },
+    topic: { ko: "연립일차방정식의 row 그림과 column 그림, 평면 세 장, 행 연산이 해를 지키는 이유, augmented matrix, forward elimination과 back substitution, reduced row echelon form, free variable과 해의 세 경우, 세 점을 지나는 포물선", en: "The row picture and the column picture of a linear system, three planes, why row operations keep the solutions, the augmented matrix, forward elimination and back substitution, the reduced row echelon form, free variables and the three outcomes, a parabola through three points" },
+    goal: { ko: "연립방정식 하나를 '직선·평면이 만나는 곳' (row)과 'column을 섞어 b 만들기' (column) 두 그림으로 보고, 소거가 그림에서 하는 일 (평면을 축과 나란하게 세우기)을 이해한 뒤 손으로 푼다.", en: "See one linear system in two pictures, where lines and planes meet (rows) and how columns mix to make b (columns); understand what elimination does in the picture (turning planes parallel to the axes), then solve by hand." },
+    lab: { ko: "MATLAB: rref([A b])와 A\\b, 평면 세 장 그리기, 세 점을 지나는 포물선의 계수", en: "MATLAB: rref([A b]) and A\\b, plotting three planes, the coefficients of a parabola through three points" },
+    ref: { ko: "ULA §1.1–1.2, 1.4 · MIT 18.06 L1–2 · UMD 주제: Gaussian elimination", en: "ULA §1.1–1.2, 1.4 · MIT 18.06 L1–2 · UMD topic: Gaussian elimination" },
+    sections: [
+      ["직선 두 개: row 그림", "Two lines: the row picture"],
+      ["Column 그림: column을 섞어 b 만들기", "The column picture: mixing columns to make b"],
+      ["미지수 셋: 평면 세 장", "Three unknowns: three planes"],
+      ["행 연산은 왜 해를 바꾸지 않나", "Why row operations keep the solutions"],
+      ["Augmented matrix와 forward elimination", "The augmented matrix and forward elimination"],
+      ["Gauss–Jordan: reduced row echelon form", "Gauss–Jordan: the reduced row echelon form"],
+      ["해가 없거나 무수히 많을 때: free variable", "No solution or infinitely many: free variables"],
+      ["응용: 세 점을 지나는 포물선", "Application: a parabola through three points"],
+      ["연습 문제", "Problems"],
+      ["시험 대비 문제", "Exam-style problems"],
+      ["MATLAB 실습", "MATLAB practice"],
+      ["정리와 기호 사전", "Summary and dictionary"]
+    ],
+    figures: [
+      ["두 직선 끌기: 교점 하나 · 평행 · 겹침", "Drag two lines: one crossing · parallel · the same line"],
+      ["Column 그림: x a₁ + y a₂를 이어 b에 닿기 (slider)", "Column picture: chain x a₁ + y a₂ to reach b (sliders)"],
+      ["Row ↔ column 유도 띠", "Row ↔ column derivation strip"],
+      ["평면 세 장의 교점 (3D, 경우 고르기)", "Where three planes meet (3D, choose a case)"],
+      ["행 연산 유도 띠: 교점을 지나는 직선 묶음", "Row-operation derivation strip: the family of lines through the crossing"],
+      ["Forward elimination 유도 띠: 평면이 축과 나란해진다 (3D, 같이 돌기)", "Forward-elimination derivation strip: planes turn parallel to the axes (3D, rotating together)"],
+      ["소거 기계: 단계마다 행렬과 평면", "Elimination machine: the matrix and the planes at every step"],
+      ["RREF와 free variable: 해 직선 (3D)", "RREF and a free variable: the solution line (3D)"],
+      ["세 점을 끌어 포물선 맞추기", "Drag three points and fit the parabola"]
+    ],
+    src: ["UMD MATH 240 · Systems of Linear Equations: Gaussian elimination"]
+  },
+  {
+    n: 2, file: "ch02-matrix-operations", ready: true, week: 2,
+    name: { ko: "행렬 연산", en: "Matrix Operations" },
+    topic: { ko: "행렬과 vector, Ax를 column의 조합과 행의 dot product로, 행렬 = 평면을 옮기는 변환, AB = 변환을 차례로, 곱의 규칙 (결합 O, 교환 X), 전치와 특별한 행렬, 인구 이동 행렬", en: "Matrices and vectors, Ax as a combination of columns and as dot products with rows, a matrix as a transformation of the plane, AB as one transformation after another, the rules (associative yes, commutative no), the transpose and special matrices, a migration matrix" },
+    goal: { ko: "행렬 곱을 외운 규칙이 아니라 '변환을 차례로 하기'로 이해한다: AB의 column = A가 B의 column을 옮긴 것.", en: "Understand matrix multiplication not as a memorised rule but as doing transformations in turn: each column of AB is A applied to a column of B." },
+    lab: { ko: "MATLAB: A*x를 column 조합으로 확인, A*B와 B*A, 옮긴 격자 그리기, 인구 이동을 행렬 거듭제곱으로", en: "MATLAB: checking A*x as a combination of columns, A*B versus B*A, plotting a transformed grid, population movement with matrix powers" },
+    ref: { ko: "ULA §2.1–2.2, 2.5 · MIT 18.06 L3, L5 · UMD 주제: Matrix operations", en: "ULA §2.1–2.2, 2.5 · MIT 18.06 L3, L5 · UMD topic: Matrix operations" },
+    sections: [
+      ["행렬과 vector: 표 하나, 두 가지 읽기", "Matrices and vectors: one table, two readings"],
+      ["Ax = column의 조합", "Ax as a combination of columns"],
+      ["Ax를 행으로: dot product", "Ax by rows: dot products"],
+      ["행렬은 평면을 옮긴다", "A matrix moves the plane"],
+      ["AB = 변환을 차례로", "AB: one transformation after another"],
+      ["행 × column 규칙과 곱의 성질", "The row-column rule and the laws of multiplication"],
+      ["전치와 특별한 행렬", "The transpose and special matrices"],
+      ["응용: 도시와 교외의 인구 이동", "Application: moving between city and suburbs"],
+      ["연습 문제", "Problems"],
+      ["시험 대비 문제", "Exam-style problems"],
+      ["MATLAB 실습", "MATLAB practice"],
+      ["정리와 기호 사전", "Summary and dictionary"]
+    ],
+    figures: [
+      ["표 셋: A, B와 A + B · A − B · cA, 고른 칸의 행과 column 강조", "Three tables: A, B and A + B · A − B · cA, with the chosen entry's row and column shaded"],
+      ["Ax 유도 띠: 행마다의 곱 → column으로 묶기 → 화살표", "Ax derivation strip: products by rows → grouping by columns → arrows"],
+      ["2 × 3 column 섞기 기계: x₁a₁ + x₂a₂ + x₃a₃ (slider 셋)", "2 × 3 column-mixing machine: x₁a₁ + x₂a₂ + x₃a₃ (three sliders)"],
+      ["행으로: 두 행의 level line 묶음과 끌 수 있는 x", "By rows: level lines of the two rows and a draggable x"],
+      ["평면 옮기기 유도 띠: 걸음 수는 그대로, 방향만 column으로", "Moving-the-plane derivation strip: same step counts, directions become the columns"],
+      ["격자 변환: column 두 개를 끌어 격자·단위 정사각형·F를 옮기기 (변환 6가지)", "Grid transformation: drag the two columns to move the grid, unit square and F (six presets)"],
+      ["AB 유도 띠: B가 옮기고 A가 다시 옮김 → AB의 column", "AB derivation strip: B moves, A moves again → the columns of AB"],
+      ["세 칸 그림: x → Bx → ABx, AB와 BA 바꾸기", "Three panels: x → Bx → ABx, switch AB and BA"],
+      ["행 × column 칸 찾기: AB (2 × 2)와 BA (3 × 3)", "Row-times-column entry finder: AB (2 × 2) and BA (3 × 3)"],
+      ["전치 animation: 수들이 대각선 건너편으로 (symmetric, triangular, diagonal)", "Transpose animation: entries cross the diagonal (symmetric, triangular, diagonal)"],
+      ["인구 이동 그래프: k년 뒤 도시·교외, 출발점 셋, steady state 375 : 625", "Migration graph: city and suburbs after k years, three starts, steady state 375 : 625"]
+    ],
+    src: ["UMD MATH 240 · Systems of Linear Equations: Matrix operations"]
+  },
+  {
+    n: 3, file: "ch03-inverse", ready: true, week: 3,
+    name: { ko: "역행렬", en: "The Inverse Matrix" },
+    topic: { ko: "역행렬 = 변환을 되돌리기, 2×2 역행렬 공식, elementary matrix (행 연산 = 왼쪽 곱), [A | I] → [I | A⁻¹], 역행렬이 없는 singular 행렬, (AB)⁻¹ = B⁻¹A⁻¹, invertible matrix theorem, LU 분해 맛보기", en: "The inverse as undoing a transformation, the 2×2 inverse formula, elementary matrices (a row operation is a left multiplication), [A | I] → [I | A⁻¹], singular matrices without an inverse, (AB)⁻¹ = B⁻¹A⁻¹, the invertible matrix theorem, a first look at LU factorization" },
+    goal: { ko: "역행렬을 '되돌리는 변환'으로 보고, Gauss–Jordan이 왜 역행렬을 만들어 내는지 (행 연산을 모두 곱한 것) 유도한다.", en: "See the inverse as the undoing transformation and derive why Gauss–Jordan produces it (it is the product of all the row operations)." },
+    lab: { ko: "MATLAB: inv(A), A\\b와 inv(A)*b 비교, rref([A eye(3)]), [L, U, P] = lu(A)", en: "MATLAB: inv(A), comparing A\\b with inv(A)*b, rref([A eye(3)]), [L, U, P] = lu(A)" },
+    ref: { ko: "ULA §3.1, 5.1 · MIT 18.06 L3–4 · UMD 주제: Finding the inverse", en: "ULA §3.1, 5.1 · MIT 18.06 L3–4 · UMD topic: Finding the inverse" },
+    sections: [
+      ["되돌리기: 역행렬의 뜻", "Undoing: what an inverse means"],
+      ["2×2 역행렬 공식", "The 2×2 inverse formula"],
+      ["Elementary matrix: 행 연산은 왼쪽 곱", "Elementary matrices: a row operation is a left multiplication"],
+      ["[A | I] → [I | A⁻¹]", "[A | I] → [I | A⁻¹]"],
+      ["역행렬이 없을 때: 평면이 납작해진다", "No inverse: the plane gets flattened"],
+      ["곱과 전치의 역행렬", "Inverses of products and transposes"],
+      ["Invertible matrix theorem", "The invertible matrix theorem"],
+      ["LU 분해: 소거를 기록하기", "LU factorization: recording elimination"],
+      ["연습 문제", "Problems"],
+      ["시험 대비 문제", "Exam-style problems"],
+      ["MATLAB 실습", "MATLAB practice"],
+      ["정리와 기호 사전", "Summary and dictionary"]
+    ],
+    figures: [
+      ["변환하고 되돌리기: t로 A, 그다음 A⁻¹ (animation)", "Transform and undo: A, then A⁻¹, along t (animation)"],
+      ["2×2 역행렬 유도 띠: r₂와 수직, r₁과 dot 1 → u, v", "2×2 inverse derivation strip: perpendicular to r₂, dot 1 with r₁ → u, v"],
+      ["A의 column을 끌면 A⁻¹의 column (u, v)이 따라옴", "Drag A's columns and A⁻¹'s columns (u, v) follow"],
+      ["2×2 elementary matrix = 반사 · 늘이기 · shear, 점선은 E⁻¹", "2×2 elementary matrices = reflection · stretch · shear, dashed grid = E⁻¹"],
+      ["Gauss–Jordan 유도 띠: A의 격자 → E₂E₁A → I", "Gauss–Jordan derivation strip: grid of A → E₂E₁A → I"],
+      ["[A | I] 단계 넘기기 (2×2 격자 + 3×3 행렬)", "[A | I] step by step (2×2 grid + 3×3 matrices)"],
+      ["t → 0.5: 격자가 직선으로 납작해지고 A⁻¹이 커짐", "t → 0.5: the grid collapses onto a line and A⁻¹ blows up"],
+      ["양말과 신발: (AB)⁻¹ = B⁻¹A⁻¹, 틀린 순서와 비교", "Socks and shoes: (AB)⁻¹ = B⁻¹A⁻¹ versus the wrong order"],
+      ["Invertible matrix theorem 지도: 모두 참 / 모두 거짓", "Invertible matrix theorem map: all true / all false"],
+      ["LU 유도 띠: U, 되돌리는 E⁻¹ 셋, 승수가 그대로 들어간 L", "LU derivation strip: U, the three undoing E⁻¹, L with the multipliers in place"],
+      ["LU 단계: 승수가 L에 쌓이고 L × (지금의 행렬) = A", "LU steps: multipliers pile up in L, L × (current matrix) = A"]
+    ],
+    src: ["UMD MATH 240 · Systems of Linear Equations: Finding the inverse"]
+  },
+  {
+    n: 4, file: "ch04-solution-spaces", ready: true, week: 4,
+    name: { ko: "해 공간", en: "Solution Spaces" },
+    topic: { ko: "Homogeneous system Ax = 0, null space (해들이 이루는 직선·평면), parametric vector form, Ax = b의 해 = 특수해 + null space, 해가 있을 조건 (b가 column space 안에), pivot 수로 보는 해의 개수, 화학 반응식 맞추기", en: "Homogeneous systems Ax = 0, the null space (lines and planes of solutions), parametric vector form, solutions of Ax = b = a particular solution + the null space, when a solution exists (b in the column space), counting solutions with pivots, balancing chemical equations" },
+    goal: { ko: "해 '하나'가 아니라 해 '전체'의 모양을 본다: 원점을 지나는 null space와, 그것을 평행이동한 Ax = b의 해 집합.", en: "Look at the shape of all solutions, not just one: the null space through the origin and its shifted copy, the solution set of Ax = b." },
+    lab: { ko: "MATLAB: null(A, 'r'), rref로 parametric form 읽기, 특수해 + null space 확인, null()로 화학 반응식 계수", en: "MATLAB: null(A, 'r'), reading the parametric form from rref, checking particular + null space, chemical coefficients with null()" },
+    ref: { ko: "ULA §1.4, 2.4, 3.5 · MIT 18.06 L6–8 · UMD 주제: Solution spaces", en: "ULA §1.4, 2.4, 3.5 · MIT 18.06 L6–8 · UMD topic: Solution spaces" },
+    sections: [
+      ["Ax = 0: 0은 늘 해", "Ax = 0: zero is always a solution"],
+      ["Null space: A가 0으로 보내는 vector 전체", "The null space: every vector A sends to 0"],
+      ["Parametric vector form: free variable마다 vector 하나", "Parametric vector form: one vector per free variable"],
+      ["Ax = b의 해 = 특수해 + null space", "Solutions of Ax = b = particular + null space"],
+      ["해가 있을 조건: b가 column space 안에", "When is there a solution: b in the column space"],
+      ["Pivot 수가 말해 주는 것", "What the number of pivots tells you"],
+      ["응용: 화학 반응식 맞추기", "Application: balancing chemical equations"],
+      ["연습 문제", "Problems"],
+      ["시험 대비 문제", "Exam-style problems"],
+      ["MATLAB 실습", "MATLAB practice"],
+      ["정리와 기호 사전", "Summary and dictionary"]
+    ],
+    figures: [
+      ["원점을 지나는 평면 1·2·3장과 해 집합 (평면 → 직선 → 점) (3D)", "One, two, three planes through the origin and their solution set (plane → line → point) (3D)"],
+      ["입력 x와 출력 Ax: null space 직선은 0으로, 평면은 Col A 직선으로", "Input x and output Ax: the null-space line goes to 0, the plane onto the Col A line"],
+      ["Free variable → 해 vector 유도 띠 (3D, 같이 돌기)", "Free variables → solution vectors derivation strip (3D, rotating together)"],
+      ["Parametric form: s, t slider로 기울어진 격자 위의 해 (3D)", "Parametric form: the solution on the slanted grid with the sliders s, t (3D)"],
+      ["특수해 + 동차해 유도 띠 (x + 2y = 4)", "Particular + homogeneous derivation strip (x + 2y = 4)"],
+      ["b를 바꾸면 해 직선이 null space와 나란히 평행이동 (3D)", "Changing b shifts the solution line parallel to the null space (3D)"],
+      ["Column space 유도 띠: 평면 위의 b와 밖의 b (3D)", "Column-space derivation strip: b on and off the plane (3D)"],
+      ["b와 Col A 평면: 해가 있을 때의 조합, 없을 때의 틈 (3D)", "b and the Col A plane: the combination when solvable, the gap when not (3D)"],
+      ["Pivot 개수 그림: m, n, r로 본 echelon 모양", "Pivot picture: the echelon shape from m, n, r"],
+      ["원자 수 막대: null space로 반응식 맞추기", "Atom-count bars: balancing a reaction with the null space"]
+    ],
+    src: ["UMD MATH 240 · Systems of Linear Equations: Solution spaces"]
+  },
+  {
+    n: 5, file: "ch05-determinants", ready: true, week: 5,
+    name: { ko: "Determinant", en: "Determinants" },
+    topic: { ko: "2×2 determinant = 부호 있는 넓이 배율, ad − bc 유도, 3×3 = 부피 배율, 행 연산과 determinant, 소거로 계산 (pivot의 곱), minor와 cofactor expansion, det(AB) = det A · det B, Cramer's rule과 adjugate", en: "The 2×2 determinant as a signed area factor, deriving ad − bc, 3×3 as a volume factor, row operations and the determinant, evaluation by elimination (the product of the pivots), minors and cofactor expansion, det(AB) = det A · det B, Cramer's rule and the adjugate" },
+    goal: { ko: "Determinant를 공식이 아니라 '넓이·부피가 몇 배가 되나'로 정의하고, 그 성질 몇 개에서 계산법 (소거, cofactor)과 Cramer's rule을 모두 끌어낸다.", en: "Define the determinant as how much areas and volumes get multiplied, not as a formula, and derive every way to compute it (elimination, cofactors) and Cramer's rule from a few of its properties." },
+    lab: { ko: "MATLAB: det, 행 연산 뒤의 det, cofactor expansion을 loop로, Cramer's rule", en: "MATLAB: det, det after row operations, cofactor expansion with a loop, Cramer's rule" },
+    ref: { ko: "ULA §3.4 · MIT 18.06 L18–20 · UMD 주제: Determinants (definition, evaluation, minors, Cramer's rule)", en: "ULA §3.4 · MIT 18.06 L18–20 · UMD topic: Determinants (definition, evaluation, minors, Cramer's rule)" },
+    sections: [
+      ["2×2: 넓이가 몇 배가 되나", "2×2: how much do areas grow"],
+      ["ad − bc를 그림으로 유도", "Deriving ad − bc from a picture"],
+      ["3×3: 부피 배율", "3×3: the volume factor"],
+      ["행 연산과 determinant", "Row operations and the determinant"],
+      ["소거로 계산: pivot의 곱", "Evaluation by elimination: the product of the pivots"],
+      ["Minor와 cofactor expansion", "Minors and cofactor expansion"],
+      ["곱의 규칙과 역행렬", "The product rule and invertibility"],
+      ["Cramer's rule: 넓이의 비", "Cramer's rule: a ratio of areas"],
+      ["연습 문제", "Problems"],
+      ["시험 대비 문제", "Exam-style problems"],
+      ["MATLAB 실습", "MATLAB practice"],
+      ["정리와 기호 사전", "Summary and dictionary"]
+    ],
+    figures: [
+      ["단위 정사각형 → 평행사변형: column을 끌어 부호 있는 넓이 보기", "Unit square → parallelogram: drag the columns to see the signed area"],
+      ["ad − bc 유도 띠: 둘러싼 직사각형에서 조각 빼기", "ad − bc derivation strip: the bounding box minus the pieces"],
+      ["a, b, c, d slider로 직사각형 − 조각 = ad − bc", "Box − pieces = ad − bc with the sliders a, b, c, d"],
+      ["단위 정육면체 → 평행육면체: 밑넓이 × 높이 h (3D)", "Unit cube → parallelepiped: base × height h (3D)"],
+      ["행 연산 유도 띠: shear는 그대로, swap은 부호, scale은 배", "Row-operation derivation strip: a shear keeps it, a swap flips the sign, scaling multiplies"],
+      ["행 두 개의 평행사변형: k (shear), c (scale), 행 바꾸기", "The parallelogram of two rows: k (shear), c (scale), swap"],
+      ["소거 단계마다 det 추적: 행 셋의 평행육면체 (3D)", "Tracking det through elimination: the parallelepiped of the rows (3D)"],
+      ["Cofactor expansion: 행과 열을 지우고 부호 체스판", "Cofactor expansion: crossing out a row and a column, the sign checkerboard"],
+      ["det(AB): 단위 정사각형 → B → AB 세 칸", "det(AB): unit square → B → AB in three panels"],
+      ["Cramer's rule 유도 띠: shear와 넓이의 비", "Cramer's-rule derivation strip: a shear and a ratio of areas"],
+      ["b를 끌며 x₁, x₂를 넓이의 비로 읽기", "Drag b and read x₁, x₂ as ratios of areas"]
+    ],
+    src: ["UMD MATH 240 · Determinants: Definition · Evaluation · Minors · Cramer's Rule"]
+  },
+  {
+    n: 6, file: "ch06-dot-projection", ready: true, week: 6,
+    name: { ko: "Dot product와 projection", en: "Dot Products and Projections" },
+    topic: { ko: "Vector의 기하적·대수적 정의, 길이와 거리, dot product의 두 정의 (cosine 법칙), 각과 직교, projection (그림자), 법선으로 쓰는 직선과 평면, cross product (넓이와 방향), 일과 점-평면 거리", en: "Geometric and algebraic vectors, length and distance, the two definitions of the dot product (law of cosines), angles and orthogonality, projection (the shadow), lines and planes from normals, the cross product (area and direction), work and point-to-plane distance" },
+    goal: { ko: "Dot product 하나로 길이, 각, 직교, 그림자 (projection)를 모두 재는 법을 2·3차원 그림으로 익힌다. 10–11장 (Gram–Schmidt, least squares)의 바탕이다.", en: "Learn in 2D and 3D pictures how one dot product measures length, angle, orthogonality and shadows (projection); this is the groundwork for chapters 10–11 (Gram–Schmidt, least squares)." },
+    lab: { ko: "MATLAB: dot, norm, acosd로 각, projection, cross", en: "MATLAB: dot, norm, angles with acosd, projection, cross" },
+    ref: { ko: "ULA §6.1, 6.3 · OpenStax Calculus Vol. 3 §2.3–2.4 · MIT 18.06 L14–15 · UMD 주제: Vectors in 2- and 3-space", en: "ULA §6.1, 6.3 · OpenStax Calculus Vol. 3 §2.3–2.4 · MIT 18.06 L14–15 · UMD topic: Vectors in 2- and 3-space" },
+    sections: [
+      ["Vector: 화살표이자 숫자 목록", "Vectors: arrows and lists of numbers"],
+      ["길이, 거리, unit vector", "Length, distance and unit vectors"],
+      ["Dot product의 두 얼굴", "The two faces of the dot product"],
+      ["각과 직교", "Angles and orthogonality"],
+      ["Projection: 그림자 길이와 그림자 vector", "Projection: the shadow's length and the shadow vector"],
+      ["법선 vector로 쓰는 직선과 평면", "Lines and planes from a normal vector"],
+      ["Cross product: 넓이와 방향 (3D)", "The cross product: area and direction (3D)"],
+      ["응용: 일과 점에서 평면까지 거리", "Application: work, and the distance from a point to a plane"],
+      ["연습 문제", "Problems"],
+      ["시험 대비 문제", "Exam-style problems"],
+      ["MATLAB 실습", "MATLAB practice"],
+      ["정리와 기호 사전", "Summary and dictionary"]
+    ],
+    figures: [
+      ["꼬리·머리를 끄는 vector와 원점에서 그린 같은 vector (성분 걸음)", "A vector with draggable tail and head, the same vector from the origin (component steps)"],
+      ["세 성분 걸음, 바닥 대각선, 단위구 위의 unit vector (3D)", "Three component walks, the floor diagonal and the unit vector on the unit sphere (3D)"],
+      ["Dot product 유도 띠: cosine 법칙 → 성분으로 펼치기 → 비교", "Dot-product derivation strip: law of cosines → expand by components → compare"],
+      ["두 얼굴 비교: a, b를 끌면 성분 곱의 합 = |a||b|cos θ", "The two faces: drag a and b; sum of products = |a||b|cos θ"],
+      ["각 탐색기: a·b > 0 반평면, 수직선, cos θ 그래프", "Angle explorer: the half-plane a·b > 0, the perpendicular line, the cos θ graph"],
+      ["Projection 유도 띠: 후보 c → 수직 조건 → c = a·b / a·a", "Projection derivation strip: a candidate c → the perpendicular condition → c = a·b / a·a"],
+      ["그림자 기계: c slider, 가장 가까운 c, 수선의 발과 원", "Shadow machine: the c slider, the closest c, the foot of the perpendicular and the circle"],
+      ["법선 n과 평면, 평면 위의 점 X (3D)", "A normal n, its plane and a point X on it (3D)"],
+      ["Cross product: 평행사변형과 수직인 a × b, b × a (3D)", "Cross product: the parallelogram and the perpendicular a × b, b × a (3D)"],
+      ["점-평면 거리 유도 띠: w → 법선 방향 그림자 → 수선 (3D, 같이 돌기)", "Point-to-plane distance strip: w → shadow along the normal → the perpendicular (3D, linked)"],
+      ["일: 힘 F를 끌어 F∥, F⊥와 W = F·d (평지·경사)", "Work: drag the force F, see F∥, F⊥ and W = F·d (level, slope)"]
+    ],
+    src: ["UMD MATH 240 · Vectors in 2- and 3-space: Geometric and algebraic definitions · Dot product · Projections"]
+  },
+  {
+    n: 7, file: "ch07-subspaces", ready: true, week: 7,
+    name: { ko: "Rⁿ과 subspace", en: "Rⁿ and Subspaces" },
+    topic: { ko: "Rⁿ (숫자 n개짜리 vector), linear combination과 span, b가 span 안에 있나 = Ax = b가 풀리나, subspace의 세 조건, 예와 아닌 예, column space와 null space, 다항식·행렬·함수의 vector space", en: "Rⁿ (vectors with n numbers), linear combinations and span, is b in the span = can Ax = b be solved, the three subspace conditions, examples and non-examples, the column space and the null space, vector spaces of polynomials, matrices and functions" },
+    goal: { ko: "Span과 subspace를 '원점을 지나는 직선·평면·…'으로 그려 보고, 행렬마다 붙어 있는 두 subspace (column space, null space)를 구한다.", en: "Picture spans and subspaces as lines, planes, … through the origin, and find the two subspaces attached to every matrix (the column space and the null space)." },
+    lab: { ko: "MATLAB: rank로 span 판정, rref로 b가 span 안에 있는지, 다항식을 계수 vector로", en: "MATLAB: span tests with rank, whether b is in a span with rref, polynomials as coefficient vectors" },
+    ref: { ko: "ULA §2.3, 3.5 · MIT 18.06 L5–6 · UMD 주제: Euclidean space, Subspaces", en: "ULA §2.3, 3.5 · MIT 18.06 L5–6 · UMD topic: Euclidean space, Subspaces" },
+    sections: [
+      ["Rⁿ: 숫자 n개짜리 vector", "Rⁿ: vectors with n numbers"],
+      ["Linear combination과 span", "Linear combinations and span"],
+      ["b가 span 안에 있나 = Ax = b가 풀리나", "Is b in the span? = Can Ax = b be solved?"],
+      ["Subspace의 세 조건", "The three conditions for a subspace"],
+      ["예와 아닌 예", "Examples and non-examples"],
+      ["Column space와 null space", "The column space and the null space"],
+      ["다항식, 행렬, 함수도 vector", "Polynomials, matrices and functions are vectors too"],
+      ["연습 문제", "Problems"],
+      ["시험 대비 문제", "Exam-style problems"],
+      ["MATLAB 실습", "MATLAB practice"],
+      ["정리와 기호 사전", "Summary and dictionary"]
+    ],
+    figures: [
+      ["R⁵ vector 막대 그림: u, v를 끌고 s u + t v (slider)", "Bar chart of R⁵ vectors: drag u, v and build s u + t v (sliders)"],
+      ["Vector 1–3개의 span: 직선·평면·R³와 일차결합 점 (3D)", "The span of one to three vectors: line, plane, R³ and a combination point (3D)"],
+      ["Span 판정 유도 띠: 그림 → 식 → 행렬 (3D, 같이 돌기)", "Span-test derivation strip: picture → equations → matrix (3D, linked)"],
+      ["b를 바꾸면 평면 위 (조합) / 밖 (틈과 거짓 행) (3D)", "Change b: on the plane (combination) or off it (gap and false row) (3D)"],
+      ["0을 꼭 품는 이유 유도 띠: c v → c = 0 → y = x + 1", "Why 0 must be in: c v → c = 0 → the line y = x + 1"],
+      ["Subspace 시험대: 직선·평행이동·두 축·1사분면·원판", "Subspace test bench: line, shifted line, two axes, quadrant, disk"],
+      ["R³의 예와 아닌 예 다섯 (3D)", "Five examples and non-examples in R³ (3D)"],
+      ["Col A·Nul A 유도 띠: 입력→출력, null 직선, column 평면", "Col A and Nul A strip: input → output, the null line, the column plane"],
+      ["입력 공간과 출력 공간 나란히: + null 방향, Nul A 위로 (3D, 같이 돌기)", "Input and output spaces side by side: + null direction, onto Nul A (3D, linked)"],
+      ["다항식 그래프와 계수 vector 막대, p(1) = 0", "Polynomial graphs and coefficient-vector bars, p(1) = 0"]
+    ],
+    src: ["UMD MATH 240 · Vector Spaces: Euclidean space · Subspaces"]
+  },
+  {
+    n: 8, file: "ch08-basis-dimension", ready: true, week: 8,
+    name: { ko: "Basis와 dimension", en: "Independence, Basis, Dimension" },
+    topic: { ko: "Linear independence (군더더기 vector가 없음), Ax = 0으로 판정, basis = span + 독립, basis로 읽는 좌표, dimension, Col A와 Nul A의 basis, 좌표 바꾸기", en: "Linear independence (no redundant vector), the test with Ax = 0, a basis = spanning + independent, coordinates in a basis, dimension, bases for Col A and Nul A, changing coordinates" },
+    goal: { ko: "'꼭 필요한 만큼의 vector'라는 basis의 생각으로 dimension을 세고, 같은 점을 다른 basis의 좌표로 읽는다.", en: "Count dimension with the idea of a basis, 'just enough vectors', and read the same point in the coordinates of different bases." },
+    lab: { ko: "MATLAB: rank([v1 v2 v3])로 독립 판정, A\\b로 좌표, [R, p] = rref(A)의 pivot column으로 basis", en: "MATLAB: independence with rank([v1 v2 v3]), coordinates with A\\b, a basis from the pivot columns of [R, p] = rref(A)" },
+    ref: { ko: "ULA §2.4, 3.2 · MIT 18.06 L9 · UMD 주제: Linear independence, Basis and dimension", en: "ULA §2.4, 3.2 · MIT 18.06 L9 · UMD topic: Linear independence, Basis and dimension" },
+    sections: [
+      ["Linear independence: 군더더기가 없다", "Linear independence: nothing redundant"],
+      ["판정: Ax = 0의 해가 0뿐인가", "The test: is x = 0 the only solution of Ax = 0?"],
+      ["Basis: 꼭 필요한 만큼", "A basis: just enough vectors"],
+      ["좌표: basis로 읽는 주소", "Coordinates: an address in a basis"],
+      ["Dimension: basis의 크기는 늘 같다", "Dimension: every basis has the same size"],
+      ["Col A와 Nul A의 basis", "Bases for Col A and Nul A"],
+      ["응용: 좌표 바꾸기", "Application: changing coordinates"],
+      ["연습 문제", "Problems"],
+      ["시험 대비 문제", "Exam-style problems"],
+      ["MATLAB 실습", "MATLAB practice"],
+      ["정리와 기호 사전", "Summary and dictionary"]
+    ],
+    figures: [
+      ["v₃의 높이를 바꾸면 세 vector의 상자가 납작해진다 (3D, h = 3에서 종속)", "Raise or lower v₃: the box of three vectors goes flat at h = 3 (3D)"],
+      ["독립 판정 유도 띠: 세 vector → column으로 세우기 → 원점으로 돌아오는 사슬", "Independence-test derivation strip: three vectors → stood up as columns → a chain back to the origin"],
+      ["묶음 고르기 (독립 셋 · 평면 안의 셋 · 평행한 둘 · R³에 넷): RREF와 0으로 돌아오는 사슬 (3D)", "Choose a set (independent three · three in a plane · parallel two · four in R³): RREF and the chain back to 0 (3D)"],
+      ["basis 끌기: 조합의 격자, 평행이면 직선으로 납작, 셋째 vector는 종속", "Drag a basis: the grid of combinations, collapsing when parallel; a third vector is dependent"],
+      ["좌표 유도 띠: 기울어진 격자 → 격자선 따라 걷기 → Bc = x", "Coordinates derivation strip: slanted grid → walk the grid lines → Bc = x"],
+      ["기울어진 격자에서 x의 주소 읽기 (x와 basis 끌기)", "Reading the address of x on a slanted grid (drag x and the basis)"],
+      ["dimension 유도 띠: R²의 vector 셋, 평면 안의 vector 셋, 같은 평면의 두 basis", "Dimension derivation strip: three vectors in R², three in a plane, two bases of one plane"],
+      ["평면의 vector 셋은 늘 종속: 원점으로 돌아오는 보라 사슬 (끌기)", "Three vectors in the plane are always dependent: the violet chain back to the origin (drag)"],
+      ["A의 column 넷과 Col A 평면 vs RREF의 column이 만드는 다른 평면 (3D)", "The four columns of A and the Col A plane vs the different plane of the RREF's columns (3D)"],
+      ["두 basis 격자 (주황 B, 파랑 C)와 같은 점의 두 주소, P = C⁻¹B", "Two basis grids (orange B, blue C), two addresses of one point, P = C⁻¹B"]
+    ],
+    src: ["UMD MATH 240 · Vector Spaces: Linear independence · Basis and dimension"]
+  },
+  {
+    n: 9, file: "ch09-rank", ready: true, week: 9,
+    name: { ko: "Row space와 rank", en: "Row Space and Rank" },
+    topic: { ko: "Row space, 행 연산은 row space를 지키고 column space는 바꾼다, rank = pivot 수 = dim Col = dim Row, rank–nullity theorem, 네 개의 기본 subspace (Row ⟂ Nul), rank와 해의 수, rank 1 행렬과 그림 압축", en: "The row space, row operations keep the row space but change the column space, rank = number of pivots = dim Col = dim Row, the rank–nullity theorem, the four fundamental subspaces (Row ⟂ Nul), rank and the number of solutions, rank-1 matrices and image compression" },
+    goal: { ko: "숫자 하나 (rank)가 행렬의 네 subspace 크기를 모두 정한다는 '큰 그림'을 그린다.", en: "Draw the big picture: one number, the rank, fixes the sizes of all four subspaces of a matrix." },
+    lab: { ko: "MATLAB: rank, orth·null로 basis, rank + nullity = n 확인, svd로 rank k 근사 그림", en: "MATLAB: rank, bases with orth and null, checking rank + nullity = n, rank-k approximations of an image with svd" },
+    ref: { ko: "ULA §3.5 · MIT 18.06 L10–11 · UMD 주제: Row space, rank", en: "ULA §3.5 · MIT 18.06 L10–11 · UMD topic: Row space, rank" },
+    sections: [
+      ["Row space: 행들이 만드는 공간", "The row space"],
+      ["행 연산은 row space를 지킨다", "Row operations keep the row space"],
+      ["Rank: 숫자 하나, 뜻 셋", "Rank: one number, three meanings"],
+      ["Rank–nullity theorem", "The rank–nullity theorem"],
+      ["네 개의 기본 subspace", "The four fundamental subspaces"],
+      ["Rank와 해의 수", "Rank and the number of solutions"],
+      ["응용: rank 1 조각으로 그림 압축", "Application: compressing an image with rank-one pieces"],
+      ["연습 문제", "Problems"],
+      ["시험 대비 문제", "Exam-style problems"],
+      ["MATLAB 실습", "MATLAB practice"],
+      ["정리와 기호 사전", "Summary and dictionary"]
+    ],
+    figures: [
+      ["세 행과 Row A 평면, Nul A 직선과 직각 (3D)", "Three rows and the Row A plane, the Nul A line at right angles (3D)"],
+      ["row space 유도 띠: 두 행의 평면 → r₂ − 2r₁도 같은 평면 → RREF의 행 (3D, 같이 돌기)", "Row-space derivation strip: plane of two rows → r₂ − 2r₁ in the same plane → rows of the RREF (3D, rotating together)"],
+      ["행 연산 단계마다: 행의 평면은 그대로, column의 평면은 기운다 (3D 둘, 단계 단추)", "Step by step: the plane of the rows stays, the plane of the columns tilts (two 3D views, step buttons)"],
+      ["β, γ로 행을 움직이면 직선 → 평면 → 상자 (rank 1, 2, 3)", "Move the rows with β, γ: line → plane → box (rank 1, 2, 3)"],
+      ["rank–nullity 유도 띠: pivot·free column, pivot column, special solution", "Rank–nullity derivation strip: pivot / free columns, the pivot columns, the special solutions"],
+      ["RREF와 pivot·free 막대 (행렬 넷)", "The RREF and the pivot / free bar (four matrices)"],
+      ["Row ⟂ Nul 유도 띠: dot product → 각 행과 직각 → 평면 전체와 직각 (3D, 같이 돌기)", "Row ⟂ Nul derivation strip: dot products → right angles with each row → with the whole plane (3D, rotating together)"],
+      ["네 subspace의 큰 그림 (Rⁿ = Row ⊕ Nul, Rᵐ = Col ⊕ Nul Aᵀ)", "The big picture of the four subspaces (Rⁿ = Row ⊕ Nul, Rᵐ = Col ⊕ Nul Aᵀ)"],
+      ["입력 x와 출력 Ax: t (Nul 성분)를 바꿔도 Ax는 그대로 (3D 둘)", "Input x and output Ax: changing t (the Nul part) leaves Ax unchanged (two 3D views)"],
+      ["Col A 평면과 b: h로 평면을 떠나면 rank [A | b] = 3 (3D)", "The Col A plane and b: leaving the plane with h makes rank [A | b] = 3 (3D)"],
+      ["rank 1 무늬 u vᵀ (u, v 모양 고르기)", "Rank-one patterns u vᵀ (choose the shapes of u and v)"],
+      ["32×32 집 그림과 rank k 근사 (k slider, 오차와 숫자 수)", "A 32×32 house picture and its rank-k approximation (k slider, error and storage)"]
+    ],
+    src: ["UMD MATH 240 · Vector Spaces: Row space, rank"]
+  },
+  {
+    n: 10, file: "ch10-gram-schmidt", ready: true, week: 10,
+    name: { ko: "직교와 Gram–Schmidt", en: "Orthogonality" },
+    topic: { ko: "Rⁿ의 길이와 각 (Cauchy–Schwarz), 직교 집합과 orthonormal basis (좌표 = dot product), subspace 위로 projection, orthogonal complement, Gram–Schmidt, QR 분해, orthogonal matrix", en: "Length and angle in Rⁿ (Cauchy–Schwarz), orthogonal sets and orthonormal bases (coordinates = dot products), projection onto a subspace, the orthogonal complement, Gram–Schmidt, QR factorization, orthogonal matrices" },
+    goal: { ko: "직교 basis에서는 좌표가 dot product 하나로 끝나는 편리함을 보고, 기울어진 basis를 곧게 펴는 Gram–Schmidt를 3D 그림으로 유도한다.", en: "See how convenient an orthogonal basis is (each coordinate is one dot product), and derive Gram–Schmidt, which straightens a slanted basis, in 3D pictures." },
+    lab: { ko: "MATLAB: Gram–Schmidt loop, qr(A, 0), Q'*Q = I 확인, projection 행렬", en: "MATLAB: a Gram–Schmidt loop, qr(A, 0), checking Q'*Q = I, the projection matrix" },
+    ref: { ko: "ULA §6.1–6.4 · MIT 18.06 L14, L17 · UMD 주제: Length and angle, Gram-Schmidt", en: "ULA §6.1–6.4 · MIT 18.06 L14, L17 · UMD topic: Length and angle, Gram-Schmidt" },
+    sections: [
+      ["Rⁿ의 길이와 각: Cauchy–Schwarz", "Length and angle in Rⁿ: Cauchy–Schwarz"],
+      ["직교 basis: 좌표가 dot product 하나", "Orthogonal bases: each coordinate is one dot product"],
+      ["Subspace 위로 projection", "Projection onto a subspace"],
+      ["Orthogonal complement", "The orthogonal complement"],
+      ["Gram–Schmidt: 기울어진 basis를 곧게", "Gram–Schmidt: straightening a basis"],
+      ["QR 분해", "QR factorization"],
+      ["Orthogonal matrix: 길이와 각을 지킨다", "Orthogonal matrices keep lengths and angles"],
+      ["연습 문제", "Problems"],
+      ["시험 대비 문제", "Exam-style problems"],
+      ["MATLAB 실습", "MATLAB practice"],
+      ["정리와 기호 사전", "Summary and dictionary"]
+    ],
+    figures: [
+      ["Cauchy–Schwarz 유도 띠: 그림자 → 넓이 → |u|×|v| 직사각형", "Cauchy–Schwarz derivation strip: shadow → area → the |u|×|v| rectangle"],
+      ["u, v를 끌기: 그림자와 각, |u·v| ≤ |u||v|", "Drag u and v: the shadow, the angle and |u·v| ≤ |u||v|"],
+      ["직교 basis의 좌표 = 두 그림자 (기울어진 basis와 비교)", "Coordinates in an orthogonal basis = two shadows (compared with a slanted basis)"],
+      ["평면 위 projection 유도 띠 (3D, 같이 돌기)", "Projection-onto-a-plane derivation strip (3D, rotating together)"],
+      ["b를 움직여 평면 W 위로 projection: p₁ + p₂ = p, e ⟂ W (3D)", "Move b and project it onto the plane W: p₁ + p₂ = p, e ⟂ W (3D)"],
+      ["W와 W⊥: 평면과 직선, b = p + e (3D)", "W and W⊥: a plane and a line, b = p + e (3D)"],
+      ["Gram–Schmidt 유도 띠 (3D, 같이 돌기)", "Gram–Schmidt derivation strip (3D, rotating together)"],
+      ["Gram–Schmidt 단계 넘기기: v → u → q (3D)", "Gram–Schmidt step by step: v → u → q (3D)"],
+      ["QR 유도 띠: r₁₁, 그림자 r₁₂와 높이 r₂₂, q 격자에서 읽는 R", "QR derivation strip: r₁₁, the shadow r₁₂ and height r₂₂, R read off the q grid"],
+      ["a₁, a₂를 끌어 q₁, q₂와 R 보기", "Drag a₁, a₂ to see q₁, q₂ and R"],
+      ["회전·반사·shear: 단위원과 길이·각 (θ slider)", "Rotation, reflection, shear: the unit circle, lengths and angles (θ slider)"]
+    ],
+    src: ["UMD MATH 240 · Vector Spaces: Length and angle · Gram-Schmidt"]
+  },
+  {
+    n: 11, file: "ch11-least-squares", ready: true, week: 11,
+    name: { ko: "Least squares", en: "Least Squares" },
+    topic: { ko: "해가 없는 Ax = b에서 가장 가까운 것, normal equation AᵀAx̂ = Aᵀb (오차 ⟂ column space), 직선 맞추기, 포물선 맞추기, projection 행렬, QR로 풀기, 실험 data 맞추기", en: "The closest answer when Ax = b has no solution, the normal equations AᵀAx̂ = Aᵀb (error ⟂ column space), fitting a line, fitting a parabola, the projection matrix, solving with QR, fitting lab data" },
+    goal: { ko: "'오차가 column space와 수직'이라는 그림 하나에서 normal equation을 유도하고, 직선 맞추기 (회귀)가 바로 그 projection임을 본다.", en: "Derive the normal equations from one picture, the error perpendicular to the column space, and see that fitting a line (regression) is exactly that projection." },
+    lab: { ko: "MATLAB: A\\b (least squares), polyfit, normal equation 직접 풀기, 잔차 norm", en: "MATLAB: A\\b (least squares), polyfit, solving the normal equations directly, the residual norm" },
+    ref: { ko: "ULA §6.5 · MIT 18.06 L15–16 · UMD 주제: Least squares", en: "ULA §6.5 · MIT 18.06 L15–16 · UMD topic: Least squares" },
+    sections: [
+      ["해가 없을 때: 가장 가까운 것", "No solution: find the closest"],
+      ["Normal equation: 오차는 수직", "The normal equations: the error is perpendicular"],
+      ["직선 맞추기", "Fitting a line"],
+      ["포물선과 다른 곡선 맞추기", "Fitting a parabola and other curves"],
+      ["Projection 행렬", "The projection matrix"],
+      ["QR로 풀기", "Least squares with QR"],
+      ["응용: 실험 data 맞추기", "Application: fitting lab data"],
+      ["연습 문제", "Problems"],
+      ["시험 대비 문제", "Exam-style problems"],
+      ["MATLAB 실습", "MATLAB practice"],
+      ["정리와 기호 사전", "Summary and dictionary"]
+    ],
+    figures: [
+      ["Ax를 Col A 평면 위에서 움직여 |b − Ax| 줄이기 (3D)", "Move Ax over the Col A plane to shrink |b − Ax| (3D)"],
+      ["Normal equation 유도 띠: e ⟂ Col A → Aᵀe = 0 (3D, 같이 돌기)", "Normal-equations derivation strip: e ⟂ Col A → Aᵀe = 0 (3D, rotating together)"],
+      ["b를 움직이면 x̂, p, e가 따라오는 3D 그림", "Move b: x̂, p and e follow (3D)"],
+      ["직선 맞추기 유도 띠: 잔차 정사각형 → 점마다 식 → normal equation", "Line-fit derivation strip: residual squares → one equation per point → normal equations"],
+      ["점을 끌어 직선 맞추기: 잔차 정사각형과 '내 직선' 비교", "Drag points to fit a line: residual squares, compared with 'my line'"],
+      ["SSE(C, D) 그릇과 바닥 등고선 (3D)", "The SSE(C, D) bowl with floor contours (3D)"],
+      ["차수 1–4 곡선 맞추기와 overfitting", "Curve fits of degree 1–4 and overfitting"],
+      ["P² = P 유도 띠: 그림자의 그림자 (3D, 같이 돌기)", "P² = P derivation strip: the shadow of a shadow (3D, rotating together)"],
+      ["Projection 행렬: Pb와 (I − P)b, 한 번 더 비추기 (3D)", "Projection matrix: Pb and (I − P)b, project again (3D)"],
+      ["같은 p를 q 좌표와 a 좌표로: Rx̂ = Qᵀb (3D)", "The same p in q and a coordinates: Rx̂ = Qᵀb (3D)"],
+      ["만든 전압-전류 data: 절편 있는 직선과 원점 강제 직선", "Made-up voltage-current data: the line with an intercept and the line forced through the origin"]
+    ],
+    src: ["UMD MATH 240 · Vector Spaces: Least squares"]
+  },
+  {
+    n: 12, file: "ch12-linear-transformations", ready: true, week: 12,
+    name: { ko: "선형변환", en: "Linear Transformations" },
+    topic: { ko: "선형변환의 정의 (덧셈과 scalar 곱을 지킴), 표준 행렬 (column = T(e₁), T(e₂)), 회전·반사·늘임·shear·projection, kernel과 range, one-to-one과 onto, 합성과 역변환, 다른 basis에서의 행렬", en: "What makes a transformation linear (it keeps sums and scalar multiples), the standard matrix (columns = T(e₁), T(e₂)), rotations, reflections, scalings, shears and projections, kernel and range, one-to-one and onto, composition and inverses, the matrix in another basis" },
+    goal: { ko: "'선형 = 격자선이 평행하고 같은 간격으로 남고, 원점은 그대로'라는 그림에서, 모든 선형변환이 행렬 하나이고 그 column이 기본 vector의 행선지임을 유도한다.", en: "From the picture 'linear = grid lines stay parallel and evenly spaced, the origin stays put', derive that every linear transformation is a matrix whose columns are where the standard basis vectors go." },
+    lab: { ko: "MATLAB: 집 모양 점들을 행렬로 변환, 회전·shear 합성, null로 kernel", en: "MATLAB: transforming the points of a house shape, composing rotations and shears, the kernel with null" },
+    ref: { ko: "ULA §2.5–2.6 · MIT 18.06 L30–31 · UMD 주제: Linear Transformations", en: "ULA §2.5–2.6 · MIT 18.06 L30–31 · UMD topic: Linear Transformations" },
+    sections: [
+      ["선형변환이란", "What makes a transformation linear"],
+      ["표준 행렬: column은 T(e₁), T(e₂)", "The standard matrix: columns are T(e₁), T(e₂)"],
+      ["기하 변환 모음", "A gallery of geometric transformations"],
+      ["Kernel과 range", "Kernel and range"],
+      ["One-to-one과 onto", "One-to-one and onto"],
+      ["합성과 역변환", "Composition and inverses"],
+      ["다른 basis에서 본 같은 변환", "The same transformation in another basis"],
+      ["연습 문제", "Problems"],
+      ["시험 대비 문제", "Exam-style problems"],
+      ["MATLAB 실습", "MATLAB practice"],
+      ["정리와 기호 사전", "Summary and dictionary"]
+    ],
+    figures: [
+      ["선형인가? 격자 시험: shear·회전·이동·휨과 u, v, T(u + v)", "Linear or not? The grid test: shear, rotation, shift, bend with u, v, T(u + v)"],
+      ["표준 행렬 유도 띠: x = 2e₁ + e₂ → 2T(e₁) + T(e₂) → Ax", "Standard-matrix derivation strip: x = 2e₁ + e₂ → 2T(e₁) + T(e₂) → Ax"],
+      ["T(e₁), T(e₂)를 끌면 평면 전체가 따라온다 (x₁, x₂ slider)", "Drag T(e₁), T(e₂) and the whole plane follows (x₁, x₂ sliders)"],
+      ["회전 행렬 유도 띠: e₁ → (cos θ, sin θ), e₂ → (−sin θ, cos θ)", "Rotation-matrix derivation strip: e₁ → (cos θ, sin θ), e₂ → (−sin θ, cos θ)"],
+      ["변환 모음: 회전, 반사, 늘이기, shear, projection (집 모양, det)", "Gallery: rotation, reflection, stretch, shear, projection (a house shape, det)"],
+      ["kernel과 range: 입력·출력 두 평면, slider a로 det ≠ 0", "Kernel and range: input and output planes; slider a makes det ≠ 0"],
+      ["One-to-one / onto: ℝ² → ℝ³ 평면과 ℝ³ → ℝ² projection (3D)", "One-to-one / onto: the ℝ² → ℝ³ plane and the ℝ³ → ℝ² projection (3D)"],
+      ["회전 → shear vs shear → 회전 (F 모양 animation)", "Rotate → shear versus shear → rotate (F-shape animation)"],
+      ["basis 바꾸기 유도 띠: B[x]_B → AB[x]_B → B⁻¹AB[x]_B", "Change-of-basis derivation strip: B[x]_B → AB[x]_B → B⁻¹AB[x]_B"],
+      ["B 격자에서 같은 변환 읽기 (b₁, b₂, x 끌기)", "The same map read on the B grid (drag b₁, b₂, x)"]
+    ],
+    src: ["UMD MATH 240 · Linear Transformations: Definition · Kernel and range · Representation as matrices"]
+  },
+  {
+    n: 13, file: "ch13-eigen", ready: true, week: 13,
+    name: { ko: "Eigenvalue와 eigenvector", en: "Eigenvalues and Eigenvectors" },
+    topic: { ko: "방향이 바뀌지 않는 vector, Av = λv에서 det(A − λI) = 0 유도, characteristic polynomial, eigenspace, 복소 eigenvalue (회전), trace = 합·det = 곱, 반복 x_{k+1} = Ax_k의 장기 행동", en: "Vectors that keep their direction, from Av = λv to det(A − λI) = 0, the characteristic polynomial, eigenspaces, complex eigenvalues (rotation), trace = sum and det = product, the long-run behaviour of x_{k+1} = Ax_k" },
+    goal: { ko: "Unit vector를 한 바퀴 돌리며 Av가 v와 나란해지는 방향을 직접 찾아보고, 그 조건이 왜 det(A − λI) = 0인지 유도한다.", en: "Turn a unit vector all the way around and find by eye the directions where Av lines up with v, then derive why that condition is det(A − λI) = 0." },
+    lab: { ko: "MATLAB: eig, poly(A)와 roots, x_{k+1} = Ax_k 반복", en: "MATLAB: eig, poly(A) and roots, iterating x_{k+1} = Ax_k" },
+    ref: { ko: "ULA §4.1–4.2, 4.4 · MIT 18.06 L21 · UMD 주제: Eigenvalues and Eigenvectors (definition)", en: "ULA §4.1–4.2, 4.4 · MIT 18.06 L21 · UMD topic: Eigenvalues and Eigenvectors (definition)" },
+    sections: [
+      ["방향이 바뀌지 않는 vector", "Vectors that keep their direction"],
+      ["Av = λv에서 det(A − λI) = 0으로", "From Av = λv to det(A − λI) = 0"],
+      ["Characteristic polynomial 풀기", "Solving the characteristic polynomial"],
+      ["Eigenspace", "Eigenspaces"],
+      ["복소 eigenvalue: 회전", "Complex eigenvalues: rotation"],
+      ["Trace는 합, determinant는 곱", "The trace is the sum, the determinant is the product"],
+      ["응용: 반복하면 무엇이 남나", "Application: what survives repeated multiplication"],
+      ["연습 문제", "Problems"],
+      ["시험 대비 문제", "Exam-style problems"],
+      ["MATLAB 실습", "MATLAB practice"],
+      ["정리와 기호 사전", "Summary and dictionary"]
+    ],
+    figures: [
+      ["Eigen 탐색: v를 돌리며 Av 보기 (행렬 5개, 한 바퀴 animation, eigen 직선)", "Eigen search: turn v and watch Av (5 matrices, sweep animation, eigen lines)"],
+      ["det(A − λI) = 0 유도 띠 (Av = λv → (A − λI)v = 0 → 넓이 0 → 다항식)", "det(A − λI) = 0 derivation strip (Av = λv → (A − λI)v = 0 → zero area → polynomial)"],
+      ["λ slider: A − λI가 옮긴 격자와 det(A − λI) 그래프", "λ slider: the grid moved by A − λI and the graph of det(A − λI)"],
+      ["Characteristic polynomial의 그래프와 근 (2×2, 3×3, 회전, shear)", "The characteristic polynomial's graph and roots (2×2, 3×3, rotation, shear)"],
+      ["Eigenspace 평면 E₂와 직선 E₅; w = u + v는 eigenvector가 아님 (3D)", "Eigenspace plane E₂ and line E₅; w = u + v is not an eigenvector (3D)"],
+      ["회전 × 늘이기: 반복이 나선, 모든 방향이 돈다", "Rotation × stretch: iterates spiral, every direction turns"],
+      ["Trace·det 유도 띠: 인수 꼴 → 대칭축 tr/2 → p(0) = det", "Trace-and-det derivation strip: factored form → axis at tr/2 → p(0) = det"],
+      ["Trace–det 평면: 점을 끌어 λ 계산, 판별 포물선", "Trace–det plane: drag the point to compute λ; the discriminant parabola"],
+      ["반복 유도 띠: x₀ = c₁v₁ + c₂v₂ → λᵏ → (1, 1)", "Iteration derivation strip: x₀ = c₁v₁ + c₂v₂ → λᵏ → (1, 1)"],
+      ["x_{k+1} = Ax_k의 점들이 eigen 직선으로 (Markov, A/5, A/4)", "Iterates of x_{k+1} = Ax_k approach the eigen line (Markov, A/5, A/4)"]
+    ],
+    src: ["UMD MATH 240 · Eigenvalues and Eigenvectors: Definition"]
+  },
+  {
+    n: 14, file: "ch14-diagonalization", ready: true, week: 14,
+    name: { ko: "대각화와 symmetric 행렬", en: "Diagonalization" },
+    topic: { ko: "A = PDP⁻¹ (eigenvector 좌표에서는 늘이기만), 대각화 조건, Aᵏ 빠르게 (Fibonacci), 닮은 행렬, symmetric 행렬의 실수 eigenvalue와 직교 eigenvector, orthogonal diagonalization (spectral theorem), spectral 분해", en: "A = PDP⁻¹ (in eigenvector coordinates A only stretches), when diagonalization works, fast powers Aᵏ (Fibonacci), similar matrices, real eigenvalues and perpendicular eigenvectors of symmetric matrices, orthogonal diagonalization (the spectral theorem), the spectral decomposition" },
+    goal: { ko: "PDP⁻¹을 '좌표 바꾸기 → 늘이기 → 되돌리기' 세 동작으로 그려 보고, symmetric 행렬에서는 그 좌표 바꾸기가 직교 (회전)임을 본다.", en: "Draw PDP⁻¹ as three moves, change coordinates → stretch → change back, and see that for a symmetric matrix the coordinate change is orthogonal (a rotation)." },
+    lab: { ko: "MATLAB: [P, D] = eig(A), P*D/P, A^k와 P*D^k/P, symmetric: Q'*A*Q", en: "MATLAB: [P, D] = eig(A), P*D/P, A^k versus P*D^k/P, symmetric: Q'*A*Q" },
+    ref: { ko: "ULA §4.3, 7.1 · MIT 18.06 L22, L25, L28 · UMD 주제: Diagonalization, Orthogonal diagonalization, Symmetric matrices", en: "ULA §4.3, 7.1 · MIT 18.06 L22, L25, L28 · UMD topic: Diagonalization, Orthogonal diagonalization, Symmetric matrices" },
+    sections: [
+      ["A = PDP⁻¹: eigenvector 좌표에서는 늘이기만", "A = PDP⁻¹: in eigenvector coordinates A only stretches"],
+      ["대각화가 되는 조건", "When can a matrix be diagonalized?"],
+      ["Aᵏ 빠르게: Fibonacci", "Fast powers Aᵏ: Fibonacci"],
+      ["닮은 행렬", "Similar matrices"],
+      ["Symmetric 행렬: 실수 λ, 수직인 eigenvector", "Symmetric matrices: real λ, perpendicular eigenvectors"],
+      ["Orthogonal diagonalization (spectral theorem)", "Orthogonal diagonalization (the spectral theorem)"],
+      ["Spectral 분해: rank 1 조각의 합", "Spectral decomposition: a sum of rank-one pieces"],
+      ["연습 문제", "Problems"],
+      ["시험 대비 문제", "Exam-style problems"],
+      ["MATLAB 실습", "MATLAB practice"],
+      ["정리와 기호 사전", "Summary and dictionary"]
+    ],
+    figures: [
+      ["PDP⁻¹ 유도 띠: eigen 좌표 → 좌표마다 늘이기 → 되돌리기", "PDP⁻¹ derivation strip: eigen-coordinates → stretch each → change back"],
+      ["x를 eigenvector로 나누고 λ배 해서 Ax (진행 slider로 평면 전체가 늘어남)", "Split x into eigenvectors and stretch to Ax (a progress slider stretches the whole plane)"],
+      ["단위원 위의 u와 Au: 서로 다른 λ, shear, 2I, 회전", "u and Au on the unit circle: distinct λ, shear, 2I, rotation"],
+      ["Aᵏ 유도 띠: P⁻¹P 지우기 → 작은 λ의 몫이 줄어듦 → 방향이 v₁로", "Aᵏ derivation strip: P⁻¹P cancels → the small λ's share shrinks → the direction turns to v₁"],
+      ["Fibonacci 비율이 φ로, (Fₖ₊₁, Fₖ)가 (φ, 1) 방향으로 (slider k)", "Fibonacci ratios approach φ and (Fₖ₊₁, Fₖ) turns onto (φ, 1) (slider k)"],
+      ["같은 변환을 세 basis의 칸으로 재기 (B⁻¹AB)", "One map measured with three basis cells (B⁻¹AB)"],
+      ["단위원 → 타원: symmetric S와 non-symmetric A의 eigenvector와 타원 축", "Unit circle → ellipse: eigenvectors and ellipse axes for symmetric S and non-symmetric A"],
+      ["QDQᵀ 유도 띠: −26.6° 돌리기 → ×6, ×1 → 되돌리기", "QDQᵀ derivation strip: turn −26.6° → ×6, ×1 → turn back"],
+      ["세 단계 slider: 단위원을 돌리고 늘이고 되돌리기", "Three-stage slider: turn, stretch and turn back the unit circle"],
+      ["Spectral 분해: 두 그림자 p₁, p₂를 λ배 해서 Sx (큰 조각만 보기)", "Spectral decomposition: the shadows p₁, p₂ stretched by λ to make Sx (largest piece only)"]
+    ],
+    src: ["UMD MATH 240 · Eigenvalues and Eigenvectors: Diagonalization · Orthogonal diagonalization · Symmetric matrices"]
+  },
+  {
+    n: 15, file: "ch15-applications", ready: true, week: 15,
+    name: { ko: "응용", en: "Applications" },
+    topic: { ko: "x′ = Ax (eigenvector 방향의 지수함수), 위상 그림 (saddle, node, spiral), quadratic form xᵀAx와 주축 정리, positive definite과 원뿔곡선 분류, LU와 partial pivoting, Jacobi·Gauss–Seidel 반복법, power method", en: "x′ = Ax (exponentials along eigenvectors), phase portraits (saddle, node, spiral), quadratic forms xᵀAx and the principal axes theorem, positive definiteness and conic sections, LU and partial pivoting, Jacobi and Gauss–Seidel iteration, the power method" },
+    goal: { ko: "UMD 목록의 세 응용을 eigenvector라는 하나의 눈으로 본다: 미분방정식의 해, 이차형식의 주축, 큰 eigenvalue를 찾는 power method. 끝으로 컴퓨터가 실제로 푸는 방법 (pivoting, 반복법)을 본다.", en: "See the three applications on the UMD list through one lens, eigenvectors: solutions of differential equations, the principal axes of quadratic forms, the power method for the largest eigenvalue; finish with how computers actually solve (pivoting, iterative methods)." },
+    lab: { ko: "MATLAB: expm과 eig로 x′ = Ax 풀기, quadratic form 등고선, [L, U, P] = lu(A), Jacobi 반복, power method loop", en: "MATLAB: solving x′ = Ax with expm and eig, quadratic-form contours, [L, U, P] = lu(A), Jacobi iteration, a power-method loop" },
+    ref: { ko: "MIT 18.06 L23, L25, L27 · ULA §7.2, 5.1–5.2 · UMD 주제: Applications (differential equations, quadratic forms, numerical methods)", en: "MIT 18.06 L23, L25, L27 · ULA §7.2, 5.1–5.2 · UMD topic: Applications (differential equations, quadratic forms, numerical methods)" },
+    sections: [
+      ["x′ = Ax: eigenvector 방향의 지수함수", "x′ = Ax: exponentials along eigenvectors"],
+      ["위상 그림: saddle, node, spiral", "Phase portraits: saddle, node, spiral"],
+      ["Quadratic form과 주축", "Quadratic forms and principal axes"],
+      ["Positive definite과 원뿔곡선", "Definiteness and conic sections"],
+      ["LU와 partial pivoting", "LU and partial pivoting"],
+      ["반복법: Jacobi와 Gauss–Seidel", "Iterative methods: Jacobi and Gauss–Seidel"],
+      ["Power method: 가장 큰 eigenvalue", "The power method: the largest eigenvalue"],
+      ["연습 문제", "Problems"],
+      ["시험 대비 문제", "Exam-style problems"],
+      ["MATLAB 실습", "MATLAB practice"],
+      ["정리와 기호 사전", "Summary and dictionary"]
+    ],
+    figures: [
+      ["x(t) 유도 띠: eigenvector 위의 e^(λt) → 출발점 나누기 → 두 몫을 따로 줄여 더하기", "x(t) derivation strip: e^(λt) on an eigenvector → split the start → shrink the two parts separately and add"],
+      ["위상 평면: 출발점을 끌면 궤적이 흐른다 (재생 animation, 두 몫의 화살표)", "Phase plane: drag the start and the path flows (play animation, the two parts as arrows)"],
+      ["trace–det 평면의 점을 끌면 바뀌는 위상 그림 (saddle, node, spiral, center)", "Drag a point in the trace–det plane and the phase portrait changes (saddle, node, spiral, center)"],
+      ["주축 유도 띠: 기울어진 타원 → eigenvector 축 → 바른 타원", "Principal-axes derivation strip: tilted ellipse → eigenvector axes → upright ellipse"],
+      ["좌표축을 돌려 xy 항 없애기 (θ slider, 주축 단추)", "Turn the axes to remove the xy term (θ slider, principal-axes button)"],
+      ["Quadratic form의 곡면, 바닥 등고선, 주축, xᵀSx = 1 (3D, 네 종류)", "Quadratic-form surface with floor contours, principal axes and xᵀSx = 1 (3D, four kinds)"],
+      ["작은 pivot의 반올림 오차: pivoting 전후 (k, 유효숫자 slider)", "Round-off with a tiny pivot, without and with pivoting (k and digits sliders)"],
+      ["Jacobi와 Gauss–Seidel의 반복 경로 (출발점 끌기, n slider)", "Jacobi and Gauss–Seidel paths (drag the start, n slider)"],
+      ["Power method 유도 띠: 출발점 나누기 → 5ᵏ와 2ᵏ (log) → 방향이 v₁로", "Power-method derivation strip: split the start → 5ᵏ versus 2ᵏ (log) → direction to v₁"],
+      ["Power method: 단위원 위의 반복과 v₁과의 각 (log 그래프), A와 B 비교", "Power method: iterates on the unit circle and the angle to v₁ (log graph), A versus B"]
+    ],
+    src: ["UMD MATH 240 · Applications: Differential equations · Quadratic forms · Numerical methods"]
+  }
+];

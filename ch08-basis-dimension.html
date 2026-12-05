@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MATH240 Ch 8 · Independence, Basis, Dimension</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/la.css">
+</head>
+<body data-chapter="8" data-base="ch08-basis-dimension">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">MATH240 LINEAR ALGEBRA · CHAPTER 8 · PART IV · WEEK 8</p>
+  <h1>Independence, Basis, Dimension</h1>
+  <p class="topic">Linear independence (no redundant vector), the test with Ax = 0, a basis = spanning + independent, coordinates in a basis, dimension, bases for Col A and Nul A, changing coordinates</p>
+  <p class="lead">Chapter 7 showed the space a few vectors build (their span) and subspaces. This chapter asks how many vectors that space really needs. A set with no redundant vector is <b>linearly independent</b>; a set that builds the whole space with nothing redundant is a <b>basis</b>; its size is the <b>dimension</b>. A basis gives every point of the space exactly one address (its coordinates). Colours in this chapter: the first vector is <span class="c-miss"><span class="ck"></span>orange</span>, the second <span class="c-ok"><span class="ck"></span>green</span>, the third <span class="c-sig"><span class="ck"></span>blue</span>, a target vector x <span class="c-fa"><span class="ck"></span>red</span>, and a combination that makes 0 (a dependency) and volumes <span class="c-vio"><span class="ck"></span>violet</span>. Lines and dots called 'black' in the figures appear white in dark mode.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 214" role="img" aria-label="Chapter 8 map" style="font-family: var(--sans);">
+      <defs><marker id="m8a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">Chapter map (click a box to jump to its section)</text>
+      <text x="16" y="44" font-size="11.5" font-weight="700" fill="var(--sig)">Independence and bases</text>
+      <a href="#s1"><rect x="16" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">nothing redundant</text><text x="101" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">① Independence</text></a>
+      <a href="#s2"><rect x="206" y="52" width="170" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="291" y="76" font-size="11" text-anchor="middle" fill="var(--ink)">Ac = 0 → c = 0 ?</text><text x="291" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② The test</text></a>
+      <a href="#s3"><rect x="396" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">span + independent</text><text x="481" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">③ Basis</text></a>
+      <text x="16" y="136" font-size="11.5" font-weight="700" fill="var(--fa)">Addresses and size</text>
+      <a href="#s4"><rect x="16" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">Bc = x</text><text x="101" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ Coordinates</text></a>
+      <a href="#s5"><rect x="206" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">same size for every basis</text><text x="291" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ Dimension</text></a>
+      <a href="#s6"><rect x="396" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">pivot · free</text><text x="481" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑥ Bases of Col A, Nul A</text></a>
+      <text x="594" y="88" font-size="11.5" font-weight="700" fill="var(--ok)">Application</text>
+      <a href="#s7"><rect x="594" y="96" width="170" height="62" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="679" y="120" font-size="11" text-anchor="middle" fill="var(--ink)">P = C⁻¹B</text><text x="679" y="144" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑦ Changing coordinates</text></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M186 81H204" marker-end="url(#m8a)"/><path d="M376 81H394" marker-end="url(#m8a)"/><path d="M186 173H204" marker-end="url(#m8a)"/><path d="M376 173H394" marker-end="url(#m8a)"/><path d="M566 173H580V127H592" marker-end="url(#m8a)"/><path d="M481 110V122H101V142" stroke-dasharray="3 3" marker-end="url(#m8a)"/></g>
+      <text x="300" y="134" font-size="10.5" fill="var(--muted)">a basis gives addresses</text>
+    </svg>
+  </div>
+</header>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="Independence"><span class="no">1</span>Linear independence: nothing redundant</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Given three vectors <span class="m" data-tex="\mathbf v_1, \mathbf v_2, \mathbf v_3">\mathbf v_1, \mathbf v_2, \mathbf v_3</span>, if the third can already be made from the first two, is it of any use? When does that happen in a picture?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>linearly independent</dt><dd><span class="m" data-tex="c_1\mathbf v_1 + \cdots + c_k\mathbf v_k = \mathbf 0">c_1\mathbf v_1 + \cdots + c_k\mathbf v_k = \mathbf 0</span> holds only when <span class="m" data-tex="c_1 = \cdots = c_k = 0">c_1 = \cdots = c_k = 0</span>: no vector can be built from the others.</dd>
+    <dt>linearly dependent</dt><dd>Some <span class="m" data-tex="c">c</span> that is not all zeros makes <span class="m" data-tex="\mathbf 0">\mathbf 0</span> (a dependency relation); any vector with a nonzero coefficient in it can be built from the others.</dd>
+    <dt>span</dt><dd>The set of all linear combinations of the vectors (chapter 7).</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>The grey plane is the span of <span class="m" data-tex="\mathbf v_1, \mathbf v_2">\mathbf v_1, \mathbf v_2</span>. Move h in the blue <span class="m" data-tex="\mathbf v_3 = (1, 2, h)">\mathbf v_3 = (1, 2, h)</span>; the violet box (the parallelepiped of the three vectors) has volume <span class="m" data-tex="|h - 3|">|h - 3|</span>.</li>
+      <li>At h = 3, <span class="m" data-tex="\mathbf v_3">\mathbf v_3</span> drops into the plane and the box goes flat: dependent, <span class="m" data-tex="\mathbf v_3 = \mathbf v_1 + 2\mathbf v_2">\mathbf v_3 = \mathbf v_1 + 2\mathbf v_2</span>.</li>
+      <li>The violet dashed segment is the height <span class="m" data-tex="h - 3">h - 3</span> from the tip of <span class="m" data-tex="\mathbf v_3">\mathbf v_3</span> down to the plane. Drag an empty spot to rotate.</li>
+    </ol></div>
+    <div class="ctl">
+      <label>h <input type="range" id="i1h" min="0" max="5" step="0.25" value="4.5"><output id="o1h"></output></label>
+    </div>
+    <canvas id="cv1" aria-label="3D figure of the plane of two vectors, a third vector and the parallelepiped of all three"></canvas>
+    <div class="read tex" id="r1" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="c_1\Co{\mathbf v_1} + c_2\Cg{\mathbf v_2} + c_3\Cb{\mathbf v_3} = \mathbf 0 \;\;\Longrightarrow\;\; c_1 = c_2 = c_3 = 0 \qquad (\text{independent})"></div>
+  <p class="say">In words: independent means the only way to make 0 is to take zero copies of everything. If nonzero coefficients make 0, solve that equation for one vector: it is a combination of the others and adds nothing to the span. In 3D, three independent vectors span a box with volume; dependent ones flatten it onto a plane or a line.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="\mathbf v_1 = (1, 0, 1)">\mathbf v_1 = (1, 0, 1)</span>, <span class="m" data-tex="\mathbf v_2 = (0, 1, 1)">\mathbf v_2 = (0, 1, 1)</span>, <span class="m" data-tex="\mathbf v_3 = (1, 2, h)">\mathbf v_3 = (1, 2, h)</span>: <span class="m" data-tex="\det[\mathbf v_1\ \mathbf v_2\ \mathbf v_3] = h - 3">\det[\mathbf v_1\ \mathbf v_2\ \mathbf v_3] = h - 3</span> (chapter 5). At h = 3 it is 0, so they are dependent; indeed <span class="m" data-tex="\mathbf v_1 + 2\mathbf v_2 = (1, 2, 3) = \mathbf v_3">\mathbf v_1 + 2\mathbf v_2 = (1, 2, 3) = \mathbf v_3</span>, i.e. <span class="m" data-tex="\mathbf v_1 + 2\mathbf v_2 - \mathbf v_3 = \mathbf 0">\mathbf v_1 + 2\mathbf v_2 - \mathbf v_3 = \mathbf 0</span>.</li>
+      <li>At h = 5, <span class="m" data-tex="\mathbf v_3 - (\mathbf v_1 + 2\mathbf v_2) = (0, 0, 2)">\mathbf v_3 - (\mathbf v_1 + 2\mathbf v_2) = (0, 0, 2)</span>: 2 above the plane; volume <span class="m" data-tex="|5 - 3| = 2">|5 - 3| = 2</span>, independent.</li>
+      <li>Two vectors are dependent exactly when they are parallel; any set containing the zero vector is dependent (<span class="m" data-tex="1\cdot\mathbf 0 = \mathbf 0">1\cdot\mathbf 0 = \mathbf 0</span>).</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §2.4</b> (Linear independence), <b>MIT 18.06 Lecture 9</b> (Independence, basis, and dimension).</p>
+  <p class="key"><b>One line to remember.</b> Independent = the only combination making 0 uses all zeros = no vector lies in the span of the others.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="The test"><span class="no">2</span>The test: is x = 0 the only solution of Ax = 0?</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>With three or four vectors a picture is hard to judge. How do you decide independence by calculation?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt><span class="m" data-tex="A = [\mathbf v_1\ \cdots\ \mathbf v_k]">A = [\mathbf v_1\ \cdots\ \mathbf v_k]</span></dt><dd>The matrix with the vectors as columns; <span class="m" data-tex="A\mathbf c = c_1\mathbf v_1 + \cdots + c_k\mathbf v_k">A\mathbf c = c_1\mathbf v_1 + \cdots + c_k\mathbf v_k</span> (chapter 2).</dd>
+    <dt>trivial solution</dt><dd>The solution <span class="m" data-tex="\mathbf c = \mathbf 0">\mathbf c = \mathbf 0</span> of <span class="m" data-tex="A\mathbf c = \mathbf 0">A\mathbf c = \mathbf 0</span>; it always exists (chapter 4).</dd>
+    <dt>pivot column</dt><dd>A column with a pivot in the echelon form; a column without one = a free variable.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Independence-test derivation strip: a combination making 0, the matrix equation, row reduction">
+    <div class="dstep"><span class="dn">1</span><canvas id="d2a" aria-label="Three vectors in the plane"></canvas>
+      <p class="dt">The question as an equation: does some <span class="m" data-tex="c">c</span>, not all zero, give <span class="m" data-tex="c_1\mathbf v_1 + c_2\mathbf v_2 + c_3\mathbf v_3 = \mathbf 0">c_1\mathbf v_1 + c_2\mathbf v_2 + c_3\mathbf v_3 = \mathbf 0</span>? In a picture: is there a chain that returns to its start?</p>
+      <div class="dm" data-tex="c_1\Co{\mathbf v_1} + c_2\Cg{\mathbf v_2} + c_3\Cb{\mathbf v_3} = \mathbf 0"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d2b" aria-label="The vectors stood up as columns"></canvas>
+      <p class="dt">Stand the vectors up as columns: a homogeneous system <span class="m" data-tex="A\mathbf c = \mathbf 0">A\mathbf c = \mathbf 0</span> with the <span class="m" data-tex="c">c</span>'s as unknowns.</p>
+      <div class="dm" data-tex="\begin{bmatrix}\Co{2} & \Cg{1} & \Cb{4}\\ \Co{1} & \Cg{3} & \Cb{7}\end{bmatrix}\begin{bmatrix}c_1\\ c_2\\ c_3\end{bmatrix} = \mathbf 0"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d2c" aria-label="A chain that comes back to the origin"></canvas>
+      <p class="dt">Eliminate: column 3 has no pivot, so <span class="m" data-tex="c_3">c_3</span> is free. With <span class="m" data-tex="c_3 = 1">c_3 = 1</span>, <span class="m" data-tex="\mathbf c = (-1, -2, 1)">\mathbf c = (-1, -2, 1)</span>: the chain closes, so the vectors are dependent.</p>
+      <div class="dm" data-tex="\begin{gathered} \begin{bmatrix}1 & 0 & 1\\ 0 & 1 & 2\end{bmatrix} \\ \mathbf c = t\,\Cv{(-1,\ -2,\ 1)} \end{gathered}"></div></div>
+  </div>
+  <p class="derive-cap">With the three vectors <span class="m" data-tex="(2, 1), (1, 3), (4, 7)">(2, 1), (1, 3), (4, 7)</span> of ①, chaining <span class="m" data-tex="-\mathbf v_1 - 2\mathbf v_2 + \mathbf v_3">-\mathbf v_1 - 2\mathbf v_2 + \mathbf v_3</span> tip to tail returns to the origin as in ③. Had every column a pivot, the only solution would be <span class="m" data-tex="\mathbf c = \mathbf 0">\mathbf c = \mathbf 0</span> and no such chain would exist.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Switch examples. The box below shows the matrix with the vectors as columns and its RREF; blue boxes are pivots.</li>
+      <li>When some column has no pivot, the violet dashed chain (a combination making 0) leaves the origin and comes back to it.</li>
+      <li>'Four in R³' can be answered before any arithmetic: there cannot be more pivots than the 3 rows.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i2s"><span>Set</span>
+        <button type="button" data-v="A" aria-pressed="true">independent three</button>
+        <button type="button" data-v="B" aria-pressed="false">three in a plane</button>
+        <button type="button" data-v="C" aria-pressed="false">parallel two</button>
+        <button type="button" data-v="D" aria-pressed="false">four in R³</button>
+      </div>
+    </div>
+    <canvas id="cv2" aria-label="3D figure of the chosen vectors and a chain back to 0"></canvas>
+    <div class="read tex" id="r2" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\{\mathbf v_1, \dots, \mathbf v_k\}\ \text{independent} \iff A\mathbf c = \mathbf 0 \text{ has only } \mathbf c = \mathbf 0 \iff \text{a pivot in every column of } A"></div>
+  <p class="say">In words: 'is there a combination making 0' asks whether the homogeneous system <span class="m" data-tex="A\mathbf c = \mathbf 0">A\mathbf c = \mathbf 0</span> has a nonzero solution, which is decided by free variables (chapter 1, section 7). So stand the vectors up as columns and eliminate: a pivot in every column means independent, a missing one means dependent. In particular, more than m vectors in <span class="m" data-tex="\mathbb R^m">\mathbb R^m</span> are always dependent: there are not enough pivots.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="(1, 0, 1), (0, 1, 1), (1, 1, 0)">(1, 0, 1), (0, 1, 1), (1, 1, 0)</span>: the RREF is <span class="m" data-tex="I">I</span> (three pivots), so independent.</li>
+      <li><span class="m" data-tex="(1, 0, 1), (0, 1, 1), (1, 2, 3)">(1, 0, 1), (0, 1, 1), (1, 2, 3)</span>: RREF <span class="m" data-tex="[1\ 0\ 1;\ 0\ 1\ 2;\ 0\ 0\ 0]">[1\ 0\ 1;\ 0\ 1\ 2;\ 0\ 0\ 0]</span>, <span class="m" data-tex="c_3">c_3</span> free → <span class="m" data-tex="\mathbf c = (-1, -2, 1)">\mathbf c = (-1, -2, 1)</span>: <span class="m" data-tex="-\mathbf v_1 - 2\mathbf v_2 + \mathbf v_3 = \mathbf 0">-\mathbf v_1 - 2\mathbf v_2 + \mathbf v_3 = \mathbf 0</span> (h = 3 in section 1).</li>
+      <li><span class="m" data-tex="\mathbf e_1, \mathbf e_2, \mathbf e_3, (1, 1, 1)">\mathbf e_1, \mathbf e_2, \mathbf e_3, (1, 1, 1)</span>: column 4 is free → <span class="m" data-tex="(1, 1, 1) = \mathbf e_1 + \mathbf e_2 + \mathbf e_3">(1, 1, 1) = \mathbf e_1 + \mathbf e_2 + \mathbf e_3</span>, relation <span class="m" data-tex="\mathbf c = (-1, -1, -1, 1)">\mathbf c = (-1, -1, -1, 1)</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §2.4</b> (Homogeneous equations), <b>MIT 18.06 Lecture 9</b>.</p>
+  <p class="key"><b>One line to remember.</b> Stand the vectors up as columns and eliminate: a pivot in every column → independent; a free column → dependent (and it hands you the relation).</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="Basis"><span class="no">3</span>A basis: just enough vectors</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>How many vectors does it take to build the plane <span class="m" data-tex="\mathbb R^2">\mathbb R^2</span>, and beyond how many does redundancy creep in?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>basis</dt><dd>A basis of a subspace H = a set of vectors that (1) spans H and (2) is independent.</dd>
+    <dt><span class="m" data-tex="e_1">e₁</span>, <span class="m" data-tex="e_2">e₂</span>, …</dt><dd>The standard basis: vectors with a single entry 1.</dd>
+    <dt>grid</dt><dd>The points reached by integer multiples of the basis vectors; a slanted basis gives a slanted grid.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Drag the tips of <span class="m" data-tex="\mathbf b_1">\mathbf b_1</span> (orange) and <span class="m" data-tex="\mathbf b_2">\mathbf b_2</span> (green). The blue grid is the net of points reached by their combinations; if it covers the whole plane, they form a basis.</li>
+      <li>Make them parallel and the grid collapses onto one line: they no longer span the plane.</li>
+      <li>Press 'three' to add a blue third vector: the plane is still covered, but the set is dependent, so it is not a basis.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i3s"><span>Vectors</span>
+        <button type="button" data-v="2" aria-pressed="true">two</button>
+        <button type="button" data-v="3" aria-pressed="false">three</button>
+      </div>
+    </div>
+    <canvas id="cv3" aria-label="Two or three vectors and the grid of their combinations"></canvas>
+    <div class="read tex" id="r3" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\text{basis of } H = \underbrace{\text{spans } H}_{\text{enough}} + \underbrace{\text{independent}}_{\text{nothing extra}}"></div>
+  <p class="say">In words: spanning means 'not too few', independence means 'not too many'. Too few vectors leave part of the space uncovered; too many means one is built from the others and can be dropped without shrinking the span. So a basis is a smallest spanning set and, at the same time, a largest independent set.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="(1, 2), (3, 4)">(1, 2), (3, 4)</span>: <span class="m" data-tex="\det = 1\cdot4 - 3\cdot2 = -2 \ne 0">\det = 1\cdot4 - 3\cdot2 = -2 \ne 0</span>, so they are independent and span <span class="m" data-tex="\mathbb R^2">\mathbb R^2</span>: a basis.</li>
+      <li>The plane <span class="m" data-tex="x + y - z = 0">x + y - z = 0</span>: with x and y free, <span class="m" data-tex="(x, y, x + y) = x(1, 0, 1) + y(0, 1, 1)">(x, y, x + y) = x(1, 0, 1) + y(0, 1, 1)</span>, so a basis is <span class="m" data-tex="\{(1, 0, 1), (0, 1, 1)\}">\{(1, 0, 1), (0, 1, 1)\}</span> (the grey plane of section 1).</li>
+      <li>The standard basis <span class="m" data-tex="\mathbf e_1, \mathbf e_2, \mathbf e_3">\mathbf e_1, \mathbf e_2, \mathbf e_3</span> of <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span>. Bases are not unique: <span class="m" data-tex="(1, 0, 1), (0, 1, 1), (1, 1, 0)">(1, 0, 1), (0, 1, 1), (1, 1, 0)</span> from section 2 is another basis of <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §3.2</b> (Bases), <b>MIT 18.06 Lecture 9</b>.</p>
+  <p class="key"><b>One line to remember.</b> A basis spans and is independent: neither too few nor too many vectors.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="Coordinates"><span class="no">4</span>Coordinates: an address in a basis</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>With a slanted basis <span class="m" data-tex="\mathbf b_1, \mathbf b_2">\mathbf b_1, \mathbf b_2</span>, how many steps of each take you to the point x? Is that number of steps unique?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>[x]_B</dt><dd>The B-coordinates: the <span class="m" data-tex="(c_1, c_2)">(c_1, c_2)</span> with <span class="m" data-tex="\mathbf x = c_1\mathbf b_1 + c_2\mathbf b_2">\mathbf x = c_1\mathbf b_1 + c_2\mathbf b_2</span>, x's address in the basis B.</dd>
+    <dt>B = [<span class="m" data-tex="b_1">b₁</span> <span class="m" data-tex="b_2">b₂</span>]</dt><dd>The matrix with the basis vectors as columns; <span class="m" data-tex="B[\mathbf x]_B = \mathbf x">B[\mathbf x]_B = \mathbf x</span>.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Coordinates derivation strip: the slanted grid, walking along grid lines, the matrix equation">
+    <div class="dstep"><span class="dn">1</span><canvas id="d4a" aria-label="The slanted grid and the point x"></canvas>
+      <p class="dt">The slanted grid of the basis <span class="m" data-tex="\mathbf b_1 = (2, 1)">\mathbf b_1 = (2, 1)</span>, <span class="m" data-tex="\mathbf b_2 = (-1, 1)">\mathbf b_2 = (-1, 1)</span>. What is the address of the red point <span class="m" data-tex="\mathbf x = (4, 5)">\mathbf x = (4, 5)</span>?</p>
+      <div class="dm" data-tex="\Cr{\mathbf x} = c_1\Co{\mathbf b_1} + c_2\Cg{\mathbf b_2}"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d4b" aria-label="Walking along grid lines to reach x"></canvas>
+      <p class="dt">Walk 3 cells along <span class="m" data-tex="\mathbf b_1">\mathbf b_1</span> and 2 along <span class="m" data-tex="\mathbf b_2">\mathbf b_2</span> on the grid lines and you are at x; these step counts are the coordinates.</p>
+      <div class="dm" data-tex="\Cr{\mathbf x} = 3\,\Co{\mathbf b_1} + 2\,\Cg{\mathbf b_2}"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d4c" aria-label="The basis as columns and the coordinates"></canvas>
+      <p class="dt">Without a picture: put the basis into the columns of <span class="m" data-tex="B">B</span> and solve <span class="m" data-tex="B\mathbf c = \mathbf x">B\mathbf c = \mathbf x</span>; independence makes the solution unique (one address).</p>
+      <div class="dm" data-tex="\begin{bmatrix}\Co{2} & \Cg{-1}\\ \Co{1} & \Cg{1}\end{bmatrix}\begin{bmatrix}c_1\\ c_2\end{bmatrix} = \Cr{\begin{bmatrix}4\\ 5\end{bmatrix}} \Rightarrow [\mathbf x]_B = \Cv{\begin{bmatrix}3\\ 2\end{bmatrix}}"></div></div>
+  </div>
+  <p class="derive-cap">① asks, ② answers with the picture, ③ with arithmetic: adding <span class="m" data-tex="2c_1 - c_2 = 4">2c_1 - c_2 = 4</span> and <span class="m" data-tex="c_1 + c_2 = 5">c_1 + c_2 = 5</span> gives <span class="m" data-tex="3c_1 = 9">3c_1 = 9</span>, so <span class="m" data-tex="c_1 = 3">c_1 = 3</span>, <span class="m" data-tex="c_2 = 2">c_2 = 2</span>.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Drag the red point x. The orange arrow (<span class="m" data-tex="c_1\mathbf b_1">c_1\mathbf b_1</span>) and the green arrow (<span class="m" data-tex="c_2\mathbf b_2">c_2\mathbf b_2</span>) walk along the grid lines to x.</li>
+      <li>Drag the basis tips (orange, green dots): the grid slants and the same x gets a new address. The point stays; only its address changes.</li>
+      <li>Make the two basis vectors parallel and no address can be fixed (not a basis).</li>
+    </ol></div>
+    <canvas id="cv4" aria-label="Reading the coordinates of x on a slanted basis grid"></canvas>
+    <div class="read tex" id="r4" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\Cr{\mathbf x} = c_1\Co{\mathbf b_1} + c_2\Cg{\mathbf b_2} \iff B\,[\mathbf x]_B = \Cr{\mathbf x} \iff [\mathbf x]_B = B^{-1}\Cr{\mathbf x}"></div>
+  <p class="say">In words: with a basis every point gets exactly one address. Existence comes from spanning; uniqueness from independence (two addresses would subtract to a nonzero combination making 0). Finding the address is one linear system, <span class="m" data-tex="B\mathbf c = \mathbf x">B\mathbf c = \mathbf x</span>.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="\mathbf b_1 = (2, 1)">\mathbf b_1 = (2, 1)</span>, <span class="m" data-tex="\mathbf b_2 = (-1, 1)">\mathbf b_2 = (-1, 1)</span>, <span class="m" data-tex="\mathbf x = (4, 5)">\mathbf x = (4, 5)</span>: <span class="m" data-tex="[\mathbf x]_B = (3, 2)">[\mathbf x]_B = (3, 2)</span>. Check: <span class="m" data-tex="3(2, 1) + 2(-1, 1) = (6 - 2, 3 + 2) = (4, 5)">3(2, 1) + 2(-1, 1) = (6 - 2, 3 + 2) = (4, 5)</span>.</li>
+      <li>Same basis, <span class="m" data-tex="\mathbf x = (1, 4)">\mathbf x = (1, 4)</span>: <span class="m" data-tex="2c_1 - c_2 = 1">2c_1 - c_2 = 1</span>, <span class="m" data-tex="c_1 + c_2 = 4">c_1 + c_2 = 4</span> → <span class="m" data-tex="c_1 = 5/3">c_1 = 5/3</span>, <span class="m" data-tex="c_2 = 7/3">c_2 = 7/3</span>; the point sits between grid points, so its address is fractional.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §3.2</b> (Coordinate systems), <b>MIT 18.06 Lecture 31</b> (Change of basis).</p>
+  <p class="key"><b>One line to remember.</b> Coordinates <span class="m" data-tex="[\mathbf x]_B">[\mathbf x]_B</span> = the steps along the grid lines = the solution of <span class="m" data-tex="B\mathbf c = \mathbf x">B\mathbf c = \mathbf x</span> (unique, since B is a basis).</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="Dimension"><span class="no">5</span>Dimension: every basis has the same size</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Bases are not unique. Does every basis have the same number of vectors? If so, that number measures the size of the space.</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>dim V</dt><dd>The number of vectors in a basis of V; <span class="m" data-tex="\dim\{\mathbf 0\} = 0">\dim\{\mathbf 0\} = 0</span>.</dd>
+    <dt><span class="m" data-tex="P_2">P₂</span></dt><dd>The space of polynomials <span class="m" data-tex="a + bt + ct^2">a + bt + ct^2</span> of degree at most 2; basis <span class="m" data-tex="1, t, t^2">1, t, t^2</span>, so dimension 3 (chapter 7).</dd>
+  </dl></div>
+  <div class="derive" aria-label="Dimension derivation strip: three vectors in R², three vectors in a plane, two bases">
+    <div class="dstep"><span class="dn">1</span><canvas id="d5a" aria-label="A closed chain made of three vectors in R²"></canvas>
+      <p class="dt">Three vectors in <span class="m" data-tex="\mathbb R^2">\mathbb R^2</span>: <span class="m" data-tex="A\mathbf c = \mathbf 0">A\mathbf c = \mathbf 0</span> has 2 equations and 3 unknowns, so a free variable must appear: always dependent.</p>
+      <div class="dm" data-tex="\begin{gathered} \underbrace{[\,\Co{\mathbf v_1}\ \Cg{\mathbf v_2}\ \Cb{\mathbf v_3}\,]}_{2\times 3}\,\mathbf c = \mathbf 0 \\ \mathbf c = t\,\Cv{(1, -1, 1)} \end{gathered}"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d5b" aria-label="Three vectors in a plane with a two-vector basis"></canvas>
+      <p class="dt">In a space with an n-vector basis each vector has n coordinates. Write m of them (m > n) in coordinates: n equations, m unknowns, dependent again.</p>
+      <div class="dm" data-tex="\begin{gathered} [\mathbf w_1]_B, \dots, [\mathbf w_m]_B \in \mathbb R^n \\ m \gt n \Rightarrow \Cv{\text{dependent}} \end{gathered}"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d5c" aria-label="Two different basis grids on the same plane"></canvas>
+      <p class="dt">Bases B (n vectors) and C (m vectors): C is independent, so m ≤ n; B is independent, so n ≤ m. Hence m = n.</p>
+      <div class="dm" data-tex="\begin{gathered} m \le n,\ \ n \le m \\ \Rightarrow\ m = n = \dim V \end{gathered}"></div></div>
+  </div>
+  <p class="derive-cap">The picture in ②: <span class="m" data-tex="\mathbf w_1 = (1, 1, 2)">\mathbf w_1 = (1, 1, 2)</span>, <span class="m" data-tex="\mathbf w_2 = (1, -1, 0)">\mathbf w_2 = (1, -1, 0)</span>, <span class="m" data-tex="\mathbf w_3 = (2, 1, 3)">\mathbf w_3 = (2, 1, 3)</span> in the plane <span class="m" data-tex="x + y - z = 0">x + y - z = 0</span> (basis <span class="m" data-tex="\mathbf b_1 = (1, 0, 1)">\mathbf b_1 = (1, 0, 1)</span>, <span class="m" data-tex="\mathbf b_2 = (0, 1, 1)">\mathbf b_2 = (0, 1, 1)</span>). Their coordinates are <span class="m" data-tex="(1, 1), (1, -1), (2, 1)">(1, 1), (1, -1), (2, 1)</span> and the relation is <span class="m" data-tex="-3\mathbf w_1 - \mathbf w_2 + 2\mathbf w_3 = \mathbf 0">-3\mathbf w_1 - \mathbf w_2 + 2\mathbf w_3 = \mathbf 0</span>. The two grids in ③ look different, but each uses 2 vectors.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Drag the three tips anywhere. The violet dashed chain (<span class="m" data-tex="c_1\mathbf v_1 + c_2\mathbf v_2 + c_3\mathbf v_3">c_1\mathbf v_1 + c_2\mathbf v_2 + c_3\mathbf v_3</span>) always returns to the origin: three vectors in a plane are always dependent.</li>
+      <li>The rank (number of pivots) in the box below never exceeds 2; put all three on one line and it drops to 1.</li>
+    </ol></div>
+    <canvas id="cv5" aria-label="Three vectors in the plane and a chain back to the origin"></canvas>
+    <div class="read tex" id="r5" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\dim\mathbb R^n = n,\qquad \dim(\text{plane through } \mathbf 0) = 2,\qquad \dim P_2 = 3,\qquad \dim\{\mathbf 0\} = 0"></div>
+  <p class="say">In words: the key sentence is 'there cannot be more independent vectors than a basis has' (in coordinates there would be more unknowns than equations). Applied both ways to two bases, it makes their sizes equal. So dimension belongs to the space itself, whatever basis you pick. A bonus: in a space of dimension n, any n independent vectors automatically form a basis, and so do any n spanning vectors.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="(2, 1), (1, 3), (-1, 2)">(2, 1), (1, 3), (-1, 2)</span>: RREF <span class="m" data-tex="[1\ 0\ {-1};\ 0\ 1\ 1]">[1\ 0\ {-1};\ 0\ 1\ 1]</span>, <span class="m" data-tex="\mathbf c = (1, -1, 1)">\mathbf c = (1, -1, 1)</span>: <span class="m" data-tex="\mathbf v_1 - \mathbf v_2 + \mathbf v_3 = \mathbf 0">\mathbf v_1 - \mathbf v_2 + \mathbf v_3 = \mathbf 0</span>.</li>
+      <li>The plane <span class="m" data-tex="x + y - z = 0">x + y - z = 0</span> has dimension 2 (a two-vector basis); any three vectors in it are dependent.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §3.2</b>, <b>MIT 18.06 Lecture 9</b>.</p>
+  <p class="key"><b>One line to remember.</b> Number of independent vectors ≤ size of a basis ≤ number of spanning vectors; so every basis has size dim.</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="Bases of Col A, Nul A"><span class="no">6</span>Bases for Col A and Nul A</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Can one elimination give bases for both subspaces attached to a matrix, its column space and its null space?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>Col A</dt><dd>The span of A's columns (chapter 7); a basis = the pivot columns of A itself (not of the RREF).</dd>
+    <dt>Nul A</dt><dd>All solutions of <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span> (chapter 4); a basis = one special solution per free variable.</dd>
+    <dt>special solution</dt><dd>The solution with one free variable set to 1 and the other free variables 0.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>All four columns of A lie in the green plane (Col A). Solid = the pivot columns <span class="m" data-tex="\mathbf a_1, \mathbf a_3">\mathbf a_1, \mathbf a_3</span>; dashed = their combinations (<span class="m" data-tex="\mathbf a_2 = 2\mathbf a_1">\mathbf a_2 = 2\mathbf a_1</span>, <span class="m" data-tex="\mathbf a_4 = \mathbf a_1 + 2\mathbf a_3">\mathbf a_4 = \mathbf a_1 + 2\mathbf a_3</span>).</li>
+      <li>Press 'columns of RREF': they span the floor z = 0, a different plane from Col A. Row operations change the column space.</li>
+      <li>Still, the relations among columns (which column is how many of which) survive in the RREF, so that is where the pivot positions are read.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i6s"><span>Show</span>
+        <button type="button" data-v="A" aria-pressed="true">columns of A</button>
+        <button type="button" data-v="R" aria-pressed="false">columns of RREF</button>
+      </div>
+    </div>
+    <canvas id="cv6" aria-label="3D figure of the four columns of A and the column-space plane"></canvas>
+    <div class="read tex" id="r6" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="A = \begin{bmatrix}\Co{1} & 2 & \Cb{0} & 1\\ \Co{2} & 4 & \Cb{1} & 4\\ \Co{3} & 6 & \Cb{1} & 5\end{bmatrix} \to \begin{bmatrix}\Pv{1} & 2 & 0 & 1\\ 0 & 0 & \Pv{1} & 2\\ 0 & 0 & 0 & 0\end{bmatrix},\quad \text{Nul } A = \text{span}\left\{\Cv{\begin{bmatrix}-2\\1\\0\\0\end{bmatrix}}, \Cv{\begin{bmatrix}-1\\0\\-2\\1\end{bmatrix}}\right\}"></div>
+  <p class="say">In words: row operations only mix rows, so the solutions of <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span> do not change, and neither do the relations among the columns. If column 2 = 2 × column 1 and column 4 = column 1 + 2 × column 3 in the RREF, the same holds in A. So read the pivot positions from the RREF but take the basis from A's own columns. A basis for Nul A is just the vectors of the parametric form (chapter 4).</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <ol>
+      <li>The A above: pivots in columns 1 and 3. A basis for Col A is <span class="m" data-tex="\{(1, 2, 3), (0, 1, 1)\}">\{(1, 2, 3), (0, 1, 1)\}</span>, <span class="m" data-tex="\dim\text{Col } A = 2">\dim\text{Col } A = 2</span>; the plane's normal is <span class="m" data-tex="\mathbf a_1 \times \mathbf a_3 = (-1, -1, 1)">\mathbf a_1 \times \mathbf a_3 = (-1, -1, 1)</span>.</li>
+      <li>Free variables <span class="m" data-tex="x_2 = s">x_2 = s</span>, <span class="m" data-tex="x_4 = t">x_4 = t</span>: <span class="m" data-tex="x_1 = -2s - t">x_1 = -2s - t</span>, <span class="m" data-tex="x_3 = -2t">x_3 = -2t</span> → a basis for Nul A is <span class="m" data-tex="(-2, 1, 0, 0)">(-2, 1, 0, 0)</span>, <span class="m" data-tex="(-1, 0, -2, 1)">(-1, 0, -2, 1)</span>, <span class="m" data-tex="\dim\text{Nul } A = 2">\dim\text{Nul } A = 2</span>. The two dimensions add to <span class="m" data-tex="2 + 2 = 4">2 + 2 = 4</span> = the number of columns (rank–nullity, chapter 9).</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §3.5</b> (The column space of A, The null space of A), <b>MIT 18.06 Lectures 6–7</b>.</p>
+  <p class="key"><b>One line to remember.</b> Col A: the pivot columns of A (positions read from the RREF); Nul A: one special solution per free variable.</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="Changing coordinates"><span class="no">7</span>Application: changing coordinates</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>If two people read the same point in different bases (say a robot's tool frame and its work-table frame), which matrix turns one address into the other?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt><span class="m" data-tex="P_{C\leftarrow B}">P_{C\leftarrow B}</span></dt><dd>The change-of-coordinates matrix: <span class="m" data-tex="[\mathbf x]_C = P_{C\leftarrow B}[\mathbf x]_B">[\mathbf x]_C = P_{C\leftarrow B}[\mathbf x]_B</span>, with <span class="m" data-tex="P_{C\leftarrow B} = C^{-1}B">P_{C\leftarrow B} = C^{-1}B</span>.</dd>
+    <dt>B, C</dt><dd>The two bases as column matrices; in the figure B is orange, C is blue.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Drag the red point x. The orange grid (basis B) and the blue grid (basis C) give two addresses for the same point.</li>
+      <li>Switch between 'walk in B' and 'walk in C': different routes, same destination.</li>
+      <li>Multiply the B-address by <span class="m" data-tex="P_{C\leftarrow B}">P_{C\leftarrow B}</span> in the box below and you get the C-address; it is the same matrix wherever x is.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i7s"><span>Walk</span>
+        <button type="button" data-v="B" aria-pressed="true">walk in B</button>
+        <button type="button" data-v="C" aria-pressed="false">walk in C</button>
+      </div>
+    </div>
+    <canvas id="cv7" aria-label="Two basis grids and two addresses of one point"></canvas>
+    <div class="read tex" id="r7" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\Cr{\mathbf x} = B[\mathbf x]_B = C[\mathbf x]_C \;\Longrightarrow\; [\mathbf x]_C = \underbrace{C^{-1}B}_{P_{C\leftarrow B}}\,[\mathbf x]_B"></div>
+  <p class="say">In words: both addresses point at the same x, so <span class="m" data-tex="B[\mathbf x]_B = C[\mathbf x]_C">B[\mathbf x]_B = C[\mathbf x]_C</span>; multiply both sides by <span class="m" data-tex="C^{-1}">C^{-1}</span> and you are done. The columns of <span class="m" data-tex="P_{C\leftarrow B}">P_{C\leftarrow B}</span> are the C-addresses of B's basis vectors, <span class="m" data-tex="[\mathbf b_1]_C">[\mathbf b_1]_C</span> and <span class="m" data-tex="[\mathbf b_2]_C">[\mathbf b_2]_C</span>.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p><span class="m" data-tex="B = \{(1, 0), (1, 2)\}">B = \{(1, 0), (1, 2)\}</span>, <span class="m" data-tex="C = \{(1, 1), (-1, 1)\}">C = \{(1, 1), (-1, 1)\}</span>, <span class="m" data-tex="\mathbf x = (3, 4)">\mathbf x = (3, 4)</span>. <span class="m" data-tex="[\mathbf x]_B = (1, 2)">[\mathbf x]_B = (1, 2)</span>, <span class="m" data-tex="[\mathbf x]_C = (7/2, 1/2)">[\mathbf x]_C = (7/2, 1/2)</span>, <span class="m" data-tex="P_{C\leftarrow B} = C^{-1}B = [1/2\ \ 3/2;\ -1/2\ \ 1/2]">P_{C\leftarrow B} = C^{-1}B = [1/2\ \ 3/2;\ -1/2\ \ 1/2]</span>. Check: <span class="m" data-tex="P(1, 2) = (1/2 + 3,\ -1/2 + 1) = (7/2, 1/2)">P(1, 2) = (1/2 + 3,\ -1/2 + 1) = (7/2, 1/2)</span>.</p></div>
+  <p class="ref">Read more: <b>ULA §3.2</b> (Coordinate systems), <b>MIT 18.06 Lecture 31</b> (Change of basis); chapter 12 (a linear map seen in another basis).</p>
+  <p class="key"><b>One line to remember.</b> <span class="m" data-tex="[\mathbf x]_C = C^{-1}B\,[\mathbf x]_B">[\mathbf x]_C = C^{-1}B\,[\mathbf x]_B</span>: the point stays, only the address changes.</p>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2 data-short="Problems"><span class="no">8</span>Problems</h2>
+  <div class="prob"><p class="q"><b>P1.</b> Are <span class="m" data-tex="(1, 2, 3), (2, 5, 7), (1, 3, 5)">(1, 2, 3), (2, 5, 7), (1, 3, 5)</span> independent?</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>Stand them up as columns and eliminate: <span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span>, <span class="m" data-tex="R_3 - 3R_1">R_3 - 3R_1</span> → three pivots (RREF = I).</li><li>So they are independent (also: det = 1 ≠ 0).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P2.</b> Find a dependency relation among <span class="m" data-tex="(1, 1, 0), (0, 1, 1), (1, 2, 1)">(1, 1, 0), (0, 1, 1), (1, 2, 1)</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>RREF <span class="m" data-tex="[1\ 0\ 1;\ 0\ 1\ 1;\ 0\ 0\ 0]">[1\ 0\ 1;\ 0\ 1\ 1;\ 0\ 0\ 0]</span>, <span class="m" data-tex="c_3">c_3</span> free → <span class="m" data-tex="\mathbf c = (-1, -1, 1)">\mathbf c = (-1, -1, 1)</span>.</li><li><span class="m" data-tex="-\mathbf v_1 - \mathbf v_2 + \mathbf v_3 = \mathbf 0">-\mathbf v_1 - \mathbf v_2 + \mathbf v_3 = \mathbf 0</span>, i.e. <span class="m" data-tex="\mathbf v_3 = \mathbf v_1 + \mathbf v_2">\mathbf v_3 = \mathbf v_1 + \mathbf v_2</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P3.</b> For which h are <span class="m" data-tex="(1, 0, 1), (0, 1, 1), (1, 2, h)">(1, 0, 1), (0, 1, 1), (1, 2, h)</span> dependent?</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="R_3 - R_1">R_3 - R_1</span> then <span class="m" data-tex="R_3 - R_2">R_3 - R_2</span>: the third pivot slot holds <span class="m" data-tex="h - 3">h - 3</span>.</li><li>At <span class="m" data-tex="h = 3">h = 3</span> the pivot is missing: dependent (<span class="m" data-tex="\mathbf v_3 = \mathbf v_1 + 2\mathbf v_2">\mathbf v_3 = \mathbf v_1 + 2\mathbf v_2</span>, section 1).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P4.</b> Find the coordinates of <span class="m" data-tex="\mathbf x = (5, 4)">\mathbf x = (5, 4)</span> in the basis <span class="m" data-tex="\mathbf b_1 = (2, 1)">\mathbf b_1 = (2, 1)</span>, <span class="m" data-tex="\mathbf b_2 = (1, 2)">\mathbf b_2 = (1, 2)</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="2c_1 + c_2 = 5">2c_1 + c_2 = 5</span>, <span class="m" data-tex="c_1 + 2c_2 = 4">c_1 + 2c_2 = 4</span>.</li><li><span class="m" data-tex="[\mathbf x]_B = (2, 1)">[\mathbf x]_B = (2, 1)</span>. Check: <span class="m" data-tex="2(2, 1) + 1(1, 2) = (5, 4)">2(2, 1) + 1(1, 2) = (5, 4)</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P5.</b> Find a basis and the dimension of the plane <span class="m" data-tex="x - 2y + z = 0">x - 2y + z = 0</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>With y and z free: <span class="m" data-tex="x = 2y - z">x = 2y - z</span> → <span class="m" data-tex="(2y - z, y, z) = y(2, 1, 0) + z(-1, 0, 1)">(2y - z, y, z) = y(2, 1, 0) + z(-1, 0, 1)</span>.</li><li>Basis <span class="m" data-tex="\{(2, 1, 0), (-1, 0, 1)\}">\{(2, 1, 0), (-1, 0, 1)\}</span>, dimension 2.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P6.</b> Find bases for Col A and Nul A when <span class="m" data-tex="A = [1\ 3\ 2;\ 2\ 6\ 5]">A = [1\ 3\ 2;\ 2\ 6\ 5]</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>RREF <span class="m" data-tex="[1\ 3\ 0;\ 0\ 0\ 1]">[1\ 3\ 0;\ 0\ 0\ 1]</span>: pivot columns 1 and 3.</li><li>A basis for Col A: <span class="m" data-tex="\{(1, 2), (2, 5)\}">\{(1, 2), (2, 5)\}</span> (columns 1 and 3 of A); in fact Col A = <span class="m" data-tex="\mathbb R^2">\mathbb R^2</span>.</li><li><span class="m" data-tex="x_2 = t">x_2 = t</span>: <span class="m" data-tex="x_1 = -3t">x_1 = -3t</span>, <span class="m" data-tex="x_3 = 0">x_3 = 0</span> → a basis for Nul A: <span class="m" data-tex="\{(-3, 1, 0)\}">\{(-3, 1, 0)\}</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P7.</b> Is <span class="m" data-tex="\{1 + t,\ 1 - t,\ t^2\}">\{1 + t,\ 1 - t,\ t^2\}</span> a basis of <span class="m" data-tex="P_2">P_2</span>? If so, find the coordinates of <span class="m" data-tex="3 + t + 2t^2">3 + t + 2t^2</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>Coefficient vectors <span class="m" data-tex="(1, 1, 0), (1, -1, 0), (0, 0, 1)">(1, 1, 0), (1, -1, 0), (0, 0, 1)</span>: det <span class="m" data-tex="= -2 \ne 0">= -2 \ne 0</span>, so independent, and dim <span class="m" data-tex="P_2">P_2</span> = 3 makes them a basis.</li><li><span class="m" data-tex="a(1 + t) + b(1 - t) + c\,t^2">a(1 + t) + b(1 - t) + c\,t^2</span>: <span class="m" data-tex="a + b = 3">a + b = 3</span>, <span class="m" data-tex="a - b = 1">a - b = 1</span>, <span class="m" data-tex="c = 2">c = 2</span> → coordinates <span class="m" data-tex="(2, 1, 2)">(2, 1, 2)</span>.</li></ol></details></div>
+</section>
+
+<!-- 9 exam-style problems -->
+<section id="sx">
+  <h2 data-short="Exam prep"><span class="no">9</span>Exam-style problems</h2>
+  <div class="tip"><p class="tag">WHAT EXAMS USUALLY ASK FROM THIS CHAPTER</p><ul class="plain">
+    <li>Testing independence and finding a dependency relation; the value of a letter (k) that makes a set dependent.</li>
+    <li>Bases and dimensions of Col A, Nul A (and Row A).</li>
+    <li>Coordinates in a basis; the change-of-coordinates matrix between two bases.</li>
+    <li>A basis and the dimension of a subspace given by conditions.</li>
+    <li>True/false on how independence, span, basis and dimension relate.</li>
+  </ul></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: independence with a parameter</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E1.</b> For <span class="m" data-tex="\mathbf v_1 = (1, 1, 0)">\mathbf v_1 = (1, 1, 0)</span>, <span class="m" data-tex="\mathbf v_2 = (1, 0, 1)">\mathbf v_2 = (1, 0, 1)</span>, <span class="m" data-tex="\mathbf v_3 = (0, 1, k)">\mathbf v_3 = (0, 1, k)</span>:</p>
+    <ol class="parts"><li>find the k that makes them dependent;</li><li>write the dependency relation for that k;</li><li>for every other k, do the three vectors form a basis of <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span>?</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li><span class="m" data-tex="\det[\mathbf v_1\ \mathbf v_2\ \mathbf v_3] = -k - 1">\det[\mathbf v_1\ \mathbf v_2\ \mathbf v_3] = -k - 1</span> (or by elimination: <span class="m" data-tex="k + 1">k + 1</span> in the last pivot slot).</li>
+      <li>(a) <span class="m" data-tex="k = -1">k = -1</span>.</li>
+      <li>(b) With <span class="m" data-tex="k = -1">k = -1</span>, <span class="m" data-tex="\mathbf c = (-1, 1, 1)">\mathbf c = (-1, 1, 1)</span>: <span class="m" data-tex="-\mathbf v_1 + \mathbf v_2 + \mathbf v_3 = \mathbf 0">-\mathbf v_1 + \mathbf v_2 + \mathbf v_3 = \mathbf 0</span>, i.e. <span class="m" data-tex="\mathbf v_3 = \mathbf v_1 - \mathbf v_2 = (0, 1, -1)">\mathbf v_3 = \mathbf v_1 - \mathbf v_2 = (0, 1, -1)</span>.</li>
+      <li>(c) Yes: three independent vectors in <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span> automatically form a basis (dimension 3).</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Checking span separately in (c): in an n-dimensional space, n independent vectors span automatically.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: bases for Col A and Nul A</span><span class="chip lvl">★★</span><span class="chip">about 10 min</span></p>
+    <p class="q"><b>E2.</b> Find bases for Col A and Nul A, and their dimensions, for</p>
+    <div class="eq" data-tex="A = \begin{bmatrix} 1 & 2 & 0 & 1 & 0\\ 0 & 0 & 1 & 1 & 0\\ 2 & 4 & 1 & 3 & 1 \end{bmatrix}"></div>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li><span class="m" data-tex="R_3 - 2R_1">R_3 - 2R_1</span> → <span class="m" data-tex="(0, 0, 1, 1, 1)">(0, 0, 1, 1, 1)</span>; <span class="m" data-tex="R_3 - R_2">R_3 - R_2</span> → <span class="m" data-tex="(0, 0, 0, 0, 1)">(0, 0, 0, 0, 1)</span>. RREF <span class="m" data-tex="[1\ 2\ 0\ 1\ 0;\ 0\ 0\ 1\ 1\ 0;\ 0\ 0\ 0\ 0\ 1]">[1\ 2\ 0\ 1\ 0;\ 0\ 0\ 1\ 1\ 0;\ 0\ 0\ 0\ 0\ 1]</span>: pivot columns 1, 3, 5.</li>
+      <li>Col A: columns 1, 3, 5 of A, <span class="m" data-tex="(1, 0, 2), (0, 1, 1), (0, 0, 1)">(1, 0, 2), (0, 1, 1), (0, 0, 1)</span>; dimension 3 (all of <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span>).</li>
+      <li><span class="m" data-tex="x_2 = s">x_2 = s</span>, <span class="m" data-tex="x_4 = t">x_4 = t</span>: <span class="m" data-tex="x_1 = -2s - t">x_1 = -2s - t</span>, <span class="m" data-tex="x_3 = -t">x_3 = -t</span>, <span class="m" data-tex="x_5 = 0">x_5 = 0</span> → Nul A: <span class="m" data-tex="(-2, 1, 0, 0, 0)">(-2, 1, 0, 0, 0)</span>, <span class="m" data-tex="(-1, 0, -1, 1, 0)">(-1, 0, -1, 1, 0)</span>; dimension 2.</li>
+      <li>Check: <span class="m" data-tex="3 + 2 = 5">3 + 2 = 5</span> = the number of columns.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Using the RREF's columns <span class="m" data-tex="(1, 0, 0), (0, 1, 0), (0, 0, 1)">(1, 0, 0), (0, 1, 0), (0, 0, 1)</span> as the basis of Col A. Here they happen to span the same space, but in general they do not (section 6).</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: coordinates in a basis</span><span class="chip lvl">★</span><span class="chip">about 6 min</span></p>
+    <p class="q"><b>E3.</b> Find and check the coordinates of <span class="m" data-tex="\mathbf x = (3, 2, 5)">\mathbf x = (3, 2, 5)</span> in <span class="m" data-tex="B = \{(1, 0, 0), (1, 1, 0), (1, 1, 1)\}">B = \{(1, 0, 0), (1, 1, 0), (1, 1, 1)\}</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li><span class="m" data-tex="c_1 + c_2 + c_3 = 3">c_1 + c_2 + c_3 = 3</span>, <span class="m" data-tex="c_2 + c_3 = 2">c_2 + c_3 = 2</span>, <span class="m" data-tex="c_3 = 5">c_3 = 5</span> (already a staircase).</li>
+      <li><span class="m" data-tex="c_3 = 5">c_3 = 5</span>, <span class="m" data-tex="c_2 = -3">c_2 = -3</span>, <span class="m" data-tex="c_1 = 1">c_1 = 1</span> → <span class="m" data-tex="[\mathbf x]_B = (1, -3, 5)">[\mathbf x]_B = (1, -3, 5)</span>.</li>
+      <li>Check: <span class="m" data-tex="(1, 0, 0) - 3(1, 1, 0) + 5(1, 1, 1) = (3, 2, 5)">(1, 0, 0) - 3(1, 1, 0) + 5(1, 1, 1) = (3, 2, 5)</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Writing the basis vectors as rows. They are the columns of B.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: the change-of-coordinates matrix</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E4.</b> <span class="m" data-tex="B = \{(1, 1), (1, -1)\}">B = \{(1, 1), (1, -1)\}</span> and <span class="m" data-tex="C = \{(2, 0), (0, 1)\}">C = \{(2, 0), (0, 1)\}</span>.</p>
+    <ol class="parts"><li>Find <span class="m" data-tex="P_{C\leftarrow B}">P_{C\leftarrow B}</span>.</li><li>If <span class="m" data-tex="[\mathbf x]_B = (3, 1)">[\mathbf x]_B = (3, 1)</span>, find x and <span class="m" data-tex="[\mathbf x]_C">[\mathbf x]_C</span>.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) <span class="m" data-tex="C^{-1} = [1/2\ \ 0;\ 0\ \ 1]">C^{-1} = [1/2\ \ 0;\ 0\ \ 1]</span>, <span class="m" data-tex="P_{C\leftarrow B} = C^{-1}B = [1/2\ \ 1/2;\ 1\ \ -1]">P_{C\leftarrow B} = C^{-1}B = [1/2\ \ 1/2;\ 1\ \ -1]</span>; its columns are <span class="m" data-tex="[\mathbf b_1]_C">[\mathbf b_1]_C</span>, <span class="m" data-tex="[\mathbf b_2]_C">[\mathbf b_2]_C</span>.</li>
+      <li>(b) <span class="m" data-tex="\mathbf x = 3(1, 1) + 1(1, -1) = (4, 2)">\mathbf x = 3(1, 1) + 1(1, -1) = (4, 2)</span>, <span class="m" data-tex="[\mathbf x]_C = P(3, 1) = (2, 2)">[\mathbf x]_C = P(3, 1) = (2, 2)</span>. Check: <span class="m" data-tex="2(2, 0) + 2(0, 1) = (4, 2)">2(2, 0) + 2(0, 1) = (4, 2)</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Swapping the order to <span class="m" data-tex="B^{-1}C">B^{-1}C</span>. '<span class="m" data-tex="C\leftarrow B">C\leftarrow B</span>' takes a B-address and returns a C-address, so B sits on the right and <span class="m" data-tex="C^{-1}">C^{-1}</span> on the left.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: a subspace given by conditions</span><span class="chip lvl">★★</span><span class="chip">about 6 min</span></p>
+    <p class="q"><b>E5.</b> Find a basis and the dimension of <span class="m" data-tex="H = \{(a, b, c, d) : a - 2b + c = 0,\ b - d = 0\}">H = \{(a, b, c, d) : a - 2b + c = 0,\ b - d = 0\}</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>H is the null space of <span class="m" data-tex="[1\ {-2}\ 1\ 0;\ 0\ 1\ 0\ {-1}]">[1\ {-2}\ 1\ 0;\ 0\ 1\ 0\ {-1}]</span>. RREF <span class="m" data-tex="[1\ 0\ 1\ {-2};\ 0\ 1\ 0\ {-1}]">[1\ 0\ 1\ {-2};\ 0\ 1\ 0\ {-1}]</span>; c and d are free.</li>
+      <li><span class="m" data-tex="b = d">b = d</span>, <span class="m" data-tex="a = 2d - c">a = 2d - c</span> → <span class="m" data-tex="(a, b, c, d) = c(-1, 0, 1, 0) + d(2, 1, 0, 1)">(a, b, c, d) = c(-1, 0, 1, 0) + d(2, 1, 0, 1)</span>.</li>
+      <li>Basis <span class="m" data-tex="\{(-1, 0, 1, 0), (2, 1, 0, 1)\}">\{(-1, 0, 1, 0), (2, 1, 0, 1)\}</span>, dimension 2 (= 4 − 2 equations, since the equations are independent).</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Using the coefficient vectors such as <span class="m" data-tex="(1, -2, 1, 0)">(1, -2, 1, 0)</span> as the basis. Those are perpendicular to H (the row space of chapter 9).</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: true or false, with a reason</span><span class="chip lvl">★★</span><span class="chip">about 6 min</span></p>
+    <p class="q"><b>E6.</b> If true, give a reason; if false, give a counterexample.</p>
+    <ol class="parts"><li>Any four vectors in <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span> are dependent.</li><li>If <span class="m" data-tex="\{\mathbf v_1, \mathbf v_2, \mathbf v_3\}">\{\mathbf v_1, \mathbf v_2, \mathbf v_3\}</span> is dependent, then <span class="m" data-tex="\mathbf v_3">\mathbf v_3</span> is a combination of <span class="m" data-tex="\mathbf v_1, \mathbf v_2">\mathbf v_1, \mathbf v_2</span>.</li><li>The pivot columns of RREF(A) form a basis for Col A.</li><li>A basis of a plane through the origin in <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span> has exactly two vectors.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) True: a 3×4 matrix has at most 3 pivots, so some column is free.</li>
+      <li>(b) False: <span class="m" data-tex="\mathbf v_1 = (1, 0, 0)">\mathbf v_1 = (1, 0, 0)</span>, <span class="m" data-tex="\mathbf v_2 = (2, 0, 0)">\mathbf v_2 = (2, 0, 0)</span>, <span class="m" data-tex="\mathbf v_3 = (0, 1, 0)">\mathbf v_3 = (0, 1, 0)</span> are dependent (<span class="m" data-tex="2\mathbf v_1 - \mathbf v_2 = \mathbf 0">2\mathbf v_1 - \mathbf v_2 = \mathbf 0</span>), yet <span class="m" data-tex="\mathbf v_3">\mathbf v_3</span> is not a combination of <span class="m" data-tex="\mathbf v_1, \mathbf v_2">\mathbf v_1, \mathbf v_2</span>.</li>
+      <li>(c) False: the basis is the pivot columns of A. In section 6 the RREF's columns span the floor plane, A's columns a different plane.</li>
+      <li>(d) True: the plane has dimension 2, and every basis has the same size.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Calling (b) true. Dependence means some vector is a combination of the others, not necessarily the last one.</p></details></div>
+</section>
+
+<!-- 10 -->
+<section id="sm">
+  <h2 data-short="MATLAB practice"><span class="no">10</span>MATLAB practice</h2>
+  <p class="note">UMD MATH 240 uses MATLAB in every section. Copy the code below into MATLAB. The expected values were checked by doing the same calculation in Python (tools/ch08_numbers.py); MATLAB itself was not available here, so check the exact output format yourself.</p>
+  <div class="prob"><p class="q"><b>M1.</b> <b class="qt">Independence with rank</b> Put the vectors in columns and look at the rank and the null space.</p>
+    <div class="codebox"><pre>v1 = [1; 0; 1];  v2 = [0; 1; 1];  v3 = [1; 2; 3];
+V = [v1 v2 v3];
+r = rank(V)              % 3 would mean independent
+c = null(V, 'r')         % the dependency relation (rational basis)
+check = V*c              % should be 0</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">r = 2
+c = -1 -2 1
+check = 0 0 0</p></details></div>
+  <div class="prob"><p class="q"><b>M2.</b> <b class="qt">Coordinates in a basis</b> Find the address of <span class="m" data-tex="\mathbf x = (4, 5)">\mathbf x = (4, 5)</span> in the slanted basis of section 4.</p>
+    <div class="codebox"><pre>B = [2 -1; 1 1];         % columns are b1, b2
+x = [4; 5];
+c = B \ x                % [x]_B
+back = B*c               % x again</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">c = 3 2
+back = 4 5</p></details></div>
+  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">Bases for Col A and Nul A</b> The second output of rref lists the pivot columns.</p>
+    <div class="codebox"><pre>A = [1 2 0 1; 2 4 1 4; 3 6 1 5];
+[R, p] = rref(A)         % p = the pivot column indices
+colbasis = A(:, p)       % taken from A, not from R
+N = null(A, 'r')         % basis of Nul A (special solutions)
+check = A*N</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">p = 1 3
+colbasis = [1 0; 2 1; 3 1]
+N = [-2 -1; 1 0; 0 -2; 0 1]
+check = 0 (3×2)</p></details></div>
+</section>
+
+<!-- 11 -->
+<section id="s9">
+  <h2 data-short="Summary and dictionary"><span class="no">11</span>Summary and dictionary</h2>
+  <div class="tbl"><table>
+    <caption>At a glance</caption>
+    <thead><tr><th class="num">§</th><th>What to remember</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>Independent = only the all-zero combination makes 0; in 3D the box has volume.</td></tr>
+      <tr><td class="num">2</td><td>Stand them up as columns and eliminate: a pivot in every column → independent.</td></tr>
+      <tr><td class="num">3</td><td>Basis = spanning + independent: neither too few nor too many.</td></tr>
+      <tr><td class="num">4</td><td><span class="m" data-tex="[\mathbf x]_B">[\mathbf x]_B</span> = steps on the grid = the solution of <span class="m" data-tex="B\mathbf c = \mathbf x">B\mathbf c = \mathbf x</span> (unique).</td></tr>
+      <tr><td class="num">5</td><td>Every basis has the same size = dim; in dimension n, n independent vectors = a basis.</td></tr>
+      <tr><td class="num">6</td><td>Col A: A's pivot columns; Nul A: special solutions; dim Col + dim Nul = n.</td></tr>
+      <tr><td class="num">7</td><td><span class="m" data-tex="[\mathbf x]_C = C^{-1}B\,[\mathbf x]_B">[\mathbf x]_C = C^{-1}B\,[\mathbf x]_B</span>.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl"><table>
+    <caption>Dictionary</caption>
+    <thead><tr><th>Term</th><th>Full name</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>indep.</td><td>linearly independent</td><td>only the zero combination makes 0</td></tr>
+      <tr><td>dep.</td><td>linearly dependent</td><td>a nonzero combination makes 0</td></tr>
+      <tr><td><span class="m" data-tex="c_1v_1">c₁v₁</span> + ⋯ = 0</td><td>dependency relation</td><td>a combination making 0 (the violet chain)</td></tr>
+      <tr><td>basis</td><td>basis</td><td>spanning + independent</td></tr>
+      <tr><td><span class="m" data-tex="e_1">e₁</span>, <span class="m" data-tex="e_2">e₂</span>, <span class="m" data-tex="e_3">e₃</span></td><td>standard basis</td><td>a single entry 1</td></tr>
+      <tr><td>[x]_B</td><td>coordinate vector</td><td>the address in the basis B</td></tr>
+      <tr><td>dim V</td><td>dimension</td><td>the number of vectors in a basis</td></tr>
+      <tr><td>Col A</td><td>column space</td><td>the span of the columns</td></tr>
+      <tr><td>Nul A</td><td>null space</td><td>all solutions of Ax = 0</td></tr>
+      <tr><td>special sol.</td><td>special solution</td><td>one free variable 1, the others 0</td></tr>
+      <tr><td><span class="m" data-tex="P_{C\leftarrow B}">P_{C\leftarrow B}</span></td><td>change-of-coordinates matrix</td><td>B-address → C-address</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Next: chapter 9, row space and rank. The space built by a matrix's rows, and the big picture in which one number, the rank, fixes the size of all four subspaces.</p>
+</section>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/plan.js"></script>
+<script src="assets/la.js"></script>
+<script src="assets/la3d.js"></script>
+<script src="assets/la2d.js"></script>
+<script src="ch08.js"></script>
+</body>
+</html>

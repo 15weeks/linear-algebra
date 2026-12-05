@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MATH240 Ch 15 · ODEs, Quadratic Forms, Numerics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/la.css">
+</head>
+<body data-chapter="15" data-base="ch15-applications">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">MATH240 LINEAR ALGEBRA · CHAPTER 15 · PART VII · WEEK 15</p>
+  <h1>Applications: Differential Equations, Quadratic Forms, Numerical Methods</h1>
+  <p class="topic">x′ = Ax (exponentials along eigenvectors), phase portraits (saddle, node, spiral), quadratic forms xᵀAx and the principal axes theorem, positive definiteness and conic sections, LU and partial pivoting, Jacobi and Gauss–Seidel iteration, the power method</p>
+  <p class="lead">The last group on the UMD MATH 240 list holds three applications: differential equations, quadratic forms and numerical methods. The first two yield to one idea, eigenvectors: <span class="m" data-tex="\mathbf x' = A\mathbf x">\mathbf x' = A\mathbf x</span> grows or decays like <span class="m" data-tex="e^{\lambda t}">e^{\lambda t}</span> separately along each eigenvector, and the contours of <span class="m" data-tex="\mathbf x^TS\mathbf x">\mathbf x^TS\mathbf x</span> are ellipses whose axes are the eigenvectors of S (chapter 14's spectral theorem). The third is how computers actually solve: partial pivoting to avoid tiny pivots, Jacobi and Gauss–Seidel iterations that creep up on the answer, and the power method for the largest eigenvalue. Colours in this chapter: the first eigenvector (or first equation) is <span class="c-miss"><span class="ck"></span>orange</span>, the second <span class="c-ok"><span class="ck"></span>green</span>, solution paths and special vectors <span class="c-vio"><span class="ck"></span>violet</span>, starting points black. Lines and dots called 'black' in the figures appear white in dark mode.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 306" role="img" aria-label="Chapter 15 map" style="font-family: var(--sans);">
+      <defs><marker id="m15a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">Chapter map (click a box to jump to its section)</text>
+      <text x="16" y="44" font-size="11.5" font-weight="700" fill="var(--sig)">Differential equations</text>
+      <a href="#s1"><rect x="16" y="52" width="170" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="101" y="76" font-size="11" text-anchor="middle" fill="var(--ink)">x(t) = Σ cᵢ e^(λᵢt) vᵢ</text><text x="101" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">① x′ = Ax</text></a>
+      <a href="#s2"><rect x="206" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">trace and det</text><text x="291" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② Phase portraits</text></a>
+      <text x="16" y="136" font-size="11.5" font-weight="700" fill="var(--fa)">Quadratic form</text>
+      <a href="#s3"><rect x="16" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">remove the xy term</text><text x="101" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">③ Principal axes</text></a>
+      <a href="#s4"><rect x="206" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">bowl, saddle</text><text x="291" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ Definiteness, conics</text></a>
+      <text x="16" y="228" font-size="11.5" font-weight="700" fill="var(--ok)">Numerical methods</text>
+      <a href="#s5"><rect x="16" y="236" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="260" font-size="11" text-anchor="middle" fill="var(--muted)">PA = LU</text><text x="101" y="282" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ LU, pivoting</text></a>
+      <a href="#s6"><rect x="206" y="236" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="260" font-size="11" text-anchor="middle" fill="var(--muted)">creeping closer</text><text x="291" y="282" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑥ Jacobi, GS</text></a>
+      <a href="#s7"><rect x="396" y="236" width="170" height="58" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="481" y="260" font-size="11" text-anchor="middle" fill="var(--ink)">Aᵏ<tspan font-style="italic">x</tspan><tspan dy="3.3" font-size="7.92">0</tspan><tspan dy="-3.3"> / |Aᵏ</tspan><tspan font-style="italic">x</tspan><tspan dy="3.3" font-size="7.92">0</tspan><tspan dy="-3.3">|</tspan></text><text x="481" y="282" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑦ Power method</text></a>
+      <a href="#s1"><rect x="594" y="98" width="170" height="104" rx="8" fill="var(--wash)" stroke="var(--line)" stroke-dasharray="4 3"/><text x="679" y="128" font-size="11.5" font-weight="700" text-anchor="middle" fill="var(--vio)">one lens: eigenvectors</text><text x="679" y="150" font-size="11" text-anchor="middle" fill="var(--muted)">ch 14: PDP⁻¹, QDQᵀ</text><text x="679" y="172" font-size="11" text-anchor="middle" fill="var(--muted)">①② e^(λt) · ③④ axes</text><text x="679" y="192" font-size="11" text-anchor="middle" fill="var(--muted)">⑦ the big λ wins</text></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M186 81H204" marker-end="url(#m15a)"/><path d="M186 173H204" marker-end="url(#m15a)"/><path d="M186 265H204" marker-end="url(#m15a)"/><path d="M376 265H394" marker-end="url(#m15a)"/><path d="M376 81H592" stroke-dasharray="3 3" marker-end="url(#m15a)"/><path d="M376 173H592" stroke-dasharray="3 3" marker-end="url(#m15a)"/><path d="M566 265H679V204" stroke-dasharray="3 3" marker-end="url(#m15a)"/></g>
+    </svg>
+  </div>
+</header>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="x′ = Ax"><span class="no">1</span>x′ = Ax: exponentials along eigenvectors</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Two quantities x(t), y(t) change while influencing each other: <span class="m" data-tex="x' = -2x + y">x' = -2x + y</span>, <span class="m" data-tex="y' = x - 2y">y' = x - 2y</span>. Starting from (3, 1), how do they move?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>x′</dt><dd>The time derivative <span class="m" data-tex="d\mathbf x/dt">d\mathbf x/dt</span>: the velocity of x right now.</dd>
+    <dt>x′ = Ax</dt><dd>A system of linear ODEs: the velocity is A times the position.</dd>
+    <dt>eigen-solution</dt><dd>If <span class="m" data-tex="A\mathbf v = \lambda\mathbf v">A\mathbf v = \lambda\mathbf v</span>, then <span class="m" data-tex="\mathbf x(t) = e^{\lambda t}\mathbf v">\mathbf x(t) = e^{\lambda t}\mathbf v</span> is a solution: it only grows or shrinks along the line of v.</dd>
+    <dt>equilibrium</dt><dd>Equilibrium: where x′ = 0; here, the origin.</dd>
+  </dl></div>
+  <div class="derive" aria-label="x(t) derivation strip: exponentials on an eigenvector, splitting the start, shrinking the two parts separately and adding">
+    <div class="dstep"><span class="dn">1</span><canvas id="d1a" aria-label="Points sliding to the origin along the $\mathbf v_1$ line"></canvas>
+      <p class="dt">On an eigenvector line <span class="m" data-tex="A\mathbf x = \lambda\mathbf x">A\mathbf x = \lambda\mathbf x</span>, so the system is the 1D <span class="m" data-tex="x' = \lambda x">x' = \lambda x</span> with solution <span class="m" data-tex="e^{\lambda t}">e^{\lambda t}</span>. The picture: <span class="m" data-tex="2e^{-t}\mathbf v_1">2e^{-t}\mathbf v_1</span> shrinking along the line (t = 0, 0.5, 1, 1.5, 2).</p>
+      <div class="dm" data-tex="A\mathbf v = \lambda\mathbf v \;\Rightarrow\; \mathbf x(t) = c\,e^{\lambda t}\,\mathbf v"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d1b" aria-label="The start (3, 1) split as 2$\mathbf v_1$ + $\mathbf v_2$"></canvas>
+      <p class="dt">Any start splits into the two eigenvectors: (3, 1) = 2(1, 1) + 1(1, −1). That is c = P⁻¹<span class="m" data-tex="x_0">x₀</span>.</p>
+      <div class="dm" data-tex="\mathbf x_0 = \Co{c_1}\,\mathbf v_1 + \Cg{c_2}\,\mathbf v_2 = \Co{2}\begin{bmatrix}1\\1\end{bmatrix} + \Cg{1}\begin{bmatrix}1\\-1\end{bmatrix}"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d1c" aria-label="The path made by the two parts shrinking separately"></canvas>
+      <p class="dt">The parts do not interact, so each is multiplied by its own <span class="m" data-tex="e^{\lambda t}">e^{\lambda t}</span> and the results are added. The green part (<span class="m" data-tex="e^{-3t}">e^{-3t}</span>) dies first, so the path hugs the orange line on the way in.</p>
+      <div class="dm" data-tex="\mathbf x(t) = \Co{c_1e^{\lambda_1t}}\,\mathbf v_1 + \Cg{c_2e^{\lambda_2t}}\,\mathbf v_2"></div></div>
+  </div>
+  <p class="derive-cap">The same three steps as <span class="m" data-tex="PDP^{-1}">PDP^{-1}</span> in chapter 14: split into eigen-coordinates (P⁻¹), multiply each by <span class="m" data-tex="e^{\lambda t}">e^{\lambda t}</span> (D becomes <span class="m" data-tex="e^{Dt}">e^{Dt}</span>), add back (P).</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Press '▶ play': the violet point follows x(t). Chaining the orange arrow <span class="m" data-tex="c_1e^{-t}\mathbf v_1">c_1e^{-t}\mathbf v_1</span> and the green arrow <span class="m" data-tex="c_2e^{-3t}\mathbf v_2">c_2e^{-3t}\mathbf v_2</span> gives the violet point's position.</li>
+      <li>The green part (<span class="m" data-tex="\lambda_2">λ₂</span> = −3) dies first, so the path hugs the orange line (the slow direction <span class="m" data-tex="\mathbf v_1">\mathbf v_1</span>) into the origin. The small grey arrows show the velocity direction Ax at each point.</li>
+      <li>Drag the black starting point. Starting on the orange or green line, the path runs straight in along it.</li>
+    </ol></div>
+    <div class="ctl">
+      <button type="button" id="b1p">▶ play</button>
+      <button type="button" id="b1r">⏮ start</button>
+      <label>t <input type="range" id="i1t" min="0" max="4" step="0.05" value="0.5"><output id="o1t"></output></label>
+    </div>
+    <canvas id="cv1" aria-label="Phase plane of x′ = Ax: the start, the path, the eigenvector lines and the two parts as arrows"></canvas>
+    <div class="read tex" id="r1" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\mathbf x' = A\mathbf x,\ \ A = \begin{bmatrix}-2 & 1\\ 1 & -2\end{bmatrix}:\qquad \mathbf x(t) = \Co{2e^{-t}}\begin{bmatrix}1\\1\end{bmatrix} + \Cg{e^{-3t}}\begin{bmatrix}1\\-1\end{bmatrix}"></div>
+  <p class="say">In words: on an eigenvector line <span class="m" data-tex="A\mathbf x = \lambda\mathbf x">A\mathbf x = \lambda\mathbf x</span>, so the system becomes the 1D equation <span class="m" data-tex="x' = \lambda x">x' = \lambda x</span> with solution <span class="m" data-tex="e^{\lambda t}">e^{\lambda t}</span>: it shrinks along the line if λ &lt; 0 and grows if λ &gt; 0. Any start splits into the two eigenvectors (<span class="m" data-tex="\mathbf c = P^{-1}\mathbf x_0">\mathbf c = P^{-1}\mathbf x_0</span>), and since the parts do not interact, multiplying each by its own <span class="m" data-tex="e^{\lambda t}">e^{\lambda t}</span> and adding gives the solution. Diagonalization turns two tangled equations into two separate ones. As time passes only the part with the largest λ (here −1) survives, so its eigenvector steers the path.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <ol>
+      <li><span class="m" data-tex="\det(A - \lambda I) = \lambda^2 + 4\lambda + 3 = (\lambda + 1)(\lambda + 3)">\det(A - \lambda I) = \lambda^2 + 4\lambda + 3 = (\lambda + 1)(\lambda + 3)</span>: <span class="m" data-tex="\lambda_1">λ₁</span> = −1 with <span class="m" data-tex="\mathbf v_1 = (1, 1)">\mathbf v_1 = (1, 1)</span>; <span class="m" data-tex="\lambda_2">λ₂</span> = −3 with <span class="m" data-tex="\mathbf v_2 = (1, -1)">\mathbf v_2 = (1, -1)</span>.</li>
+      <li><span class="m" data-tex="\mathbf x_0 = (3, 1)">\mathbf x_0 = (3, 1)</span>: <span class="m" data-tex="c_1 = (3 + 1)/2 = 2">c_1 = (3 + 1)/2 = 2</span>, <span class="m" data-tex="c_2 = (3 - 1)/2 = 1">c_2 = (3 - 1)/2 = 1</span> → <span class="m" data-tex="\mathbf x(t) = (2e^{-t} + e^{-3t},\ 2e^{-t} - e^{-3t})">\mathbf x(t) = (2e^{-t} + e^{-3t},\ 2e^{-t} - e^{-3t})</span>. Check: <span class="m" data-tex="\mathbf x' - A\mathbf x = 0">\mathbf x' - A\mathbf x = 0</span>.</li>
+      <li><span class="m" data-tex="\mathbf x(0.5) = (1.4362, 0.9899)">\mathbf x(0.5) = (1.4362, 0.9899)</span>, <span class="m" data-tex="\mathbf x(1) = (0.7855, 0.6860)">\mathbf x(1) = (0.7855, 0.6860)</span>. At t = 1 the orange part is <span class="m" data-tex="2e^{-1} = 0.7358">2e^{-1} = 0.7358</span> and the green part <span class="m" data-tex="e^{-3} = 0.0498">e^{-3} = 0.0498</span>, already under 7% of it.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>MIT 18.06 Lecture 23</b> (Differential equations and exp(At)), <b>ULA §4.4</b> (Dynamical systems: the discrete-time version of the same idea).</p>
+  <p class="key"><b>One line to remember.</b> <span class="m" data-tex="\mathbf x(t) = \sum c_ie^{\lambda_it}\mathbf v_i">\mathbf x(t) = \sum c_ie^{\lambda_it}\mathbf v_i</span>: a separate exponential along each eigenvector; the most negative λ dies first.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="Phase portraits"><span class="no">2</span>Phase portraits: saddle, node, spiral</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>One 2×2 matrix A fixes the motion from every starting point in the plane. How many kinds of pictures are there, and can two numbers, the trace and the determinant, tell them apart?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>phase portrait</dt><dd>The paths from many starting points drawn in one plane.</dd>
+    <dt>τ, Δ</dt><dd>The trace <span class="m" data-tex="\tau = \lambda_1 + \lambda_2">\tau = \lambda_1 + \lambda_2</span> and the determinant <span class="m" data-tex="\Delta = \lambda_1\lambda_2">\Delta = \lambda_1\lambda_2</span> (chapter 13).</dd>
+    <dt>saddle, node, spiral, center</dt><dd>Saddle (in along one direction, out along another), node (all in or all out), spiral (winding in or out), center (closed orbits).</dd>
+    <dt>sink, source</dt><dd>Pulled into the origin (stable) / pushed away (unstable).</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Drag the violet point (τ, Δ) in the upper figure (the trace–det plane); the phase portrait below changes at once. The matrix is built as <span class="m" data-tex="\begin{bmatrix}\tau/2 &amp; 1\\ \tau^2/4 - \Delta &amp; \tau/2\end{bmatrix}">\begin{bmatrix}\tau/2 &amp; 1\\ \tau^2/4 - \Delta &amp; \tau/2\end{bmatrix}</span> so its trace is τ and its determinant Δ.</li>
+      <li>Δ &lt; 0 (below the horizontal axis): saddle. Below the parabola Δ = τ²/4: nodes; above it: spirals. τ &lt; 0 (left) pulls into the origin (sink); τ &gt; 0 (right) pushes out (source).</li>
+      <li>τ = 0, Δ &gt; 0 (on the vertical axis): the paths are closed ellipses (center).</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i2s"><span>Example</span>
+        <button type="button" data-v="saddle" aria-pressed="false">saddle</button>
+        <button type="button" data-v="sink" aria-pressed="false">node (sink)</button>
+        <button type="button" data-v="source" aria-pressed="false">node (source)</button>
+        <button type="button" data-v="spiral" aria-pressed="true">spiral (sink)</button>
+        <button type="button" data-v="center" aria-pressed="false">center</button>
+      </div>
+    </div>
+    <canvas id="cv2a" aria-label="The trace–det plane with a draggable point"></canvas>
+    <canvas id="cv2b" aria-label="The phase portrait of the chosen matrix"></canvas>
+    <div class="read tex" id="r2" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\lambda = \frac{\tau \pm \sqrt{\tau^2 - 4\Delta}}{2},\qquad \Delta \lt 0:\ \text{saddle},\quad 0 \lt \Delta \lt \tfrac{\tau^2}{4}:\ \text{node},\quad \Delta \gt \tfrac{\tau^2}{4}:\ \text{spiral}"></div>
+  <p class="say">In words: the two eigenvalues decide everything, and they are fixed by the trace and the determinant. With Δ &lt; 0 the λ have opposite signs: one direction grows, the other shrinks: a saddle. With Δ &gt; 0 and τ² &gt; 4Δ there are two real λ of the same sign: a node. With τ² &lt; 4Δ the λ = a ± bi are complex and the solutions turn like <span class="m" data-tex="e^{at}(\cos bt, \sin bt)">e^{at}(\cos bt, \sin bt)</span>, winding in when a &lt; 0: a spiral. In or out is decided by the sign of the real part a = τ/2, that is, by the sign of the trace.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="\begin{bmatrix}1 &amp; 2\\ 2 &amp; 1\end{bmatrix}">\begin{bmatrix}1 &amp; 2\\ 2 &amp; 1\end{bmatrix}</span>: τ = 2, Δ = −3 → λ = 3, −1 → saddle.</li>
+      <li><span class="m" data-tex="\begin{bmatrix}-0.5 &amp; 2\\ -2 &amp; -0.5\end{bmatrix}">\begin{bmatrix}-0.5 &amp; 2\\ -2 &amp; -0.5\end{bmatrix}</span>: τ = −1, Δ = 4.25 &gt; τ²/4 = 0.25 → λ = −0.5 ± 2i → spiral sink.</li>
+      <li><span class="m" data-tex="\begin{bmatrix}0 &amp; 1\\ -1 &amp; 0\end{bmatrix}">\begin{bmatrix}0 &amp; 1\\ -1 &amp; 0\end{bmatrix}</span>: τ = 0, Δ = 1 → λ = ±i → center (the orbits are circles).</li>
+    </ol></div>
+  <p class="ref">Read more: <b>MIT 18.06 Lecture 23</b>, <b>ULA §4.4</b> (Dynamical systems).</p>
+  <p class="key"><b>One line to remember.</b> Δ &lt; 0 saddle, τ² &gt; 4Δ node, τ² &lt; 4Δ spiral; τ &lt; 0 stable (sink), τ &gt; 0 unstable (source).</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="Principal axes"><span class="no">3</span>Quadratic forms and principal axes</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>The contours of <span class="m" data-tex="Q(x, y) = 5x^2 + 4xy + 2y^2">Q(x, y) = 5x^2 + 4xy + 2y^2</span> are tilted ellipses. How far must the axes turn for the <span class="m" data-tex="4xy">4xy</span> term to disappear?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>quadratic form</dt><dd><span class="m" data-tex="\mathbf x^TS\mathbf x">\mathbf x^TS\mathbf x</span> with S symmetric: the diagonal holds the <span class="m" data-tex="x^2">x^2</span> and <span class="m" data-tex="y^2">y^2</span> coefficients, each off-diagonal entry half the <span class="m" data-tex="xy">xy</span> coefficient.</dd>
+    <dt>principal axes</dt><dd>The long and short axes of the contour ellipses = the eigenvectors of S.</dd>
+    <dt>x = Qy</dt><dd>Rotated coordinates: y measures along the eigenvector axes (chapter 14's <span class="m" data-tex="Q^T\mathbf x">Q^T\mathbf x</span>).</dd>
+  </dl></div>
+  <div class="derive" aria-label="Principal-axes derivation strip: the tilted ellipse with an xy term, the eigenvector axes, the upright ellipse in rotated coordinates">
+    <div class="dstep"><span class="dn">1</span><canvas id="d3a" aria-label="The tilted ellipse Q = 6 with the x and y axes"></canvas>
+      <p class="dt">In x, y coordinates the xy term tilts the ellipse; in the matrix it is the off-diagonal 2.</p>
+      <div class="dm" data-tex="Q = 5x^2 + \Cv{4xy} + 2y^2 = \mathbf x^T\begin{bmatrix}5 & \Cv{2}\\ \Cv{2} & 2\end{bmatrix}\mathbf x"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d3b" aria-label="The same ellipse with the eigenvector axes $\mathbf q_1$, $\mathbf q_2$"></canvas>
+      <p class="dt">Take the eigenvectors <span class="m" data-tex="\mathbf q_1">\mathbf q_1</span>, <span class="m" data-tex="\mathbf q_2">\mathbf q_2</span> of S as the new axes (x = Qy). By chapter 14's spectral theorem <span class="m" data-tex="Q^TSQ = D">Q^TSQ = D</span>.</p>
+      <div class="dm" data-tex="\mathbf x^TS\mathbf x = \mathbf y^T(Q^TSQ)\,\mathbf y = \mathbf y^TD\,\mathbf y"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d3c" aria-label="The ellipse upright in the new coordinates"></canvas>
+      <p class="dt">D is diagonal, so there is no cross term. The semi-axes are <span class="m" data-tex="\sqrt{c/\lambda}">\sqrt{c/\lambda}</span>: for Q = 6, 1 along <span class="m" data-tex="y_1">y_1</span> and √6 along <span class="m" data-tex="y_2">y_2</span>.</p>
+      <div class="dm" data-tex="Q = \Co{6}\,y_1^2 + \Cg{1}\,y_2^2"></div></div>
+  </div>
+  <p class="derive-cap">The larger λ (6) gives the shorter axis: Q climbs fastest in that direction, so it reaches a given height sooner.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Move θ: the new axes <span class="m" data-tex="y_1">y_1</span> (orange dashed) and <span class="m" data-tex="y_2">y_2</span> (green dashed) turn over the grey contours (Q = 1, 3, 6). The box below shows Q in the new coordinates.</li>
+      <li>Find the θ where the <span class="m" data-tex="y_1y_2">y_1y_2</span> coefficient is 0 (about 26.6°): there <span class="m" data-tex="y_1">y_1</span>, <span class="m" data-tex="y_2">y_2</span> lie on the ellipses' short and long axes. 'To the principal axes' jumps there.</li>
+    </ol></div>
+    <div class="ctl">
+      <label>θ <input type="range" id="i3t" min="0" max="90" step="0.5" value="0"><output id="o3t"></output></label>
+      <button type="button" id="b3a">To the principal axes</button>
+    </div>
+    <canvas id="cv3" aria-label="New coordinate axes turning over the contours of Q"></canvas>
+    <div class="read tex" id="r3" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="Q = \mathbf x^TS\mathbf x = \begin{bmatrix}x & y\end{bmatrix}\begin{bmatrix}5 & 2\\ 2 & 2\end{bmatrix}\begin{bmatrix}x\\ y\end{bmatrix} = 5x^2 + 4xy + 2y^2 = \Co{6}\,y_1^2 + \Cg{1}\,y_2^2,\qquad \tan 2\theta = \frac{2b}{a - c} = \frac43"></div>
+  <p class="say">In words: rotating coordinates by <span class="m" data-tex="\mathbf x = Q\mathbf y">\mathbf x = Q\mathbf y</span> (the columns of Q are unit eigenvectors of S) gives <span class="m" data-tex="\mathbf x^TS\mathbf x = \mathbf y^T(Q^TSQ)\mathbf y = \mathbf y^TD\mathbf y">\mathbf x^TS\mathbf x = \mathbf y^T(Q^TSQ)\mathbf y = \mathbf y^TD\mathbf y</span>. D is diagonal, so the cross term is gone, and the contour Q = c is an ellipse with the eigenvectors as axes and semi-axes <span class="m" data-tex="\sqrt{c/\lambda}">\sqrt{c/\lambda}</span>. That is the principal axes theorem; for a 2×2 S = [[a, b], [b, c]] the turning angle also comes straight from <span class="m" data-tex="\tan 2\theta = 2b/(a - c)">\tan 2\theta = 2b/(a - c)</span>.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <ol>
+      <li>S has eigenvalues 6 (<span class="m" data-tex="\mathbf q_1 = (2, 1)/\sqrt5">\mathbf q_1 = (2, 1)/\sqrt5</span>) and 1 (<span class="m" data-tex="\mathbf q_2 = (-1, 2)/\sqrt5">\mathbf q_2 = (-1, 2)/\sqrt5</span>). θ = arctan(1/2) = 26.57°, <span class="m" data-tex="\tan 2\theta = 4/3">\tan 2\theta = 4/3</span>.</li>
+      <li>The <span class="m" data-tex="y_1y_2">y_1y_2</span> coefficient in rotated coordinates: 4 at θ = 0°, 2.733 at 10°, 1.136 at 20°, 0 at 26.57°, −2.260 at 40°.</li>
+      <li>Q = 6: <span class="m" data-tex="y_1^2 + y_2^2/6 = 1">y_1^2 + y_2^2/6 = 1</span> → semi-axis 1 along <span class="m" data-tex="\mathbf q_1">\mathbf q_1</span> and √6 ≈ 2.449 along <span class="m" data-tex="\mathbf q_2">\mathbf q_2</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §7.2</b> (Quadratic forms), <b>MIT 18.06 Lecture 27</b> (Positive definite matrices and minima).</p>
+  <p class="key"><b>One line to remember.</b> Principal axes = the eigenvectors of S; in those coordinates <span class="m" data-tex="Q = \lambda_1y_1^2 + \lambda_2y_2^2">Q = \lambda_1y_1^2 + \lambda_2y_2^2</span> (no cross term).</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="Definiteness, conics"><span class="no">4</span>Definiteness and conic sections</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>The graph of <span class="m" data-tex="Q = \mathbf x^TS\mathbf x">Q = \mathbf x^TS\mathbf x</span> can be a bowl or a saddle. What decides the shape, and what curve is the contour <span class="m" data-tex="\mathbf x^TS\mathbf x = 1">\mathbf x^TS\mathbf x = 1</span>?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>positive definite</dt><dd>Q &gt; 0 for every x ≠ 0: all λ &gt; 0 (negative definite: all λ &lt; 0).</dd>
+    <dt>indefinite</dt><dd>The λ have mixed signs: Q takes both signs.</dd>
+    <dt>semidefinite</dt><dd>All λ ≥ 0 with at least one 0: Q ≥ 0, but Q = 0 along some direction.</dd>
+    <dt>conic section</dt><dd>The shape of <span class="m" data-tex="\mathbf x^TS\mathbf x = 1">\mathbf x^TS\mathbf x = 1</span>: an ellipse, a hyperbola, two parallel lines, or nothing.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Drag to rotate. 'Positive definite': a bowl rising in every direction; the contours on the floor are ellipses, and the violet curve is <span class="m" data-tex="\mathbf x^TS\mathbf x = 1">\mathbf x^TS\mathbf x = 1</span>.</li>
+      <li>'Indefinite': a saddle rising along the orange axis (λ &gt; 0) and falling along the green one (λ &lt; 0); the contours are hyperbolas.</li>
+      <li>'Semidefinite': a flat-bottomed trough along the green direction (λ = 0), and <span class="m" data-tex="\mathbf x^TS\mathbf x = 1">\mathbf x^TS\mathbf x = 1</span> is two parallel lines. 'Negative definite' is an upside-down bowl, so no point has <span class="m" data-tex="\mathbf x^TS\mathbf x = 1">\mathbf x^TS\mathbf x = 1</span>.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i4s"><span>S</span>
+        <button type="button" data-v="pd" aria-pressed="true">positive definite</button>
+        <button type="button" data-v="ind" aria-pressed="false">indefinite</button>
+        <button type="button" data-v="semi" aria-pressed="false">semidefinite</button>
+        <button type="button" data-v="nd" aria-pressed="false">negative definite</button>
+      </div>
+    </div>
+    <canvas id="cv4" aria-label="3D surface of the quadratic form with its floor contours and principal axes"></canvas>
+    <div class="read tex" id="r4" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="Q = \lambda_1y_1^2 + \lambda_2y_2^2:\qquad \lambda_1, \lambda_2 \gt 0 \Rightarrow \text{ellipse},\quad \lambda_1\lambda_2 \lt 0 \Rightarrow \text{hyperbola},\quad \lambda_2 = 0 \lt \lambda_1 \Rightarrow \text{two lines}"></div>
+  <p class="say">In words: in principal-axes coordinates <span class="m" data-tex="Q = \lambda_1y_1^2 + \lambda_2y_2^2">Q = \lambda_1y_1^2 + \lambda_2y_2^2</span>, so the signs of the λ decide the shape. For a 2×2 matrix the eigenvalues are not even needed: <span class="m" data-tex="\lambda_1\lambda_2 = \det S">\lambda_1\lambda_2 = \det S</span> and <span class="m" data-tex="\lambda_1 + \lambda_2 = a + c">\lambda_1 + \lambda_2 = a + c</span>, so a &gt; 0 with det S &gt; 0 means positive definite and det S &lt; 0 means indefinite. A positive definite matrix is a bowl with a single bottom, which is why it matters in minimum problems (<span class="m" data-tex="A^TA">A^TA</span> in chapter 11's least squares, energy).</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="\begin{bmatrix}5 &amp; 2\\ 2 &amp; 2\end{bmatrix}">\begin{bmatrix}5 &amp; 2\\ 2 &amp; 2\end{bmatrix}</span>: a = 5 &gt; 0, det = 6 &gt; 0 → positive definite (λ = 6, 1): <span class="m" data-tex="\mathbf x^TS\mathbf x = 1">\mathbf x^TS\mathbf x = 1</span> is an ellipse.</li>
+      <li><span class="m" data-tex="\begin{bmatrix}1 &amp; 2\\ 2 &amp; -2\end{bmatrix}">\begin{bmatrix}1 &amp; 2\\ 2 &amp; -2\end{bmatrix}</span>: det = −6 &lt; 0 → indefinite (λ = 2, −3): a hyperbola.</li>
+      <li><span class="m" data-tex="\begin{bmatrix}1 &amp; 2\\ 2 &amp; 4\end{bmatrix}">\begin{bmatrix}1 &amp; 2\\ 2 &amp; 4\end{bmatrix}</span>: det = 0 → semidefinite (λ = 5, 0). <span class="m" data-tex="Q = x^2 + 4xy + 4y^2 = (x + 2y)^2 = 1">Q = x^2 + 4xy + 4y^2 = (x + 2y)^2 = 1</span> → the two lines <span class="m" data-tex="x + 2y = \pm 1">x + 2y = \pm 1</span>.</li>
+      <li><span class="m" data-tex="\begin{bmatrix}-3 &amp; 1\\ 1 &amp; -2\end{bmatrix}">\begin{bmatrix}-3 &amp; 1\\ 1 &amp; -2\end{bmatrix}</span>: a = −3 &lt; 0, det = 5 &gt; 0 → negative definite (λ = −1.382, −3.618): no point has Q = 1.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §7.2</b> (Definite symmetric matrices), <b>MIT 18.06 Lecture 27</b>.</p>
+  <p class="key"><b>One line to remember.</b> The signs of the λ give the shape: all + a bowl and ellipses, mixed a saddle and hyperbolas, a zero a trough and parallel lines. For 2×2: a &gt; 0 and det &gt; 0 ⇔ positive definite.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="LU, pivoting"><span class="no">5</span>LU and partial pivoting</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>How does a computer solve <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>, and why is a very small pivot dangerous?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>A = LU</dt><dd>L = a lower-triangular matrix (1s on the diagonal) holding the elimination multipliers; U = the echelon form.</dd>
+    <dt>round-off</dt><dd>Round-off error: a computer keeps only a few significant digits (about 16 normally; simulated here with d digits).</dd>
+    <dt>partial pivoting</dt><dd>Choosing the entry of largest absolute value in the column as the pivot (swapping rows): PA = LU.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>The system <span class="m" data-tex="\varepsilon x_1 + x_2 = 1">\varepsilon x_1 + x_2 = 1</span>, <span class="m" data-tex="x_1 + x_2 = 2">x_1 + x_2 = 2</span> is solved keeping only d significant digits. Red ○ = no pivoting (ε is the pivot); green □ = rows swapped so 1 is the pivot.</li>
+      <li>Raise k to shrink ε = 10⁻ᵏ: without pivoting the error in <span class="m" data-tex="x_1">x_1</span> grows to 100%, because the huge multiplier 1/ε buries information in round-off.</li>
+      <li>More digits d only push the breakdown to smaller ε; the problem stays. With pivoting the error stays about ε.</li>
+    </ol></div>
+    <div class="ctl">
+      <label>k (ε = 10⁻ᵏ) <input type="range" id="i5k" min="1" max="10" step="1" value="5"><output id="o5k"></output></label>
+      <label>digits d <input type="range" id="i5d" min="3" max="8" step="1" value="4"><output id="o5d"></output></label>
+    </div>
+    <canvas id="cv5" aria-label="The error in x₁ versus ε, without and with pivoting"></canvas>
+    <div class="read tex" id="r5" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="A = LU:\quad \begin{bmatrix}1 & 1 & 1\\ 2 & 1 & -1\\ 1 & -1 & 2\end{bmatrix} = \begin{bmatrix}1 & 0 & 0\\ \Co{2} & 1 & 0\\ \Co{1} & \Cg{2} & 1\end{bmatrix}\begin{bmatrix}1 & 1 & 1\\ 0 & -1 & -3\\ 0 & 0 & 7\end{bmatrix},\qquad A\mathbf x = \mathbf b:\ L\mathbf y = \mathbf b,\ \ U\mathbf x = \mathbf y"></div>
+  <p class="say">In words: LU is chapter 1's elimination written down. U is the echelon form and L holds the multipliers used (the 2 of <span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span>, the 1 of <span class="m" data-tex="R_3 - R_1">R_3 - R_1</span>, the 2 of <span class="m" data-tex="R_3 - 2R_2">R_3 - 2R_2</span>). Then for each new b only <span class="m" data-tex="L\mathbf y = \mathbf b">L\mathbf y = \mathbf b</span> (substitute top-down) and <span class="m" data-tex="U\mathbf x = \mathbf y">U\mathbf x = \mathbf y</span> (bottom-up) remain. A computer rounds at every step; dividing by a tiny pivot ε makes the multiplier 1/ε huge, and small information disappears into the rounding of that huge number. That is why MATLAB's lu and A\b always pick the largest entry in the column as the pivot (partial pivoting, PA = LU).</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <ol>
+      <li>Checking LU: row 2 of L times U = <span class="m" data-tex="2(1, 1, 1) + (0, -1, -3) = (2, 1, -1)">2(1, 1, 1) + (0, -1, -3) = (2, 1, -1)</span>; row 3 = <span class="m" data-tex="(1, 1, 1) + 2(0, -1, -3) + (0, 0, 7) = (1, -1, 2)">(1, 1, 1) + 2(0, -1, -3) + (0, 0, 7) = (1, -1, 2)</span>.</li>
+      <li>d = 4, ε = 10⁻⁵, no pivoting: multiplier 100000, <span class="m" data-tex="u_{22} = 1 - 100000 \to -100000">u_{22} = 1 - 100000 \to -100000</span> (rounded), <span class="m" data-tex="x_2 = 1">x_2 = 1</span>, <span class="m" data-tex="x_1 = (1 - 1)/\varepsilon = 0">x_1 = (1 - 1)/\varepsilon = 0</span>. The true value is 1.00001: a 100% error.</li>
+      <li>With the rows swapped: multiplier 0.00001, <span class="m" data-tex="u_{22} = 1.000">u_{22} = 1.000</span>, <span class="m" data-tex="x_2 = 1">x_2 = 1</span>, <span class="m" data-tex="x_1 = 2 - 1 = 1">x_1 = 2 - 1 = 1</span>: error <span class="m" data-tex="10^{-5}">10^{-5}</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §5.1</b> (Gaussian elimination revisited: partial pivoting, LU factorizations), <b>MIT 18.06 Lecture 4</b> (Factorization into A = LU).</p>
+  <p class="key"><b>One line to remember.</b> A = LU is elimination written down; tiny pivots magnify round-off, so pivot on the largest entry (PA = LU).</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="Jacobi, Gauss–Seidel"><span class="no">6</span>Iterative methods: Jacobi and Gauss–Seidel</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Instead of elimination, can we start from any guess and correct it a little at a time until we reach the answer?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>Jacobi</dt><dd>Solve each equation for its own diagonal unknown and update all unknowns at once from the old values.</dd>
+    <dt>Gauss–Seidel</dt><dd>The same formulas, but each new value is used immediately in the next equation.</dd>
+    <dt>diagonally dominant</dt><dd>Each diagonal entry outweighs the rest of its row in absolute value → both methods converge.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>The lines are <span class="m" data-tex="4x - y = 7">4x - y = 7</span> (orange) and <span class="m" data-tex="x + 3y = 5">x + 3y = 5</span> (green); their crossing (2, 1) is the solution. Increase the number of steps n.</li>
+      <li>Gauss–Seidel (violet): fixing x with the first equation moves across to the orange line, fixing y with the second moves up or down to the green line: a staircase to the crossing. Jacobi (black) updates x and y together from the old values and jumps diagonally.</li>
+      <li>Drag the black starting point: it converges from anywhere (the diagonal entries 4 and 3 dominate).</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i6s"><span>Method</span>
+        <button type="button" data-v="j" aria-pressed="false">Jacobi</button>
+        <button type="button" data-v="g" aria-pressed="false">Gauss–Seidel</button>
+        <button type="button" data-v="both" aria-pressed="true">both</button>
+      </div>
+      <label>n <input type="range" id="i6n" min="0" max="8" step="1" value="4"><output id="o6n"></output></label>
+    </div>
+    <canvas id="cv6" aria-label="Two lines and the paths of the Jacobi and Gauss–Seidel iterations"></canvas>
+    <div class="read tex" id="r6" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\text{Jacobi: } x_{k+1} = \frac{7 + y_k}{4},\ \ y_{k+1} = \frac{5 - x_k}{3}\qquad \text{Gauss-Seidel: } x_{k+1} = \frac{7 + y_k}{4},\ \ y_{k+1} = \frac{5 - \Cv{x_{k+1}}}{3}"></div>
+  <p class="say">In words: solve each equation for its own diagonal unknown (the first for x, the second for y) and keep feeding the current guess back in. Jacobi uses only old values in every update; Gauss–Seidel uses each new value right away. The error shrinks by a nearly constant factor per step (about 0.289 for Jacobi and 0.083 for Gauss–Seidel here), so on huge matrices that are mostly zeros (sparse) this beats elimination by far.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <ol>
+      <li>From (0, 0), Jacobi: (1.75, 1.6667) → (2.1667, 1.0833) → (2.0208, 0.9444), with errors 0.712, 0.186, 0.059.</li>
+      <li>Gauss–Seidel: (1.75, 1.0833) → (2.0208, 0.9931) → (1.9983, 1.0006), with errors 0.264, 0.022, 0.0018.</li>
+      <li>The shrink factor: Jacobi's iteration matrix <span class="m" data-tex="\begin{bmatrix}0 &amp; 1/4\\ -1/3 &amp; 0\end{bmatrix}">\begin{bmatrix}0 &amp; 1/4\\ -1/3 &amp; 0\end{bmatrix}</span> has eigenvalues of size <span class="m" data-tex="1/\sqrt{12} \approx 0.289">1/\sqrt{12} \approx 0.289</span>; Gauss–Seidel's is <span class="m" data-tex="1/12 \approx 0.083">1/12 \approx 0.083</span> (the square).</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA chapter 5</b> (Linear algebra and computing) covers numerical computing; iterative methods themselves are not a separate topic in ULA or in the MIT 18.06 lecture list.</p>
+  <p class="key"><b>One line to remember.</b> Iteration = feed the guess back into the equations; dominant diagonals guarantee convergence, and Gauss–Seidel is faster because it uses new values at once.</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="Power method"><span class="no">7</span>The power method: the largest eigenvalue</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Can we find an eigenvalue of a big matrix without the characteristic polynomial? What happens if we keep multiplying some vector by A?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>power method</dt><dd>Repeat <span class="m" data-tex="\mathbf x_{k+1} = A\mathbf x_k / \lVert A\mathbf x_k\rVert">\mathbf x_{k+1} = A\mathbf x_k / \lVert A\mathbf x_k\rVert</span>: multiply, then rescale to length 1.</dd>
+    <dt>dominant eigenvalue</dt><dd>The eigenvalue <span class="m" data-tex="\lambda_1">\lambda_1</span> of largest absolute value (<span class="m" data-tex="|\lambda_1| \gt |\lambda_2| \ge \cdots">|\lambda_1| \gt |\lambda_2| \ge \cdots</span>).</dd>
+    <dt>Rayleigh quotient</dt><dd><span class="m" data-tex="\mathbf x^TA\mathbf x">\mathbf x^TA\mathbf x</span> for a unit x: close to λ when x is close to its eigenvector.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Power-method derivation strip: split the start, the parts grow at different rates, the direction turns to $\mathbf v_1$">
+    <div class="dstep"><span class="dn">1</span><canvas id="d7a" aria-label="x₀ = (1, 0) split into the two eigenvectors"></canvas>
+      <p class="dt"><span class="m" data-tex="A = \begin{bmatrix}4 &amp; 1\\ 2 &amp; 3\end{bmatrix}">A = \begin{bmatrix}4 &amp; 1\\ 2 &amp; 3\end{bmatrix}</span> (λ = 5, 2), <span class="m" data-tex="\mathbf x_0 = (1, 0) = \tfrac23(1, 1) + \tfrac13(1, -2)">\mathbf x_0 = (1, 0) = \tfrac23(1, 1) + \tfrac13(1, -2)</span>.</p>
+      <div class="dm" data-tex="\mathbf x_0 = \Co{c_1}\,\mathbf v_1 + \Cg{c_2}\,\mathbf v_2,\quad \Co{c_1} = \tfrac23,\ \Cg{c_2} = \tfrac13"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d7b" aria-label="The sizes of the two parts on a log scale"></canvas>
+      <p class="dt">After k multiplications the orange part has grown 5ᵏ times and the green part 2ᵏ times (chapter 14's <span class="m" data-tex="A^k = PD^kP^{-1}">A^k = PD^kP^{-1}</span>); on a log scale the two lines spread apart.</p>
+      <div class="dm" data-tex="A^k\mathbf x_0 = \Co{c_1\lambda_1^k}\,\mathbf v_1 + \Cg{c_2\lambda_2^k}\,\mathbf v_2"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d7c" aria-label="The rescaled iterates gathering on the direction of $\mathbf v_1$"></canvas>
+      <p class="dt">Divide by <span class="m" data-tex="\lambda_1^k">\lambda_1^k</span>: the green part dies like <span class="m" data-tex="(\lambda_2/\lambda_1)^k = 0.4^k">(\lambda_2/\lambda_1)^k = 0.4^k</span> and the direction turns to <span class="m" data-tex="\mathbf v_1">\mathbf v_1</span>: 0°, 26.6°, 37.9°, 42.2°, … → 45°.</p>
+      <div class="dm" data-tex="\frac{A^k\mathbf x_0}{\lambda_1^k} = \Co{c_1}\,\mathbf v_1 + \Cg{c_2\big(\tfrac{\lambda_2}{\lambda_1}\big)^k}\,\mathbf v_2 \;\to\; \Co{c_1}\,\mathbf v_1"></div></div>
+  </div>
+  <p class="derive-cap">The speed is set by <span class="m" data-tex="|\lambda_2/\lambda_1|">|\lambda_2/\lambda_1|</span>. If <span class="m" data-tex="c_1 = 0">c_1 = 0</span> (a start on <span class="m" data-tex="\mathbf v_2">\mathbf v_2</span>), there is no <span class="m" data-tex="\mathbf v_1">\mathbf v_1</span> part to grow and the method cannot reach <span class="m" data-tex="\mathbf v_1">\mathbf v_1</span>.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>The violet points on the circle are <span class="m" data-tex="\mathbf x_0, \mathbf x_1, \mathbf x_2, \ldots">\mathbf x_0, \mathbf x_1, \mathbf x_2, \ldots</span>: multiply, rescale to length 1. They gather on the orange line (the eigenvector of the largest λ).</li>
+      <li>Lower graph: the angle to <span class="m" data-tex="\mathbf v_1">\mathbf v_1</span> (log scale) shrinks by <span class="m" data-tex="|\lambda_2/\lambda_1|">|\lambda_2/\lambda_1|</span> each step, a straight line. A shrinks by 0.4, B by 0.9, so B is far slower.</li>
+      <li>Drag the black start <span class="m" data-tex="\mathbf x_0">\mathbf x_0</span> exactly onto the green line (<span class="m" data-tex="\mathbf v_2">\mathbf v_2</span>; −45° for B). With <span class="m" data-tex="c_1 = 0">c_1 = 0</span> the method never reaches <span class="m" data-tex="\mathbf v_1">\mathbf v_1</span>.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i7s"><span>Matrix</span>
+        <button type="button" data-v="A" aria-pressed="true">A: λ = 5, 2</button>
+        <button type="button" data-v="B" aria-pressed="false">B: λ = 5, 4.5</button>
+      </div>
+      <label>k <input type="range" id="i7k" min="0" max="12" step="1" value="6"><output id="o7k"></output></label>
+    </div>
+    <canvas id="cv7" aria-label="Power-method iterates on the unit circle with the eigenvector lines"></canvas>
+    <canvas id="cv7g" aria-label="The angle to $\mathbf v_1$ at each step (log scale)"></canvas>
+    <div class="read tex" id="r7" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\mathbf x_{k+1} = \frac{A\mathbf x_k}{\lVert A\mathbf x_k\rVert},\qquad \lambda_1 \approx \mathbf x_k^TA\mathbf x_k,\qquad \text{error} \propto \left|\frac{\lambda_2}{\lambda_1}\right|^k"></div>
+  <p class="say">In words: this is chapter 14's <span class="m" data-tex="A^k = PD^kP^{-1}">A^k = PD^kP^{-1}</span>. With <span class="m" data-tex="\mathbf x_0 = c_1\mathbf v_1 + c_2\mathbf v_2">\mathbf x_0 = c_1\mathbf v_1 + c_2\mathbf v_2</span>, <span class="m" data-tex="A^k\mathbf x_0 = c_1\lambda_1^k\mathbf v_1 + c_2\lambda_2^k\mathbf v_2">A^k\mathbf x_0 = c_1\lambda_1^k\mathbf v_1 + c_2\lambda_2^k\mathbf v_2</span>, and dividing by <span class="m" data-tex="\lambda_1^k">\lambda_1^k</span> leaves the second part dying like <span class="m" data-tex="(\lambda_2/\lambda_1)^k">(\lambda_2/\lambda_1)^k</span>. Rescaling to length 1 each time only keeps the numbers from overflowing. It needs nothing but matrix products, so it works on enormous matrices (ranking web pages, for example), and its speed is set by <span class="m" data-tex="|\lambda_2/\lambda_1|">|\lambda_2/\lambda_1|</span>. The value λ itself is read from the Rayleigh quotient <span class="m" data-tex="\mathbf x_k^TA\mathbf x_k">\mathbf x_k^TA\mathbf x_k</span>.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <ol>
+      <li>A with <span class="m" data-tex="\mathbf x_0 = (1, 0)">\mathbf x_0 = (1, 0)</span>: <span class="m" data-tex="\mathbf x_1 = (0.8944, 0.4472)">\mathbf x_1 = (0.8944, 0.4472)</span>, <span class="m" data-tex="\mathbf x_2 = (0.7894, 0.6139)">\mathbf x_2 = (0.7894, 0.6139)</span>, <span class="m" data-tex="\mathbf x_3 = (0.7407, 0.6718)">\mathbf x_3 = (0.7407, 0.6718)</span>, … → (0.7071, 0.7071).</li>
+      <li>Angle to <span class="m" data-tex="\mathbf v_1">\mathbf v_1</span>: 45°, 18.43°, 7.13°, 2.79°, 1.11°, 0.44°: about 0.4 times each step. Rayleigh quotient: 4, 5, 5.0769, 5.0415, 5.0182 → 5.</li>
+      <li>B = <span class="m" data-tex="\begin{bmatrix}4.75 &amp; 0.25\\ 0.25 &amp; 4.75\end{bmatrix}">\begin{bmatrix}4.75 &amp; 0.25\\ 0.25 &amp; 4.75\end{bmatrix}</span> (λ = 5, 4.5) from the same start: still 19.2° off after 10 steps.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §5.2</b> (Finding eigenvectors numerically: the power method), <b>MIT 18.06 Lecture 22</b> (powers of A).</p>
+  <p class="key"><b>One line to remember.</b> The direction of <span class="m" data-tex="A^k\mathbf x_0">A^k\mathbf x_0</span> → the eigenvector of the largest |λ|; the error shrinks like <span class="m" data-tex="|\lambda_2/\lambda_1|^k">|\lambda_2/\lambda_1|^k</span>.</p>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2 data-short="Problems"><span class="no">8</span>Problems</h2>
+  <div class="prob"><p class="q"><b>P1.</b> Solve <span class="m" data-tex="\mathbf x' = \begin{bmatrix}3 &amp; 0\\ 0 &amp; -1\end{bmatrix}\mathbf x">\mathbf x' = \begin{bmatrix}3 &amp; 0\\ 0 &amp; -1\end{bmatrix}\mathbf x</span> with <span class="m" data-tex="\mathbf x(0) = (2, 5)">\mathbf x(0) = (2, 5)</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>Diagonal, so the equations are already separate: <span class="m" data-tex="x' = 3x">x' = 3x</span>, <span class="m" data-tex="y' = -y">y' = -y</span>.</li><li><span class="m" data-tex="\mathbf x(t) = (2e^{3t},\ 5e^{-t})">\mathbf x(t) = (2e^{3t},\ 5e^{-t})</span>: growth along x and decay along y, a saddle.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P2.</b> Solve <span class="m" data-tex="\mathbf x' = \begin{bmatrix}1 &amp; 2\\ 2 &amp; 1\end{bmatrix}\mathbf x">\mathbf x' = \begin{bmatrix}1 &amp; 2\\ 2 &amp; 1\end{bmatrix}\mathbf x</span> with <span class="m" data-tex="\mathbf x(0) = (2, 0)">\mathbf x(0) = (2, 0)</span> and name the type of the origin.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>λ = 3: (1, 1); λ = −1: (1, −1).</li><li>(2, 0) = 1(1, 1) + 1(1, −1) → <span class="m" data-tex="\mathbf x(t) = e^{3t}(1, 1) + e^{-t}(1, -1)">\mathbf x(t) = e^{3t}(1, 1) + e^{-t}(1, -1)</span>.</li><li>Eigenvalues of opposite sign: a saddle (τ = 2, Δ = −3).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P3.</b> What type is the origin for <span class="m" data-tex="A = \begin{bmatrix}-1 &amp; 3\\ -3 &amp; -1\end{bmatrix}">A = \begin{bmatrix}-1 &amp; 3\\ -3 &amp; -1\end{bmatrix}</span>?</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>τ = −2, Δ = 1 + 9 = 10, τ²/4 = 1 &lt; 10 → complex λ = −1 ± 3i.</li><li>Real part −1 &lt; 0: a spiral sink (winding into the origin).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P4.</b> Write <span class="m" data-tex="Q = 3x^2 - 2xy + 3y^2">Q = 3x^2 - 2xy + 3y^2</span> as <span class="m" data-tex="\mathbf x^TS\mathbf x">\mathbf x^TS\mathbf x</span> and find the principal axes and the form in those coordinates.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="S = \begin{bmatrix}3 &amp; -1\\ -1 &amp; 3\end{bmatrix}">S = \begin{bmatrix}3 &amp; -1\\ -1 &amp; 3\end{bmatrix}</span> (half of the xy coefficient −2).</li><li>λ = 4: (1, −1)/√2; λ = 2: (1, 1)/√2 → <span class="m" data-tex="Q = 4y_1^2 + 2y_2^2">Q = 4y_1^2 + 2y_2^2</span>.</li><li>Q = 4 is an ellipse: semi-axis 1 along (1, −1) and √2 along (1, 1).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P5.</b> Is <span class="m" data-tex="S = \begin{bmatrix}2 &amp; 3\\ 3 &amp; 4\end{bmatrix}">S = \begin{bmatrix}2 &amp; 3\\ 3 &amp; 4\end{bmatrix}</span> positive definite? What curve is <span class="m" data-tex="\mathbf x^TS\mathbf x = 1">\mathbf x^TS\mathbf x = 1</span>?</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>det = 8 − 9 = −1 &lt; 0: eigenvalues of opposite sign → indefinite (even though a = 2 &gt; 0).</li><li><span class="m" data-tex="\mathbf x^TS\mathbf x = 1">\mathbf x^TS\mathbf x = 1</span> is a hyperbola (λ = 3 ± √10 ≈ 6.162, −0.162).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P6.</b> Find the LU factorization of <span class="m" data-tex="A = \begin{bmatrix}2 &amp; 1\\ 6 &amp; 5\end{bmatrix}">A = \begin{bmatrix}2 &amp; 1\\ 6 &amp; 5\end{bmatrix}</span> and use it to solve <span class="m" data-tex="A\mathbf x = (3, 11)">A\mathbf x = (3, 11)</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>Multiplier 3 (<span class="m" data-tex="R_2 - 3R_1">R_2 - 3R_1</span>): <span class="m" data-tex="U = \begin{bmatrix}2 &amp; 1\\ 0 &amp; 2\end{bmatrix}">U = \begin{bmatrix}2 &amp; 1\\ 0 &amp; 2\end{bmatrix}</span>, <span class="m" data-tex="L = \begin{bmatrix}1 &amp; 0\\ 3 &amp; 1\end{bmatrix}">L = \begin{bmatrix}1 &amp; 0\\ 3 &amp; 1\end{bmatrix}</span>.</li><li><span class="m" data-tex="L\mathbf y = (3, 11)">L\mathbf y = (3, 11)</span> → <span class="m" data-tex="\mathbf y = (3, 2)">\mathbf y = (3, 2)</span>. <span class="m" data-tex="U\mathbf x = \mathbf y">U\mathbf x = \mathbf y</span> → <span class="m" data-tex="x_2 = 1">x_2 = 1</span>, <span class="m" data-tex="x_1 = (3 - 1)/2 = 1">x_1 = (3 - 1)/2 = 1</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P7.</b> Do two Jacobi steps and two Gauss–Seidel steps for <span class="m" data-tex="4x - y = 7">4x - y = 7</span>, <span class="m" data-tex="x + 3y = 5">x + 3y = 5</span> from (0, 0).</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>Jacobi: (7/4, 5/3) = (1.75, 1.6667), then ((7 + 1.6667)/4, (5 − 1.75)/3) = (2.1667, 1.0833).</li><li>Gauss–Seidel: x = 1.75, y = (5 − 1.75)/3 = 1.0833; x = (7 + 1.0833)/4 = 2.0208, y = (5 − 2.0208)/3 = 0.9931, closer to the solution (2, 1).</li></ol></details></div>
+</section>
+
+<!-- 9 exam-style problems -->
+<section id="sx">
+  <h2 data-short="Exam prep"><span class="no">9</span>Exam-style problems</h2>
+  <div class="tip"><p class="tag">WHAT EXAMS USUALLY ASK FROM THIS CHAPTER</p><ul class="plain">
+    <li>Solving <span class="m" data-tex="\mathbf x' = A\mathbf x">\mathbf x' = A\mathbf x</span> with an initial value by eigenvectors, and describing the long-time direction.</li>
+    <li>Solutions with complex eigenvalues (written as real solutions), classifying the origin (trace–det).</li>
+    <li>Principal axes of a quadratic form and its max and min on the unit circle; definiteness tests (with a letter k).</li>
+    <li>Solving a system by LU; a few power-method steps by hand.</li>
+  </ul></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: initial-value problem (node)</span><span class="chip lvl">★★</span><span class="chip">about 10 min</span></p>
+    <p class="q"><b>E1.</b> <span class="m" data-tex="\mathbf x' = \begin{bmatrix}-2 &amp; 1\\ 1 &amp; -2\end{bmatrix}\mathbf x">\mathbf x' = \begin{bmatrix}-2 &amp; 1\\ 1 &amp; -2\end{bmatrix}\mathbf x</span>, <span class="m" data-tex="\mathbf x(0) = (1, 3)">\mathbf x(0) = (1, 3)</span>.</p>
+    <ol class="parts"><li>Find the eigenvalues and eigenvectors.</li><li>Write <span class="m" data-tex="\mathbf x(t)">\mathbf x(t)</span>.</li><li>Give <span class="m" data-tex="\mathbf x(1)">\mathbf x(1)</span> to four decimals.</li><li>As t grows, from which direction does <span class="m" data-tex="\mathbf x(t)">\mathbf x(t)</span> enter the origin?</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) λ = −1: (1, 1); λ = −3: (1, −1).</li>
+      <li>(b) (1, 3) = <span class="m" data-tex="c_1">c_1</span>(1, 1) + <span class="m" data-tex="c_2">c_2</span>(1, −1): <span class="m" data-tex="c_1 = 2">c_1 = 2</span>, <span class="m" data-tex="c_2 = -1">c_2 = -1</span> → <span class="m" data-tex="\mathbf x(t) = 2e^{-t}(1, 1) - e^{-3t}(1, -1) = (2e^{-t} - e^{-3t},\ 2e^{-t} + e^{-3t})">\mathbf x(t) = 2e^{-t}(1, 1) - e^{-3t}(1, -1) = (2e^{-t} - e^{-3t},\ 2e^{-t} + e^{-3t})</span>.</li>
+      <li>(c) <span class="m" data-tex="\mathbf x(1) = (0.7358 - 0.0498,\ 0.7358 + 0.0498) = (0.6860, 0.7855)">\mathbf x(1) = (0.7358 - 0.0498,\ 0.7358 + 0.0498) = (0.6860, 0.7855)</span>.</li>
+      <li>(d) The <span class="m" data-tex="e^{-3t}">e^{-3t}</span> part dies first, so it comes in along <span class="m" data-tex="\mathbf v_1">\mathbf v_1</span> = (1, 1), the slow eigenvector.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Answering the direction of the 'fast' λ = −3. The fast part vanishes first; what remains is the slow one.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: complex eigenvalues and a center</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E2.</b> <span class="m" data-tex="\mathbf x' = \begin{bmatrix}0 &amp; 1\\ -4 &amp; 0\end{bmatrix}\mathbf x">\mathbf x' = \begin{bmatrix}0 &amp; 1\\ -4 &amp; 0\end{bmatrix}\mathbf x</span>, <span class="m" data-tex="\mathbf x(0) = (1, 0)">\mathbf x(0) = (1, 0)</span>.</p>
+    <ol class="parts"><li>Find the eigenvalues and classify the origin.</li><li>Write <span class="m" data-tex="\mathbf x(t)">\mathbf x(t)</span> with real functions.</li><li>What is the equation of the orbit and its period?</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) τ = 0, Δ = 4 → λ = ±2i: a center.</li>
+      <li>(b) <span class="m" data-tex="x' = y">x' = y</span>, <span class="m" data-tex="y' = -4x">y' = -4x</span> → <span class="m" data-tex="x'' = -4x">x'' = -4x</span> → <span class="m" data-tex="x = \cos 2t">x = \cos 2t</span> (x(0) = 1, x′(0) = y(0) = 0), and <span class="m" data-tex="y = x' = -2\sin 2t">y = x' = -2\sin 2t</span>.</li>
+      <li>(c) <span class="m" data-tex="x^2 + y^2/4 = 1">x^2 + y^2/4 = 1</span>, an ellipse with semi-axes 1 and 2; period <span class="m" data-tex="2\pi/2 = \pi">2\pi/2 = \pi</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Taking the 2 in λ = ±2i as a radius. It is the angular speed (period π); the orbit's shape comes from A and the initial value.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: principal axes, max and min on the unit circle</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E3.</b> <span class="m" data-tex="Q = 5x^2 + 8xy + 5y^2">Q = 5x^2 + 8xy + 5y^2</span>.</p>
+    <ol class="parts"><li>Find the principal axes and the form in those coordinates.</li><li>Sketch the curve Q = 9 (axes and semi-axes).</li><li>Find the max and min of Q on <span class="m" data-tex="x^2 + y^2 = 1">x^2 + y^2 = 1</span> and where they occur.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) <span class="m" data-tex="S = \begin{bmatrix}5 &amp; 4\\ 4 &amp; 5\end{bmatrix}">S = \begin{bmatrix}5 &amp; 4\\ 4 &amp; 5\end{bmatrix}</span>: λ = 9 with (1, 1)/√2; λ = 1 with (1, −1)/√2 → <span class="m" data-tex="Q = 9y_1^2 + y_2^2">Q = 9y_1^2 + y_2^2</span>.</li>
+      <li>(b) <span class="m" data-tex="y_1^2 + y_2^2/9 = 1">y_1^2 + y_2^2/9 = 1</span>: an ellipse with semi-axis 1 along (1, 1) and 3 along (1, −1).</li>
+      <li>(c) On the unit circle <span class="m" data-tex="y_1^2 + y_2^2 = 1">y_1^2 + y_2^2 = 1</span>, so Q lies between 9 and 1: max 9 at ±(1, 1)/√2, min 1 at ±(1, −1)/√2.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Putting the whole xy coefficient 8 off the diagonal. Each off-diagonal entry is half of it, 4 (<span class="m" data-tex="2 \cdot 4\,xy = 8xy">2 \cdot 4\,xy = 8xy</span>).</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: definiteness with a letter</span><span class="chip lvl">★</span><span class="chip">about 5 min</span></p>
+    <p class="q"><b>E4.</b> <span class="m" data-tex="S = \begin{bmatrix}2 &amp; k\\ k &amp; 2\end{bmatrix}">S = \begin{bmatrix}2 &amp; k\\ k &amp; 2\end{bmatrix}</span>.</p>
+    <ol class="parts"><li>For which k is S positive definite?</li><li>For k = 3, what curve is <span class="m" data-tex="\mathbf x^TS\mathbf x = 1">\mathbf x^TS\mathbf x = 1</span>?</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) a = 2 &gt; 0, so we need det = 4 − k² &gt; 0 ⇔ |k| &lt; 2.</li>
+      <li>(b) k = 3: det = −5 &lt; 0 → indefinite (λ = 5, −1) → the hyperbola <span class="m" data-tex="5y_1^2 - y_2^2 = 1">5y_1^2 - y_2^2 = 1</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Calling it positive definite because the diagonal is positive; the determinant has to be checked too.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: solve with LU</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E5.</b> Find the LU factorization of <span class="m" data-tex="A = \begin{bmatrix}2 &amp; 1 &amp; 1\\ 4 &amp; 3 &amp; 3\\ 8 &amp; 7 &amp; 9\end{bmatrix}">A = \begin{bmatrix}2 &amp; 1 &amp; 1\\ 4 &amp; 3 &amp; 3\\ 8 &amp; 7 &amp; 9\end{bmatrix}</span> and solve <span class="m" data-tex="A\mathbf x = (4, 10, 24)">A\mathbf x = (4, 10, 24)</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li><span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span> → (0, 1, 1); <span class="m" data-tex="R_3 - 4R_1">R_3 - 4R_1</span> → (0, 3, 5); <span class="m" data-tex="R_3 - 3R_2">R_3 - 3R_2</span> → (0, 0, 2).</li>
+      <li><span class="m" data-tex="L = \begin{bmatrix}1 &amp; 0 &amp; 0\\ 2 &amp; 1 &amp; 0\\ 4 &amp; 3 &amp; 1\end{bmatrix}">L = \begin{bmatrix}1 &amp; 0 &amp; 0\\ 2 &amp; 1 &amp; 0\\ 4 &amp; 3 &amp; 1\end{bmatrix}</span>, <span class="m" data-tex="U = \begin{bmatrix}2 &amp; 1 &amp; 1\\ 0 &amp; 1 &amp; 1\\ 0 &amp; 0 &amp; 2\end{bmatrix}">U = \begin{bmatrix}2 &amp; 1 &amp; 1\\ 0 &amp; 1 &amp; 1\\ 0 &amp; 0 &amp; 2\end{bmatrix}</span>.</li>
+      <li><span class="m" data-tex="L\mathbf y = \mathbf b">L\mathbf y = \mathbf b</span>: <span class="m" data-tex="y_1 = 4">y_1 = 4</span>, <span class="m" data-tex="y_2 = 10 - 8 = 2">y_2 = 10 - 8 = 2</span>, <span class="m" data-tex="y_3 = 24 - 16 - 6 = 2">y_3 = 24 - 16 - 6 = 2</span>. <span class="m" data-tex="U\mathbf x = \mathbf y">U\mathbf x = \mathbf y</span>: <span class="m" data-tex="x_3 = 1">x_3 = 1</span>, <span class="m" data-tex="x_2 = 2 - 1 = 1">x_2 = 2 - 1 = 1</span>, <span class="m" data-tex="x_1 = (4 - 1 - 1)/2 = 1">x_1 = (4 - 1 - 1)/2 = 1</span>.</li>
+      <li><span class="m" data-tex="\mathbf x = (1, 1, 1)">\mathbf x = (1, 1, 1)</span>; det A = 2 · 1 · 2 = 4 (the product of the pivots).</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Putting the multipliers into L with the wrong sign (<span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span> puts +2 into L).</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: the power method by hand</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E6.</b> <span class="m" data-tex="A = \begin{bmatrix}2 &amp; 1\\ 1 &amp; 2\end{bmatrix}">A = \begin{bmatrix}2 &amp; 1\\ 1 &amp; 2\end{bmatrix}</span>, <span class="m" data-tex="\mathbf x_0 = (1, 0)">\mathbf x_0 = (1, 0)</span> (without rescaling).</p>
+    <ol class="parts"><li>Compute <span class="m" data-tex="\mathbf x_1, \mathbf x_2, \mathbf x_3">\mathbf x_1, \mathbf x_2, \mathbf x_3</span> and the Rayleigh quotient <span class="m" data-tex="\mathbf x^TA\mathbf x/\mathbf x^T\mathbf x">\mathbf x^TA\mathbf x/\mathbf x^T\mathbf x</span> at each step.</li><li>What do they converge to, and by what factor does the error shrink per step?</li><li>What if <span class="m" data-tex="\mathbf x_0 = (1, -1)">\mathbf x_0 = (1, -1)</span>?</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) (2, 1), (5, 4), (14, 13). Rayleigh: 2 (<span class="m" data-tex="x_0">x₀</span>), 2.8, 2.9756, 2.9973.</li>
+      <li>(b) λ = 3 and 1 (eigenvectors (1, 1), (1, −1)). The direction → (1, 1) and the estimate → 3. The direction error shrinks by 1/3 per step (the Rayleigh error by (1/3)²).</li>
+      <li>(c) (1, −1) is the eigenvector for λ = 1: <span class="m" data-tex="A\mathbf x_0 = \mathbf x_0">A\mathbf x_0 = \mathbf x_0</span>, so it stays (<span class="m" data-tex="c_1 = 0">c_1 = 0</span>). In real computation round-off creates a tiny <span class="m" data-tex="c_1">c_1</span> and the iterates eventually still turn to (1, 1).</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Reading a component ratio (such as 14/13) as λ. λ is the ratio of <span class="m" data-tex="A\mathbf x_k">A\mathbf x_k</span> to <span class="m" data-tex="\mathbf x_k">\mathbf x_k</span> (or the Rayleigh quotient).</p></details></div>
+</section>
+
+<!-- 10 -->
+<section id="sm">
+  <h2 data-short="MATLAB practice"><span class="no">10</span>MATLAB practice</h2>
+  <p class="note">UMD MATH 240 uses MATLAB in every section. Copy the code below into MATLAB. The expected values were checked by doing the same calculation in Python (tools/ch15_numbers.py, with scipy's expm and lu); MATLAB itself was not available here, so check the plots yourself.</p>
+  <div class="prob"><p class="q"><b>M1.</b> <b class="qt">x′ = Ax two ways</b> Compute <span class="m" data-tex="\mathbf x(1)">\mathbf x(1)</span> with the matrix exponential expm and with eigenvectors, and compare.</p>
+    <div class="codebox"><pre>A = [-2 1; 1 -2];  x0 = [3; 1];  t = 1;
+x1 = expm(A*t) * x0                    % matrix exponential
+[V, D] = eig(A);  c = V \ x0;          % eigen-coordinates
+x1b = V * (exp(diag(D)*t) .* c)        % e^(λt) per eigenvector
+ts = linspace(0, 4, 200);  X = zeros(2, numel(ts));
+for i = 1:numel(ts), X(:,i) = expm(A*ts(i)) * x0; end
+plot(X(1,:), X(2,:)); axis equal; grid on</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">x1  = 0.7855
+      0.6860
+x1b = (the same values)
+diag(D) = -3, -1</p></details></div>
+  <div class="prob"><p class="q"><b>M2.</b> <b class="qt">Contours and principal axes of a quadratic form</b> Plot the contours and overlay the eigenvectors from eig as the principal axes.</p>
+    <div class="codebox"><pre>S = [5 2; 2 2];
+[Q, D] = eig(S)                        % principal axes = columns
+fcontour(@(x,y) 5*x.^2 + 4*x.*y + 2*y.^2, [-2 2 -2 2], 'LevelList', [1 3 6]); hold on
+quiver([0 0], [0 0], Q(1,:), Q(2,:), 0, 'LineWidth', 2); axis equal; grid on</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">D = diag(1, 6)
+Q = ±(0.4472, -0.8944) and ±(0.8944, 0.4472)</p><p>The ellipses' short axis lies along (0.8944, 0.4472) (λ = 6) and the long axis is perpendicular to it (λ = 1).</p></details></div>
+  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">Pivoting and the power method</b> Check that lu swaps rows, then run the power method 20 times.</p>
+    <div class="codebox"><pre>[L, U, P] = lu([1e-8 1; 1 1])          % P swaps the rows
+A = [4 1; 2 3];  x = [1; 0];
+for k = 1:20
+    x = A*x;  x = x / norm(x);          % multiply, rescale
+end
+x, lambda = x' * A * x                 % Rayleigh quotient</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">P = 0 1
+    1 0
+L = 1      0      U = 1  1
+    1e-08  1          0  1.0000
+x = 0.7071  0.7071
+lambda = 5.0000</p></details></div>
+</section>
+
+<!-- 11 -->
+<section id="s9">
+  <h2 data-short="Summary and dictionary"><span class="no">11</span>Summary and dictionary</h2>
+  <div class="tbl"><table>
+    <caption>At a glance</caption>
+    <thead><tr><th class="num">§</th><th>What to remember</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td><span class="m" data-tex="\mathbf x(t) = \sum c_ie^{\lambda_it}\mathbf v_i">\mathbf x(t) = \sum c_ie^{\lambda_it}\mathbf v_i</span>; the most negative λ dies first.</td></tr>
+      <tr><td class="num">2</td><td>Classify by τ, Δ: Δ &lt; 0 saddle, τ² &gt; 4Δ node, τ² &lt; 4Δ spiral; the sign of τ = stable or unstable.</td></tr>
+      <tr><td class="num">3</td><td>Principal axes = eigenvectors of S; <span class="m" data-tex="Q = \lambda_1y_1^2 + \lambda_2y_2^2">Q = \lambda_1y_1^2 + \lambda_2y_2^2</span> with semi-axes <span class="m" data-tex="\sqrt{c/\lambda}">\sqrt{c/\lambda}</span>.</td></tr>
+      <tr><td class="num">4</td><td>Signs of λ = shape: bowl/ellipse, saddle/hyperbola, trough/lines; for 2×2, a &gt; 0 and det &gt; 0.</td></tr>
+      <tr><td class="num">5</td><td>A = LU (elimination recorded); tiny pivots magnify round-off → partial pivoting, PA = LU.</td></tr>
+      <tr><td class="num">6</td><td>Jacobi and Gauss–Seidel: feed the guess back; diagonal dominance converges, GS is faster.</td></tr>
+      <tr><td class="num">7</td><td>Power method: the direction → the eigenvector of the largest |λ|, error <span class="m" data-tex="|\lambda_2/\lambda_1|^k">|\lambda_2/\lambda_1|^k</span>.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl"><table>
+    <caption>Dictionary</caption>
+    <thead><tr><th>Term</th><th>Full name</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>x′ = Ax</td><td>system of linear ODEs</td><td>velocity = A × position</td></tr>
+      <tr><td><span class="m" data-tex="e^{At}">e^{At}</span></td><td>matrix exponential</td><td><span class="m" data-tex="\mathbf x(t) = e^{At}\mathbf x_0">\mathbf x(t) = e^{At}\mathbf x_0</span> (MATLAB expm)</td></tr>
+      <tr><td>τ, Δ</td><td>trace, determinant</td><td>the sum and product of the λ</td></tr>
+      <tr><td>saddle / node / spiral / center</td><td>phase portrait types</td><td>the four shapes of phase portraits</td></tr>
+      <tr><td>xᵀSx</td><td>quadratic form</td><td>only squares and products</td></tr>
+      <tr><td>axes</td><td>principal axes</td><td>contour-ellipse axes = eigenvectors</td></tr>
+      <tr><td>S ≻ 0</td><td>positive definite</td><td>Q &gt; 0 for x ≠ 0</td></tr>
+      <tr><td>conic</td><td>conic section</td><td>ellipse, hyperbola, parabola, …</td></tr>
+      <tr><td>A = LU</td><td>LU factorization</td><td>lower × upper triangular</td></tr>
+      <tr><td>PA = LU</td><td>partial pivoting</td><td>largest entry as pivot (row swaps)</td></tr>
+      <tr><td>Jacobi, GS</td><td>Jacobi, Gauss–Seidel iteration</td><td>solving by repeated correction</td></tr>
+      <tr><td>xᵀAx</td><td>Rayleigh quotient</td><td>a λ estimate for a unit x</td></tr>
+      <tr><td>|<span class="m" data-tex="\lambda_2">λ₂</span>/<span class="m" data-tex="\lambda_1">λ₁</span>|</td><td>convergence ratio</td><td>the power method's error factor per step</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">This is the last chapter. Over 15 weeks we went from linear systems (chapter 1) through matrices, determinants, vector spaces, linear transformations and eigenvalues to applications. The two pictures of chapter 1, 'where lines and planes meet' and 'mixing columns to make b', carried the same idea all the way, and this chapter's three applications (differential equations, the principal axes of quadratic forms, the power method) all collapse into one sentence: in good coordinates (eigenvectors) things are simple. To go further, the singular value decomposition, the best coordinates for every matrix (SVD: ULA §7.4–7.5, MIT 18.06 Lecture 29), is the natural next step. <a href="index.html">Back to the contents</a></p>
+</section>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/plan.js"></script>
+<script src="assets/la.js"></script>
+<script src="assets/la3d.js"></script>
+<script src="assets/la2d.js"></script>
+<script src="ch15.js"></script>
+</body>
+</html>

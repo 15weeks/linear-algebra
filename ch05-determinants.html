@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MATH240 Ch 5 · Determinants</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/la.css">
+</head>
+<body data-chapter="5" data-base="ch05-determinants">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">MATH240 LINEAR ALGEBRA · CHAPTER 5 · PART II · WEEK 5</p>
+  <h1>Determinants</h1>
+  <p class="topic">The 2×2 determinant as a signed area factor, deriving ad − bc, 3×3 as a volume factor, row operations and the determinant, evaluation by elimination (the product of the pivots), minors and cofactor expansion, det(AB) = det A · det B, Cramer's rule and the adjugate</p>
+  <p class="lead">A square matrix A moves the plane (or space). The single number recording by what factor areas (volumes) change, and whether orientation flips, is the <b>determinant</b> det A. This chapter does not start from a formula: it derives ad − bc from the picture of the unit square turning into a parallelogram, and from three properties, 'what row operations do to area', it derives evaluation by elimination, cofactor expansion, det(AB) = det A det B and Cramer's rule. The conclusion in one line: det A ≠ 0 ⇔ A does not flatten the plane ⇔ A has an inverse ⇔ the solution is unique. Colours: the first, second and third column (or row) are <span class="c-miss"><span class="ck"></span>orange</span>, <span class="c-ok"><span class="ck"></span>green</span> and <span class="c-sig"><span class="ck"></span>blue</span>; an area or volume is <span class="c-vio"><span class="ck"></span>violet</span> when its sign is + and <span class="c-fa"><span class="ck"></span>red</span> when orientation flips (−); the b of Cramer's rule is red too. Lines and dots called 'black' appear white in dark mode.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 214" role="img" aria-label="Chapter 5 map" style="font-family: var(--sans);">
+      <defs><marker id="m5a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">Chapter map (click a box to jump to its section)</text>
+      <text x="16" y="44" font-size="11.5" font-weight="700" fill="var(--sig)">Meaning: area and volume factor</text>
+      <a href="#s1"><rect x="16" y="52" width="170" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="101" y="76" font-size="11" text-anchor="middle" fill="var(--ink)">|det| = area factor</text><text x="101" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">① 2×2 area</text></a>
+      <a href="#s2"><rect x="206" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">box − pieces</text><text x="291" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② ad − bc</text></a>
+      <a href="#s3"><rect x="396" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">base × height</text><text x="481" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">③ 3×3 volume</text></a>
+      <text x="16" y="136" font-size="11.5" font-weight="700" fill="var(--fa)">How to compute it</text>
+      <a href="#s4"><rect x="16" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">a shear keeps it</text><text x="101" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ Row operations</text></a>
+      <a href="#s5"><rect x="206" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">(−1)ˢ × pivots</text><text x="291" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ By elimination</text></a>
+      <a href="#s6"><rect x="396" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">cross out row, column</text><text x="481" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑥ Cofactor expansion</text></a>
+      <text x="594" y="44" font-size="11.5" font-weight="700" fill="var(--ok)">Consequences</text>
+      <a href="#s7"><rect x="594" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="679" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">factors multiply, inverse</text><text x="679" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑦ det(AB)</text></a>
+      <a href="#s8"><rect x="594" y="144" width="170" height="58" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="679" y="168" font-size="11" text-anchor="middle" fill="var(--ink)">a ratio of areas</text><text x="679" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑧ Cramer's rule</text></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M186 81H204" marker-end="url(#m5a)"/><path d="M376 81H394" marker-end="url(#m5a)"/><path d="M186 173H204" marker-end="url(#m5a)"/><path d="M376 173H394" marker-end="url(#m5a)"/><path d="M566 173H580V81H592" marker-end="url(#m5a)"/><path d="M679 110V142" marker-end="url(#m5a)"/><path d="M481 110V122H101V142" stroke-dasharray="3 3" marker-end="url(#m5a)"/></g>
+      <text x="300" y="135" font-size="10.5" fill="var(--muted)">how to compute</text>
+    </svg>
+  </div>
+</header>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="2×2 area factor"><span class="no">1</span>2×2: how much do areas grow</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>The matrix A sends the unit square (area 1, spanned by <span class="m" data-tex="e_1">e₁</span> and <span class="m" data-tex="e_2">e₂</span>) to the parallelogram spanned by its columns <span class="m" data-tex="a_1">a₁</span> and <span class="m" data-tex="a_2">a₂</span> (chapter 2). By what factor does area change? Can orientation flip?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>det A</dt><dd>The determinant: the area factor with an orientation sign; also written <span class="m" data-tex="\begin{vmatrix}a &amp; b\\ c &amp; d\end{vmatrix}">\begin{vmatrix}a &amp; b\\ c &amp; d\end{vmatrix}</span>.</dd>
+    <dt>orientation</dt><dd>The short turn from <span class="m" data-tex="a_1">a₁</span> to <span class="m" data-tex="a_2">a₂</span>: counterclockwise (like <span class="m" data-tex="e_1">e₁</span> → <span class="m" data-tex="e_2">e₂</span>) gives +, clockwise gives − (flipped like a mirror image).</dd>
+    <dt>singular</dt><dd>det A = 0: the plane is flattened onto a line (or a point) and cannot be undone (chapter 3).</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Drag the tips of the orange <span class="m" data-tex="a_1">a₁</span> and the green <span class="m" data-tex="a_2">a₂</span>. Every cell of the blue grid becomes the same parallelogram, and each cell's area is |det A|.</li>
+      <li>Swing <span class="m" data-tex="a_2">a₂</span> past <span class="m" data-tex="a_1">a₁</span> to its clockwise side: det turns negative (red) and the turn arrow becomes clockwise; the plane has been mirrored.</li>
+      <li>Press 'flat': the two columns are on one line, det = 0, and the whole plane collapses onto a line.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i1s"><span>Example</span>
+        <button type="button" data-v="ex" aria-pressed="true">det 5</button>
+        <button type="button" data-v="swap" aria-pressed="false">columns swapped</button>
+        <button type="button" data-v="flat" aria-pressed="false">flat</button>
+      </div>
+    </div>
+    <canvas id="cv1" aria-label="Figure of the unit square turning into the parallelogram of two columns, with its signed area"></canvas>
+    <div class="read tex" id="r1" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\det\begin{bmatrix}\Co{a} & \Cg{b}\\ \Co{c} & \Cg{d}\end{bmatrix} = ad - bc = \pm\,\text{area of the parallelogram of } \Co{\mathbf a_1} = \Co{(a, c)},\ \Cg{\mathbf a_2} = \Cg{(b, d)}"></div>
+  <p class="say">In words: A turns every cell of the plane into the same parallelogram, so every shape's area is multiplied by the same factor |det A|. The sign is orientation: + if the turn from <span class="m" data-tex="a_1">a₁</span> to <span class="m" data-tex="a_2">a₂</span> is counterclockwise like <span class="m" data-tex="e_1">e₁</span> to <span class="m" data-tex="e_2">e₂</span>, − if clockwise. If det A = 0 the parallelogram is flat with area 0, the whole plane falls onto a line, and nothing can undo it.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="\det\begin{bmatrix}3 &amp; 1\\ 1 &amp; 2\end{bmatrix} = 3\cdot 2 - 1\cdot 1 = 5">\det\begin{bmatrix}3 &amp; 1\\ 1 &amp; 2\end{bmatrix} = 3\cdot 2 - 1\cdot 1 = 5</span>: areas grow 5 times, orientation kept.</li>
+      <li>Swap the columns: <span class="m" data-tex="\det\begin{bmatrix}1 &amp; 3\\ 2 &amp; 1\end{bmatrix} = 1 - 6 = -5">\det\begin{bmatrix}1 &amp; 3\\ 2 &amp; 1\end{bmatrix} = 1 - 6 = -5</span>: the same area, orientation flipped.</li>
+      <li><span class="m" data-tex="\det\begin{bmatrix}2 &amp; 4\\ 1 &amp; 2\end{bmatrix} = 4 - 4 = 0">\det\begin{bmatrix}2 &amp; 4\\ 1 &amp; 2\end{bmatrix} = 4 - 4 = 0</span>: the flattening matrix of chapter 4 (its null space is a line).</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §3.4</b> (Determinants of 2×2 matrices), <b>MIT 18.06 Lecture 18</b> (Properties of determinants).</p>
+  <p class="key"><b>One line to remember.</b> det A = area factor × orientation sign; 0 means flattened, no inverse.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="ad − bc"><span class="no">2</span>Deriving ad − bc from a picture</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Why is the parallelogram's area exactly ad − bc? Can it be found with nothing but multiplication and subtraction?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt><span class="m" data-tex="a_1">a₁</span> = (a, c), <span class="m" data-tex="a_2">a₂</span> = (b, d)</dt><dd>The two columns of A; in the picture <span class="m" data-tex="a_1">a₁</span> is the lower (flatter) one and <span class="m" data-tex="a_2">a₂</span> the upper one.</dd>
+    <dt>bounding box</dt><dd>The rectangle of width a + b and height c + d that just encloses the parallelogram.</dd>
+  </dl></div>
+  <div class="derive" aria-label="ad − bc derivation strip: the bounding box, the six leftover pieces, the remaining area">
+    <div class="dstep"><span class="dn">1</span><canvas id="d2a" aria-label="The parallelogram and its bounding box"></canvas>
+      <p class="dt">The parallelogram of <span class="m" data-tex="a_1">a₁</span> = (3, 1), <span class="m" data-tex="a_2">a₂</span> = (1, 2) sits in a box of width a + b = 4 and height c + d = 3.</p>
+      <div class="dm" data-tex="(a + b)(c + d) = 4\cdot 3 = 12"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d2b" aria-label="The six leftover pieces inside the box"></canvas>
+      <p class="dt">The leftover pieces: two triangles along <span class="m" data-tex="a_1">a₁</span> (ac/2 each, orange), two along <span class="m" data-tex="a_2">a₂</span> (bd/2 each, green), two corner rectangles (bc each, grey).</p>
+      <div class="dm" data-tex="-\,\Co{ac} - \Cg{bd} - 2bc = -3 - 2 - 2"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d2c" aria-label="The area of the remaining parallelogram"></canvas>
+      <p class="dt">Subtract: ac and bd cancel and only ad − bc is left: 12 − 7 = 5.</p>
+      <div class="dm" data-tex="(a{+}b)(c{+}d) - \Co{ac} - \Cg{bd} - 2bc = ad - bc"></div></div>
+  </div>
+  <p class="derive-cap">This picture has <span class="m" data-tex="a_2">a₂</span> counterclockwise from <span class="m" data-tex="a_1">a₁</span>; with <span class="m" data-tex="a_2">a₂</span> clockwise from <span class="m" data-tex="a_1">a₁</span> the same computation gives −(area), so ad − bc is a signed area.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Change a, b, c, d: 'box − six pieces' always equals ad − bc; compare the two computations below.</li>
+      <li>Set b or c to 0: pieces vanish and the parallelogram becomes the rectangle a × d.</li>
+    </ol></div>
+    <div class="ctl">
+      <label>a <input type="range" id="i2a" min="1.5" max="4" step="0.5" value="3"><output id="o2a"></output></label>
+      <label>b <input type="range" id="i2b" min="0" max="1.5" step="0.5" value="1"><output id="o2b"></output></label>
+      <label>c <input type="range" id="i2c" min="0" max="1.5" step="0.5" value="1"><output id="o2c"></output></label>
+      <label>d <input type="range" id="i2d" min="1.5" max="4" step="0.5" value="2"><output id="o2d"></output></label>
+    </div>
+    <canvas id="cv2" aria-label="Figure that subtracts the pieces from the box as a, b, c, d change"></canvas>
+    <div class="read tex" id="r2" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="(a + b)(c + d) - 2\cdot\Co{\tfrac{ac}{2}} - 2\cdot\Cg{\tfrac{bd}{2}} - 2\,bc = ac + ad + bc + bd - \Co{ac} - \Cg{bd} - 2bc = ad - bc"></div>
+  <p class="say">In words: rather than measuring the slanted parallelogram directly, subtract right triangles and rectangles from an easy box. Expanding, ac and bd cancel and only ad − bc remains. The same idea works in 3×3 (the volume of a parallelepiped), but there are too many pieces, so from section 4 on we compute with properties instead.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p><span class="m" data-tex="a_1">a₁</span> = (4, 1), <span class="m" data-tex="a_2">a₂</span> = (1, 3): box <span class="m" data-tex="(4 + 1)(1 + 3) = 20">(4 + 1)(1 + 3) = 20</span>, pieces <span class="m" data-tex="ac + bd + 2bc = 4 + 3 + 2 = 9">ac + bd + 2bc = 4 + 3 + 2 = 9</span>, area <span class="m" data-tex="20 - 9 = 11 = 4\cdot 3 - 1\cdot 1">20 - 9 = 11 = 4\cdot 3 - 1\cdot 1</span>.</p></div>
+  <p class="ref">Read more: <b>ULA §3.4</b>, <b>MIT 18.06 Lecture 19</b> (Determinant formulas and cofactors).</p>
+  <p class="key"><b>One line to remember.</b> Area = bounding box − six pieces = ad − bc.</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="3×3 volume"><span class="no">3</span>3×3: the volume factor</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>A 3×3 matrix sends the unit cube to the parallelepiped spanned by its three columns. By what factor does volume change?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>parallelepiped</dt><dd>The slanted box spanned by three vectors.</dd>
+    <dt>base × height</dt><dd>Volume = (area of the parallelogram of <span class="m" data-tex="a_1">a₁</span>, <span class="m" data-tex="a_2">a₂</span>) × (perpendicular distance from the tip of <span class="m" data-tex="a_3">a₃</span> to the base).</dd>
+    <dt>sign</dt><dd>+ when <span class="m" data-tex="a_1">a₁</span>, <span class="m" data-tex="a_2">a₂</span>, <span class="m" data-tex="a_3">a₃</span> are in right-handed order like x, y, z; − for the mirror image.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Drag an empty spot to rotate. The base (orange <span class="m" data-tex="a_1">a₁</span>, green <span class="m" data-tex="a_2">a₂</span>) has area 3, and the blue <span class="m" data-tex="a_3">a₃</span> has height h.</li>
+      <li>Decrease h and the volume shrinks; at h = 0, <span class="m" data-tex="a_3">a₃</span> lies in the base and det = 0 (flat).</li>
+      <li>With h &lt; 0, <span class="m" data-tex="a_3">a₃</span> points below the base: det is negative (red); the right-handed order is reversed.</li>
+    </ol></div>
+    <div class="ctl">
+      <label>h <input type="range" id="i3h" min="-1.5" max="2" step="0.25" value="1.5"><output id="o3h"></output></label>
+    </div>
+    <canvas id="cv3" aria-label="3D figure of the parallelepiped of three columns and its height h"></canvas>
+    <div class="read tex" id="r3" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\det\begin{bmatrix}\Co{2} & \Cg{1} & \Cb{0.5}\\ \Co{0} & \Cg{1.5} & \Cb{0.5}\\ \Co{0} & \Cg{0} & \Cb{h}\end{bmatrix} = \underbrace{2 \times 1.5}_{\text{base area } 3} \times \underbrace{h}_{\text{height}} = 3h"></div>
+  <p class="say">In words: the same idea as 2×2. A turns every little cube into the same parallelepiped, so volumes are multiplied by |det A|. Volume = base × height, and the height is measured perpendicular to the base, so sliding <span class="m" data-tex="a_3">a₃</span> parallel to the base (a shear) keeps the volume; that is why the determinant of a triangular matrix is the product of its diagonal. The expanded 3×3 formula <span class="m" data-tex="a(ei - fh) - b(di - fg) + c(dh - eg)">a(ei - fh) - b(di - fg) + c(dh - eg)</span> comes from the cofactor expansion of section 6.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="\det \operatorname{diag}(2, 3, 4) = 24">\det \operatorname{diag}(2, 3, 4) = 24</span>, a 2 × 3 × 4 box. <span class="m" data-tex="\det\begin{bmatrix}2 &amp; 1 &amp; 4\\ 0 &amp; 3 &amp; 5\\ 0 &amp; 0 &amp; 4\end{bmatrix} = 24">\det\begin{bmatrix}2 &amp; 1 &amp; 4\\ 0 &amp; 3 &amp; 5\\ 0 &amp; 0 &amp; 4\end{bmatrix} = 24</span> as well: a slanted box with the same base and height.</li>
+      <li>The pictured matrix: h = 1.5 gives det = 4.5, h = −1 gives −3, h = 0 gives 0.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §3.4</b>, <b>MIT 18.06 Lecture 20</b> (Cramer's rule, inverse matrix, and volume).</p>
+  <p class="key"><b>One line to remember.</b> A 3×3 det = the volume factor (± orientation); a triangular matrix gives the product of its diagonal.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="Row operations, det"><span class="no">4</span>Row operations and the determinant</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>How do the three row operations of elimination change det?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt><span class="m" data-tex="r_1">r₁</span>, <span class="m" data-tex="r_2">r₂</span></dt><dd>The rows of A, seen as vectors. Since det Aᵀ = det A (section 7), the parallelogram of the two rows also has area |det A|.</dd>
+    <dt>shear</dt><dd>Sliding one side along the direction of another: base and height stay, so the area stays.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Row-operation derivation strip: replacement is a shear, a swap flips the sign, scaling multiplies">
+    <div class="dstep"><span class="dn">1</span><canvas id="d4a" aria-label="A shear sliding the tip of r₂ along r₁"></canvas>
+      <p class="dt"><span class="m" data-tex="R_2 \to R_2 + kR_1">R_2 \to R_2 + kR_1</span>: the tip of <span class="m" data-tex="r_2">r₂</span> slides parallel to <span class="m" data-tex="r_1">r₁</span> (a shear). Base <span class="m" data-tex="r_1">r₁</span> and height unchanged, so the area is unchanged.</p>
+      <div class="dm" data-tex="\det(\Co{\mathbf r_1},\ \Cg{\mathbf r_2} + k\Co{\mathbf r_1}) = \det(\Co{\mathbf r_1},\ \Cg{\mathbf r_2})"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d4b" aria-label="Swapping the rows reverses the turning direction"></canvas>
+      <p class="dt"><span class="m" data-tex="R_1 \leftrightarrow R_2">R_1 \leftrightarrow R_2</span>: swapping the order reverses the turn from <span class="m" data-tex="r_1">r₁</span> to <span class="m" data-tex="r_2">r₂</span>, so only the sign changes.</p>
+      <div class="dm" data-tex="\det(\Cg{\mathbf r_2},\ \Co{\mathbf r_1}) = -\det(\Co{\mathbf r_1},\ \Cg{\mathbf r_2})"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d4c" aria-label="Scaling one row by c scales the area by c"></canvas>
+      <p class="dt"><span class="m" data-tex="R_1 \to cR_1">R_1 \to cR_1</span>: one side c times as long, so c times the area (c = 2).</p>
+      <div class="dm" data-tex="\det(c\,\Co{\mathbf r_1},\ \Cg{\mathbf r_2}) = c\,\det(\Co{\mathbf r_1},\ \Cg{\mathbf r_2})"></div></div>
+  </div>
+  <p class="derive-cap">The dashed outline is the original parallelogram (area 5): ① changes shape but keeps 5, ② gives −5, ③ gives 10.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Move k: the tip of the green row slides along the dashed line parallel to the orange row. The parallelogram leans, but det stays.</li>
+      <li>Change c and det is multiplied by c; 'swap rows' only flips the sign.</li>
+    </ol></div>
+    <div class="ctl">
+      <label>k <input type="range" id="i4k" min="-2" max="2" step="0.25" value="0.5"><output id="o4k"></output></label>
+      <label>c <input type="range" id="i4c" min="-2" max="2" step="0.5" value="1"><output id="o4c"></output></label>
+      <button type="button" id="b4s">Swap rows</button>
+    </div>
+    <canvas id="cv4" aria-label="The parallelogram of the two rows under row operations"></canvas>
+    <div class="read tex" id="r4" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="R_i \to R_i + kR_j:\ \det \text{ unchanged},\qquad R_i \leftrightarrow R_j:\ \det \to -\det,\qquad R_i \to c\,R_i:\ \det \to c\,\det"></div>
+  <p class="say">In words: replacement, the workhorse of elimination, leaves det alone; a swap only flips the sign; scaling multiplies det by the factor. So if you record the swaps and factors during elimination, you can recover the original det (section 5). These three properties together with <span class="m" data-tex="\det I = 1">\det I = 1</span> determine det completely.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="\det\begin{bmatrix}3 &amp; 1\\ 1 &amp; 2\end{bmatrix} = 5">\det\begin{bmatrix}3 &amp; 1\\ 1 &amp; 2\end{bmatrix} = 5</span>. <span class="m" data-tex="R_2 + 2R_1">R_2 + 2R_1</span> → <span class="m" data-tex="\begin{bmatrix}3 &amp; 1\\ 7 &amp; 4\end{bmatrix}">\begin{bmatrix}3 &amp; 1\\ 7 &amp; 4\end{bmatrix}</span>: <span class="m" data-tex="12 - 7 = 5">12 - 7 = 5</span> (unchanged).</li>
+      <li>Swap → <span class="m" data-tex="1\cdot 1 - 2\cdot 3 = -5">1\cdot 1 - 2\cdot 3 = -5</span>; <span class="m" data-tex="2R_1">2R_1</span> → <span class="m" data-tex="\begin{bmatrix}6 &amp; 2\\ 1 &amp; 2\end{bmatrix}">\begin{bmatrix}6 &amp; 2\\ 1 &amp; 2\end{bmatrix}</span>: <span class="m" data-tex="12 - 2 = 10">12 - 2 = 10</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §3.4</b> (Determinants and invertibility), <b>MIT 18.06 Lecture 18</b>.</p>
+  <p class="key"><b>One line to remember.</b> Replacement: unchanged; swap: sign; scale: times the factor.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="By elimination"><span class="no">5</span>Evaluation by elimination: the product of the pivots</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>How do you compute a 3×3 or 4×4 determinant quickly?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>triangular matrix</dt><dd>A matrix with only zeros below (or above) the diagonal; det = the product of the diagonal (section 3).</dd>
+    <dt>s</dt><dd>The number of row swaps during elimination.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Each 'next' applies one row operation. The 3D figure is the parallelepiped of the three rows; a replacement only tilts it, keeping the volume (|det|).</li>
+      <li>A swap keeps the volume and flips the sign (violet ↔ red).</li>
+      <li>At the end (triangular shape): det = (−1)^(number of swaps) × the product of the pivots.</li>
+    </ol></div>
+    <div class="ctl stepbar">
+      <button type="button" id="b5r">⏮ Start</button>
+      <button type="button" id="b5b">◀ Back</button>
+      <button type="button" id="b5n">Next ▶</button>
+      <span class="slab" id="l5"></span>
+      <span class="sop" id="o5"></span>
+    </div>
+    <div class="mats2"><div id="m5"></div></div>
+    <canvas id="cv5" aria-label="3D figure of the parallelepiped of the three rows at every elimination step"></canvas>
+    <div class="read tex" id="r5" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\det A = (-1)^{s}\times(\text{product of the pivots}) = (-1)^{1}\cdot 1\cdot 2\cdot\tfrac32 = -3"></div>
+  <p class="say">In words: once elimination reaches an upper-triangular (echelon) form, det is the product of the diagonal, the pivots. Replacements never changed det and each swap flipped its sign once, so multiplying by <span class="m" data-tex="(-1)^s">(-1)^s</span> recovers the original det. A cofactor expansion of an n×n matrix has n! terms; elimination needs only about n³/3 multiplications. If there are fewer than n pivots (a 0 lands on the diagonal), det = 0.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="\begin{bmatrix}0 &amp; 2 &amp; 1\\ 1 &amp; 1 &amp; 1\\ 2 &amp; 1 &amp; 3\end{bmatrix}">\begin{bmatrix}0 &amp; 2 &amp; 1\\ 1 &amp; 1 &amp; 1\\ 2 &amp; 1 &amp; 3\end{bmatrix}</span>: <span class="m" data-tex="R_1 \leftrightarrow R_2">R_1 \leftrightarrow R_2</span>, <span class="m" data-tex="R_3 - 2R_1">R_3 - 2R_1</span> → <span class="m" data-tex="(0, -1, 1)">(0, -1, 1)</span>, <span class="m" data-tex="R_3 + \tfrac12 R_2">R_3 + \tfrac12 R_2</span> → <span class="m" data-tex="(0, 0, \tfrac32)">(0, 0, \tfrac32)</span>. Pivots 1, 2, 3/2 and one swap → det = −3.</li>
+      <li>Chapter 1's matrix <span class="m" data-tex="\begin{bmatrix}1 &amp; 1 &amp; 1\\ 2 &amp; 1 &amp; -1\\ 1 &amp; -1 &amp; 2\end{bmatrix}">\begin{bmatrix}1 &amp; 1 &amp; 1\\ 2 &amp; 1 &amp; -1\\ 1 &amp; -1 &amp; 2\end{bmatrix}</span>: no swaps, pivots 1, −1, 7 → det = −7.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §3.4</b>, <b>MIT 18.06 Lecture 18</b>.</p>
+  <p class="key"><b>One line to remember.</b> det = (−1)^(swaps) × the product of the pivots; missing pivots mean 0.</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="Cofactor expansion"><span class="no">6</span>Minors and cofactor expansion</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Besides elimination, is there a formula splitting det into smaller determinants? How do you use a row with many zeros?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt><span class="m" data-tex="M_{ij}">M_ij</span></dt><dd>The minor: the det of the (n−1)×(n−1) matrix left after deleting row i and column j.</dd>
+    <dt><span class="m" data-tex="C_{ij}">C_ij</span></dt><dd>The cofactor <span class="m" data-tex="C_{ij} = (-1)^{i+j} M_{ij}">C_{ij} = (-1)^{i+j} M_{ij}</span>; the signs follow a checkerboard (+ − + …).</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Choose the row or column to expand and step through the terms with 'next'. The deleted row and column are struck out; the remaining 2×2 (violet) is the minor.</li>
+      <li>The checkerboard on the right gives the sign <span class="m" data-tex="(-1)^{i+j}">(-1)^{i+j}</span>.</li>
+      <li>Choose row 2 or column 2, which contain a 0, and there are fewer terms to compute; any choice gives the same total, 5.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i6s"><span>Expand along</span>
+        <button type="button" data-v="r0" aria-pressed="true">row 1</button>
+        <button type="button" data-v="r1" aria-pressed="false">row 2</button>
+        <button type="button" data-v="r2" aria-pressed="false">row 3</button>
+        <button type="button" data-v="c0" aria-pressed="false">col 1</button>
+        <button type="button" data-v="c1" aria-pressed="false">col 2</button>
+        <button type="button" data-v="c2" aria-pressed="false">col 3</button>
+      </div>
+    </div>
+    <div class="ctl stepbar">
+      <button type="button" id="b6r">⏮ Start</button>
+      <button type="button" id="b6b">◀ Back</button>
+      <button type="button" id="b6n">Next ▶</button>
+      <span class="slab" id="l6"></span>
+    </div>
+    <canvas id="cv6" aria-label="Figure of a 3×3 matrix with a row and column struck out to form a minor, and the sign checkerboard"></canvas>
+    <div class="read tex" id="r6" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\det A = \sum_{j=1}^{n} a_{ij}\,C_{ij} = \sum_{i=1}^{n} a_{ij}\,C_{ij},\qquad C_{ij} = (-1)^{i+j} M_{ij}"></div>
+  <p class="say">In words: a cofactor expansion adds, for each entry of one row (or column), 'that entry × its sign × the det of what is left'. Every row and column gives the same value, so pick the line with the most zeros. Why does it work? det is linear in each row and has the three properties of section 4, and this formula has them too. Expanding a 3×3 along the first row gives <span class="m" data-tex="a(ei - fh) - b(di - fg) + c(dh - eg)">a(ei - fh) - b(di - fg) + c(dh - eg)</span>.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p><span class="m" data-tex="A = \begin{bmatrix}2 &amp; 1 &amp; 3\\ 0 &amp; 4 &amp; 1\\ 1 &amp; 0 &amp; 2\end{bmatrix}">A = \begin{bmatrix}2 &amp; 1 &amp; 3\\ 0 &amp; 4 &amp; 1\\ 1 &amp; 0 &amp; 2\end{bmatrix}</span>. Row 1: <span class="m" data-tex="2\cdot 8 + 1\cdot 1 + 3\cdot(-4) = 5">2\cdot 8 + 1\cdot 1 + 3\cdot(-4) = 5</span> (<span class="m" data-tex="C_{11} = 8">C_{11} = 8</span>, <span class="m" data-tex="C_{12} = -(0 - 1) = 1">C_{12} = -(0 - 1) = 1</span>, <span class="m" data-tex="C_{13} = 0 - 4 = -4">C_{13} = 0 - 4 = -4</span>). Column 2 (one zero): <span class="m" data-tex="1\cdot 1 + 4\cdot 1 + 0 = 5">1\cdot 1 + 4\cdot 1 + 0 = 5</span> (<span class="m" data-tex="C_{22} = 4 - 3 = 1">C_{22} = 4 - 3 = 1</span>).</p></div>
+  <p class="ref">Read more: <b>ULA §3.4</b> (Cofactor expansions), <b>MIT 18.06 Lecture 19</b> (Determinant formulas and cofactors).</p>
+  <p class="key"><b>One line to remember.</b> det = Σ (entry × sign × minor); expand along the line with the most zeros.</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="det(AB)"><span class="no">7</span>The product rule and invertibility</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Doing two transformations in turn, what is the area factor? What is the determinant of the inverse?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>AB</dt><dd>First B, then A (chapter 2).</dd>
+    <dt>Aᵀ</dt><dd>The transpose, rows and columns exchanged; det Aᵀ = det A.</dd>
+    <dt>invertible</dt><dd>Has an inverse ⇔ det A ≠ 0.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Choose B: the middle panel is the parallelogram made by B (area det B), the right panel is that moved again by A (area det A × det B). A always has det A = 3.</li>
+      <li>'Squash' has det B = 0, so det(AB) = 0 too: once flattened, A cannot restore it.</li>
+      <li>'Flip' has det B = −1, and the sign follows.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i7s"><span>B</span>
+        <button type="button" data-v="turn" aria-pressed="true">turn and stretch</button>
+        <button type="button" data-v="shear" aria-pressed="false">shear</button>
+        <button type="button" data-v="flip" aria-pressed="false">flip</button>
+        <button type="button" data-v="squash" aria-pressed="false">squash</button>
+      </div>
+    </div>
+    <canvas id="cv7" aria-label="Three panels: the unit square, after B, and after A as well"></canvas>
+    <div class="read tex" id="r7" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\det(AB) = \det A\,\det B,\qquad \det(A^{-1}) = \frac{1}{\det A},\qquad \det A^{T} = \det A"></div>
+  <p class="say">In words: multiplying areas by det B and then by det A multiplies them by det A · det B overall, so det(AB) = det A det B. Since <span class="m" data-tex="AA^{-1} = I">AA^{-1} = I</span> and det I = 1, <span class="m" data-tex="\det A^{-1} = 1/\det A">\det A^{-1} = 1/\det A</span>, and det A = 0 rules out an inverse. Conversely det A ≠ 0 means n pivots, so the inverse exists: 'det A ≠ 0' joins the invertible matrix theorem of chapter 3. Transposing keeps det, so every property stated for rows holds for columns as well.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p><span class="m" data-tex="A = \begin{bmatrix}3/2 &amp; 1/2\\ 0 &amp; 2\end{bmatrix}">A = \begin{bmatrix}3/2 &amp; 1/2\\ 0 &amp; 2\end{bmatrix}</span> (det 3), <span class="m" data-tex="B = \begin{bmatrix}1 &amp; -1\\ 1 &amp; 1\end{bmatrix}">B = \begin{bmatrix}1 &amp; -1\\ 1 &amp; 1\end{bmatrix}</span> (det 2): <span class="m" data-tex="AB = \begin{bmatrix}2 &amp; -1\\ 2 &amp; 2\end{bmatrix}">AB = \begin{bmatrix}2 &amp; -1\\ 2 &amp; 2\end{bmatrix}</span>, <span class="m" data-tex="\det AB = 4 + 2 = 6 = 3\cdot 2">\det AB = 4 + 2 = 6 = 3\cdot 2</span>. <span class="m" data-tex="\det A^{-1} = 1/3">\det A^{-1} = 1/3</span>.</p></div>
+  <p class="ref">Read more: <b>ULA §3.4</b> (Determinants and invertibility), <b>MIT 18.06 Lecture 18</b>.</p>
+  <p class="key"><b>One line to remember.</b> det(AB) = det A det B; det A ≠ 0 ⇔ A has an inverse.</p>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2 data-short="Cramer&#x27;s rule"><span class="no">8</span>Cramer's rule: a ratio of areas</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Can the solution of <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span> be written with determinants alone? What does it mean in a picture?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt><span class="m" data-tex="A_i">A_i</span>(b)</dt><dd>A with its i-th column replaced by b.</dd>
+    <dt>Cramer's rule</dt><dd><span class="m" data-tex="x_i = \det A_i(\mathbf b)/\det A">x_i = \det A_i(\mathbf b)/\det A</span> (when det A ≠ 0).</dd>
+    <dt>adj A</dt><dd>The adjugate: the transpose of the matrix of cofactors <span class="m" data-tex="C_{ij}">C_{ij}</span>; <span class="m" data-tex="A^{-1} = \operatorname{adj} A/\det A">A^{-1} = \operatorname{adj} A/\det A</span>.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Cramer's-rule derivation strip: the column picture, the parallelogram with b, the ratio of areas">
+    <div class="dstep"><span class="dn">1</span><canvas id="d8a" aria-label="b built from a₁ and a₂, and the parallelogram of a₁, a₂"></canvas>
+      <p class="dt">Chapter 1's example: <span class="m" data-tex="\mathbf b = (4, 5) = 2\mathbf a_1 + 1\mathbf a_2">\mathbf b = (4, 5) = 2\mathbf a_1 + 1\mathbf a_2</span>. The parallelogram (<span class="m" data-tex="a_1">a₁</span>, <span class="m" data-tex="a_2">a₂</span>) has signed area det A = −7.</p>
+      <div class="dm" data-tex="\Cr{\mathbf b} = x_1\Co{\mathbf a_1} + x_2\Cg{\mathbf a_2}"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d8b" aria-label="The parallelogram with b in place of a₁ and the equal-area parallelogram of x₁a₁"></canvas>
+      <p class="dt">Put b in place of <span class="m" data-tex="a_1">a₁</span>: the parallelogram (b, <span class="m" data-tex="a_2">a₂</span>). Removing <span class="m" data-tex="x_2\mathbf a_2">x_2\mathbf a_2</span> from b is a shear along <span class="m" data-tex="a_2">a₂</span>, so the area is unchanged, and what is left, <span class="m" data-tex="x_1\mathbf a_1">x_1\mathbf a_1</span>, multiplies the area by <span class="m" data-tex="x_1">x₁</span>.</p>
+      <div class="dm" data-tex="\det[\,\Cr{\mathbf b}\ \ \Cg{\mathbf a_2}\,] = \det[\,x_1\Co{\mathbf a_1}\ \ \Cg{\mathbf a_2}\,] = x_1\det A"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d8c" aria-label="The ratio of the two parallelograms' areas is x₁"></canvas>
+      <p class="dt">So <span class="m" data-tex="x_1">x₁</span> is a ratio of two areas: det[b <span class="m" data-tex="a_2">a₂</span>] = −14, det A = −7 → <span class="m" data-tex="x_1">x₁</span> = 2.</p>
+      <div class="dm" data-tex="x_1 = \frac{\det[\,\Cr{\mathbf b}\ \ \Cg{\mathbf a_2}\,]}{\det[\,\Co{\mathbf a_1}\ \ \Cg{\mathbf a_2}\,]} = \frac{-14}{-7} = 2"></div></div>
+  </div>
+  <p class="derive-cap"><span class="m" data-tex="x_2">x₂</span> the same way: put b in place of <span class="m" data-tex="a_2">a₂</span>, det[<span class="m" data-tex="a_1">a₁</span> b] = −7, <span class="m" data-tex="x_2">x₂</span> = −7/−7 = 1.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Drag the tip of the red b. The area of the orange parallelogram (b, <span class="m" data-tex="a_2">a₂</span>) ÷ the area of the violet parallelogram (<span class="m" data-tex="a_1">a₁</span>, <span class="m" data-tex="a_2">a₂</span>) = <span class="m" data-tex="x_1">x₁</span>.</li>
+      <li>Choose '<span class="m" data-tex="x_2">x₂</span>': the area ratio of the green parallelogram (<span class="m" data-tex="a_1">a₁</span>, b) is <span class="m" data-tex="x_2">x₂</span>.</li>
+      <li>Check that the dashed chain <span class="m" data-tex="x_1\mathbf a_1 + x_2\mathbf a_2">x_1\mathbf a_1 + x_2\mathbf a_2</span> always reaches b.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i8s"><span>Show</span>
+        <button type="button" data-v="x1" aria-pressed="true"><span class="m" data-tex="x_1">x₁</span></button>
+        <button type="button" data-v="x2" aria-pressed="false"><span class="m" data-tex="x_2">x₂</span></button>
+      </div>
+    </div>
+    <canvas id="cv8" aria-label="Cramer's-rule figure reading the solution as a ratio of areas while b is dragged"></canvas>
+    <div class="read tex" id="r8" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="x_i = \frac{\det A_i(\Cr{\mathbf b})}{\det A},\qquad A^{-1} = \frac{1}{\det A}\operatorname{adj} A,\qquad \begin{bmatrix}a & b\\ c & d\end{bmatrix}^{-1} = \frac{1}{ad - bc}\begin{bmatrix}d & -b\\ -c & a\end{bmatrix}"></div>
+  <p class="say">In words: Cramer's rule writes each component of the solution as 'the det with b in that column ÷ det A', a ratio of areas (volumes). If det A = 0 the division fails and the solution is not unique. The formula is neat, but for large n it needs n + 1 determinants, so elimination is much faster in practice. Applying the same idea to <span class="m" data-tex="\mathbf b = \mathbf e_j">\mathbf b = \mathbf e_j</span> gives the columns of the inverse, and collecting them is the adjugate formula.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li>Chapter 1's 3×3: det A = −7, det <span class="m" data-tex="A_1">A₁</span>(b) = −7, det <span class="m" data-tex="A_2">A₂</span>(b) = −14, det <span class="m" data-tex="A_3">A₃</span>(b) = −21 → (x, y, z) = (1, 2, 3).</li>
+      <li><span class="m" data-tex="\begin{bmatrix}3 &amp; 1\\ 1 &amp; 2\end{bmatrix}^{-1} = \tfrac15\begin{bmatrix}2 &amp; -1\\ -1 &amp; 3\end{bmatrix}">\begin{bmatrix}3 &amp; 1\\ 1 &amp; 2\end{bmatrix}^{-1} = \tfrac15\begin{bmatrix}2 &amp; -1\\ -1 &amp; 3\end{bmatrix}</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>MIT 18.06 Lecture 20</b> (Cramer's rule, inverse matrix, and volume), <b>ULA §3.4</b>.</p>
+  <p class="key"><b>One line to remember.</b> <span class="m" data-tex="x_i = \det A_i(\mathbf b)/\det A">x_i = \det A_i(\mathbf b)/\det A</span>, a ratio of areas; elimination is faster to compute.</p>
+</section>
+
+<!-- 9 -->
+<section id="s9">
+  <h2 data-short="Problems"><span class="no">9</span>Problems</h2>
+  <div class="prob"><p class="q"><b>P1.</b> Compute <span class="m" data-tex="\det\begin{bmatrix}4 &amp; 3\\ 2 &amp; 5\end{bmatrix}">\det\begin{bmatrix}4 &amp; 3\\ 2 &amp; 5\end{bmatrix}</span> and give the area of the parallelogram with sides (4, 2) and (3, 5).</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="4\cdot 5 - 3\cdot 2 = 14">4\cdot 5 - 3\cdot 2 = 14</span>.</li><li>Area = |14| = 14 (positive: counterclockwise from (4, 2) to (3, 5)).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P2.</b> What is <span class="m" data-tex="\det\begin{bmatrix}1 &amp; 2 &amp; 3\\ 0 &amp; 4 &amp; 5\\ 0 &amp; 0 &amp; 6\end{bmatrix}">\det\begin{bmatrix}1 &amp; 2 &amp; 3\\ 0 &amp; 4 &amp; 5\\ 0 &amp; 0 &amp; 6\end{bmatrix}</span>?</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>Triangular: the product of the diagonal, <span class="m" data-tex="1\cdot 4\cdot 6 = 24">1\cdot 4\cdot 6 = 24</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P3.</b> Use row operations to find <span class="m" data-tex="\det\begin{bmatrix}1 &amp; 2 &amp; 3\\ 2 &amp; 5 &amp; 7\\ 3 &amp; 7 &amp; 11\end{bmatrix}">\det\begin{bmatrix}1 &amp; 2 &amp; 3\\ 2 &amp; 5 &amp; 7\\ 3 &amp; 7 &amp; 11\end{bmatrix}</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span> → <span class="m" data-tex="(0, 1, 1)">(0, 1, 1)</span>; <span class="m" data-tex="R_3 - 3R_1">R_3 - 3R_1</span> → <span class="m" data-tex="(0, 1, 2)">(0, 1, 2)</span>; <span class="m" data-tex="R_3 - R_2">R_3 - R_2</span> → <span class="m" data-tex="(0, 0, 1)">(0, 0, 1)</span>. Only replacements, so det is unchanged.</li><li>Pivots 1, 1, 1 → det = 1.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P4.</b> Expand along the line with the most zeros to find <span class="m" data-tex="\det\begin{bmatrix}3 &amp; 0 &amp; 2\\ 1 &amp; 4 &amp; -1\\ 2 &amp; 0 &amp; 5\end{bmatrix}">\det\begin{bmatrix}3 &amp; 0 &amp; 2\\ 1 &amp; 4 &amp; -1\\ 2 &amp; 0 &amp; 5\end{bmatrix}</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>Column 2 has only the 4: <span class="m" data-tex="\det A = 4\cdot C_{22}">\det A = 4\cdot C_{22}</span> with <span class="m" data-tex="C_{22} = (+1)(3\cdot 5 - 2\cdot 2) = 11">C_{22} = (+1)(3\cdot 5 - 2\cdot 2) = 11</span>.</li><li>det = 44.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P5.</b> For 3×3 matrices with det A = 4 and det B = −2, find det(AB), det(A⁻¹), det(Aᵀ) and det(2A).</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>det(AB) = 4 · (−2) = −8; det(A⁻¹) = 1/4; det(Aᵀ) = 4.</li><li>2A doubles all three rows: <span class="m" data-tex="2^3\cdot 4 = 32">2^3\cdot 4 = 32</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P6.</b> Solve with Cramer's rule: <span class="m" data-tex="2x + y = 7">2x + y = 7</span>, <span class="m" data-tex="x - 3y = -7">x - 3y = -7</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="\det A = -6 - 1 = -7">\det A = -6 - 1 = -7</span>.</li><li><span class="m" data-tex="x = \det\begin{bmatrix}7 &amp; 1\\ -7 &amp; -3\end{bmatrix}/(-7) = (-21 + 7)/(-7) = 2">x = \det\begin{bmatrix}7 &amp; 1\\ -7 &amp; -3\end{bmatrix}/(-7) = (-21 + 7)/(-7) = 2</span>, <span class="m" data-tex="y = \det\begin{bmatrix}2 &amp; 7\\ 1 &amp; -7\end{bmatrix}/(-7) = (-14 - 7)/(-7) = 3">y = \det\begin{bmatrix}2 &amp; 7\\ 1 &amp; -7\end{bmatrix}/(-7) = (-14 - 7)/(-7) = 3</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P7.</b> For which k is <span class="m" data-tex="\begin{bmatrix}1 &amp; k\\ k &amp; 4\end{bmatrix}">\begin{bmatrix}1 &amp; k\\ k &amp; 4\end{bmatrix}</span> singular?</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="\det = 4 - k^2 = 0">\det = 4 - k^2 = 0</span> → <span class="m" data-tex="k = \pm 2">k = \pm 2</span> (the two columns become parallel).</li></ol></details></div>
+</section>
+
+<!-- 10 exam-style problems -->
+<section id="sx">
+  <h2 data-short="Exam prep"><span class="no">10</span>Exam-style problems</h2>
+  <div class="tip"><p class="tag">WHAT EXAMS USUALLY ASK FROM THIS CHAPTER</p><ul class="plain">
+    <li>A 4×4 det by row operations (recording swaps and scalings), or by cofactor expansion along a line with zeros.</li>
+    <li>Property questions: det(AB), det(A⁻¹), det(Aᵀ), det(cA), det after row operations.</li>
+    <li>The λ that make det(A − λI) = 0 (a preview of eigenvalues), letter values that make a matrix singular.</li>
+    <li>One component by Cramer's rule, one entry of an inverse from a cofactor.</li>
+    <li>Areas and volumes: triangle areas, parallelepiped volumes, whether three points are collinear.</li>
+  </ul></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: a 4×4 det by elimination</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E1.</b> Find the determinant by row operations.</p>
+    <div class="eq" data-tex="A = \begin{bmatrix} 2 & 1 & 0 & 1\\ 4 & 3 & 1 & 2\\ 2 & 3 & 3 & 1\\ 0 & 2 & 1 & 3 \end{bmatrix}"></div>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li><span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span> → <span class="m" data-tex="(0, 1, 1, 0)">(0, 1, 1, 0)</span>; <span class="m" data-tex="R_3 - R_1">R_3 - R_1</span> → <span class="m" data-tex="(0, 2, 3, 0)">(0, 2, 3, 0)</span>.</li>
+      <li><span class="m" data-tex="R_3 - 2R_2">R_3 - 2R_2</span> → <span class="m" data-tex="(0, 0, 1, 0)">(0, 0, 1, 0)</span>; <span class="m" data-tex="R_4 - 2R_2">R_4 - 2R_2</span> → <span class="m" data-tex="(0, 0, -1, 3)">(0, 0, -1, 3)</span>; <span class="m" data-tex="R_4 + R_3">R_4 + R_3</span> → <span class="m" data-tex="(0, 0, 0, 3)">(0, 0, 0, 3)</span>.</li>
+      <li>Only replacements, so det = the product of the pivots, <span class="m" data-tex="2\cdot 1\cdot 1\cdot 3 = 6">2\cdot 1\cdot 1\cdot 3 = 6</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Writing <span class="m" data-tex="R_2 \to 2R_1 - R_2">R_2 \to 2R_1 - R_2</span> is not a replacement: it hides a scaling by −1 and flips det. Always use 'own row + k × another row'.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: det from properties alone</span><span class="chip lvl">★★</span><span class="chip">about 6 min</span></p>
+    <p class="q"><b>E2.</b> A 3×3 matrix A has det A = 3. Find</p>
+    <ol class="parts"><li>det(−A)</li><li>det(A²)</li><li>det(2A⁻¹)</li><li>the det of the matrix obtained from A by swapping two rows and multiplying one row by 5</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) −1 on all three rows: <span class="m" data-tex="(-1)^3\cdot 3 = -3">(-1)^3\cdot 3 = -3</span>. (b) <span class="m" data-tex="3\cdot 3 = 9">3\cdot 3 = 9</span>.</li>
+      <li>(c) <span class="m" data-tex="2^3\cdot\tfrac13 = \tfrac83">2^3\cdot\tfrac13 = \tfrac83</span>. (d) <span class="m" data-tex="-1\cdot 5\cdot 3 = -15">-1\cdot 5\cdot 3 = -15</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Writing det(cA) = c det A. The c multiplies all n rows, so it is <span class="m" data-tex="c^n\det A">c^n\det A</span>.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: det(A − λI) = 0</span><span class="chip lvl">★★</span><span class="chip">about 6 min</span></p>
+    <p class="q"><b>E3.</b> For <span class="m" data-tex="A = \begin{bmatrix}2 &amp; 1\\ 1 &amp; 2\end{bmatrix}">A = \begin{bmatrix}2 &amp; 1\\ 1 &amp; 2\end{bmatrix}</span>, find every λ for which <span class="m" data-tex="A - \lambda I">A - \lambda I</span> is singular, and for each give a nonzero solution of <span class="m" data-tex="(A - \lambda I)\mathbf x = \mathbf 0">(A - \lambda I)\mathbf x = \mathbf 0</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li><span class="m" data-tex="\det(A - \lambda I) = (2 - \lambda)^2 - 1 = (\lambda - 1)(\lambda - 3)">\det(A - \lambda I) = (2 - \lambda)^2 - 1 = (\lambda - 1)(\lambda - 3)</span> → <span class="m" data-tex="\lambda = 1, 3">\lambda = 1, 3</span>.</li>
+      <li>λ = 1: <span class="m" data-tex="\begin{bmatrix}1 &amp; 1\\ 1 &amp; 1\end{bmatrix}\mathbf x = \mathbf 0">\begin{bmatrix}1 &amp; 1\\ 1 &amp; 1\end{bmatrix}\mathbf x = \mathbf 0</span> → <span class="m" data-tex="\mathbf x = (1, -1)">\mathbf x = (1, -1)</span>. λ = 3: <span class="m" data-tex="\begin{bmatrix}-1 &amp; 1\\ 1 &amp; -1\end{bmatrix}\mathbf x = \mathbf 0">\begin{bmatrix}-1 &amp; 1\\ 1 &amp; -1\end{bmatrix}\mathbf x = \mathbf 0</span> → <span class="m" data-tex="\mathbf x = (1, 1)">\mathbf x = (1, 1)</span>.</li>
+      <li>Check: <span class="m" data-tex="A(1, 1) = (3, 3) = 3(1, 1)">A(1, 1) = (3, 3) = 3(1, 1)</span>. These are the eigenvalues and eigenvectors of chapter 13.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Subtracting λ from every entry of A; λI has λ only on the diagonal.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: one component by Cramer's rule</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E4.</b> Use Cramer's rule to find y only.</p>
+    <div class="eq" data-tex="2x + y + z = 3,\qquad x - y + 2z = 9,\qquad 3x - z = 0"></div>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li><span class="m" data-tex="\det A = \det\begin{bmatrix}2 &amp; 1 &amp; 1\\ 1 &amp; -1 &amp; 2\\ 3 &amp; 0 &amp; -1\end{bmatrix} = 2(1 - 0) - 1(-1 - 6) + 1(0 + 3) = 12">\det A = \det\begin{bmatrix}2 &amp; 1 &amp; 1\\ 1 &amp; -1 &amp; 2\\ 3 &amp; 0 &amp; -1\end{bmatrix} = 2(1 - 0) - 1(-1 - 6) + 1(0 + 3) = 12</span>.</li>
+      <li><span class="m" data-tex="\det A_2(\mathbf b) = \det\begin{bmatrix}2 &amp; 3 &amp; 1\\ 1 &amp; 9 &amp; 2\\ 3 &amp; 0 &amp; -1\end{bmatrix} = 2(-9) - 3(-1 - 6) + 1(0 - 27) = -24">\det A_2(\mathbf b) = \det\begin{bmatrix}2 &amp; 3 &amp; 1\\ 1 &amp; 9 &amp; 2\\ 3 &amp; 0 &amp; -1\end{bmatrix} = 2(-9) - 3(-1 - 6) + 1(0 - 27) = -24</span>.</li>
+      <li><span class="m" data-tex="y = -24/12 = -2">y = -24/12 = -2</span>. (The full solution is (1, −2, 3).)</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Putting b into the wrong column: replace the column of the unknown you want (column 2 for y).</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: areas and volumes</span><span class="chip lvl">★★★</span><span class="chip">about 10 min</span></p>
+    <p class="q"><b>E5.</b> Answer with determinants.</p>
+    <ol class="parts"><li>the area of the triangle with vertices (1, 1), (4, 2), (2, 5);</li><li>the volume of the parallelepiped with edge vectors (1, 0, 2), (0, 3, 1), (2, 1, 0);</li><li>are (1, 1), (4, 2), (7, 3) on one line?</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) Vectors from one vertex to the others, (3, 1) and (1, 4): the parallelogram has <span class="m" data-tex="|3\cdot 4 - 1\cdot 1| = 11">|3\cdot 4 - 1\cdot 1| = 11</span>, the triangle half of it, <span class="m" data-tex="11/2 = 5.5">11/2 = 5.5</span>.</li>
+      <li>(b) <span class="m" data-tex="\det\begin{bmatrix}1 &amp; 0 &amp; 2\\ 0 &amp; 3 &amp; 1\\ 2 &amp; 1 &amp; 0\end{bmatrix} = -13">\det\begin{bmatrix}1 &amp; 0 &amp; 2\\ 0 &amp; 3 &amp; 1\\ 2 &amp; 1 &amp; 0\end{bmatrix} = -13</span> → volume 13.</li>
+      <li>(c) Difference vectors (3, 1), (6, 2): <span class="m" data-tex="3\cdot 2 - 1\cdot 6 = 0">3\cdot 2 - 1\cdot 6 = 0</span> → zero area, on one line.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Giving −13 as the volume in (b); the volume is |det|, the sign only reports orientation.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: one entry of an inverse (cofactors)</span><span class="chip lvl">★★</span><span class="chip">about 6 min</span></p>
+    <p class="q"><b>E6.</b> For <span class="m" data-tex="A = \begin{bmatrix}1 &amp; 2 &amp; 0\\ 0 &amp; 1 &amp; 3\\ 2 &amp; 0 &amp; 1\end{bmatrix}">A = \begin{bmatrix}1 &amp; 2 &amp; 0\\ 0 &amp; 1 &amp; 3\\ 2 &amp; 0 &amp; 1\end{bmatrix}</span>, find <span class="m" data-tex="(A^{-1})_{23}">(A^{-1})_{23}</span> (row 2, column 3) with cofactors.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li><span class="m" data-tex="\det A = 1(1 - 0) - 2(0 - 6) + 0 = 13">\det A = 1(1 - 0) - 2(0 - 6) + 0 = 13</span>.</li>
+      <li><span class="m" data-tex="A^{-1} = \operatorname{adj} A/\det A">A^{-1} = \operatorname{adj} A/\det A</span>, and adj is a transpose, so <span class="m" data-tex="(A^{-1})_{23} = C_{32}/\det A">(A^{-1})_{23} = C_{32}/\det A</span>.</li>
+      <li><span class="m" data-tex="M_{32} = \det\begin{bmatrix}1 &amp; 0\\ 0 &amp; 3\end{bmatrix} = 3">M_{32} = \det\begin{bmatrix}1 &amp; 0\\ 0 &amp; 3\end{bmatrix} = 3</span>, <span class="m" data-tex="C_{32} = (-1)^{5}\cdot 3 = -3">C_{32} = (-1)^{5}\cdot 3 = -3</span> → <span class="m" data-tex="(A^{-1})_{23} = -3/13">(A^{-1})_{23} = -3/13</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Forgetting the transpose and using <span class="m" data-tex="C_{23}">C_{23}</span>; the adjugate is the transposed cofactor matrix, so the indices swap.</p></details></div>
+</section>
+
+<!-- 11 -->
+<section id="sm">
+  <h2 data-short="MATLAB practice"><span class="no">11</span>MATLAB practice</h2>
+  <p class="note">UMD MATH 240 uses MATLAB in every section. Copy the code below into MATLAB. The expected values were checked by doing the same calculation in Python (tools/ch05_numbers.py); MATLAB itself was not available here.</p>
+  <div class="prob"><p class="q"><b>M1.</b> <b class="qt">det and the pivots of LU</b> MATLAB's lu uses partial pivoting (pivots different from section 5), but det = det(P) × the product of the pivots still holds.</p>
+    <div class="codebox"><pre>A = [0 2 1; 1 1 1; 2 1 3];
+d = det(A)
+[L, U, P] = lu(A);     % P*A = L*U
+diag(U)'               % pivots
+det(P) * prod(diag(U)) % equals det(A)</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">d = -3.0000
+diag(U)' = 2.0000 2.0000 -0.7500
+ans = -3.0000   (det(P) = 1)</p></details></div>
+  <div class="prob"><p class="q"><b>M2.</b> <b class="qt">Cofactor expansion in a loop</b> Build the expansion along row 1 by hand.</p>
+    <div class="codebox"><pre>A = [2 1 3; 0 4 1; 1 0 2];
+d = 0;
+for j = 1:3
+    M = A(2:3, [1:j-1, j+1:3]);    % delete row 1 and column j
+    d = d + (-1)^(1+j) * A(1,j) * det(M);
+end
+d, det(A)</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">d = 5
+ans = 5.0000</p></details></div>
+  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">Cramer's rule</b> Solve chapter 1's system with Cramer's rule and compare with A\b.</p>
+    <div class="codebox"><pre>A = [1 1 1; 2 1 -1; 1 -1 2];  b = [6; 1; 5];
+x = zeros(3,1);
+for k = 1:3
+    Ak = A;  Ak(:,k) = b;        % column k replaced by b
+    x(k) = det(Ak) / det(A);
+end
+x', (A\b)'</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">x' = 1 2 3
+ans = 1 2 3</p></details></div>
+</section>
+
+<!-- 12 -->
+<section id="s10">
+  <h2 data-short="Summary and dictionary"><span class="no">12</span>Summary and dictionary</h2>
+  <div class="tbl"><table>
+    <caption>At a glance</caption>
+    <thead><tr><th class="num">§</th><th>What to remember</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>det A = area factor × orientation sign; 0 = flattened.</td></tr>
+      <tr><td class="num">2</td><td>ad − bc = bounding box − six pieces.</td></tr>
+      <tr><td class="num">3</td><td>3×3 det = volume factor = base × height; triangular gives the diagonal product.</td></tr>
+      <tr><td class="num">4</td><td>Replacement keeps it, a swap negates it, scaling multiplies by c.</td></tr>
+      <tr><td class="num">5</td><td>det = (−1)ˢ × the product of the pivots.</td></tr>
+      <tr><td class="num">6</td><td>det = Σ entry × (−1)^{i+j} × minor, along the line with most zeros.</td></tr>
+      <tr><td class="num">7</td><td>det(AB) = det A det B, det A⁻¹ = 1/det A, det Aᵀ = det A; det ≠ 0 ⇔ invertible.</td></tr>
+      <tr><td class="num">8</td><td>Cramer: <span class="m" data-tex="x_i = \det A_i(\mathbf b)/\det A">x_i = \det A_i(\mathbf b)/\det A</span> (a ratio of areas); <span class="m" data-tex="A^{-1} = \operatorname{adj}A/\det A">A^{-1} = \operatorname{adj}A/\det A</span>.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl"><table>
+    <caption>Dictionary</caption>
+    <thead><tr><th>Term</th><th>Full name</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>det A, |A|</td><td>determinant</td><td>the signed area or volume factor</td></tr>
+      <tr><td>orientation</td><td>orientation</td><td>+ counterclockwise (right-handed), − mirror image</td></tr>
+      <tr><td>parallelepiped</td><td>parallelepiped</td><td>the slanted box of three vectors</td></tr>
+      <tr><td>shear</td><td>shear</td><td>sliding along the base, area kept</td></tr>
+      <tr><td><span class="m" data-tex="M_{ij}">M_ij</span></td><td>minor</td><td>the det with row i and column j deleted</td></tr>
+      <tr><td><span class="m" data-tex="C_{ij}">C_ij</span></td><td>cofactor</td><td>(−1)^{i+j} <span class="m" data-tex="M_{ij}">M_ij</span></td></tr>
+      <tr><td>adj A</td><td>adjugate</td><td>the transpose of the cofactor matrix</td></tr>
+      <tr><td><span class="m" data-tex="A_i">A_i</span>(b)</td><td>—</td><td>A with column i replaced by b</td></tr>
+      <tr><td>Cramer's rule</td><td>Cramer's rule</td><td><span class="m" data-tex="x_i">x_i</span> = det <span class="m" data-tex="A_i">A_i</span>(b)/det A</td></tr>
+      <tr><td>singular</td><td>singular / invertible</td><td>det = 0 / det ≠ 0</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Next: chapter 6, dot products and projections. A product that measures the lengths and angle of two vectors builds shadows (projections), and the 3×3 det reappears as the components of the cross product.</p>
+</section>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/plan.js"></script>
+<script src="assets/la.js"></script>
+<script src="assets/la3d.js"></script>
+<script src="assets/la2d.js"></script>
+<script src="ch05.js"></script>
+</body>
+</html>

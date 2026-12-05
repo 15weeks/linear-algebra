@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MATH240 Ch 11 · Least Squares</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/la.css">
+</head>
+<body data-chapter="11" data-base="ch11-least-squares">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">MATH240 LINEAR ALGEBRA · CHAPTER 11 · PART IV · WEEK 11</p>
+  <h1>Least squares</h1>
+  <p class="topic">The closest answer when Ax = b has no solution, the normal equations AᵀAx̂ = Aᵀb (error ⟂ column space), fitting a line, fitting a parabola, the projection matrix, solving with QR, fitting lab data</p>
+  <p class="lead">With more equations than unknowns, as with measured data, <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span> usually has no solution. We can still choose the 'closest' x, the one that brings <span class="m" data-tex="A\mathbf x">A\mathbf x</span> nearest to b. Whatever x is, <span class="m" data-tex="A\mathbf x">A\mathbf x</span> stays in the column space, so the closest point is the projection p of b onto the column space (chapter 10). Hence the error <span class="m" data-tex="\mathbf e = \mathbf b - A\hat{\mathbf x}">\mathbf e = \mathbf b - A\hat{\mathbf x}</span> is perpendicular to the column space, and that single picture gives the normal equations <span class="m" data-tex="A^{T}A\hat{\mathbf x} = A^{T}\mathbf b">A^{T}A\hat{\mathbf x} = A^{T}\mathbf b</span>. Fitting a line (regression), fitting curves and fitting lab data are all this one computation. Colours in this chapter: the first column is <span class="c-miss"><span class="ck"></span>orange</span>, the second <span class="c-ok"><span class="ck"></span>green</span>, b and data points <span class="c-fa"><span class="ck"></span>red</span>, and projections, errors and fitted lines <span class="c-vio"><span class="ck"></span>violet</span>. Lines and dots called 'black' in the figures appear white in dark mode.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 214" role="img" aria-label="Chapter 11 map" style="font-family: var(--sans);">
+      <defs><marker id="m11a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">Chapter map (click a box to jump to its section)</text>
+      <text x="16" y="44" font-size="11.5" font-weight="700" fill="var(--sig)">The picture: projection</text>
+      <a href="#s1"><rect x="16" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">min |b − Ax|</text><text x="101" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">① No solution</text></a>
+      <a href="#s2"><rect x="206" y="52" width="170" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="291" y="76" font-size="11" text-anchor="middle" fill="var(--ink)">AᵀA x̂ = Aᵀb</text><text x="291" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② Normal equations</text></a>
+      <a href="#s3"><rect x="396" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">y = C + Dt</text><text x="481" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">③ Fitting a line</text></a>
+      <text x="16" y="136" font-size="11.5" font-weight="700" fill="var(--fa)">More fits, more tools</text>
+      <a href="#s4"><rect x="16" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">1, t, t², …</text><text x="101" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ Fitting curves</text></a>
+      <a href="#s5"><rect x="206" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">P² = P</text><text x="291" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ Projection matrix</text></a>
+      <a href="#s6"><rect x="396" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">R x̂ = Qᵀb</text><text x="481" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑥ With QR</text></a>
+      <text x="594" y="88" font-size="11.5" font-weight="700" fill="var(--ok)">Application</text>
+      <a href="#s7"><rect x="594" y="96" width="170" height="62" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="679" y="120" font-size="11" text-anchor="middle" fill="var(--ink)">I = <tspan font-style="italic">I</tspan><tspan dy="3.3" font-size="7.92">0</tspan><tspan dy="-3.3"> + G V</tspan></text><text x="679" y="144" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑦ Lab data</text></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M186 81H204" marker-end="url(#m11a)"/><path d="M376 81H394" marker-end="url(#m11a)"/><path d="M186 173H204" marker-end="url(#m11a)"/><path d="M376 173H394" marker-end="url(#m11a)"/><path d="M566 81H580V127H592" marker-end="url(#m11a)"/><path d="M481 110V122H176V142" stroke-dasharray="3 3" marker-end="url(#m11a)"/></g>
+      <text x="300" y="134" font-size="10.5" fill="var(--muted)">just change the columns</text>
+    </svg>
+  </div>
+</header>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="No solution"><span class="no">1</span>No solution: find the closest</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>With more equations than unknowns (say, a line through three points) there is usually no solution. If we still pick a 'best' x, what should 'best' mean?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>Col A</dt><dd>The column space: every vector <span class="m" data-tex="A\mathbf x">A\mathbf x</span> can be, the span of the columns (chapter 7).</dd>
+    <dt>x̂</dt><dd>The least-squares solution: the x that makes <span class="m" data-tex="|\mathbf b - A\mathbf x|">|\mathbf b - A\mathbf x|</span> smallest ('x hat').</dd>
+    <dt>e = b − Ax̂</dt><dd>The error (residual vector); its squared length is the sum of the squared components.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Move the black point <span class="m" data-tex="A\mathbf x = x_1\mathbf a_1 + x_2\mathbf a_2">A\mathbf x = x_1\mathbf a_1 + x_2\mathbf a_2</span> around the plane (Col A) with the sliders <span class="m" data-tex="x_1">x_1</span>, <span class="m" data-tex="x_2">x_2</span>. The grey dashed segment has length <span class="m" data-tex="|\mathbf b - A\mathbf x|">|\mathbf b - A\mathbf x|</span>.</li>
+      <li>The dashed segment is shortest at the violet point p, where it meets the plane at a right angle.</li>
+      <li>'Go to the closest point' jumps to <span class="m" data-tex="\hat{\mathbf x} = (1.5, 0.5)">\hat{\mathbf x} = (1.5, 0.5)</span>.</li>
+    </ol></div>
+    <div class="ctl">
+      <label><span class="m" data-tex="x_1">x₁</span> <input type="range" id="i1a" min="-1" max="3" step="0.1" value="1"><output id="o1a"></output></label>
+      <label><span class="m" data-tex="x_2">x₂</span> <input type="range" id="i1b" min="-1" max="2" step="0.1" value="1"><output id="o1b"></output></label>
+      <button type="button" id="b1s">Go to the closest point</button>
+    </div>
+    <canvas id="cv1" aria-label="3D figure of the distance between b and Ax on the column-space plane"></canvas>
+    <div class="read tex" id="r1" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\hat{\mathbf x} = \arg\min_{\mathbf x}\,|\Cr{\mathbf b} - A\mathbf x|,\qquad A\hat{\mathbf x} = \Cv{\mathbf p} = \operatorname{proj}_{\operatorname{Col}A}\Cr{\mathbf b}"></div>
+  <p class="say">In words: whatever x is, <span class="m" data-tex="A\mathbf x">A\mathbf x</span> stays in the column space (here a plane). If b is off that plane, <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span> is impossible, and the best we can do is the point of the plane closest to b: the projection p of b (chapter 10). The x that produces p is the least-squares solution <span class="m" data-tex="\hat{\mathbf x}">\hat{\mathbf x}</span>. The name 'least squares' says that <span class="m" data-tex="|\mathbf b - A\mathbf x|^2">|\mathbf b - A\mathbf x|^2</span>, the sum of the squared error components, is made as small as possible.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p><span class="m" data-tex="A = [1\ 0;\ 1\ 1;\ 1\ 2]">A = [1\ 0;\ 1\ 1;\ 1\ 2]</span>, <span class="m" data-tex="\mathbf b = (1, 3, 2)">\mathbf b = (1, 3, 2)</span>: the equations <span class="m" data-tex="x_1 = 1">x_1 = 1</span>, <span class="m" data-tex="x_1 + x_2 = 3">x_1 + x_2 = 3</span>, <span class="m" data-tex="x_1 + 2x_2 = 2">x_1 + 2x_2 = 2</span>. The first two give <span class="m" data-tex="x = (1, 2)">x = (1, 2)</span>, but then the third says <span class="m" data-tex="1 + 4 = 5 \ne 2">1 + 4 = 5 \ne 2</span>: no solution. Comparing candidates: <span class="m" data-tex="\mathbf x = (1, 1)">\mathbf x = (1, 1)</span> gives <span class="m" data-tex="|\mathbf b - A\mathbf x| \approx 1.414">|\mathbf b - A\mathbf x| \approx 1.414</span>, so does <span class="m" data-tex="(2, 0)">(2, 0)</span>, and <span class="m" data-tex="\hat{\mathbf x} = (1.5, 0.5)">\hat{\mathbf x} = (1.5, 0.5)</span> gives <span class="m" data-tex="\sqrt{1.5} \approx 1.225">\sqrt{1.5} \approx 1.225</span>, the smallest.</p></div>
+  <p class="ref">Read more: <b>ULA §6.5</b> (Orthogonal least squares), <b>MIT 18.06 Lecture 15</b> (Projections onto subspaces).</p>
+  <p class="key"><b>One line to remember.</b> With no solution, solve for the projection p instead of b: <span class="m" data-tex="A\hat{\mathbf x} = \mathbf p">A\hat{\mathbf x} = \mathbf p</span>, the x with the smallest <span class="m" data-tex="|\mathbf b - A\mathbf x|">|\mathbf b - A\mathbf x|</span>.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="Normal equations"><span class="no">2</span>The normal equations: the error is perpendicular</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>How do you compute <span class="m" data-tex="\hat{\mathbf x}">\hat{\mathbf x}</span>? What equation does the picture 'e is perpendicular to the plane' become?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>Aᵀ</dt><dd>The transpose: the rows of Aᵀ are the columns of A, so <span class="m" data-tex="A^{T}\mathbf e">A^{T}\mathbf e</span> lists the dot products with each column.</dd>
+    <dt>normal equations</dt><dd><span class="m" data-tex="A^{T}A\hat{\mathbf x} = A^{T}\mathbf b">A^{T}A\hat{\mathbf x} = A^{T}\mathbf b</span>; 'normal' means perpendicular (the error is perpendicular to the column space).</dd>
+    <dt><span class="m" data-tex="a_1">a₁</span>, <span class="m" data-tex="a_2">a₂</span></dt><dd>The columns of A, here <span class="m" data-tex="(1, 1, 1)">(1, 1, 1)</span> and <span class="m" data-tex="(0, 1, 2)">(0, 1, 2)</span>.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Normal-equations derivation strip: b off the plane, the perpendicular error, a zero dot product with each column">
+    <div class="dstep"><span class="dn">1</span><canvas id="d2a" aria-label="The column-space plane and b outside it"></canvas>
+      <p class="dt">b lies off the column-space plane; every point of the plane has the form <span class="m" data-tex="A\mathbf x">A\mathbf x</span>.</p>
+      <div class="dm" data-tex="\Cr{\mathbf b} \notin \operatorname{Col}A = \operatorname{span}\{\Co{\mathbf a_1}, \Cg{\mathbf a_2}\}"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d2b" aria-label="The closest point p and the perpendicular error e"></canvas>
+      <p class="dt">At the closest point <span class="m" data-tex="\mathbf p = A\hat{\mathbf x}">\mathbf p = A\hat{\mathbf x}</span> the error e is perpendicular to the plane (chapter 10, section 3).</p>
+      <div class="dm" data-tex="\Cv{\mathbf e} = \Cr{\mathbf b} - A\hat{\mathbf x} \perp \operatorname{Col}A"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d2c" aria-label="e moved to the origin, at right angles to both columns"></canvas>
+      <p class="dt">Perpendicular to the plane = perpendicular to each column; the two zero dot products at once are <span class="m" data-tex="A^{T}\mathbf e = \mathbf 0">A^{T}\mathbf e = \mathbf 0</span>.</p>
+      <div class="dm" data-tex="\begin{bmatrix}\Co{\mathbf a_1^{T}}\\ \Cg{\mathbf a_2^{T}}\end{bmatrix}(\Cr{\mathbf b} - A\hat{\mathbf x}) = \mathbf 0 \;\Rightarrow\; A^{T}A\hat{\mathbf x} = A^{T}\Cr{\mathbf b}"></div></div>
+  </div>
+  <p class="derive-cap">The three pictures rotate together. In ③, e is moved to the origin: it meets both the orange <span class="m" data-tex="\mathbf a_1">\mathbf a_1</span> and the green <span class="m" data-tex="\mathbf a_2">\mathbf a_2</span> at right angles.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Move b with the sliders: <span class="m" data-tex="\hat{\mathbf x}">\hat{\mathbf x}</span>, p and e follow, and e always stays perpendicular to the plane.</li>
+      <li>Check below that <span class="m" data-tex="A^{T}\mathbf e">A^{T}\mathbf e</span> is always <span class="m" data-tex="(0, 0)">(0, 0)</span>: that is the normal equations.</li>
+      <li>Put b on the plane, for example (0, 1, 2): then <span class="m" data-tex="\mathbf e = \mathbf 0">\mathbf e = \mathbf 0</span> and <span class="m" data-tex="\hat{\mathbf x}">\hat{\mathbf x}</span> is a true solution.</li>
+    </ol></div>
+    <div class="ctl">
+      <label><span class="m" data-tex="b_1">b₁</span> <input type="range" id="i2a" min="-1" max="4" step="0.5" value="1"><output id="o2a"></output></label>
+      <label><span class="m" data-tex="b_2">b₂</span> <input type="range" id="i2b" min="-1" max="4" step="0.5" value="3"><output id="o2b"></output></label>
+      <label><span class="m" data-tex="b_3">b₃</span> <input type="range" id="i2c" min="-1" max="4" step="0.5" value="2"><output id="o2c"></output></label>
+    </div>
+    <canvas id="cv2" aria-label="3D figure of the projection and error as b moves"></canvas>
+    <div class="read tex" id="r2" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="A^{T}A\,\hat{\mathbf x} = A^{T}\Cr{\mathbf b},\qquad \hat{\mathbf x} = (A^{T}A)^{-1}A^{T}\Cr{\mathbf b}\quad (\text{columns of } A \text{ independent}),\qquad \Cv{\mathbf p} = A\hat{\mathbf x}"></div>
+  <p class="say">In words: for e to be perpendicular to the plane, it is enough to be perpendicular to each column spanning it: <span class="m" data-tex="\mathbf a_j\cdot\mathbf e = 0">\mathbf a_j\cdot\mathbf e = 0</span>. All at once, <span class="m" data-tex="A^{T}\mathbf e = \mathbf 0">A^{T}\mathbf e = \mathbf 0</span>, that is <span class="m" data-tex="A^{T}(\mathbf b - A\hat{\mathbf x}) = \mathbf 0">A^{T}(\mathbf b - A\hat{\mathbf x}) = \mathbf 0</span>; rearranged, <span class="m" data-tex="A^{T}A\hat{\mathbf x} = A^{T}\mathbf b">A^{T}A\hat{\mathbf x} = A^{T}\mathbf b</span>, a square system with one equation per unknown. When the columns of A are independent, <span class="m" data-tex="A^{T}A">A^{T}A</span> is invertible and <span class="m" data-tex="\hat{\mathbf x}">\hat{\mathbf x}</span> is unique.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p><span class="m" data-tex="A = [1\ 0;\ 1\ 1;\ 1\ 2]">A = [1\ 0;\ 1\ 1;\ 1\ 2]</span>, <span class="m" data-tex="\mathbf b = (1, 3, 2)">\mathbf b = (1, 3, 2)</span>: <span class="m" data-tex="A^{T}A = [3\ 3;\ 3\ 5]">A^{T}A = [3\ 3;\ 3\ 5]</span>, <span class="m" data-tex="A^{T}\mathbf b = (6, 7)">A^{T}\mathbf b = (6, 7)</span>. With det 6, <span class="m" data-tex="\hat{\mathbf x} = \tfrac16[5\ {-3};\ {-3}\ 3](6, 7) = (1.5, 0.5)">\hat{\mathbf x} = \tfrac16[5\ {-3};\ {-3}\ 3](6, 7) = (1.5, 0.5)</span>. <span class="m" data-tex="\mathbf p = (1.5, 2, 2.5)">\mathbf p = (1.5, 2, 2.5)</span>, <span class="m" data-tex="\mathbf e = (-0.5, 1, -0.5)">\mathbf e = (-0.5, 1, -0.5)</span>, <span class="m" data-tex="A^{T}\mathbf e = (0, 0)">A^{T}\mathbf e = (0, 0)</span>, <span class="m" data-tex="|\mathbf e| = \sqrt{1.5} \approx 1.225">|\mathbf e| = \sqrt{1.5} \approx 1.225</span>.</p></div>
+  <p class="ref">Read more: <b>ULA §6.5</b> (solving least-squares problems), <b>MIT 18.06 Lectures 15–16</b>.</p>
+  <p class="key"><b>One line to remember.</b> e ⟂ every column ⇔ <span class="m" data-tex="A^{T}(\mathbf b - A\hat{\mathbf x}) = \mathbf 0">A^{T}(\mathbf b - A\hat{\mathbf x}) = \mathbf 0</span> ⇔ <span class="m" data-tex="A^{T}A\hat{\mathbf x} = A^{T}\mathbf b">A^{T}A\hat{\mathbf x} = A^{T}\mathbf b</span>.</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="Fitting a line"><span class="no">3</span>Fitting a line</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Which line <span class="m" data-tex="y = C + Dt">y = C + Dt</span> best fits the measurements (0, 1), (1, 3), (2, 2), (3, 4)? What does 'best' make smallest?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>residual</dt><dd>The residual <span class="m" data-tex="r_i = y_i - (C + Dt_i)">r_i = y_i - (C + Dt_i)</span>: the vertical gap between a point and the line (a component of e).</dd>
+    <dt>SSE</dt><dd>The sum of squared errors <span class="m" data-tex="\sum r_i^2 = |\mathbf e|^2">\sum r_i^2 = |\mathbf e|^2</span>: the total area of the violet squares in the figure.</dd>
+    <dt>regression line</dt><dd>The line with the smallest SSE.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Line-fit derivation strip: the residuals of some line, one equation per point, the line from the normal equations">
+    <div class="dstep"><span class="dn">1</span><canvas id="d3a" aria-label="Some line and its residual squares"></canvas>
+      <p class="dt">Draw some line (C = 1, D = 1). Each point has a vertical residual, and its square is a violet square; the total is 2.0.</p>
+      <div class="dm" data-tex="\text{SSE}(1,\ 1) = 2.0"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d3b" aria-label="The table stacking one equation per point"></canvas>
+      <p class="dt">One equation per point, 'the line passes here'; stacked, they are <span class="m" data-tex="A\mathbf x = \mathbf y">A\mathbf x = \mathbf y</span> with the columns of A being the ones and the t's.</p>
+      <div class="dm" data-tex="\begin{bmatrix} \Co{1} & \Cg{0} \\ \Co{1} & \Cg{1} \\ \Co{1} & \Cg{2} \\ \Co{1} & \Cg{3} \end{bmatrix}\begin{bmatrix} C \\ D \end{bmatrix} \approx \Cr{\begin{bmatrix} 1 \\ 3 \\ 2 \\ 4 \end{bmatrix}}"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d3c" aria-label="The normal-equation line with smaller squares"></canvas>
+      <p class="dt">The normal equations give C = 1.3, D = 0.8; the total area of the squares, 1.8, is the smallest possible.</p>
+      <div class="dm" data-tex="\begin{bmatrix} 4 & 6 \\ 6 & 14 \end{bmatrix}\begin{bmatrix} C \\ D \end{bmatrix} = \begin{bmatrix} 10 \\ 19 \end{bmatrix} \Rightarrow \Cv{C = 1.3,\ D = 0.8}"></div></div>
+  </div>
+  <p class="derive-cap">Fitting a line in the plane is projecting y onto the 2-dimensional Col A inside R⁴ (four points). The total area of the squares is <span class="m" data-tex="|\mathbf e|^2">|\mathbf e|^2</span>.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Drag the red points. The violet least-squares line follows at once, with the vertical residuals and their squares (violet squares).</li>
+      <li>Press 'my line' and change C and D. No C, D gives a smaller total area (SSE) than least squares.</li>
+      <li>For the least-squares line the residuals always add up to 0 (e is perpendicular to the column of ones).</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i3s"><span>Line</span>
+        <button type="button" data-v="ls" aria-pressed="true">least squares</button>
+        <button type="button" data-v="mine" aria-pressed="false">my line</button>
+      </div>
+      <label>C <input type="range" id="i3c" min="-1" max="3" step="0.1" value="1"><output id="o3c"></output></label>
+      <label>D <input type="range" id="i3d" min="-0.5" max="2" step="0.05" value="1"><output id="o3d"></output></label>
+    </div>
+    <canvas id="cv3" aria-label="Draggable data points, the fitted line and the residual squares"></canvas>
+    <div class="read tex" id="r3" aria-live="polite"></div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>The height of the bowl is SSE(C, D); the lowest violet point is least squares.</li>
+      <li>Change C and D of 'my line' above and the red point moves over the bowl; drag an empty spot to turn the bowl.</li>
+    </ol></div>
+    <canvas id="cv3b" aria-label="3D bowl of the sum of squared residuals SSE(C, D)"></canvas>
+  </div>
+  <div class="eq" data-tex="\begin{bmatrix} n & \sum t_i \\ \sum t_i & \sum t_i^2 \end{bmatrix}\begin{bmatrix} C \\ D \end{bmatrix} = \begin{bmatrix} \sum y_i \\ \sum t_i y_i \end{bmatrix} \qquad (A = [\,\Co{\mathbf 1}\ \ \Cg{\mathbf t}\,],\ A^{T}A\hat{\mathbf x} = A^{T}\Cr{\mathbf y})"></div>
+  <p class="say">In words: four points give four equations in two unknowns, usually without a solution. The normal equations of <span class="m" data-tex="A = [\mathbf 1\ \mathbf t]">A = [\mathbf 1\ \mathbf t]</span> are the 2×2 system above, and their solution is the line with the smallest sum of squared residuals. Setting the derivatives of the SSE to zero (<span class="m" data-tex="\partial S/\partial C = \partial S/\partial D = 0">\partial S/\partial C = \partial S/\partial D = 0</span>) gives the very same equations: the projection picture and calculus agree (the bottom of the bowl).</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p><span class="m" data-tex="n = 4">n = 4</span>, <span class="m" data-tex="\sum t = 6">\sum t = 6</span>, <span class="m" data-tex="\sum t^2 = 14">\sum t^2 = 14</span>, <span class="m" data-tex="\sum y = 10">\sum y = 10</span>, <span class="m" data-tex="\sum ty = 19">\sum ty = 19</span> → <span class="m" data-tex="[4\ 6;\ 6\ 14][C;\ D] = [10;\ 19]">[4\ 6;\ 6\ 14][C;\ D] = [10;\ 19]</span>, det 20 → <span class="m" data-tex="C = (140 - 114)/20 = 1.3">C = (140 - 114)/20 = 1.3</span>, <span class="m" data-tex="D = (76 - 60)/20 = 0.8">D = (76 - 60)/20 = 0.8</span>. Residuals <span class="m" data-tex="(-0.3, 0.9, -0.9, 0.3)">(-0.3, 0.9, -0.9, 0.3)</span>, sum 0, SSE 1.8. For comparison: <span class="m" data-tex="C = 1, D = 1">C = 1, D = 1</span> gives 2.0, and <span class="m" data-tex="C = 2, D = 0.5">C = 2, D = 0.5</span> gives 2.5.</p></div>
+  <p class="ref">Read more: <b>ULA §6.5</b>, <b>MIT 18.06 Lecture 16</b> (Projection matrices and least squares).</p>
+  <p class="key"><b>One line to remember.</b> Fitting a line = least squares with <span class="m" data-tex="A = [\mathbf 1\ \mathbf t]">A = [\mathbf 1\ \mathbf t]</span>: <span class="m" data-tex="[n\ \sum t;\ \sum t\ \sum t^2][C;\ D] = [\sum y;\ \sum ty]">[n\ \sum t;\ \sum t\ \sum t^2][C;\ D] = [\sum y;\ \sum ty]</span>.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="Fitting curves"><span class="no">4</span>Fitting a parabola and other curves</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>What if the data curve? Can any curve be fitted the same way, as long as it is linear in its coefficients?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>design matrix</dt><dd>The matrix A whose columns are the model's functions (e.g. 1, t, t²).</dd>
+    <dt>linear in the coefficients</dt><dd>A sum of coefficients times fixed functions, like <span class="m" data-tex="c_0 + c_1t + c_2t^2">c_0 + c_1t + c_2t^2</span>; t² or sin t are fine.</dd>
+    <dt>overfitting</dt><dd>Using so many coefficients that the noise gets fitted too.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Switch the degree from 1 to 2: the SSE drops from 15.1 to 1.1, because the data are parabola-shaped.</li>
+      <li>Degrees 3 and 4 push the SSE further down to 0.7 and 0, but the degree-4 curve passes through all five points and follows the noise (overfitting).</li>
+      <li>Drag one point away as an outlier: the higher the degree, the more the curve swings.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i4s"><span>Degree</span>
+        <button type="button" data-v="1" aria-pressed="false">1</button>
+        <button type="button" data-v="2" aria-pressed="true">2</button>
+        <button type="button" data-v="3" aria-pressed="false">3</button>
+        <button type="button" data-v="4" aria-pressed="false">4</button>
+      </div>
+    </div>
+    <canvas id="cv4" aria-label="Five data points and the curve fitted for each degree"></canvas>
+    <div class="read tex" id="r4" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\begin{bmatrix} 1 & t_1 & t_1^2 \\ \vdots & \vdots & \vdots \\ 1 & t_m & t_m^2 \end{bmatrix}\begin{bmatrix} c_0 \\ c_1 \\ c_2 \end{bmatrix} \approx \Cr{\begin{bmatrix} y_1 \\ \vdots \\ y_m \end{bmatrix}} \;\Longrightarrow\; A^{T}A\,\mathbf c = A^{T}\Cr{\mathbf y}"></div>
+  <p class="say">In words: if the curve is a sum of coefficients times fixed functions (<span class="m" data-tex="c_0 \cdot 1 + c_1t + c_2t^2 + \cdots">c_0 \cdot 1 + c_1t + c_2t^2 + \cdots</span>), the unknowns are the coefficients and the equations are linear in them, so only the columns of A change and the same normal equations apply. Adding columns enlarges Col A, so the SSE can only drop. But once there are as many coefficients as points (degree 4 for 5 points), the curve passes through every point and fits the noise too, so a small SSE is not the only goal.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p>(Made-up data) <span class="m" data-tex="t = -2, -1, 0, 1, 2">t = -2, -1, 0, 1, 2</span>, <span class="m" data-tex="y = (3.9, 1.5, 1.6, 1.7, 6.3)">y = (3.9, 1.5, 1.6, 1.7, 6.3)</span>. Degree 1: <span class="m" data-tex="y = 3 + 0.5t">y = 3 + 0.5t</span>, SSE 15.1. Degree 2: <span class="m" data-tex="y = 1 + 0.5t + t^2">y = 1 + 0.5t + t^2</span>, SSE 1.1. Degree 3: SSE 0.7. Degree 4: SSE 0 (through all five points).</p></div>
+  <p class="ref">Read more: <b>ULA §6.5</b> (polynomial regression), <b>MIT 18.06 Lecture 16</b>.</p>
+  <p class="key"><b>One line to remember.</b> Every model linear in its coefficients is least squares with different columns in A.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="Projection matrix"><span class="no">5</span>The projection matrix</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Can 'project b onto Col A' be written as a single matrix? What happens if you apply it twice?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>P</dt><dd>The projection matrix <span class="m" data-tex="P = A(A^{T}A)^{-1}A^{T}">P = A(A^{T}A)^{-1}A^{T}</span>: <span class="m" data-tex="P\mathbf b = \mathbf p">P\mathbf b = \mathbf p</span>.</dd>
+    <dt>P² = P</dt><dd>Idempotent: projecting twice is the same as once.</dd>
+    <dt>I − P</dt><dd>The projection that produces the remainder e (onto the orthogonal complement of Col A).</dd>
+  </dl></div>
+  <div class="derive" aria-label="P² = P derivation strip: the shadow of b, the shadow of the shadow, twice = once">
+    <div class="dstep"><span class="dn">1</span><canvas id="d5a" aria-label="b and its shadow Pb on the plane"></canvas>
+      <p class="dt">P sends b to its shadow on the plane.</p>
+      <div class="dm" data-tex="P\Cr{\mathbf b} = \Cv{\mathbf p}"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d5b" aria-label="p, already on the plane, stays when projected again"></canvas>
+      <p class="dt">p is already on the plane, so projecting it again gives itself (the perpendicular has length 0).</p>
+      <div class="dm" data-tex="P\Cv{\mathbf p} = \Cv{\mathbf p}"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d5c" aria-label="The split b = Pb + (I − P)b"></canvas>
+      <p class="dt">Hence <span class="m" data-tex="P^2 = P">P^2 = P</span>; the rest, <span class="m" data-tex="(I - P)\mathbf b = \mathbf e">(I - P)\mathbf b = \mathbf e</span>, is perpendicular to the plane.</p>
+      <div class="dm" data-tex="P^2 = P,\quad (I - P)\Cr{\mathbf b} = \Cv{\mathbf e}"></div></div>
+  </div>
+  <p class="derive-cap">The three pictures rotate together. As a formula: <span class="m" data-tex="P^2 = A(A^{T}A)^{-1}(A^{T}A)(A^{T}A)^{-1}A^{T} = P">P^2 = A(A^{T}A)^{-1}(A^{T}A)(A^{T}A)^{-1}A^{T} = P</span>.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Move b: Pb (violet arrow) always lies in the plane and <span class="m" data-tex="(I - P)\mathbf b">(I - P)\mathbf b</span> (violet dashed) is always perpendicular to it.</li>
+      <li>Press 'project again': projecting Pb again leaves it unchanged (ring mark), <span class="m" data-tex="P^2 = P">P^2 = P</span>.</li>
+    </ol></div>
+    <div class="ctl">
+      <label><span class="m" data-tex="b_1">b₁</span> <input type="range" id="i5a" min="-1" max="4" step="0.5" value="2"><output id="o5a"></output></label>
+      <label><span class="m" data-tex="b_2">b₂</span> <input type="range" id="i5b" min="-1" max="4" step="0.5" value="0"><output id="o5b"></output></label>
+      <label><span class="m" data-tex="b_3">b₃</span> <input type="range" id="i5c" min="-1" max="4" step="0.5" value="3"><output id="o5c"></output></label>
+      <button type="button" id="b5p">Project again</button>
+    </div>
+    <canvas id="cv5" aria-label="3D figure of the projection matrix splitting b"></canvas>
+    <div class="read tex" id="r5" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="P = A(A^{T}A)^{-1}A^{T},\qquad P^{2} = A(A^{T}A)^{-1}\underbrace{A^{T}A(A^{T}A)^{-1}}_{I}A^{T} = P,\qquad P^{T} = P,\qquad \Cr{\mathbf b} = P\mathbf b + (I - P)\mathbf b"></div>
+  <p class="say">In words: <span class="m" data-tex="\mathbf p = A\hat{\mathbf x} = A(A^{T}A)^{-1}A^{T}\mathbf b">\mathbf p = A\hat{\mathbf x} = A(A^{T}A)^{-1}A^{T}\mathbf b</span>, so multiplying b by <span class="m" data-tex="P = A(A^{T}A)^{-1}A^{T}">P = A(A^{T}A)^{-1}A^{T}</span> projects it. A point already on the plane stays when projected again, so <span class="m" data-tex="P^2 = P">P^2 = P</span>, and P is symmetric. <span class="m" data-tex="I - P">I - P</span> is the projection that produces the remainder e. With an orthonormal basis Q of Col A, <span class="m" data-tex="P = QQ^{T}">P = QQ^{T}</span> is much simpler (chapter 10, M3).</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p><span class="m" data-tex="A = [1\ 0;\ 1\ 1;\ 1\ 2]">A = [1\ 0;\ 1\ 1;\ 1\ 2]</span>: <span class="m" data-tex="P = \tfrac16[5\ 2\ {-1};\ 2\ 2\ 2;\ {-1}\ 2\ 5]">P = \tfrac16[5\ 2\ {-1};\ 2\ 2\ 2;\ {-1}\ 2\ 5]</span>. For <span class="m" data-tex="\mathbf b = (1, 3, 2)">\mathbf b = (1, 3, 2)</span>, <span class="m" data-tex="P\mathbf b = (1.5, 2, 2.5) = \mathbf p">P\mathbf b = (1.5, 2, 2.5) = \mathbf p</span> and <span class="m" data-tex="(I - P)\mathbf b = (-0.5, 1, -0.5) = \mathbf e">(I - P)\mathbf b = (-0.5, 1, -0.5) = \mathbf e</span>. For <span class="m" data-tex="\mathbf b = (2, 0, 3)">\mathbf b = (2, 0, 3)</span>, <span class="m" data-tex="P\mathbf b = (7/6, 5/3, 13/6)">P\mathbf b = (7/6, 5/3, 13/6)</span>, and <span class="m" data-tex="P(P\mathbf b)">P(P\mathbf b)</span> is the same. The trace of P is 2, the dimension of Col A.</p></div>
+  <p class="ref">Read more: <b>ULA §6.3</b> (orthogonal projections), <b>MIT 18.06 Lecture 16</b>.</p>
+  <p class="key"><b>One line to remember.</b> <span class="m" data-tex="P = A(A^{T}A)^{-1}A^{T}">P = A(A^{T}A)^{-1}A^{T}</span>: <span class="m" data-tex="P^2 = P">P^2 = P</span>, <span class="m" data-tex="P^{T} = P">P^{T} = P</span>; <span class="m" data-tex="I - P">I - P</span> gives the error side.</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="With QR"><span class="no">6</span>Least squares with QR</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Forming <span class="m" data-tex="A^{T}A">A^{T}A</span> can magnify round-off errors. With <span class="m" data-tex="A = QR">A = QR</span> from chapter 10, what do the normal equations become?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>Q, R</dt><dd>The columns of Q form an orthonormal basis of Col A; R is upper triangular (chapter 10, section 6).</dd>
+    <dt>Qᵀb</dt><dd>The q coordinates of b: <span class="m" data-tex="(\mathbf q_1\cdot\mathbf b, \mathbf q_2\cdot\mathbf b)">(\mathbf q_1\cdot\mathbf b, \mathbf q_2\cdot\mathbf b)</span>.</dd>
+    <dt>condition number</dt><dd>How many times input errors can grow in the answer; the condition number of <span class="m" data-tex="A^{T}A">A^{T}A</span> is the square of A's.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>'q coordinates': <span class="m" data-tex="\mathbf p = (\mathbf q_1\cdot\mathbf b)\mathbf q_1 + (\mathbf q_2\cdot\mathbf b)\mathbf q_2">\mathbf p = (\mathbf q_1\cdot\mathbf b)\mathbf q_1 + (\mathbf q_2\cdot\mathbf b)\mathbf q_2</span>; just add the two shadows on orthogonal directions (chapter 10, section 3).</li>
+      <li>'a coordinates': the same p written as <span class="m" data-tex="1.5\,\mathbf a_1 + 0.5\,\mathbf a_2">1.5\,\mathbf a_1 + 0.5\,\mathbf a_2</span>; these coefficients <span class="m" data-tex="\hat{\mathbf x}">\hat{\mathbf x}</span> come from <span class="m" data-tex="R\hat{\mathbf x} = Q^{T}\mathbf b">R\hat{\mathbf x} = Q^{T}\mathbf b</span>.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i6s"><span>Coordinates</span>
+        <button type="button" data-v="q" aria-pressed="true">q coordinates</button>
+        <button type="button" data-v="a" aria-pressed="false">a coordinates</button>
+      </div>
+    </div>
+    <canvas id="cv6" aria-label="3D figure reading the same projection p in q and in a coordinates"></canvas>
+    <div class="read tex" id="r6" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="A^{T}A\hat{\mathbf x} = A^{T}\Cr{\mathbf b} \;\xrightarrow{\;A = QR\;}\; R^{T}\underbrace{Q^{T}Q}_{I}R\,\hat{\mathbf x} = R^{T}Q^{T}\Cr{\mathbf b} \;\Longrightarrow\; R\,\hat{\mathbf x} = Q^{T}\Cr{\mathbf b}"></div>
+  <p class="say">In words: <span class="m" data-tex="Q^{T}Q = I">Q^{T}Q = I</span> and <span class="m" data-tex="R^{T}">R^{T}</span> is invertible, so cancelling <span class="m" data-tex="R^{T}">R^{T}</span> leaves <span class="m" data-tex="R\hat{\mathbf x} = Q^{T}\mathbf b">R\hat{\mathbf x} = Q^{T}\mathbf b</span>. <span class="m" data-tex="Q^{T}\mathbf b">Q^{T}\mathbf b</span> holds the q coordinates of b (dot products), and R is upper triangular, so back substitution finishes. <span class="m" data-tex="A^{T}A">A^{T}A</span> is never formed, which keeps the computation stable; MATLAB's A\b also uses a QR-type method for a rectangular A.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p><span class="m" data-tex="A = [1\ 0;\ 1\ 1;\ 1\ 2]">A = [1\ 0;\ 1\ 1;\ 1\ 2]</span>: <span class="m" data-tex="\mathbf q_1 = (1, 1, 1)/\sqrt3">\mathbf q_1 = (1, 1, 1)/\sqrt3</span>, <span class="m" data-tex="\mathbf q_2 = (-1, 0, 1)/\sqrt2">\mathbf q_2 = (-1, 0, 1)/\sqrt2</span>, <span class="m" data-tex="R = [\sqrt3\ \ \sqrt3;\ 0\ \ \sqrt2]">R = [\sqrt3\ \ \sqrt3;\ 0\ \ \sqrt2]</span>. <span class="m" data-tex="Q^{T}\mathbf b = (6/\sqrt3,\ 1/\sqrt2) = (2\sqrt3,\ \sqrt2/2)">Q^{T}\mathbf b = (6/\sqrt3,\ 1/\sqrt2) = (2\sqrt3,\ \sqrt2/2)</span>. From the bottom: <span class="m" data-tex="\sqrt2\,D = \sqrt2/2">\sqrt2\,D = \sqrt2/2</span> → <span class="m" data-tex="D = 0.5">D = 0.5</span>; <span class="m" data-tex="\sqrt3\,C + \sqrt3\,D = 2\sqrt3">\sqrt3\,C + \sqrt3\,D = 2\sqrt3</span> → <span class="m" data-tex="C = 1.5">C = 1.5</span>.</p></div>
+  <p class="ref">Read more: <b>ULA §6.5</b> (using QR factorizations), <b>MIT 18.06 Lecture 17</b>.</p>
+  <p class="key"><b>One line to remember.</b> With <span class="m" data-tex="A = QR">A = QR</span>, solve <span class="m" data-tex="R\hat{\mathbf x} = Q^{T}\mathbf b">R\hat{\mathbf x} = Q^{T}\mathbf b</span> by back substitution, without <span class="m" data-tex="A^{T}A">A^{T}A</span>.</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="Lab data"><span class="no">7</span>Application: fitting lab data</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>From (made-up) data of the current I through a resistor at voltages V, how do you get the resistance? Should the line be forced through the origin?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>Ohm's law</dt><dd><span class="m" data-tex="I = V/R = GV">I = V/R = GV</span> with G = 1/R (the conductance).</dd>
+    <dt><span class="m" data-tex="I_0">I₀</span></dt><dd>An offset: a constant such as a meter's zero error.</dd>
+    <dt>mA, Ω</dt><dd>Milliampere (1/1000 A) and ohm; with I in mA, <span class="m" data-tex="R = 1000/G">R = 1000/G</span> Ω.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>The red points are made-up measurements (not real ones). The violet line <span class="m" data-tex="I = I_0 + GV">I = I_0 + GV</span> is least squares; the grey dashed line is forced through the origin.</li>
+      <li>Drag one point up or down to imitate a measurement slip. How much do the line and R move?</li>
+    </ol></div>
+    <canvas id="cv7" aria-label="Voltage-current data with the two fitted lines"></canvas>
+    <div class="read tex" id="r7" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\begin{bmatrix} \Co{1} & \Cg{V_1} \\ \vdots & \vdots \\ \Co{1} & \Cg{V_6} \end{bmatrix}\begin{bmatrix} I_0 \\ G \end{bmatrix} \approx \Cr{\begin{bmatrix} I_1 \\ \vdots \\ I_6 \end{bmatrix}},\qquad R = \frac{1000}{G}\ \Omega \quad (I \text{ in mA})"></div>
+  <p class="say">In words: exactly the line-fitting computation, with V for t and I for y. A small zero offset in the meter keeps the data off the origin, so it is safer to fit the intercept <span class="m" data-tex="I_0">I_0</span> as well. Forcing the line through the origin (dropping the column of ones) pushes that offset into the slope and biases R.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p>Made-up numbers: <span class="m" data-tex="V = 0, 1, \ldots, 5">V = 0, 1, \ldots, 5</span> V, <span class="m" data-tex="I = (0.4, 2.1, 4.4, 6.4, 8.1, 10.4)">I = (0.4, 2.1, 4.4, 6.4, 8.1, 10.4)</span> mA. <span class="m" data-tex="A^{T}A = [6\ 15;\ 15\ 55]">A^{T}A = [6\ 15;\ 15\ 55]</span>, <span class="m" data-tex="A^{T}\mathbf I = (31.8, 114.5)">A^{T}\mathbf I = (31.8, 114.5)</span> → <span class="m" data-tex="I_0 = 0.3">I_0 = 0.3</span> mA, <span class="m" data-tex="G = 2">G = 2</span> mA/V → <span class="m" data-tex="R = 500">R = 500</span> Ω, SSE 0.12. Forced through the origin: <span class="m" data-tex="G_0 = (\mathbf V\cdot\mathbf I)/(\mathbf V\cdot\mathbf V) = 114.5/55 \approx 2.082">G_0 = (\mathbf V\cdot\mathbf I)/(\mathbf V\cdot\mathbf V) = 114.5/55 \approx 2.082</span> → <span class="m" data-tex="R_0 \approx 480.3">R_0 \approx 480.3</span> Ω (about 4% low).</p></div>
+  <p class="ref">Read more: <b>ULA §6.5</b>, <b>MIT 18.06 Lecture 16</b>.</p>
+  <p class="key"><b>One line to remember.</b> Fitting measured data = least squares; if there may be a zero offset, fit the intercept too.</p>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2 data-short="Problems"><span class="no">8</span>Problems</h2>
+  <div class="prob"><p class="q"><b>P1.</b> Find the least-squares solution, the projection and the error for <span class="m" data-tex="A = [1\ 0;\ 0\ 1;\ 1\ 1]">A = [1\ 0;\ 0\ 1;\ 1\ 1]</span>, <span class="m" data-tex="\mathbf b = (1, 1, 0)">\mathbf b = (1, 1, 0)</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="A^{T}A = [2\ 1;\ 1\ 2]">A^{T}A = [2\ 1;\ 1\ 2]</span>, <span class="m" data-tex="A^{T}\mathbf b = (1, 1)">A^{T}\mathbf b = (1, 1)</span> → <span class="m" data-tex="\hat{\mathbf x} = (1/3, 1/3)">\hat{\mathbf x} = (1/3, 1/3)</span>.</li><li><span class="m" data-tex="\mathbf p = (1/3, 1/3, 2/3)">\mathbf p = (1/3, 1/3, 2/3)</span>, <span class="m" data-tex="\mathbf e = (2/3, 2/3, -2/3)">\mathbf e = (2/3, 2/3, -2/3)</span>, <span class="m" data-tex="|\mathbf e|^2 = 4/3">|\mathbf e|^2 = 4/3</span>.</li><li>Check: e has zero dot product with both columns.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P2.</b> Find the best-fitting line <span class="m" data-tex="y = C + Dt">y = C + Dt</span> through (1, 2), (2, 3), (3, 5) and its SSE.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="[3\ 6;\ 6\ 14][C;\ D] = [10;\ 23]">[3\ 6;\ 6\ 14][C;\ D] = [10;\ 23]</span>, det 6.</li><li><span class="m" data-tex="C = (140 - 138)/6 = 1/3">C = (140 - 138)/6 = 1/3</span>, <span class="m" data-tex="D = (69 - 60)/6 = 1.5">D = (69 - 60)/6 = 1.5</span>: <span class="m" data-tex="y = \tfrac13 + 1.5t">y = \tfrac13 + 1.5t</span>.</li><li>Residuals <span class="m" data-tex="(1/6, -1/3, 1/6)">(1/6, -1/3, 1/6)</span>, SSE <span class="m" data-tex="= 1/6 \approx 0.167">= 1/6 \approx 0.167</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P3.</b> Explain why the residuals of a fitted line with an intercept always add up to 0, and check with P2.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>The first column of A is all ones, and the first entry of <span class="m" data-tex="A^{T}\mathbf e = \mathbf 0">A^{T}\mathbf e = \mathbf 0</span> is <span class="m" data-tex="\mathbf 1\cdot\mathbf e = \sum r_i = 0">\mathbf 1\cdot\mathbf e = \sum r_i = 0</span>.</li><li>P2: <span class="m" data-tex="1/6 - 1/3 + 1/6 = 0">1/6 - 1/3 + 1/6 = 0</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P4.</b> Find the projection matrix onto the line <span class="m" data-tex="y = x">y = x</span> in R² and the projection of <span class="m" data-tex="(3, 1)">(3, 1)</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="A = [1;\ 1]">A = [1;\ 1]</span>: <span class="m" data-tex="P = A(A^{T}A)^{-1}A^{T} = \tfrac12[1\ 1;\ 1\ 1]">P = A(A^{T}A)^{-1}A^{T} = \tfrac12[1\ 1;\ 1\ 1]</span>.</li><li><span class="m" data-tex="P(3, 1) = (2, 2)">P(3, 1) = (2, 2)</span>, the average of the two entries.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P5.</b> Fit a line through the origin, <span class="m" data-tex="y = mt">y = mt</span>, to (1, 2), (2, 3), (3, 7).</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>Least squares with one column (t): <span class="m" data-tex="m = (\mathbf t\cdot\mathbf y)/(\mathbf t\cdot\mathbf t)">m = (\mathbf t\cdot\mathbf y)/(\mathbf t\cdot\mathbf t)</span>.</li><li><span class="m" data-tex="m = (2 + 6 + 21)/14 = 29/14 \approx 2.071">m = (2 + 6 + 21)/14 = 29/14 \approx 2.071</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P6.</b> Find the least-squares solution for the orthonormal-column <span class="m" data-tex="A = [1/\sqrt2\ \ 0;\ 1/\sqrt2\ \ 0;\ 0\ \ 1]">A = [1/\sqrt2\ \ 0;\ 1/\sqrt2\ \ 0;\ 0\ \ 1]</span> and <span class="m" data-tex="\mathbf b = (3, 1, 2)">\mathbf b = (3, 1, 2)</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="A^{T}A = I">A^{T}A = I</span>, so <span class="m" data-tex="\hat{\mathbf x} = A^{T}\mathbf b = (4/\sqrt2, 2) = (2\sqrt2, 2) \approx (2.828, 2)">\hat{\mathbf x} = A^{T}\mathbf b = (4/\sqrt2, 2) = (2\sqrt2, 2) \approx (2.828, 2)</span>.</li><li><span class="m" data-tex="\mathbf p = (2, 2, 2)">\mathbf p = (2, 2, 2)</span>, <span class="m" data-tex="\mathbf e = (1, -1, 0)">\mathbf e = (1, -1, 0)</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P7.</b> Fit <span class="m" data-tex="y = a + bt^2">y = a + bt^2</span> (no linear term) to (−1, 2), (0, 1), (1, 2), (2, 5).</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>Columns: 1 and <span class="m" data-tex="t^2 = (1, 0, 1, 4)">t^2 = (1, 0, 1, 4)</span>. <span class="m" data-tex="A^{T}A = [4\ 6;\ 6\ 18]">A^{T}A = [4\ 6;\ 6\ 18]</span>, <span class="m" data-tex="A^{T}\mathbf y = (10, 24)">A^{T}\mathbf y = (10, 24)</span>.</li><li>det 36 → <span class="m" data-tex="a = (180 - 144)/36 = 1">a = (180 - 144)/36 = 1</span>, <span class="m" data-tex="b = (96 - 60)/36 = 1">b = (96 - 60)/36 = 1</span>: <span class="m" data-tex="y = 1 + t^2">y = 1 + t^2</span>.</li><li>It passes through all four points, SSE = 0: y was in Col A.</li></ol></details></div>
+</section>
+
+<!-- 9 exam-style problems -->
+<section id="sx">
+  <h2 data-short="Exam prep"><span class="no">9</span>Exam-style problems</h2>
+  <div class="tip"><p class="tag">WHAT EXAMS USUALLY ASK FROM THIS CHAPTER</p><ul class="plain">
+    <li>A least-squares line through 4–5 data points (normal equations by hand), with residuals and SSE.</li>
+    <li><span class="m" data-tex="\hat{\mathbf x}">\hat{\mathbf x}</span>, p and e for an inconsistent <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>, checking <span class="m" data-tex="A^{T}\mathbf e = \mathbf 0">A^{T}\mathbf e = \mathbf 0</span>.</li>
+    <li>Projection matrices (onto a line or a plane), <span class="m" data-tex="P^2 = P">P^2 = P</span>.</li>
+    <li>Setting up the design matrix for other models: parabolas, planes, ….</li>
+    <li>True/false: is <span class="m" data-tex="A\hat{\mathbf x} = \mathbf b">A\hat{\mathbf x} = \mathbf b</span>, properties of e, invertibility of <span class="m" data-tex="A^{T}A">A^{T}A</span>.</li>
+  </ul></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: least-squares line</span><span class="chip lvl">★★</span><span class="chip">about 10 min</span></p>
+    <p class="q"><b>E1.</b> For the points (−1, 0), (0, 1), (1, 3), (2, 4)</p>
+    <ol class="parts"><li>set up the normal equations and find the least-squares line;</li><li>find the residuals and the SSE;</li><li>check the sum of the residuals and <span class="m" data-tex="\sum t_ir_i">\sum t_ir_i</span>.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li><span class="m" data-tex="n = 4">n = 4</span>, <span class="m" data-tex="\sum t = 2">\sum t = 2</span>, <span class="m" data-tex="\sum t^2 = 6">\sum t^2 = 6</span>, <span class="m" data-tex="\sum y = 8">\sum y = 8</span>, <span class="m" data-tex="\sum ty = 0 + 0 + 3 + 8 = 11">\sum ty = 0 + 0 + 3 + 8 = 11</span> → <span class="m" data-tex="[4\ 2;\ 2\ 6][C;\ D] = [8;\ 11]">[4\ 2;\ 2\ 6][C;\ D] = [8;\ 11]</span>.</li>
+      <li>det 20 → <span class="m" data-tex="C = (48 - 22)/20 = 1.3">C = (48 - 22)/20 = 1.3</span>, <span class="m" data-tex="D = (44 - 16)/20 = 1.4">D = (44 - 16)/20 = 1.4</span>: <span class="m" data-tex="y = 1.3 + 1.4t">y = 1.3 + 1.4t</span>.</li>
+      <li>(b) Residuals <span class="m" data-tex="(0.1, -0.3, 0.3, -0.1)">(0.1, -0.3, 0.3, -0.1)</span>, SSE <span class="m" data-tex="= 0.01 + 0.09 + 0.09 + 0.01 = 0.2">= 0.01 + 0.09 + 0.09 + 0.01 = 0.2</span>.</li>
+      <li>(c) <span class="m" data-tex="\sum r_i = 0">\sum r_i = 0</span> and <span class="m" data-tex="\sum t_ir_i = -0.1 + 0 + 0.3 - 0.2 = 0">\sum t_ir_i = -0.1 + 0 + 0.3 - 0.2 = 0</span>: e is perpendicular to both columns.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Measuring residuals horizontally (in t) or as perpendicular distances to the line. Least-squares residuals are the vertical gaps <span class="m" data-tex="y_i - (C + Dt_i)">y_i - (C + Dt_i)</span>.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: x̂, p, e for an inconsistent system</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E2.</b> <span class="m" data-tex="A = [1\ 1;\ 1\ {-1};\ 1\ 0]">A = [1\ 1;\ 1\ {-1};\ 1\ 0]</span>, <span class="m" data-tex="\mathbf b = (2, 0, 4)">\mathbf b = (2, 0, 4)</span>.</p>
+    <ol class="parts"><li>Show that <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span> has no solution.</li><li>Find <span class="m" data-tex="\hat{\mathbf x}">\hat{\mathbf x}</span>, p and e.</li><li>Find the distance from b to Col A.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) The third equation gives <span class="m" data-tex="x_1 = 4">x_1 = 4</span>, the first then <span class="m" data-tex="x_2 = -2">x_2 = -2</span>, and the second says <span class="m" data-tex="4 + 2 = 6 \ne 0">4 + 2 = 6 \ne 0</span>: a contradiction.</li>
+      <li>(b) The columns are orthogonal, so <span class="m" data-tex="A^{T}A = [3\ 0;\ 0\ 2]">A^{T}A = [3\ 0;\ 0\ 2]</span>, <span class="m" data-tex="A^{T}\mathbf b = (6, 2)">A^{T}\mathbf b = (6, 2)</span> → <span class="m" data-tex="\hat{\mathbf x} = (2, 1)">\hat{\mathbf x} = (2, 1)</span>; <span class="m" data-tex="\mathbf p = (3, 1, 2)">\mathbf p = (3, 1, 2)</span>, <span class="m" data-tex="\mathbf e = (-1, -1, 2)">\mathbf e = (-1, -1, 2)</span>.</li>
+      <li>(c) <span class="m" data-tex="|\mathbf e| = \sqrt6 \approx 2.449">|\mathbf e| = \sqrt6 \approx 2.449</span>; check: <span class="m" data-tex="A^{T}\mathbf e = (0, 0)">A^{T}\mathbf e = (0, 0)</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Using <span class="m" data-tex="|\mathbf p|">|\mathbf p|</span> instead of <span class="m" data-tex="|\mathbf b - \mathbf p|">|\mathbf b - \mathbf p|</span> in (c); the distance is the length of the error e.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: projection matrix onto a line</span><span class="chip lvl">★★</span><span class="chip">about 7 min</span></p>
+    <p class="q"><b>E3.</b> Find the projection matrix P onto the line along <span class="m" data-tex="\mathbf a = (1, 2, 2)">\mathbf a = (1, 2, 2)</span>; check <span class="m" data-tex="P^2 = P">P^2 = P</span>, give rank P, <span class="m" data-tex="P(3, 0, 3)">P(3, 0, 3)</span> and <span class="m" data-tex="(I - P)(3, 0, 3)">(I - P)(3, 0, 3)</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li><span class="m" data-tex="P = \dfrac{\mathbf a\mathbf a^{T}}{\mathbf a^{T}\mathbf a} = \tfrac19[1\ 2\ 2;\ 2\ 4\ 4;\ 2\ 4\ 4]">P = \dfrac{\mathbf a\mathbf a^{T}}{\mathbf a^{T}\mathbf a} = \tfrac19[1\ 2\ 2;\ 2\ 4\ 4;\ 2\ 4\ 4]</span>.</li>
+      <li><span class="m" data-tex="P^2 = \dfrac{\mathbf a(\mathbf a^{T}\mathbf a)\mathbf a^{T}}{(\mathbf a^{T}\mathbf a)^2} = P">P^2 = \dfrac{\mathbf a(\mathbf a^{T}\mathbf a)\mathbf a^{T}}{(\mathbf a^{T}\mathbf a)^2} = P</span>; every column is a multiple of a, so rank 1.</li>
+      <li><span class="m" data-tex="\mathbf a\cdot(3, 0, 3) = 9">\mathbf a\cdot(3, 0, 3) = 9</span> → <span class="m" data-tex="P(3, 0, 3) = (1, 2, 2)">P(3, 0, 3) = (1, 2, 2)</span>; <span class="m" data-tex="(I - P)(3, 0, 3) = (2, -2, 1)">(I - P)(3, 0, 3) = (2, -2, 1)</span>, perpendicular to a (<span class="m" data-tex="2 - 4 + 2 = 0">2 - 4 + 2 = 0</span>).</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Confusing <span class="m" data-tex="\mathbf a^{T}\mathbf a">\mathbf a^{T}\mathbf a</span> (the number 9) with <span class="m" data-tex="\mathbf a\mathbf a^{T}">\mathbf a\mathbf a^{T}</span> (a 3×3 matrix).</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: fitting a plane (3×3 normal equations)</span><span class="chip lvl">★★★</span><span class="chip">about 12 min</span></p>
+    <p class="q"><b>E4.</b> Fit the plane <span class="m" data-tex="z = a + bx + cy">z = a + bx + cy</span> to (x, y, z) = (0, 0, 1), (1, 0, 3), (0, 1, 2), (1, 1, 5), with the residuals and SSE.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li><span class="m" data-tex="A = [1\ 0\ 0;\ 1\ 1\ 0;\ 1\ 0\ 1;\ 1\ 1\ 1]">A = [1\ 0\ 0;\ 1\ 1\ 0;\ 1\ 0\ 1;\ 1\ 1\ 1]</span>: <span class="m" data-tex="A^{T}A = [4\ 2\ 2;\ 2\ 2\ 1;\ 2\ 1\ 2]">A^{T}A = [4\ 2\ 2;\ 2\ 2\ 1;\ 2\ 1\ 2]</span>, <span class="m" data-tex="A^{T}\mathbf z = (11, 8, 7)">A^{T}\mathbf z = (11, 8, 7)</span>.</li>
+      <li>Elimination: <span class="m" data-tex="R_2 - \tfrac12R_1">R_2 - \tfrac12R_1</span> → <span class="m" data-tex="(0, 1, 0 \mid 2.5)">(0, 1, 0 \mid 2.5)</span>, <span class="m" data-tex="R_3 - \tfrac12R_1">R_3 - \tfrac12R_1</span> → <span class="m" data-tex="(0, 0, 1 \mid 1.5)">(0, 0, 1 \mid 1.5)</span>. So <span class="m" data-tex="b = 2.5">b = 2.5</span>, <span class="m" data-tex="c = 1.5">c = 1.5</span>, <span class="m" data-tex="4a = 11 - 5 - 3">4a = 11 - 5 - 3</span> → <span class="m" data-tex="a = 0.75">a = 0.75</span>.</li>
+      <li>Fitted values <span class="m" data-tex="(0.75, 3.25, 2.25, 4.75)">(0.75, 3.25, 2.25, 4.75)</span>, residuals <span class="m" data-tex="\tfrac14(1, -1, -1, 1)">\tfrac14(1, -1, -1, 1)</span>, SSE 0.25.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Leaving out the column of ones (the constant a); one function of the model = one column.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: when AᵀA is not invertible</span><span class="chip lvl">★</span><span class="chip">about 5 min</span></p>
+    <p class="q"><b>E5.</b> With only the data (2, 1), (2, 3), we try to fit a line <span class="m" data-tex="y = C + Dt">y = C + Dt</span>.</p>
+    <ol class="parts"><li>Find <span class="m" data-tex="A^{T}A">A^{T}A</span> and its det.</li><li>Find all least-squares solutions.</li><li>Explain what is happening in a picture.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) <span class="m" data-tex="A = [1\ 2;\ 1\ 2]">A = [1\ 2;\ 1\ 2]</span>, <span class="m" data-tex="A^{T}A = [2\ 4;\ 4\ 8]">A^{T}A = [2\ 4;\ 4\ 8]</span>, det 0.</li>
+      <li>(b) <span class="m" data-tex="A^{T}\mathbf y = (4, 8)">A^{T}\mathbf y = (4, 8)</span>: both equations say <span class="m" data-tex="C + 2D = 2">C + 2D = 2</span>, infinitely many solutions <span class="m" data-tex="(C, D) = (2 - 2s, s)">(C, D) = (2 - 2s, s)</span>.</li>
+      <li>(c) Both points share t, so the columns 1 and t are parallel (dependent). Every line through (2, 2) gives the same SSE of 2.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Writing <span class="m" data-tex="(A^{T}A)^{-1}">(A^{T}A)^{-1}</span> without checking: it exists only when the columns of A are independent.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: true or false, with a reason</span><span class="chip lvl">★★</span><span class="chip">about 6 min</span></p>
+    <p class="q"><b>E6.</b> If true, give a reason; if false, give a counterexample.</p>
+    <ol class="parts"><li>The least-squares solution always satisfies <span class="m" data-tex="A\hat{\mathbf x} = \mathbf b">A\hat{\mathbf x} = \mathbf b</span>.</li><li><span class="m" data-tex="\mathbf e = \mathbf b - A\hat{\mathbf x}">\mathbf e = \mathbf b - A\hat{\mathbf x}</span> is orthogonal to every column of A.</li><li>If the columns of A are orthonormal, <span class="m" data-tex="\hat{\mathbf x} = A^{T}\mathbf b">\hat{\mathbf x} = A^{T}\mathbf b</span>.</li><li>A least-squares line with an intercept always passes through <span class="m" data-tex="(\bar t, \bar y)">(\bar t, \bar y)</span>.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) False: if b is outside Col A, <span class="m" data-tex="A\hat{\mathbf x} = \mathbf p \ne \mathbf b">A\hat{\mathbf x} = \mathbf p \ne \mathbf b</span> (the example of section 2: <span class="m" data-tex="\mathbf p = (1.5, 2, 2.5) \ne (1, 3, 2)">\mathbf p = (1.5, 2, 2.5) \ne (1, 3, 2)</span>).</li>
+      <li>(b) True: that is the normal equations <span class="m" data-tex="A^{T}\mathbf e = \mathbf 0">A^{T}\mathbf e = \mathbf 0</span>.</li>
+      <li>(c) True: <span class="m" data-tex="A^{T}A = I">A^{T}A = I</span>, so the normal equations read <span class="m" data-tex="\hat{\mathbf x} = A^{T}\mathbf b">\hat{\mathbf x} = A^{T}\mathbf b</span>.</li>
+      <li>(d) True: dividing the first normal equation <span class="m" data-tex="nC + D\sum t = \sum y">nC + D\sum t = \sum y</span> by n gives <span class="m" data-tex="C + D\bar t = \bar y">C + D\bar t = \bar y</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Calling (a) true; least squares is the 'closest' answer used exactly when there is no solution.</p></details></div>
+</section>
+
+<!-- 10 -->
+<section id="sm">
+  <h2 data-short="MATLAB practice"><span class="no">10</span>MATLAB practice</h2>
+  <p class="note">UMD MATH 240 uses MATLAB in every section. Copy the code below into MATLAB. The expected values were checked by doing the same calculation in Python (tools/ch11_numbers.py); MATLAB itself was not available here, so check the plots yourself.</p>
+  <div class="prob"><p class="q"><b>M1.</b> <b class="qt">Fitting a line</b> Fit the data of section 3 with backslash and with polyfit.</p>
+    <div class="codebox"><pre>t = [0 1 2 3]';  y = [1 3 2 4]';
+A = [ones(4,1) t];              % columns 1 and t
+x = A \ y                        % least squares (C, D)
+p = polyfit(t, y, 1)             % slope first
+r = y - A*x;  SSE = r' * r
+plot(t, y, 'o', t, A*x, '-'); grid on</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">x = 1.3000  0.8000
+p = 0.8000  1.3000
+SSE = 1.8000</p></details></div>
+  <div class="prob"><p class="q"><b>M2.</b> <b class="qt">Normal equations, QR and the projection matrix</b> Check the example of section 2 three ways.</p>
+    <div class="codebox"><pre>A = [1 0; 1 1; 1 2];  b = [1; 3; 2];
+xn = (A'*A) \ (A'*b)            % normal equations
+[Q, R] = qr(A, 0);
+xq = R \ (Q'*b)                 % QR (section 6)
+P = A * ((A'*A) \ A');
+idem = norm(P*P - P)            % P² = P</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">xn = 1.5000  0.5000
+xq = 1.5000  0.5000
+idem ≈ 1e-16</p><p>MATLAB's R may come out with minus signs, like <span class="m" data-tex="[-1.7321\ \ {-1.7321};\ 0\ \ {-1.4142}]">[-1.7321\ \ {-1.7321};\ 0\ \ {-1.4142}]</span> (with Q negated too), but <span class="m" data-tex="\hat{\mathbf x}">\hat{\mathbf x}</span> is the same.</p></details></div>
+  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">SSE by degree</b> Fit degree 1–4 polynomials to the data of section 4.</p>
+    <div class="codebox"><pre>t = (-2:2)';  y = [3.9 1.5 1.6 1.7 6.3]';
+SSE = zeros(1, 4);
+for d = 1:4
+    c = polyfit(t, y, d);
+    SSE(d) = sum((y - polyval(c, t)).^2);
+end
+SSE                              % shrinks with degree
+c2 = polyfit(t, y, 2)            % coefficients of t², t, 1</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">SSE = 15.1000  1.1000  0.7000  0.0000
+c2 = 1.0000  0.5000  1.0000</p><p>At degree 4 the curve passes through all 5 points, so the SSE is 0 up to round-off.</p></details></div>
+</section>
+
+<!-- 11 -->
+<section id="s9">
+  <h2 data-short="Summary and dictionary"><span class="no">11</span>Summary and dictionary</h2>
+  <div class="tbl"><table>
+    <caption>At a glance</caption>
+    <thead><tr><th class="num">§</th><th>What to remember</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>With no solution, solve for the projection p: <span class="m" data-tex="A\hat{\mathbf x} = \mathbf p">A\hat{\mathbf x} = \mathbf p</span>, minimising <span class="m" data-tex="|\mathbf b - A\mathbf x|">|\mathbf b - A\mathbf x|</span>.</td></tr>
+      <tr><td class="num">2</td><td><span class="m" data-tex="\mathbf e \perp">\mathbf e \perp</span> every column ⇔ <span class="m" data-tex="A^{T}A\hat{\mathbf x} = A^{T}\mathbf b">A^{T}A\hat{\mathbf x} = A^{T}\mathbf b</span>.</td></tr>
+      <tr><td class="num">3</td><td>Line: <span class="m" data-tex="[n\ \sum t;\ \sum t\ \sum t^2][C;\ D] = [\sum y;\ \sum ty]">[n\ \sum t;\ \sum t\ \sum t^2][C;\ D] = [\sum y;\ \sum ty]</span>; residuals sum to 0.</td></tr>
+      <tr><td class="num">4</td><td>Models linear in their coefficients only change the columns; higher degree lowers the SSE but beware of overfitting.</td></tr>
+      <tr><td class="num">5</td><td><span class="m" data-tex="P = A(A^{T}A)^{-1}A^{T}">P = A(A^{T}A)^{-1}A^{T}</span>, <span class="m" data-tex="P^2 = P = P^{T}">P^2 = P = P^{T}</span>; <span class="m" data-tex="I - P">I - P</span> gives the error side.</td></tr>
+      <tr><td class="num">6</td><td><span class="m" data-tex="A = QR">A = QR</span> → <span class="m" data-tex="R\hat{\mathbf x} = Q^{T}\mathbf b">R\hat{\mathbf x} = Q^{T}\mathbf b</span> (the stable way).</td></tr>
+      <tr><td class="num">7</td><td>Measured data = least squares; fit the intercept if there may be a zero offset.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl"><table>
+    <caption>Dictionary</caption>
+    <thead><tr><th>Term</th><th>Full name</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>x̂</td><td>least-squares solution</td><td>the x with the smallest <span class="m" data-tex="|\mathbf b - A\mathbf x|">|\mathbf b - A\mathbf x|</span></td></tr>
+      <tr><td>AᵀAx̂ = Aᵀb</td><td>normal equations</td><td>the error is perpendicular to the columns</td></tr>
+      <tr><td>e, rᵢ</td><td>error vector, residuals</td><td>b − Ax̂ and its entries</td></tr>
+      <tr><td>SSE</td><td>sum of squared errors</td><td><span class="m" data-tex="|\mathbf e|^2 = \sum r_i^2">|\mathbf e|^2 = \sum r_i^2</span></td></tr>
+      <tr><td>y = C + Dt</td><td>regression line</td><td>the line with the smallest SSE</td></tr>
+      <tr><td>A = [1 t t² …]</td><td>design matrix</td><td>the model's functions as columns</td></tr>
+      <tr><td>P</td><td>projection matrix</td><td>the matrix projecting onto Col A</td></tr>
+      <tr><td>Rx̂ = Qᵀb</td><td>QR least squares</td><td>solving without forming AᵀA</td></tr>
+      <tr><td>overfitting</td><td>overfitting</td><td>fitting the noise too</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Next: chapter 12, linear transformations. Matrices are seen again as rules that move space, with kernels, ranges and standard matrices; this chapter's projection P is one such transformation.</p>
+</section>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/plan.js"></script>
+<script src="assets/la.js"></script>
+<script src="assets/la3d.js"></script>
+<script src="assets/la2d.js"></script>
+<script src="ch11.js"></script>
+</body>
+</html>

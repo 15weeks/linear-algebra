@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MATH240 Ch 3 · The Inverse Matrix</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/la.css">
+</head>
+<body data-chapter="3" data-base="ch03-inverse">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">MATH240 LINEAR ALGEBRA · CHAPTER 3 · PART I · WEEK 3</p>
+  <h1>The Inverse Matrix</h1>
+  <p class="topic">The inverse as undoing a transformation, the 2×2 inverse formula, elementary matrices (a row operation is a left multiplication), [A | I] → [I | A⁻¹], singular matrices without an inverse, (AB)⁻¹ = B⁻¹A⁻¹, the invertible matrix theorem, a first look at LU factorization</p>
+  <p class="lead">In chapter 2 a matrix was a machine that moves the plane. This chapter asks: is there a machine that undoes the move? If so, it is the inverse A⁻¹, and the solution of <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span> is the one line <span class="m" data-tex="\mathbf x = A^{-1}\mathbf b">\mathbf x = A^{-1}\mathbf b</span>. The 2×2 formula is derived from a picture ('perpendicular to one row, dot product 1 with the other'), and the inverse of a larger matrix comes from chapter 1's Gauss–Jordan applied to <span class="m" data-tex="[A \mid I]">[A \mid I]</span>. The key discovery: every row operation is a product with a matrix (an elementary matrix), so the whole elimination is the making of A⁻¹. Colours: the first column of the inverse is <span class="c-miss"><span class="ck"></span>orange</span>, the second <span class="c-ok"><span class="ck"></span>green</span>, the third <span class="c-sig"><span class="ck"></span>blue</span>, the right side b <span class="c-fa"><span class="ck"></span>red</span> and moved shapes <span class="c-vio"><span class="ck"></span>violet</span>. Lines and dots called 'black' in the figures appear white in dark mode.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 214" role="img" aria-label="Chapter 3 map" style="font-family: var(--sans);">
+      <defs><marker id="m3a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">Chapter map (click a box to jump to its section)</text>
+      <text x="16" y="44" font-size="11.5" font-weight="700" fill="var(--sig)">Undoing</text>
+      <a href="#s1"><rect x="16" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">A⁻¹A = I</text><text x="101" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">① What an inverse is</text></a>
+      <a href="#s2"><rect x="206" y="52" width="170" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="291" y="76" font-size="11" text-anchor="middle" fill="var(--ink)">(1/(ad − bc)) [d −b; −c a]</text><text x="291" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② The 2×2 formula</text></a>
+      <a href="#s5"><rect x="396" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">det = 0: flattened</text><text x="481" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ No inverse</text></a>
+      <text x="16" y="136" font-size="11.5" font-weight="700" fill="var(--fa)">Elimination = matrix products</text>
+      <a href="#s3"><rect x="16" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">row operation = E ×</text><text x="101" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">③ Elementary matrix</text></a>
+      <a href="#s4"><rect x="206" y="144" width="170" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="291" y="168" font-size="11" text-anchor="middle" fill="var(--ink)">[A | I] → [I | A⁻¹]</text><text x="291" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ Gauss–Jordan</text></a>
+      <a href="#s8"><rect x="396" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">A = LU</text><text x="481" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑧ LU factorization</text></a>
+      <text x="594" y="44" font-size="11.5" font-weight="700" fill="var(--ok)">Rules and the theorem</text>
+      <a href="#s6"><rect x="594" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="679" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">(AB)⁻¹ = B⁻¹A⁻¹</text><text x="679" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑥ Socks and shoes</text></a>
+      <a href="#s7"><rect x="594" y="144" width="170" height="58" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="679" y="168" font-size="11" text-anchor="middle" fill="var(--ink)">ten ways to say it</text><text x="679" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑦ Invertible matrix thm</text></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M186 81H204" marker-end="url(#m3a)"/><path d="M376 81H394" marker-end="url(#m3a)"/><path d="M186 173H204" marker-end="url(#m3a)"/><path d="M376 173H394" marker-end="url(#m3a)"/><path d="M566 81H592" marker-end="url(#m3a)"/><path d="M679 110V142" marker-end="url(#m3a)"/><path d="M291 110V122H101V142" stroke-dasharray="3 3" marker-end="url(#m3a)"/></g>
+      <text x="300" y="134" font-size="10.5" fill="var(--muted)">larger matrices?</text>
+    </svg>
+  </div>
+</header>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="What an inverse is"><span class="no">1</span>Undoing: what an inverse means</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>A has moved the plane. Is there a matrix that puts every point back where it was? If so, how does it solve <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>A⁻¹</dt><dd>The inverse: the matrix with <span class="m" data-tex="A^{-1}A = I">A^{-1}A = I</span> and <span class="m" data-tex="AA^{-1} = I">AA^{-1} = I</span>; only square matrices are considered.</dd>
+    <dt>invertible / singular</dt><dd>Invertible (nonsingular) if the inverse exists, singular if not.</dd>
+    <dt>I</dt><dd>The identity: the transformation that moves nothing.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Move t from 0 to 1: A moves the plane (the grid and F tilt). From 1 to 2: A⁻¹ moves it back.</li>
+      <li>Follow the black point x = (1, 2): (1, 2) → A → (4, 3) → A⁻¹ → (1, 2).</li>
+      <li>Press 'play' to watch the round trip as an animation.</li>
+    </ol></div>
+    <div class="ctl">
+      <label>t <input type="range" id="i1t" min="0" max="2" step="0.05" value="1"><output id="o1t"></output></label>
+      <button type="button" id="b1p">Play ▶</button>
+    </div>
+    <canvas id="cv1" aria-label="Animation of A moving the plane and A⁻¹ moving it back"></canvas>
+    <div class="read tex" id="r1" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="A^{-1}A = AA^{-1} = I, \qquad A\mathbf x = \mathbf b \;\Longrightarrow\; \mathbf x = A^{-1}\mathbf b, \qquad A = \begin{bmatrix} 2 & 1 \\ 1 & 1 \end{bmatrix},\ \ A^{-1} = \begin{bmatrix} \Co{1} & \Cg{-1} \\ \Co{-1} & \Cg{2} \end{bmatrix}"></div>
+  <p class="say">In words: the inverse is the undoing transformation. Move by A, then by A⁻¹, and every point is back (<span class="m" data-tex="A^{-1}A = I">A^{-1}A = I</span>); the other order works too (<span class="m" data-tex="AA^{-1} = I">AA^{-1} = I</span>). So multiplying both sides of <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span> by A⁻¹ gives <span class="m" data-tex="\mathbf x = A^{-1}\mathbf b">\mathbf x = A^{-1}\mathbf b</span>. But if A flattens the plane onto a line (section 5), different points land on top of each other and nothing can undo that.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p><span class="m" data-tex="A = [2\ 1;\ 1\ 1]">A = [2\ 1;\ 1\ 1]</span> and <span class="m" data-tex="A^{-1} = [1\ {-1};\ {-1}\ 2]">A^{-1} = [1\ {-1};\ {-1}\ 2]</span>. Check: <span class="m" data-tex="A^{-1}A = [2 - 1\ \ 1 - 1;\ -2 + 2\ \ -1 + 2] = I">A^{-1}A = [2 - 1\ \ 1 - 1;\ -2 + 2\ \ -1 + 2] = I</span>. Solving <span class="m" data-tex="A\mathbf x = (4, 3)">A\mathbf x = (4, 3)</span>: <span class="m" data-tex="\mathbf x = A^{-1}(4, 3) = (4 - 3,\ -4 + 6) = (1, 2)">\mathbf x = A^{-1}(4, 3) = (4 - 3,\ -4 + 6) = (1, 2)</span>.</p></div>
+  <p class="ref">Read more: <b>ULA §3.1</b> (Invertibility), <b>MIT 18.06 Lecture 3</b> (Multiplication and inverse matrices).</p>
+  <p class="key"><b>One line to remember.</b> A⁻¹ = the transformation that undoes A; <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span> → <span class="m" data-tex="\mathbf x = A^{-1}\mathbf b">\mathbf x = A^{-1}\mathbf b</span>.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="The 2×2 formula"><span class="no">2</span>The 2×2 inverse formula</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>What is the inverse of <span class="m" data-tex="A = [a\ b;\ c\ d]">A = [a\ b;\ c\ d]</span>? Instead of a memorised formula, can it be read off a picture?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>u, v</dt><dd>The two columns of A⁻¹: the vectors with <span class="m" data-tex="A\mathbf u = \mathbf e_1">A\mathbf u = \mathbf e_1</span> and <span class="m" data-tex="A\mathbf v = \mathbf e_2">A\mathbf v = \mathbf e_2</span> (the points A sends to <span class="m" data-tex="e_1">e₁</span> and <span class="m" data-tex="e_2">e₂</span>).</dd>
+    <dt><span class="m" data-tex="r_1">r₁</span>, <span class="m" data-tex="r_2">r₂</span></dt><dd>The rows <span class="m" data-tex="(a, b)">(a, b)</span> and <span class="m" data-tex="(c, d)">(c, d)</span> of A; the entries of <span class="m" data-tex="A\mathbf u">A\mathbf u</span> are <span class="m" data-tex="\mathbf r_1\cdot\mathbf u">\mathbf r_1\cdot\mathbf u</span> and <span class="m" data-tex="\mathbf r_2\cdot\mathbf u">\mathbf r_2\cdot\mathbf u</span> (chapter 2, section 3).</dd>
+    <dt>ad − bc</dt><dd>Here just the number in the formula; chapter 5 meets it again as the area factor (the determinant).</dd>
+  </dl></div>
+  <div class="derive" aria-label="2×2 inverse derivation strip: u is perpendicular to r₂ with dot product 1 against r₁; v likewise; both as columns">
+    <div class="dstep"><span class="dn">1</span><canvas id="d2a" aria-label="u is where the line r₂·u = 0 meets the line r₁·u = 1"></canvas>
+      <p class="dt"><span class="m" data-tex="A\mathbf u = \mathbf e_1">A\mathbf u = \mathbf e_1</span> is two equations: <span class="m" data-tex="\mathbf r_2\cdot\mathbf u = 0">\mathbf r_2\cdot\mathbf u = 0</span> (u perpendicular to <span class="m" data-tex="r_2">r₂</span>) and <span class="m" data-tex="\mathbf r_1\cdot\mathbf u = 1">\mathbf r_1\cdot\mathbf u = 1</span>; u is where the two lines meet.</p>
+      <div class="dm" data-tex="\mathbf r_2\cdot\Co{\mathbf u} = 0 \Rightarrow \Co{\mathbf u} = t\begin{bmatrix} d \\ -c \end{bmatrix}"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d2b" aria-label="Fixing the length: r₁·u = t(ad − bc) = 1"></canvas>
+      <p class="dt">Scale it so the dot product with <span class="m" data-tex="r_1">r₁</span> is 1: <span class="m" data-tex="t(ad - bc) = 1">t(ad - bc) = 1</span>. v works the same way with the roles swapped.</p>
+      <div class="dm" data-tex="\mathbf r_1\cdot\Co{\mathbf u} = t(ad - bc) = 1 \Rightarrow t = \frac{1}{ad - bc}"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d2c" aria-label="The grid of A⁻¹ with u and v as its columns"></canvas>
+      <p class="dt">Stand u and v up as columns: that is A⁻¹. Example: for <span class="m" data-tex="A = [2\ 1;\ 1\ 1]">A = [2\ 1;\ 1\ 1]</span>, u = (1, −1) and v = (−1, 2).</p>
+      <div class="dm" data-tex="A^{-1} = \begin{bmatrix} \Co{\mathbf u} & \Cg{\mathbf v} \end{bmatrix} = \frac{1}{ad - bc}\begin{bmatrix} \Co{d} & \Cg{-b} \\ \Co{-c} & \Cg{a} \end{bmatrix}"></div></div>
+  </div>
+  <p class="derive-cap">The columns of the inverse are the points A sends to <span class="m" data-tex="e_1">e₁</span> and <span class="m" data-tex="e_2">e₂</span>: perpendicular to one row (dot product 0), dot product 1 with the other. That is why d and a trade places and b and c change sign.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Drag the tips of A's columns (orange and green ringed points). The violet grid is the grid moved by A; the dashed arrows u, v are the columns of A⁻¹.</li>
+      <li>u is the point A sends to <span class="m" data-tex="e_1">e₁</span>: check Au = (1, 0) in the box below.</li>
+      <li>Bring the two columns close to one direction: ad − bc approaches 0 and u, v grow very long (section 5).</li>
+    </ol></div>
+    <canvas id="cv2" aria-label="Dragging A's two columns moves the two columns of A⁻¹"></canvas>
+    <div class="read tex" id="r2" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\begin{bmatrix} a & b \\ c & d \end{bmatrix}^{-1} = \frac{1}{ad - bc}\begin{bmatrix} \Co{d} & \Cg{-b} \\ \Co{-c} & \Cg{a} \end{bmatrix} \qquad (ad - bc \ne 0)"></div>
+  <p class="say">In words: swap a and d on the diagonal, change the signs of b and c, and divide everything by ad − bc. If ad − bc = 0 the division fails and there is no inverse. Always check by multiplying: is <span class="m" data-tex="AA^{-1} = I">AA^{-1} = I</span>?</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="A = [3\ 1;\ 5\ 2]">A = [3\ 1;\ 5\ 2]</span>: <span class="m" data-tex="ad - bc = 6 - 5 = 1">ad - bc = 6 - 5 = 1</span>, <span class="m" data-tex="A^{-1} = [2\ {-1};\ {-5}\ 3]">A^{-1} = [2\ {-1};\ {-5}\ 3]</span>.</li>
+      <li><span class="m" data-tex="A = [4\ 2;\ 1\ 3]">A = [4\ 2;\ 1\ 3]</span>: <span class="m" data-tex="ad - bc = 10">ad - bc = 10</span>, <span class="m" data-tex="A^{-1} = \tfrac{1}{10}[3\ {-2};\ {-1}\ 4] = [0.3\ {-0.2};\ {-0.1}\ 0.4]">A^{-1} = \tfrac{1}{10}[3\ {-2};\ {-1}\ 4] = [0.3\ {-0.2};\ {-0.1}\ 0.4]</span>. If <span class="m" data-tex="A\mathbf x = (8, 7)">A\mathbf x = (8, 7)</span>, then <span class="m" data-tex="\mathbf x = A^{-1}(8, 7) = (2.4 - 1.4,\ -0.8 + 2.8) = (1, 2)">\mathbf x = A^{-1}(8, 7) = (2.4 - 1.4,\ -0.8 + 2.8) = (1, 2)</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §3.1</b>, <b>MIT 18.06 Lecture 3</b>.</p>
+  <p class="key"><b>One line to remember.</b> <span class="m" data-tex="[a\ b;\ c\ d]^{-1} = \frac{1}{ad - bc}[d\ {-b};\ {-c}\ a]">[a\ b;\ c\ d]^{-1} = \frac{1}{ad - bc}[d\ {-b};\ {-c}\ a]</span>: swap a and d, negate b and c, divide by ad − bc.</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="Elementary matrix"><span class="no">3</span>Elementary matrices: a row operation is a left multiplication</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Can the row operations of chapter 1 (swap, scale, add) be written as matrix products? What transformations are those matrices in the picture?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>elementary matrix E</dt><dd>I with one row operation applied; <span class="m" data-tex="EA">EA</span> = A with the same row operation applied.</dd>
+    <dt>E⁻¹</dt><dd>The matrix of the undoing operation: swap back, multiply by 1/k, subtract k copies.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Choose a kind of row operation. In 2×2, a swap is the reflection across y = x, a scale is a stretch in one direction, an addition is a shear.</li>
+      <li>Move k. The dashed grid is moved by E⁻¹, which always exactly undoes E.</li>
+      <li>In the box below, check that EA is A with that row operation applied.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i3s"><span>Row operation</span>
+        <button type="button" data-v="add" aria-pressed="true"><span class="m" data-tex="R_2">R₂</span> + k<span class="m" data-tex="R_1">R₁</span></button>
+        <button type="button" data-v="scale" aria-pressed="false">k<span class="m" data-tex="R_2">R₂</span></button>
+        <button type="button" data-v="swap" aria-pressed="false"><span class="m" data-tex="R_1">R₁</span> ↔ <span class="m" data-tex="R_2">R₂</span></button>
+      </div>
+      <label>k <input type="range" id="i3k" min="-2" max="3" step="0.5" value="1"><output id="o3k"></output></label>
+    </div>
+    <canvas id="cv3" aria-label="How a 2×2 elementary matrix moves the plane, and its inverse"></canvas>
+    <div class="read tex" id="r3" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="E = \begin{bmatrix} 1 & 0 & 0 \\ \Cr{-2} & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix}:\quad E\begin{bmatrix} \mathbf r_1 \\ \mathbf r_2 \\ \mathbf r_3 \end{bmatrix} = \begin{bmatrix} \mathbf r_1 \\ \mathbf r_2 \Cr{\,-\,2\mathbf r_1} \\ \mathbf r_3 \end{bmatrix},\qquad E^{-1} = \begin{bmatrix} 1 & 0 & 0 \\ \Cr{2} & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix}"></div>
+  <p class="say">In words: applying one row operation to I gives an elementary matrix E, and applying the same row operation to any A is multiplying by E on the left (<span class="m" data-tex="EA">EA</span>). E always has an inverse, because row operations can be undone (chapter 1, section 4). All of chapter 1's elimination = multiplying by E's on the left, one after another.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li>Chapter 1's <span class="m" data-tex="A = [1\ 1\ 1;\ 2\ 1\ {-1};\ 1\ {-1}\ 2]">A = [1\ 1\ 1;\ 2\ 1\ {-1};\ 1\ {-1}\ 2]</span> times the E above gives <span class="m" data-tex="EA = [1\ 1\ 1;\ 0\ {-1}\ {-3};\ 1\ {-1}\ 2]">EA = [1\ 1\ 1;\ 0\ {-1}\ {-3};\ 1\ {-1}\ 2]</span>: exactly <span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span>.</li>
+      <li>2×2: the swap <span class="m" data-tex="[0\ 1;\ 1\ 0]">[0\ 1;\ 1\ 0]</span> is its own inverse; the matrix of <span class="m" data-tex="2R_2">2R_2</span>, <span class="m" data-tex="[1\ 0;\ 0\ 2]">[1\ 0;\ 0\ 2]</span>, has inverse <span class="m" data-tex="[1\ 0;\ 0\ \tfrac12]">[1\ 0;\ 0\ \tfrac12]</span>; the matrix of <span class="m" data-tex="R_2 + R_1">R_2 + R_1</span>, <span class="m" data-tex="[1\ 0;\ 1\ 1]">[1\ 0;\ 1\ 1]</span>, has inverse <span class="m" data-tex="[1\ 0;\ {-1}\ 1]">[1\ 0;\ {-1}\ 1]</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §3.1</b> (Triangular matrices and Gaussian elimination), <b>MIT 18.06 Lecture 2</b>.</p>
+  <p class="key"><b>One line to remember.</b> A row operation = multiplying by E on the left; E is I with that operation applied, and E⁻¹ is the undoing operation.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="Gauss–Jordan"><span class="no">4</span>[A | I] → [I | A⁻¹]</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>How is the inverse of a 3×3 (or larger) matrix found? Why does reducing <span class="m" data-tex="[A \mid I]">[A \mid I]</span> to RREF make A⁻¹ appear on the right?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>[A | I]</dt><dd>A with the identity of the same size attached; every row operation acts on both halves.</dd>
+    <dt>Gauss–Jordan</dt><dd>Chapter 1, section 6: pivots to 1, zeros above and below them, all the way to the RREF.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Gauss–Jordan derivation strip: the grid of A, the grid after some steps, back to the grid of I">
+    <div class="dstep"><span class="dn">1</span><canvas id="d4a" aria-label="The grid moved by A"></canvas>
+      <p class="dt">Start: the grid of A (columns (2, 1) and (1, 1)).</p>
+      <div class="dm" data-tex="A = \begin{bmatrix} 2 & 1 \\ 1 & 1 \end{bmatrix}"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d4b" aria-label="The grid after two row operations"></canvas>
+      <p class="dt">One row operation = one E on the left. After two, <span class="m" data-tex="E_2E_1A">E_2E_1A</span>: the grid is partly straightened.</p>
+      <div class="dm" data-tex="E_2E_1A = \begin{bmatrix} 2 & 1 \\ 0 & 1 \end{bmatrix}"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d4c" aria-label="The grid back to squares"></canvas>
+      <p class="dt">When I is reached, the product of those E's has undone A: it is A⁻¹. The right half, the same E's applied to I, records it.</p>
+      <div class="dm" data-tex="E_4E_3E_2E_1A = I \;\Rightarrow\; E_4E_3E_2E_1 = A^{-1}"></div></div>
+  </div>
+  <p class="derive-cap">Multiplying <span class="m" data-tex="[A \mid I]">[A \mid I]</span> by the E's gives <span class="m" data-tex="[\,E_k\cdots E_1A \mid E_k\cdots E_1 I\,]">[\,E_k\cdots E_1A \mid E_k\cdots E_1 I\,]</span>. The moment the left half becomes I, the right half is <span class="m" data-tex="E_k\cdots E_1 = A^{-1}">E_k\cdots E_1 = A^{-1}</span>.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Each 'next' applies one row operation. The violet grid is moved by the left half (the current <span class="m" data-tex="E_k\cdots E_1A">E_k\cdots E_1A</span>); the dashed arrows are the columns of the right half.</li>
+      <li>At the last step the grid is square again and the right half is <span class="m" data-tex="A^{-1} = [1\ {-1};\ {-1}\ 2]">A^{-1} = [1\ {-1};\ {-1}\ 2]</span>.</li>
+    </ol></div>
+    <div class="ctl stepbar">
+      <button type="button" id="b4r">⏮ Start</button>
+      <button type="button" id="b4b">◀ Back</button>
+      <button type="button" id="b4n">Next ▶</button>
+      <span class="slab" id="l4"></span>
+      <span class="sop" id="o4"></span>
+    </div>
+    <div class="mats2"><div id="m4"></div></div>
+    <canvas id="cv4" aria-label="At every Gauss–Jordan step the grid of the left half returns toward squares"></canvas>
+    <div class="read tex" id="r4" aria-live="polite"></div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">3×3, STEP BY STEP</p><ol class="try">
+      <li>The same method for the 3×3 <span class="m" data-tex="A = [1\ 2\ 0;\ 2\ 5\ 1;\ 0\ 1\ 2]">A = [1\ 2\ 0;\ 2\ 5\ 1;\ 0\ 1\ 2]</span>: every pivot is 1, so four row operations finish it.</li>
+    </ol></div>
+    <div class="ctl stepbar">
+      <button type="button" id="b4R">⏮ Start</button>
+      <button type="button" id="b4B">◀ Back</button>
+      <button type="button" id="b4N">Next ▶</button>
+      <span class="slab" id="l4x"></span>
+      <span class="sop" id="o4x"></span>
+    </div>
+    <div class="mats2"><div id="m4x"></div></div>
+  </div>
+  <div class="eq" data-tex="\left[\begin{array}{rrr|rrr} 1 & 2 & 0 & 1 & 0 & 0 \\ 2 & 5 & 1 & 0 & 1 & 0 \\ 0 & 1 & 2 & 0 & 0 & 1 \end{array}\right] \;\longrightarrow\; \left[\begin{array}{rrr|rrr} 1 & 0 & 0 & \Co{9} & \Cg{-4} & \Cb{2} \\ 0 & 1 & 0 & \Co{-4} & \Cg{2} & \Cb{-1} \\ 0 & 0 & 1 & \Co{2} & \Cg{-1} & \Cb{1} \end{array}\right]"></div>
+  <p class="say">In words: reduce <span class="m" data-tex="[A \mid I]">[A \mid I]</span> to RREF by Gauss–Jordan. When the left half becomes I, the right half is A⁻¹; if the left runs short of pivots (a row of zeros appears), A is singular and has no inverse. The method also solves the three systems <span class="m" data-tex="A\mathbf x = \mathbf e_1, \mathbf e_2, \mathbf e_3">A\mathbf x = \mathbf e_1, \mathbf e_2, \mathbf e_3</span> at once: each column on the right is one solution.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <ol>
+      <li><span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span> → <span class="m" data-tex="(0, 1, 1 \mid -2, 1, 0)">(0, 1, 1 \mid -2, 1, 0)</span>; <span class="m" data-tex="R_3 - R_2">R_3 - R_2</span> → <span class="m" data-tex="(0, 0, 1 \mid 2, -1, 1)">(0, 0, 1 \mid 2, -1, 1)</span>.</li>
+      <li><span class="m" data-tex="R_2 - R_3">R_2 - R_3</span> → <span class="m" data-tex="(0, 1, 0 \mid -4, 2, -1)">(0, 1, 0 \mid -4, 2, -1)</span>; <span class="m" data-tex="R_1 - 2R_2">R_1 - 2R_2</span> → <span class="m" data-tex="(1, 0, 0 \mid 9, -4, 2)">(1, 0, 0 \mid 9, -4, 2)</span>.</li>
+      <li><span class="m" data-tex="A^{-1} = [9\ {-4}\ 2;\ {-4}\ 2\ {-1};\ 2\ {-1}\ 1]">A^{-1} = [9\ {-4}\ 2;\ {-4}\ 2\ {-1};\ 2\ {-1}\ 1]</span>. Check: the first row of A · the first column of A⁻¹ <span class="m" data-tex="= 9 - 8 + 0 = 1">= 9 - 8 + 0 = 1</span>, · the second column <span class="m" data-tex="= -4 + 4 + 0 = 0">= -4 + 4 + 0 = 0</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §3.1</b>, <b>MIT 18.06 Lecture 3</b> (Gauss–Jordan).</p>
+  <p class="key"><b>One line to remember.</b> <span class="m" data-tex="[A \mid I]">[A \mid I]</span> → (Gauss–Jordan) → <span class="m" data-tex="[I \mid A^{-1}]">[I \mid A^{-1}]</span>; if the left runs short of pivots, there is no inverse.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="No inverse"><span class="no">5</span>No inverse: the plane gets flattened</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>When ad − bc = 0 the formula breaks down. What happens in the picture, and why can it not be undone?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>singular</dt><dd>A square matrix without an inverse; for 2×2, <span class="m" data-tex="ad - bc = 0">ad - bc = 0</span>, the two columns on one line.</dd>
+    <dt>A(t)</dt><dd>This section's example: <span class="m" data-tex="A(t) = [2\ 1;\ 1\ t]">A(t) = [2\ 1;\ 1\ t]</span> with <span class="m" data-tex="ad - bc = 2t - 1">ad - bc = 2t - 1</span>.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Move t from 1 toward 0.5. The cells of the violet grid flatten, and the columns of A⁻¹ (dashed u, v) grow longer and longer.</li>
+      <li>At t = 0.5 the whole plane lands on one line. Infinitely many points arrive at each point of that line, so there is no telling where a point came from.</li>
+    </ol></div>
+    <div class="ctl">
+      <label>t <input type="range" id="i5t" min="0" max="1.5" step="0.01" value="1"><output id="o5t"></output></label>
+      <button type="button" id="b5s">t = 0.5 (singular)</button>
+    </div>
+    <canvas id="cv5" aria-label="The grid flattens and the inverse's columns lengthen as t changes"></canvas>
+    <div class="read tex" id="r5" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="A(t) = \begin{bmatrix} 2 & 1 \\ 1 & t \end{bmatrix},\qquad ad - bc = 2t - 1,\qquad A(t)^{-1} = \frac{1}{2t - 1}\begin{bmatrix} \Co{t} & \Cg{-1} \\ \Co{-1} & \Cg{2} \end{bmatrix} \quad (t \ne \tfrac12)"></div>
+  <p class="say">In words: when the two columns lie on one line, A flattens the whole plane onto that line. Several different points go to the same point, so no undoing rule can exist (there is no single starting point to return to). In elimination a zero is left where a pivot should be: <span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span> on <span class="m" data-tex="[2\ 1;\ 4\ 2]">[2\ 1;\ 4\ 2]</span> makes the second row <span class="m" data-tex="(0, 0)">(0, 0)</span>.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="t = 1">t = 1</span>: <span class="m" data-tex="A^{-1} = [1\ {-1};\ {-1}\ 2]">A^{-1} = [1\ {-1};\ {-1}\ 2]</span>. <span class="m" data-tex="t = 0.75">t = 0.75</span>: <span class="m" data-tex="ad - bc = 0.5">ad - bc = 0.5</span>, <span class="m" data-tex="A^{-1} = [1.5\ {-2};\ {-2}\ 4]">A^{-1} = [1.5\ {-2};\ {-2}\ 4]</span>. <span class="m" data-tex="t = 0.6">t = 0.6</span>: <span class="m" data-tex="0.2">0.2</span>, <span class="m" data-tex="[3\ {-5};\ {-5}\ 10]">[3\ {-5};\ {-5}\ 10]</span>. <span class="m" data-tex="t = 0.51">t = 0.51</span>: <span class="m" data-tex="0.02">0.02</span>, <span class="m" data-tex="[25.5\ {-50};\ {-50}\ 100]">[25.5\ {-50};\ {-50}\ 100]</span>.</li>
+      <li><span class="m" data-tex="[2\ 1 \mid 1\ 0;\ 4\ 2 \mid 0\ 1]">[2\ 1 \mid 1\ 0;\ 4\ 2 \mid 0\ 1]</span> → <span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span> → <span class="m" data-tex="[0\ 0 \mid -2\ 1]">[0\ 0 \mid -2\ 1]</span>: no pivot in the second row of the left half, so it stops.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §3.1</b>, <b>ULA §3.4</b> (Determinants and invertibility).</p>
+  <p class="key"><b>One line to remember.</b> A matrix that flattens the plane (ad − bc = 0, too few pivots) cannot be undone: it is singular.</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="Socks and shoes"><span class="no">6</span>Inverses of products and transposes</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>To undo AB, in which order do A⁻¹ and B⁻¹ go? Think of undoing 'socks, then shoes' in the evening.</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>(AB)⁻¹</dt><dd>The matrix that undoes AB (B first, then A).</dd>
+    <dt>(Aᵀ)⁻¹</dt><dd>The inverse of the transpose is the transpose of the inverse: <span class="m" data-tex="(A^T)^{-1} = (A^{-1})^T">(A^T)^{-1} = (A^{-1})^T</span>.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Step through with 'next': x → B (shear) → A (turn 90°); undoing with A⁻¹ first and B⁻¹ second brings F home.</li>
+      <li>Choose 'wrong order': B⁻¹ goes first and F ends up somewhere else (corner at (3, 5)).</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i6o"><span>Undo order</span>
+        <button type="button" data-v="right" aria-pressed="true">A⁻¹ first (right)</button>
+        <button type="button" data-v="wrong" aria-pressed="false">B⁻¹ first (wrong)</button>
+      </div>
+    </div>
+    <div class="ctl stepbar">
+      <button type="button" id="b6r">⏮ Start</button>
+      <button type="button" id="b6b">◀ Back</button>
+      <button type="button" id="b6n">Next ▶</button>
+      <span class="slab" id="l6"></span>
+    </div>
+    <canvas id="cv6" aria-label="F moved by B and A, then undone in two orders"></canvas>
+    <div class="read tex" id="r6" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="(AB)^{-1} = B^{-1}A^{-1}, \qquad (AB)(B^{-1}A^{-1}) = A(BB^{-1})A^{-1} = AIA^{-1} = I, \qquad (A^T)^{-1} = (A^{-1})^T"></div>
+  <p class="say">In words: undo the last move first. AB means B first, then A, so the undoing is A⁻¹ first, then B⁻¹: <span class="m" data-tex="(AB)^{-1} = B^{-1}A^{-1}">(AB)^{-1} = B^{-1}A^{-1}</span> (read from the right, A⁻¹ acts first). Multiplying out confirms it: <span class="m" data-tex="BB^{-1} = I">BB^{-1} = I</span> disappears in the middle. Transposes behave similarly: <span class="m" data-tex="(A^T)^{-1} = (A^{-1})^T">(A^T)^{-1} = (A^{-1})^T</span>.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li>A = rotate 90°, B = shear: <span class="m" data-tex="AB = [0\ {-1};\ 1\ 1]">AB = [0\ {-1};\ 1\ 1]</span>, <span class="m" data-tex="(AB)^{-1} = B^{-1}A^{-1} = [1\ 1;\ {-1}\ 0]">(AB)^{-1} = B^{-1}A^{-1} = [1\ 1;\ {-1}\ 0]</span>, while <span class="m" data-tex="A^{-1}B^{-1} = [0\ 1;\ {-1}\ 1]">A^{-1}B^{-1} = [0\ 1;\ {-1}\ 1]</span> (the wrong answer).</li>
+      <li>The corner of F: (1, 2) → B → (3, 2) → A → (−2, 3) → A⁻¹ → (3, 2) → B⁻¹ → (1, 2). Wrong order: (−2, 3) → B⁻¹ → (−5, 3) → A⁻¹ → (3, 5).</li>
+      <li><span class="m" data-tex="A = [3\ 1;\ 5\ 2]">A = [3\ 1;\ 5\ 2]</span>: <span class="m" data-tex="(A^T)^{-1} = [2\ {-5};\ {-1}\ 3] = (A^{-1})^T">(A^T)^{-1} = [2\ {-5};\ {-1}\ 3] = (A^{-1})^T</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §3.1</b>, <b>MIT 18.06 Lecture 3</b>.</p>
+  <p class="key"><b>One line to remember.</b> <span class="m" data-tex="(AB)^{-1} = B^{-1}A^{-1}">(AB)^{-1} = B^{-1}A^{-1}</span>: undo the last move first (socks and shoes).</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="Invertible matrix thm"><span class="no">7</span>The invertible matrix theorem</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>'Has an inverse', 'has n pivots', 'Ax = b can always be solved'… how are these statements related?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>equivalent</dt><dd>Statements that are all true as soon as one is, and all false as soon as one is.</dd>
+    <dt>n × n</dt><dd>The theorem is about square matrices.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Switch the example. For an invertible matrix every box is green (true); for a singular one every box is red (false). Never only some.</li>
+      <li>The chapter number next to a box is where that statement is studied in detail.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i7s"><span>Example</span>
+        <button type="button" data-v="inv" aria-pressed="true">[2 1; 1 1]</button>
+        <button type="button" data-v="sing" aria-pressed="false">[2 1; 4 2]</button>
+      </div>
+    </div>
+    <canvas id="cv7" aria-label="Map of the equivalent statements of the invertible matrix theorem"></canvas>
+    <div class="read tex" id="r7" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\exists\,A^{-1} \iff \operatorname{RREF}(A) = I \iff \#\,\text{pivots} = n \iff (A\mathbf x = \mathbf 0 \Rightarrow \mathbf x = \mathbf 0) \iff \forall\,\mathbf b\ \exists!\,\mathbf x:\ A\mathbf x = \mathbf b \iff \exists\,(A^T)^{-1}"></div>
+  <p class="say">In words: for a square matrix these statements stand or fall together. One picture to remember: 'A does not flatten the plane (space).' If nothing is flattened, every b is reached (a solution exists), no two points collide (the solution is unique), and the move can be undone (an inverse). Chapters 4 (null space), 5 (determinant) and 8 (independence and bases) make the list longer.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="[2\ 1;\ 1\ 1]">[2\ 1;\ 1\ 1]</span>: <span class="m" data-tex="ad - bc = 1">ad - bc = 1</span>, RREF = I, 2 pivots, <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span> only for 0: all true.</li>
+      <li><span class="m" data-tex="[2\ 1;\ 4\ 2]">[2\ 1;\ 4\ 2]</span>: <span class="m" data-tex="ad - bc = 0">ad - bc = 0</span>, RREF <span class="m" data-tex="= [1\ \tfrac12;\ 0\ 0]">= [1\ \tfrac12;\ 0\ 0]</span>, 1 pivot, <span class="m" data-tex="A(-1, 2) = \mathbf 0">A(-1, 2) = \mathbf 0</span>, and <span class="m" data-tex="A\mathbf x = (1, 0)">A\mathbf x = (1, 0)</span> has no solution: all false.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §3.1</b>, <b>ULA §3.2</b> (Bases and coordinate systems), <b>MIT 18.06 Lectures 3, 6</b>.</p>
+  <p class="key"><b>One line to remember.</b> A square matrix that does not flatten is, by that alone, invertible, with n pivots, RREF = I and always exactly one solution.</p>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2 data-short="LU factorization"><span class="no">8</span>LU factorization: recording elimination</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>If the same A must be solved with many different b's, must elimination start over every time? What if the numbers used in elimination are recorded?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>U</dt><dd>Upper triangular: the echelon form at the end of forward elimination.</dd>
+    <dt>L</dt><dd>Lower triangular: 1 on the diagonal, the elimination multipliers <span class="m" data-tex="\ell_{ij}">\ell_{ij}</span> below it.</dd>
+    <dt>multiplier</dt><dd>The <span class="m" data-tex="\ell_{ij}">\ell_{ij}</span> in <span class="m" data-tex="R_i \to R_i - \ell_{ij}R_j">R_i \to R_i - \ell_{ij}R_j</span>.</dd>
+  </dl></div>
+  <div class="derive" aria-label="LU derivation strip: elimination gives U, undo in reverse, the multipliers sit in L">
+    <div class="dstep"><span class="dn">1</span><canvas id="d8a" aria-label="U after three eliminations zero out the lower part"></canvas>
+      <p class="dt">Three subtractions with multipliers 2, 4, 3 give U.</p>
+      <div class="dm" data-tex="E_{32}E_{31}E_{21}A = U"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d8b" aria-label="The three inverse E's multiplied in reverse"></canvas>
+      <p class="dt">Undo in reverse: each E⁻¹ adds instead of subtracts (only the sign changes).</p>
+      <div class="dm" data-tex="A = E_{21}^{-1}E_{31}^{-1}E_{32}^{-1}\,U"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d8c" aria-label="L with the multipliers in their places"></canvas>
+      <p class="dt">In this order the product does not mix the multipliers; each lands in its own place: that is L.</p>
+      <div class="dm" data-tex="L = \begin{bmatrix} 1 & 0 & 0 \\ \Co{2} & 1 & 0 \\ \Cg{4} & \Cb{3} & 1 \end{bmatrix}"></div></div>
+  </div>
+  <p class="derive-cap">The product <span class="m" data-tex="E_{32}E_{31}E_{21}">E_{32}E_{31}E_{21}</span> mixes the multipliers into <span class="m" data-tex="[1\ 0\ 0;\ {-2}\ 1\ 0;\ 2\ {-3}\ 1]">[1\ 0\ 0;\ {-2}\ 1\ 0;\ 2\ {-3}\ 1]</span>, but L, the product in the undoing order, stays clean. So L is simply the record of elimination.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Each 'next' does one elimination. The right matrix turns into U, and the multiplier just used is written into L at the same position.</li>
+      <li>At the end, check <span class="m" data-tex="LU = A">LU = A</span> and watch <span class="m" data-tex="A\mathbf x = (4, 10, 24)">A\mathbf x = (4, 10, 24)</span> solved by two substitutions, <span class="m" data-tex="L\mathbf c = \mathbf b">L\mathbf c = \mathbf b</span> and <span class="m" data-tex="U\mathbf x = \mathbf c">U\mathbf x = \mathbf c</span>.</li>
+    </ol></div>
+    <div class="ctl stepbar">
+      <button type="button" id="b8r">⏮ Start</button>
+      <button type="button" id="b8b">◀ Back</button>
+      <button type="button" id="b8n">Next ▶</button>
+      <span class="slab" id="l8"></span>
+      <span class="sop" id="o8"></span>
+    </div>
+    <canvas id="cv8" aria-label="At each elimination step a multiplier is added to L and the right side becomes U"></canvas>
+    <div class="read tex" id="r8" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="A = \begin{bmatrix} 2 & 1 & 1 \\ 4 & 3 & 3 \\ 8 & 7 & 9 \end{bmatrix} = \underbrace{\begin{bmatrix} 1 & 0 & 0 \\ \Co{2} & 1 & 0 \\ \Cg{4} & \Cb{3} & 1 \end{bmatrix}}_{L}\underbrace{\begin{bmatrix} 2 & 1 & 1 \\ 0 & 1 & 1 \\ 0 & 0 & 2 \end{bmatrix}}_{U},\qquad A\mathbf x = \mathbf b \iff L\mathbf c = \mathbf b,\ \ U\mathbf x = \mathbf c"></div>
+  <p class="say">In words: the result of forward elimination is U, and the multipliers it used, collected, are L. Once LU is made, each new b needs no new elimination: one substitution top-down (<span class="m" data-tex="L\mathbf c = \mathbf b">L\mathbf c = \mathbf b</span>) and one bottom-up (<span class="m" data-tex="U\mathbf x = \mathbf c">U\mathbf x = \mathbf c</span>). This is the basic way computers solve large systems; when row swaps are needed a P is attached, <span class="m" data-tex="PA = LU">PA = LU</span> (chapter 15).</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <ol>
+      <li><span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span> → <span class="m" data-tex="(0, 1, 1)">(0, 1, 1)</span>, <span class="m" data-tex="R_3 - 4R_1">R_3 - 4R_1</span> → <span class="m" data-tex="(0, 3, 5)">(0, 3, 5)</span>, <span class="m" data-tex="R_3 - 3R_2">R_3 - 3R_2</span> → <span class="m" data-tex="(0, 0, 2)">(0, 0, 2)</span>: multipliers 2, 4, 3.</li>
+      <li><span class="m" data-tex="\mathbf b = (4, 10, 24)">\mathbf b = (4, 10, 24)</span>: <span class="m" data-tex="L\mathbf c = \mathbf b">L\mathbf c = \mathbf b</span> → <span class="m" data-tex="c_1 = 4">c_1 = 4</span>, <span class="m" data-tex="c_2 = 10 - 2\cdot4 = 2">c_2 = 10 - 2\cdot4 = 2</span>, <span class="m" data-tex="c_3 = 24 - 4\cdot4 - 3\cdot2 = 2">c_3 = 24 - 4\cdot4 - 3\cdot2 = 2</span>. <span class="m" data-tex="U\mathbf x = \mathbf c">U\mathbf x = \mathbf c</span> → <span class="m" data-tex="x_3 = 1">x_3 = 1</span>, <span class="m" data-tex="x_2 = 2 - 1 = 1">x_2 = 2 - 1 = 1</span>, <span class="m" data-tex="x_1 = (4 - 1 - 1)/2 = 1">x_1 = (4 - 1 - 1)/2 = 1</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §5.1</b> (Gaussian elimination revisited: LU factorizations), <b>MIT 18.06 Lecture 4</b> (Factorization into A = LU).</p>
+  <p class="key"><b>One line to remember.</b> A = LU: U = the result of elimination, L = the record of multipliers; a new b needs only two substitutions.</p>
+</section>
+
+<!-- 9 -->
+<section id="s9">
+  <h2 data-short="Problems"><span class="no">9</span>Problems</h2>
+  <div class="prob"><p class="q"><b>P1.</b> Find the inverse of <span class="m" data-tex="A = [3\ 4;\ 2\ 3]">A = [3\ 4;\ 2\ 3]</span> and use it to solve <span class="m" data-tex="A\mathbf x = (1, 2)">A\mathbf x = (1, 2)</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="ad - bc = 9 - 8 = 1">ad - bc = 9 - 8 = 1</span>, <span class="m" data-tex="A^{-1} = [3\ {-4};\ {-2}\ 3]">A^{-1} = [3\ {-4};\ {-2}\ 3]</span>.</li><li><span class="m" data-tex="\mathbf x = A^{-1}(1, 2) = (3 - 8,\ -2 + 6) = (-5, 4)">\mathbf x = A^{-1}(1, 2) = (3 - 8,\ -2 + 6) = (-5, 4)</span>. Check: <span class="m" data-tex="3(-5) + 4\cdot4 = 1">3(-5) + 4\cdot4 = 1</span>, <span class="m" data-tex="2(-5) + 3\cdot4 = 2">2(-5) + 3\cdot4 = 2</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P2.</b> For 3×3, write the elementary matrix E of <span class="m" data-tex="R_3 \to R_3 + 4R_1">R_3 \to R_3 + 4R_1</span> and <span class="m" data-tex="E^{-1}">E^{-1}</span>, and compute EA for <span class="m" data-tex="A = [1\ 2\ 3;\ 0\ 1\ 4;\ {-4}\ 0\ 2]">A = [1\ 2\ 3;\ 0\ 1\ 4;\ {-4}\ 0\ 2]</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>The same operation on I: <span class="m" data-tex="E = [1\ 0\ 0;\ 0\ 1\ 0;\ 4\ 0\ 1]">E = [1\ 0\ 0;\ 0\ 1\ 0;\ 4\ 0\ 1]</span>; undoing subtracts 4 copies: <span class="m" data-tex="E^{-1} = [1\ 0\ 0;\ 0\ 1\ 0;\ {-4}\ 0\ 1]">E^{-1} = [1\ 0\ 0;\ 0\ 1\ 0;\ {-4}\ 0\ 1]</span>.</li><li><span class="m" data-tex="EA">EA</span>: the third row becomes <span class="m" data-tex="(-4, 0, 2) + 4(1, 2, 3) = (0, 8, 14)">(-4, 0, 2) + 4(1, 2, 3) = (0, 8, 14)</span>; the rest is unchanged.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P3.</b> Find the inverse of <span class="m" data-tex="A = [1\ 0\ 2;\ 2\ 1\ 3;\ 0\ 0\ 1]">A = [1\ 0\ 2;\ 2\ 1\ 3;\ 0\ 0\ 1]</span> with <span class="m" data-tex="[A \mid I]">[A \mid I]</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span> → <span class="m" data-tex="(0, 1, -1 \mid -2, 1, 0)">(0, 1, -1 \mid -2, 1, 0)</span>; the third row is already <span class="m" data-tex="(0, 0, 1 \mid 0, 0, 1)">(0, 0, 1 \mid 0, 0, 1)</span>.</li><li><span class="m" data-tex="R_2 + R_3">R_2 + R_3</span> → <span class="m" data-tex="(0, 1, 0 \mid -2, 1, 1)">(0, 1, 0 \mid -2, 1, 1)</span>; <span class="m" data-tex="R_1 - 2R_3">R_1 - 2R_3</span> → <span class="m" data-tex="(1, 0, 0 \mid 1, 0, -2)">(1, 0, 0 \mid 1, 0, -2)</span>.</li><li><span class="m" data-tex="A^{-1} = [1\ 0\ {-2};\ {-2}\ 1\ 1;\ 0\ 0\ 1]">A^{-1} = [1\ 0\ {-2};\ {-2}\ 1\ 1;\ 0\ 0\ 1]</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P4.</b> Which of <span class="m" data-tex="[2\ 6;\ 1\ 3]">[2\ 6;\ 1\ 3]</span> and <span class="m" data-tex="[1\ 2;\ 3\ 4]">[1\ 2;\ 3\ 4]</span> has an inverse? Find it.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="[2\ 6;\ 1\ 3]">[2\ 6;\ 1\ 3]</span>: <span class="m" data-tex="ad - bc = 6 - 6 = 0">ad - bc = 6 - 6 = 0</span> and the column (6, 3) = 3 × (2, 1): singular.</li><li><span class="m" data-tex="[1\ 2;\ 3\ 4]">[1\ 2;\ 3\ 4]</span>: <span class="m" data-tex="ad - bc = -2">ad - bc = -2</span>, <span class="m" data-tex="A^{-1} = -\tfrac12[4\ {-2};\ {-3}\ 1] = [-2\ 1;\ 1.5\ {-0.5}]">A^{-1} = -\tfrac12[4\ {-2};\ {-3}\ 1] = [-2\ 1;\ 1.5\ {-0.5}]</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P5.</b> Given <span class="m" data-tex="A^{-1} = [1\ 2;\ 0\ 1]">A^{-1} = [1\ 2;\ 0\ 1]</span> and <span class="m" data-tex="B^{-1} = [1\ 0;\ 3\ 1]">B^{-1} = [1\ 0;\ 3\ 1]</span>, find <span class="m" data-tex="(AB)^{-1}">(AB)^{-1}</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="(AB)^{-1} = B^{-1}A^{-1} = [1\ 0;\ 3\ 1][1\ 2;\ 0\ 1] = [1\ 2;\ 3\ 7]">(AB)^{-1} = B^{-1}A^{-1} = [1\ 0;\ 3\ 1][1\ 2;\ 0\ 1] = [1\ 2;\ 3\ 7]</span>.</li><li>The reversed product <span class="m" data-tex="A^{-1}B^{-1} = [7\ 2;\ 3\ 1]">A^{-1}B^{-1} = [7\ 2;\ 3\ 1]</span> is wrong.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P6.</b> With <span class="m" data-tex="A = LU">A = LU</span>, <span class="m" data-tex="L = [1\ 0;\ 3\ 1]">L = [1\ 0;\ 3\ 1]</span>, <span class="m" data-tex="U = [2\ 1;\ 0\ 4]">U = [2\ 1;\ 0\ 4]</span>, solve <span class="m" data-tex="A\mathbf x = (5, 23)">A\mathbf x = (5, 23)</span> by two substitutions.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="L\mathbf c = \mathbf b">L\mathbf c = \mathbf b</span>: <span class="m" data-tex="c_1 = 5">c_1 = 5</span>, <span class="m" data-tex="3\cdot5 + c_2 = 23">3\cdot5 + c_2 = 23</span> → <span class="m" data-tex="c_2 = 8">c_2 = 8</span>.</li><li><span class="m" data-tex="U\mathbf x = \mathbf c">U\mathbf x = \mathbf c</span>: <span class="m" data-tex="4x_2 = 8">4x_2 = 8</span> → <span class="m" data-tex="x_2 = 2">x_2 = 2</span>; <span class="m" data-tex="2x_1 + 2 = 5">2x_1 + 2 = 5</span> → <span class="m" data-tex="x_1 = 1.5">x_1 = 1.5</span>. Check: <span class="m" data-tex="A = LU = [2\ 1;\ 6\ 7]">A = LU = [2\ 1;\ 6\ 7]</span> and <span class="m" data-tex="A(1.5, 2) = (5, 23)">A(1.5, 2) = (5, 23)</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P7.</b> For which k does <span class="m" data-tex="[1\ k;\ k\ 4]">[1\ k;\ k\ 4]</span> have an inverse?</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="ad - bc = 4 - k^2 \ne 0">ad - bc = 4 - k^2 \ne 0</span> → <span class="m" data-tex="k \ne \pm2">k \ne \pm2</span>.</li><li>At <span class="m" data-tex="k = 2">k = 2</span> the column (2, 4) = 2 × (1, 2): on one line, so singular.</li></ol></details></div>
+</section>
+
+<!-- 10 exam-style problems -->
+<section id="sx">
+  <h2 data-short="Exam prep"><span class="no">10</span>Exam-style problems</h2>
+  <div class="tip"><p class="tag">WHAT EXAMS USUALLY ASK FROM THIS CHAPTER</p><ul class="plain">
+    <li>Finding a 3×3 inverse with <span class="m" data-tex="[A \mid I]">[A \mid I]</span> and using it to solve <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>.</li>
+    <li>The values of k that make a matrix with a letter singular.</li>
+    <li>Solving matrix equations <span class="m" data-tex="AX = B">AX = B</span> and <span class="m" data-tex="XA = B">XA = B</span> (mind the side).</li>
+    <li>Writing A as a product of elementary matrices; LU factorization and solving with it.</li>
+    <li>True/false on properties of inverses (<span class="m" data-tex="(A + B)^{-1}">(A + B)^{-1}</span>, <span class="m" data-tex="(AB)^{-1}">(AB)^{-1}</span>, <span class="m" data-tex="AB = I">AB = I</span> for square matrices).</li>
+  </ul></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: a 3×3 inverse and a solve</span><span class="chip lvl">★★</span><span class="chip">about 12 min</span></p>
+    <p class="q"><b>E1.</b> <span class="m" data-tex="A = [1\ 1\ 2;\ 0\ 1\ 1;\ 2\ 3\ 6]">A = [1\ 1\ 2;\ 0\ 1\ 1;\ 2\ 3\ 6]</span></p>
+    <ol class="parts"><li>Find <span class="m" data-tex="A^{-1}">A^{-1}</span> with <span class="m" data-tex="[A \mid I]">[A \mid I]</span>.</li><li>Solve <span class="m" data-tex="A\mathbf x = (4, 2, 11)">A\mathbf x = (4, 2, 11)</span> using <span class="m" data-tex="A^{-1}">A^{-1}</span>.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li><span class="m" data-tex="R_3 - 2R_1">R_3 - 2R_1</span> → <span class="m" data-tex="(0, 1, 2 \mid -2, 0, 1)">(0, 1, 2 \mid -2, 0, 1)</span>; <span class="m" data-tex="R_3 - R_2">R_3 - R_2</span> → <span class="m" data-tex="(0, 0, 1 \mid -2, -1, 1)">(0, 0, 1 \mid -2, -1, 1)</span>.</li>
+      <li><span class="m" data-tex="R_2 - R_3">R_2 - R_3</span> → <span class="m" data-tex="(0, 1, 0 \mid 2, 2, -1)">(0, 1, 0 \mid 2, 2, -1)</span>; <span class="m" data-tex="R_1 - 2R_3">R_1 - 2R_3</span> → <span class="m" data-tex="(1, 1, 0 \mid 5, 2, -2)">(1, 1, 0 \mid 5, 2, -2)</span>; <span class="m" data-tex="R_1 - R_2">R_1 - R_2</span> → <span class="m" data-tex="(1, 0, 0 \mid 3, 0, -1)">(1, 0, 0 \mid 3, 0, -1)</span>.</li>
+      <li>(a) <span class="m" data-tex="A^{-1} = [3\ 0\ {-1};\ 2\ 2\ {-1};\ {-2}\ {-1}\ 1]">A^{-1} = [3\ 0\ {-1};\ 2\ 2\ {-1};\ {-2}\ {-1}\ 1]</span>.</li>
+      <li>(b) <span class="m" data-tex="\mathbf x = A^{-1}(4, 2, 11) = (12 - 11,\ 8 + 4 - 11,\ -8 - 2 + 11) = (1, 1, 1)">\mathbf x = A^{-1}(4, 2, 11) = (12 - 11,\ 8 + 4 - 11,\ -8 - 2 + 11) = (1, 1, 1)</span>. Check: <span class="m" data-tex="A(1, 1, 1) = (4, 2, 11)">A(1, 1, 1) = (4, 2, 11)</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Applying a row operation to the left half only. The right half must get the same operation, or the product of the E's is not recorded.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: the k that makes it singular</span><span class="chip lvl">★★</span><span class="chip">about 10 min</span></p>
+    <p class="q"><b>E2.</b> <span class="m" data-tex="A = [1\ 1\ 1;\ 1\ 2\ 3;\ 1\ 3\ k]">A = [1\ 1\ 1;\ 1\ 2\ 3;\ 1\ 3\ k]</span></p>
+    <ol class="parts"><li>Find the k for which A is singular.</li><li>Find <span class="m" data-tex="A^{-1}">A^{-1}</span> when <span class="m" data-tex="k = 6">k = 6</span>.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li><span class="m" data-tex="R_2 - R_1">R_2 - R_1</span> → <span class="m" data-tex="(0, 1, 2)">(0, 1, 2)</span>; <span class="m" data-tex="R_3 - R_1">R_3 - R_1</span> → <span class="m" data-tex="(0, 2, k - 1)">(0, 2, k - 1)</span>; <span class="m" data-tex="R_3 - 2R_2">R_3 - 2R_2</span> → <span class="m" data-tex="(0, 0, k - 5)">(0, 0, k - 5)</span>. If the third pivot <span class="m" data-tex="k - 5">k - 5</span> is 0, a pivot is missing: (a) <span class="m" data-tex="k = 5">k = 5</span>.</li>
+      <li>(b) <span class="m" data-tex="k = 6">k = 6</span>: the same steps on <span class="m" data-tex="[A \mid I]">[A \mid I]</span> give <span class="m" data-tex="A^{-1} = [3\ {-3}\ 1;\ {-3}\ 5\ {-2};\ 1\ {-2}\ 1]">A^{-1} = [3\ {-3}\ 1;\ {-3}\ 5\ {-2};\ 1\ {-2}\ 1]</span>.</li>
+      <li>Check: the third row of A, (1, 3, 6), · the third column of A⁻¹, (1, −2, 1), <span class="m" data-tex="= 1 - 6 + 6 = 1">= 1 - 6 + 6 = 1</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Reading the last row <span class="m" data-tex="(0, 0, k - 5)">(0, 0, k - 5)</span> as 'no solution at k = 5'. The question is about the inverse: a missing pivot means singular.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: matrix equations</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E3.</b> With <span class="m" data-tex="A = [2\ 1;\ 1\ 1]">A = [2\ 1;\ 1\ 1]</span> and <span class="m" data-tex="B = [1\ 2;\ 0\ 1]">B = [1\ 2;\ 0\ 1]</span>, find (a) X with <span class="m" data-tex="AX = B">AX = B</span> and (b) Y with <span class="m" data-tex="YA = B">YA = B</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li><span class="m" data-tex="A^{-1} = [1\ {-1};\ {-1}\ 2]">A^{-1} = [1\ {-1};\ {-1}\ 2]</span>.</li>
+      <li>(a) Multiply by A⁻¹ on the left: <span class="m" data-tex="X = A^{-1}B = [1\ 1;\ {-1}\ 0]">X = A^{-1}B = [1\ 1;\ {-1}\ 0]</span>; check <span class="m" data-tex="AX = [1\ 2;\ 0\ 1]">AX = [1\ 2;\ 0\ 1]</span>.</li>
+      <li>(b) Multiply by A⁻¹ on the right: <span class="m" data-tex="Y = BA^{-1} = [-1\ 3;\ {-1}\ 2]">Y = BA^{-1} = [-1\ 3;\ {-1}\ 2]</span>; check <span class="m" data-tex="YA = [1\ 2;\ 0\ 1]">YA = [1\ 2;\ 0\ 1]</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Writing <span class="m" data-tex="X = BA^{-1}">X = BA^{-1}</span>. When A sits on the left of X, A⁻¹ must multiply on the left to cancel it (matrix products do not commute).</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: writing A as a product of elementary matrices</span><span class="chip lvl">★★</span><span class="chip">about 10 min</span></p>
+    <p class="q"><b>E4.</b> Find row operations reducing <span class="m" data-tex="A = [2\ 1;\ 6\ 4]">A = [2\ 1;\ 6\ 4]</span> to I, and write A⁻¹ and A as products of elementary matrices.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li><span class="m" data-tex="E_1">E_1</span>: <span class="m" data-tex="R_2 - 3R_1">R_2 - 3R_1</span> → <span class="m" data-tex="[2\ 1;\ 0\ 1]">[2\ 1;\ 0\ 1]</span>; <span class="m" data-tex="E_2">E_2</span>: <span class="m" data-tex="R_1 - R_2">R_1 - R_2</span> → <span class="m" data-tex="[2\ 0;\ 0\ 1]">[2\ 0;\ 0\ 1]</span>; <span class="m" data-tex="E_3">E_3</span>: <span class="m" data-tex="\tfrac12R_1">\tfrac12R_1</span> → I.</li>
+      <li><span class="m" data-tex="A^{-1} = E_3E_2E_1 = [\tfrac12\ 0;\ 0\ 1][1\ {-1};\ 0\ 1][1\ 0;\ {-3}\ 1] = [2\ {-\tfrac12};\ {-3}\ 1]">A^{-1} = E_3E_2E_1 = [\tfrac12\ 0;\ 0\ 1][1\ {-1};\ 0\ 1][1\ 0;\ {-3}\ 1] = [2\ {-\tfrac12};\ {-3}\ 1]</span> (the formula gives <span class="m" data-tex="\tfrac12[4\ {-1};\ {-6}\ 2]">\tfrac12[4\ {-1};\ {-6}\ 2]</span> too).</li>
+      <li><span class="m" data-tex="A = E_1^{-1}E_2^{-1}E_3^{-1} = [1\ 0;\ 3\ 1][1\ 1;\ 0\ 1][2\ 0;\ 0\ 1]">A = E_1^{-1}E_2^{-1}E_3^{-1} = [1\ 0;\ 3\ 1][1\ 1;\ 0\ 1][2\ 0;\ 0\ 1]</span>; multiplying out gives <span class="m" data-tex="[2\ 1;\ 6\ 4]">[2\ 1;\ 6\ 4]</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Multiplying the E⁻¹'s in the same order (<span class="m" data-tex="E_3^{-1}E_2^{-1}E_1^{-1}">E_3^{-1}E_2^{-1}E_1^{-1}</span>) when writing A. Undoing goes in reverse: the last operation's inverse sits furthest right.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: LU factorization and solving</span><span class="chip lvl">★★</span><span class="chip">about 10 min</span></p>
+    <p class="q"><b>E5.</b> Find the LU factorization of <span class="m" data-tex="A = [1\ 2\ 1;\ 2\ 5\ 4;\ {-1}\ 1\ 6]">A = [1\ 2\ 1;\ 2\ 5\ 4;\ {-1}\ 1\ 6]</span> and solve <span class="m" data-tex="A\mathbf x = (4, 11, 6)">A\mathbf x = (4, 11, 6)</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li><span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span> → <span class="m" data-tex="(0, 1, 2)">(0, 1, 2)</span> (<span class="m" data-tex="\ell_{21} = 2">\ell_{21} = 2</span>); <span class="m" data-tex="R_3 + R_1">R_3 + R_1</span> → <span class="m" data-tex="(0, 3, 7)">(0, 3, 7)</span> (<span class="m" data-tex="\ell_{31} = -1">\ell_{31} = -1</span>); <span class="m" data-tex="R_3 - 3R_2">R_3 - 3R_2</span> → <span class="m" data-tex="(0, 0, 1)">(0, 0, 1)</span> (<span class="m" data-tex="\ell_{32} = 3">\ell_{32} = 3</span>).</li>
+      <li><span class="m" data-tex="L = [1\ 0\ 0;\ 2\ 1\ 0;\ {-1}\ 3\ 1]">L = [1\ 0\ 0;\ 2\ 1\ 0;\ {-1}\ 3\ 1]</span>, <span class="m" data-tex="U = [1\ 2\ 1;\ 0\ 1\ 2;\ 0\ 0\ 1]">U = [1\ 2\ 1;\ 0\ 1\ 2;\ 0\ 0\ 1]</span>.</li>
+      <li><span class="m" data-tex="L\mathbf c = (4, 11, 6)">L\mathbf c = (4, 11, 6)</span> → <span class="m" data-tex="\mathbf c = (4, 3, 1)">\mathbf c = (4, 3, 1)</span>; <span class="m" data-tex="U\mathbf x = \mathbf c">U\mathbf x = \mathbf c</span> → <span class="m" data-tex="x_3 = 1">x_3 = 1</span>, <span class="m" data-tex="x_2 = 3 - 2 = 1">x_2 = 3 - 2 = 1</span>, <span class="m" data-tex="x_1 = 4 - 2 - 1 = 1">x_1 = 4 - 2 - 1 = 1</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Recording the multiplier of <span class="m" data-tex="R_3 + R_1">R_3 + R_1</span> as +1. Written as <span class="m" data-tex="R_i - \ell R_j">R_i - \ell R_j</span>, it is <span class="m" data-tex="\ell_{31} = -1">\ell_{31} = -1</span>.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: true or false, with a reason</span><span class="chip lvl">★★</span><span class="chip">about 6 min</span></p>
+    <p class="q"><b>E6.</b> A and B are n × n. If true, give a reason; if false, a counterexample.</p>
+    <ol class="parts"><li><span class="m" data-tex="(A + B)^{-1} = A^{-1} + B^{-1}">(A + B)^{-1} = A^{-1} + B^{-1}</span></li><li>If A and B are invertible, so is AB.</li><li>If <span class="m" data-tex="AB = I">AB = I</span>, then <span class="m" data-tex="BA = I">BA = I</span>.</li><li>A matrix with a row of zeros can be invertible.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) False. <span class="m" data-tex="A = B = I">A = B = I</span>: <span class="m" data-tex="(A + B)^{-1} = (2I)^{-1} = \tfrac12 I">(A + B)^{-1} = (2I)^{-1} = \tfrac12 I</span>, but <span class="m" data-tex="A^{-1} + B^{-1} = 2I">A^{-1} + B^{-1} = 2I</span>.</li>
+      <li>(b) True: <span class="m" data-tex="B^{-1}A^{-1}">B^{-1}A^{-1}</span> is its inverse (section 6).</li>
+      <li>(c) True (for square matrices): AB = I makes Ax = b always solvable (x = Bb), so by the invertible matrix theorem A is invertible and B = A⁻¹.</li>
+      <li>(d) False: a zero row can never hold a pivot, so there are fewer than n pivots.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Treating (a) like ordinary algebra; even for numbers <span class="m" data-tex="1/(a + b) \ne 1/a + 1/b">1/(a + b) \ne 1/a + 1/b</span>.</p></details></div>
+</section>
+
+<!-- 11 -->
+<section id="sm">
+  <h2 data-short="MATLAB practice"><span class="no">11</span>MATLAB practice</h2>
+  <p class="note">UMD MATH 240 uses MATLAB in every section. Copy the code below into MATLAB. The expected values were checked by doing the same calculation in Python (tools/ch03_numbers.py); MATLAB itself was not available here, so check the plots yourself.</p>
+  <div class="prob"><p class="q"><b>M1.</b> <b class="qt">inv and A\b</b> Compute the inverse and a solution for the matrix of section 4, two ways.</p>
+    <div class="codebox"><pre>A = [1 2 0; 2 5 1; 0 1 2];  b = [1; 2; 3];
+Ai = inv(A)            % the inverse
+x1 = A \ b             % solve by elimination (preferred)
+x2 = Ai * b            % multiply by the inverse
+check = A*Ai           % should be I</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">Ai =  9 -4  2
+     -4  2 -1
+      2 -1  1
+x1 = 7 -3 3
+x2 = 7 -3 3
+check = eye(3)</p><p>For large matrices A\b is faster than inv(A)*b and has smaller round-off error.</p></details></div>
+  <div class="prob"><p class="q"><b>M2.</b> <b class="qt">rref([A eye(3)])</b> Gauss–Jordan in MATLAB: the right half is the inverse.</p>
+    <div class="codebox"><pre>A = [1 2 0; 2 5 1; 0 1 2];
+R = rref([A eye(3)])      % [I | inv(A)]
+Ainv = R(:, 4:6)          % the right half
+S = [2 1; 4 2];
+rref([S eye(2)])          % singular: the left half never becomes I</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">R = 1 0 0  9 -4  2
+    0 1 0 -4  2 -1
+    0 0 1  2 -1  1
+rref([S eye(2)]) = 1 0.5 0  0.25
+                   0 0   1 -0.5</p><p>For S the second row of the left half is zero and the pivot moves to the right half.</p></details></div>
+  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">lu: LU factorization in MATLAB</b> MATLAB's factorization of A from section 8 includes row swaps (P).</p>
+    <div class="codebox"><pre>A = [2 1 1; 4 3 3; 8 7 9];
+[L, U, P] = lu(A)       % P*A = L*U (picks the largest pivot)
+check = P*A - L*U       % should be 0
+L0 = [1 0 0; 2 1 0; 4 3 1];  U0 = [2 1 1; 0 1 1; 0 0 2];
+L0*U0 - A               % the hand LU of section 8</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">L = 1     0       0
+    0.25  1       0
+    0.5   0.6667  1
+U = 8  7      9
+    0 -0.75  -1.25
+    0  0     -0.6667
+P = 0 0 1
+    1 0 0
+    0 1 0
+check = 0,  L0*U0 - A = 0</p><p>MATLAB picks the largest entry of the column as the pivot to reduce round-off (partial pivoting, chapter 15). So its L and U differ from the hand ones, but both are correct.</p></details></div>
+</section>
+
+<!-- 12 -->
+<section id="s10">
+  <h2 data-short="Summary and dictionary"><span class="no">12</span>Summary and dictionary</h2>
+  <div class="tbl"><table>
+    <caption>At a glance</caption>
+    <thead><tr><th class="num">§</th><th>What to remember</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>A⁻¹ = the undoing map; <span class="m" data-tex="A^{-1}A = AA^{-1} = I">A^{-1}A = AA^{-1} = I</span>; <span class="m" data-tex="\mathbf x = A^{-1}\mathbf b">\mathbf x = A^{-1}\mathbf b</span>.</td></tr>
+      <tr><td class="num">2</td><td><span class="m" data-tex="\frac{1}{ad - bc}[d\ {-b};\ {-c}\ a]">\frac{1}{ad - bc}[d\ {-b};\ {-c}\ a]</span>: each column is perpendicular to one row with dot product 1 against the other.</td></tr>
+      <tr><td class="num">3</td><td>A row operation = E on the left; E⁻¹ = the undoing operation.</td></tr>
+      <tr><td class="num">4</td><td><span class="m" data-tex="[A \mid I]">[A \mid I]</span> → <span class="m" data-tex="[I \mid A^{-1}]">[I \mid A^{-1}]</span> (<span class="m" data-tex="E_k\cdots E_1 = A^{-1}">E_k\cdots E_1 = A^{-1}</span>).</td></tr>
+      <tr><td class="num">5</td><td>Flattening the plane (ad − bc = 0) means singular.</td></tr>
+      <tr><td class="num">6</td><td><span class="m" data-tex="(AB)^{-1} = B^{-1}A^{-1}">(AB)^{-1} = B^{-1}A^{-1}</span>, <span class="m" data-tex="(A^T)^{-1} = (A^{-1})^T">(A^T)^{-1} = (A^{-1})^T</span>.</td></tr>
+      <tr><td class="num">7</td><td>invertible ⇔ RREF = I ⇔ n pivots ⇔ Ax = 0 → x = 0 ⇔ a solution for every b.</td></tr>
+      <tr><td class="num">8</td><td>A = LU: U = elimination's result, L = the multipliers; solve by two substitutions.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl"><table>
+    <caption>Dictionary</caption>
+    <thead><tr><th>Term</th><th>Full name</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>A⁻¹</td><td>inverse matrix</td><td>the matrix that undoes A</td></tr>
+      <tr><td>invertible</td><td>invertible, nonsingular</td><td>has an inverse</td></tr>
+      <tr><td>singular</td><td>singular matrix</td><td>no inverse (flattens the plane)</td></tr>
+      <tr><td>ad − bc</td><td>(2×2) determinant</td><td>the denominator of the formula; chapter 5's area factor</td></tr>
+      <tr><td>E</td><td>elementary matrix</td><td>one row operation = a left multiplication</td></tr>
+      <tr><td>[A | I]</td><td>Gauss–Jordan for the inverse</td><td>reduces to [I | A⁻¹]</td></tr>
+      <tr><td>(AB)⁻¹</td><td>inverse of a product</td><td><span class="m" data-tex="B^{-1}A^{-1}">B^{-1}A^{-1}</span> (reversed)</td></tr>
+      <tr><td>IMT</td><td>invertible matrix theorem</td><td>a list of equivalent statements</td></tr>
+      <tr><td>L, U</td><td>lower / upper triangular</td><td>zeros above / below the diagonal</td></tr>
+      <tr><td>A = LU</td><td>LU factorization</td><td>the record of elimination</td></tr>
+      <tr><td><span class="m" data-tex="\ell_{ij}">ℓ_ij</span></td><td>multiplier</td><td>the number in <span class="m" data-tex="R_i - \ell_{ij}R_j">R_i - \ell_{ij}R_j</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Next: chapter 4, solution spaces. When there is no inverse, the solutions of <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span> form a line or plane (the null space), and the solution set of <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span> is a shifted copy of it.</p>
+</section>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/plan.js"></script>
+<script src="assets/la.js"></script>
+<script src="assets/la3d.js"></script>
+<script src="assets/la2d.js"></script>
+<script src="ch03.js"></script>
+</body>
+</html>

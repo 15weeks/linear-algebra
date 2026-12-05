@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MATH240 6장 · Dot product와 projection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/la.css">
+</head>
+<body data-chapter="6" data-base="ch06-dot-projection">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">MATH240 LINEAR ALGEBRA · 6장 · PART III · WEEK 6</p>
+  <h1>Dot product와 projection</h1>
+  <p class="topic">Vector의 기하적·대수적 정의, 길이와 거리, dot product의 두 정의 (cosine 법칙), 각과 직교, projection (그림자), 법선으로 쓰는 직선과 평면, cross product (넓이와 방향), 일과 점-평면 거리</p>
+  <p class="lead">vector는 화살표이면서 숫자 목록입니다. 이 장은 숫자 목록에서 계산하는 수 하나, <b>dot product</b> <span class="m" data-tex="\mathbf a\cdot\mathbf b = a_1b_1 + a_2b_2 + \cdots">\mathbf a\cdot\mathbf b = a_1b_1 + a_2b_2 + \cdots</span>로 길이, 각, 수직, 그림자 (projection)를 모두 재는 법을 그림으로 익힙니다. 핵심은 두 가지입니다: dot product는 cosine 법칙에서 나온 <span class="m" data-tex="|\mathbf a||\mathbf b|\cos\theta">|\mathbf a||\mathbf b|\cos\theta</span>와 같다는 것, 그리고 '오차가 수직이 되게' 고르면 가장 가까운 그림자가 나온다는 것. 이 생각은 10–11장 (Gram–Schmidt, least squares)에서 그대로 다시 씁니다. 이 장의 색: 1–2절의 성분 x, y, z는 <span class="c-miss"><span class="ck"></span>주황</span>, <span class="c-ok"><span class="ck"></span>초록</span>, <span class="c-sig"><span class="ck"></span>파랑</span>. 3절부터 vector <span class="m" data-tex="\mathbf a">\mathbf a</span>는 <span class="c-miss"><span class="ck"></span>주황</span>, <span class="m" data-tex="\mathbf b">\mathbf b</span>는 <span class="c-fa"><span class="ck"></span>빨강</span>, 그림자 <span class="m" data-tex="\mathbf p">\mathbf p</span>는 <span class="c-vio"><span class="ck"></span>보라</span>, 오차 <span class="m" data-tex="\mathbf e = \mathbf b - \mathbf p">\mathbf e = \mathbf b - \mathbf p</span>는 <span class="c-ok"><span class="ck"></span>초록</span>, 법선 <span class="m" data-tex="\mathbf n">\mathbf n</span>은 <span class="c-sig"><span class="ck"></span>파랑</span>입니다. 모든 vector에는 이름표가 붙어 있습니다. 그림에서 '검정'이라 부르는 선과 점은 어두운 화면에서는 흰색으로 보입니다.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 214" role="img" aria-label="6장 지도" style="font-family: var(--sans);">
+      <defs><marker id="m6a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">6장 지도 (상자를 누르면 그 절로 갑니다)</text>
+      <text x="16" y="44" font-size="11.5" font-weight="700" fill="var(--sig)">숫자와 화살표</text>
+      <a href="#s1"><rect x="16" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">끝 − 시작</text><text x="101" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">① vector</text></a>
+      <a href="#s2"><rect x="206" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">√(<tspan font-style="italic">v</tspan><tspan dy="3.3" font-size="7.92">1</tspan><tspan dy="-3.3">²</tspan> + <tspan font-style="italic">v</tspan><tspan dy="3.3" font-size="7.92">2</tspan><tspan dy="-3.3">²</tspan> + <tspan font-style="italic">v</tspan><tspan dy="3.3" font-size="7.92">3</tspan><tspan dy="-3.3">²</tspan>)</text><text x="291" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② 길이, unit vector</text></a>
+      <a href="#s3"><rect x="396" y="52" width="170" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="481" y="76" font-size="11" text-anchor="middle" fill="var(--ink)">a·b = |a||b| cos θ</text><text x="481" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">③ dot product</text></a>
+      <text x="16" y="136" font-size="11.5" font-weight="700" fill="var(--fa)">dot product로 재기</text>
+      <a href="#s4"><rect x="16" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">a·b = 0</text><text x="101" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ 각과 직교</text></a>
+      <a href="#s5"><rect x="206" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">(a·b / a·a) a</text><text x="291" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ Projection</text></a>
+      <a href="#s6"><rect x="396" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">n·(x − <tspan font-style="italic">x</tspan><tspan dy="3.3" font-size="7.92">0</tspan><tspan dy="-3.3">) = 0</tspan></text><text x="481" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑥ 법선과 평면</text></a>
+      <text x="594" y="44" font-size="11.5" font-weight="700" fill="var(--ok)">3D와 응용</text>
+      <a href="#s7"><rect x="594" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="679" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">a × b ⟂ a, b</text><text x="679" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑦ Cross product</text></a>
+      <a href="#s8"><rect x="594" y="144" width="170" height="58" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="679" y="168" font-size="11" text-anchor="middle" fill="var(--ink)">W = F·d, 거리</text><text x="679" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑧ 응용</text></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M186 81H204" marker-end="url(#m6a)"/><path d="M376 81H394" marker-end="url(#m6a)"/><path d="M186 173H204" marker-end="url(#m6a)"/><path d="M376 173H394" marker-end="url(#m6a)"/><path d="M566 173H580V81H592" marker-end="url(#m6a)"/><path d="M679 110V142" marker-end="url(#m6a)"/><path d="M481 110V122H101V142" stroke-dasharray="3 3" marker-end="url(#m6a)"/></g>
+      <text x="290" y="134" font-size="10.5" fill="var(--muted)">dot product 하나로</text>
+    </svg>
+  </div>
+</header>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="vector"><span class="no">1</span>Vector: 화살표이자 숫자 목록</h2>
+  <div class="ask"><p class="tag">질문</p><p>화살표로 그린 vector와 숫자 목록 (3, 2)는 같은 것일까요? 화살표를 다른 곳으로 옮겨도 같은 vector일까요?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt>vector</dt><dd>기하적으로는 길이와 방향을 가진 화살표, 대수적으로는 숫자 n개의 목록. 같은 것을 두 가지로 봅니다.</dd>
+    <dt>components</dt><dd>성분: 화살표의 끝 − 시작. x 방향 걸음, y 방향 걸음, …</dd>
+    <dt><span class="m" data-tex="\overrightarrow{PQ}">\overrightarrow{PQ}</span></dt><dd>점 P에서 점 Q로 가는 vector, <span class="m" data-tex="Q - P">Q - P</span>.</dd>
+    <dt>position vector</dt><dd>원점에서 출발한 화살표. 끝점의 좌표가 곧 성분.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>검은 화살표의 꼬리 P와 머리 Q를 끌어 보세요. 주황 걸음 = x 성분, 초록 걸음 = y 성분.</li>
+      <li>점선 화살표는 같은 vector를 원점에서 그린 것 (position vector)입니다. 끝점의 좌표가 성분과 같습니다.</li>
+      <li>'화살표 통째로'를 고르고 끌면 P와 Q가 함께 움직입니다. 성분 (와 점선 화살표)은 그대로: 같은 vector입니다.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i1s"><span>끌기</span>
+        <button type="button" data-v="ends" aria-pressed="true">끝점 따로</button>
+        <button type="button" data-v="whole" aria-pressed="false">화살표 통째로</button>
+      </div>
+    </div>
+    <canvas id="cv1" aria-label="꼬리와 머리를 끄는 vector와 원점에서 그린 같은 vector"></canvas>
+    <div class="read tex" id="r1" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\overrightarrow{PQ} = Q - P = \begin{bmatrix} \Co{x_Q - x_P} \\ \Cg{y_Q - y_P} \end{bmatrix} \qquad\quad \mathbf v = \begin{bmatrix} \Co{v_1} \\ \Cg{v_2} \\ \Cb{v_3} \end{bmatrix} \in \mathbb R^3"></div>
+  <p class="say">말로 하면: vector가 기억하는 것은 '어느 방향으로 얼마나'뿐이고 출발점은 기억하지 않습니다. 그래서 화살표를 평행이동해도 같은 vector이고, 숫자 목록 (성분) = 끝 − 시작입니다. 1장 column 그림의 머리-꼬리 잇기가 vector 덧셈이고, 늘이기가 scalar 곱입니다. 3차원은 성분이 셋, Rⁿ은 n개 (7장).</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <ol>
+      <li>P(1, 1) → Q(4, 3): <span class="m" data-tex="\overrightarrow{PQ} = (4 - 1, 3 - 1) = (3, 2)">\overrightarrow{PQ} = (4 - 1, 3 - 1) = (3, 2)</span>. P(−2, 0) → Q(1, 2)도 <span class="m" data-tex="(3, 2)">(3, 2)</span>: 화살표 위치는 달라도 같은 vector.</li>
+      <li>덧셈과 scalar 곱은 성분마다: <span class="m" data-tex="(3, 2) + (1, -1) = (4, 1)">(3, 2) + (1, -1) = (4, 1)</span>, <span class="m" data-tex="2\,(3, 2) = (6, 4)">2\,(3, 2) = (6, 4)</span>.</li>
+    </ol></div>
+  <p class="ref">더 읽기: <b>ULA §2.1</b> (Vectors and linear combinations), <b>OpenStax Calculus Vol. 3 §2.1–2.2</b>.</p>
+  <p class="key"><b>기억할 한 줄.</b> vector = 출발점과 상관없는 화살표 = 숫자 목록; 성분 = 끝 − 시작.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="길이, unit vector"><span class="no">2</span>길이, 거리, unit vector</h2>
+  <div class="ask"><p class="tag">질문</p><p>vector의 길이를 성분으로 어떻게 잴까요? 성분이 4개, 100개라면?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt><span class="m" data-tex="|\mathbf v|">|\mathbf v|</span></dt><dd>길이 (norm, magnitude). <span class="m" data-tex="\|\mathbf v\|">\|\mathbf v\|</span>로도 씁니다.</dd>
+    <dt>distance</dt><dd>두 점 사이의 거리 = 차 vector의 길이 <span class="m" data-tex="|Q - P|">|Q - P|</span>.</dd>
+    <dt>unit vector</dt><dd>길이가 1인 vector. <span class="m" data-tex="\mathbf u = \mathbf v/|\mathbf v|">\mathbf u = \mathbf v/|\mathbf v|</span>로 방향만 남기는 것을 normalize라고 합니다.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>slider로 성분 <span class="m" data-tex="v_1, v_2, v_3">v_1, v_2, v_3</span>를 바꾸세요. 주황 → 초록 → 파랑 세 걸음이 검은 vector v의 끝에 닿습니다.</li>
+      <li>회색 점선 = 바닥 대각선 (<span class="m" data-tex="v_1, v_2">v_1, v_2</span>의 피타고라스). 그 위에 <span class="m" data-tex="v_3">v_3</span>를 세우면 두 번째 피타고라스.</li>
+      <li>보라 화살표 u = v/|v|는 늘 단위구 (회색 원) 위에 끝이 있습니다. v를 늘여도 u는 그대로.</li>
+    </ol></div>
+    <div class="ctl">
+      <label><span class="m" data-tex="v_1">v_1</span> <input type="range" id="i2a" min="-3" max="3" step="0.5" value="2"><output id="o2a"></output></label>
+      <label><span class="m" data-tex="v_2">v_2</span> <input type="range" id="i2b" min="-3" max="3" step="0.5" value="-1"><output id="o2b"></output></label>
+      <label><span class="m" data-tex="v_3">v_3</span> <input type="range" id="i2c" min="-3" max="3" step="0.5" value="2"><output id="o2c"></output></label>
+    </div>
+    <canvas id="cv2" aria-label="세 성분의 걸음, 바닥 대각선, 단위구 위의 unit vector를 보여 주는 3D 그림"></canvas>
+    <div class="read tex" id="r2" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="|\mathbf v| = \sqrt{\Co{v_1^2} + \Cg{v_2^2} + \Cb{v_3^2}} \qquad \mathbf u = \frac{\mathbf v}{|\mathbf v|},\ \ |\mathbf u| = 1 \qquad |\mathbf v| = \sqrt{v_1^2 + v_2^2 + \cdots + v_n^2}\ \ (\mathbb R^n)"></div>
+  <p class="say">말로 하면: 3차원의 길이는 피타고라스 두 번입니다 (바닥에서 한 번, 세워서 한 번). 성분이 더 많은 Rⁿ에서는 그림을 그릴 수 없으니, 같은 공식을 길이의 '정의'로 씁니다. 두 점 사이의 거리는 차 vector의 길이, unit vector는 길이로 나눠 방향만 남긴 것입니다. 3절에서 보듯 <span class="m" data-tex="|\mathbf v|^2 = \mathbf v\cdot\mathbf v">|\mathbf v|^2 = \mathbf v\cdot\mathbf v</span>입니다.</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <ol>
+      <li><span class="m" data-tex="\mathbf v = (2, -1, 2)">\mathbf v = (2, -1, 2)</span>: <span class="m" data-tex="|\mathbf v| = \sqrt{4 + 1 + 4} = 3">|\mathbf v| = \sqrt{4 + 1 + 4} = 3</span>, <span class="m" data-tex="\mathbf u = (2/3, -1/3, 2/3)">\mathbf u = (2/3, -1/3, 2/3)</span>.</li>
+      <li>(1, −2, 3)와 (5, 0, 7)의 거리: 걸음 (4, 2, 4) → <span class="m" data-tex="\sqrt{16 + 4 + 16} = 6">\sqrt{16 + 4 + 16} = 6</span>.</li>
+      <li>R⁴: <span class="m" data-tex="|(1, 1, 1, 1)| = 2">|(1, 1, 1, 1)| = 2</span>, <span class="m" data-tex="|(1, 2, 2, 4)| = \sqrt{1 + 4 + 4 + 16} = 5">|(1, 2, 2, 4)| = \sqrt{1 + 4 + 4 + 16} = 5</span>.</li>
+    </ol></div>
+  <p class="ref">더 읽기: <b>ULA §6.1</b> (The dot product), <b>OpenStax Calculus Vol. 3 §2.2</b>.</p>
+  <p class="key"><b>기억할 한 줄.</b> <span class="m" data-tex="|\mathbf v|">|\mathbf v|</span> = 성분 제곱합의 제곱근, unit vector = <span class="m" data-tex="\mathbf v/|\mathbf v|">\mathbf v/|\mathbf v|</span>, 거리 = 차의 길이.</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="dot product"><span class="no">3</span>Dot product의 두 얼굴</h2>
+  <div class="ask"><p class="tag">질문</p><p>같은 자리 성분을 곱해 더한 수 <span class="m" data-tex="a_1b_1 + a_2b_2">a_1b_1 + a_2b_2</span>는 그림에서 무엇일까요? 왜 두 vector 사이의 각 θ와 관계가 있을까요?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt><span class="m" data-tex="\mathbf a\cdot\mathbf b">\mathbf a\cdot\mathbf b</span></dt><dd>dot product (inner product): 같은 자리 성분의 곱을 모두 더한 수. 결과는 vector가 아니라 숫자.</dd>
+    <dt>θ</dt><dd>두 vector를 같은 점에서 그렸을 때의 사이각, <span class="m" data-tex="0 \le \theta \le 180°">0 \le \theta \le 180°</span>.</dd>
+    <dt>law of cosines</dt><dd>cosine 법칙: 삼각형의 변 a, b, c와 a, b 사이의 각 θ에 대해 <span class="m" data-tex="c^2 = a^2 + b^2 - 2ab\cos\theta">c^2 = a^2 + b^2 - 2ab\cos\theta</span>.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Dot product 유도 띠: cosine 법칙, 성분으로 펼치기, 비교">
+    <div class="dstep"><span class="dn">1</span><canvas id="d3a" aria-label="a, b, b − a로 만든 삼각형과 각 θ"></canvas>
+      <p class="dt">삼각형의 세 변: <span class="m" data-tex="\mathbf a">\mathbf a</span>, <span class="m" data-tex="\mathbf b">\mathbf b</span>, 그리고 끝을 잇는 <span class="m" data-tex="\mathbf b - \mathbf a">\mathbf b - \mathbf a</span>. cosine 법칙을 씁니다.</p>
+      <div class="dm" data-tex="\Cg{|\mathbf b - \mathbf a|^2} = \Co{|\mathbf a|^2} + \Cr{|\mathbf b|^2} - 2\Co{|\mathbf a|}\Cr{|\mathbf b|}\cos\Cv{\theta}"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d3b" aria-label="b − a의 두 걸음으로 같은 길이를 성분으로"></canvas>
+      <p class="dt">같은 길이를 성분으로: <span class="m" data-tex="(b_1 - a_1)^2 + (b_2 - a_2)^2">(b_1 - a_1)^2 + (b_2 - a_2)^2</span>를 펼치면 <span class="m" data-tex="a_1b_1 + a_2b_2">a_1b_1 + a_2b_2</span>가 두 번 빠집니다.</p>
+      <div class="dm" data-tex="\Cg{|\mathbf b - \mathbf a|^2} = \Co{|\mathbf a|^2} + \Cr{|\mathbf b|^2} - 2(a_1b_1 + a_2b_2)"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d3c" aria-label="각 θ와 dot product의 값"></canvas>
+      <p class="dt">두 식의 오른쪽을 비교하면: 성분 곱의 합 = <span class="m" data-tex="|\mathbf a||\mathbf b|\cos\theta">|\mathbf a||\mathbf b|\cos\theta</span>. 그림의 예: 5 = √10 · √5 · cos 45°.</p>
+      <div class="dm" data-tex="a_1b_1 + a_2b_2 = \Co{|\mathbf a|}\Cr{|\mathbf b|}\cos\Cv{\theta}"></div></div>
+  </div>
+  <p class="derive-cap">①과 ②는 같은 초록 변의 길이를 두 가지로 쓴 것입니다. <span class="m" data-tex="|\mathbf a|^2">|\mathbf a|^2</span>와 <span class="m" data-tex="|\mathbf b|^2">|\mathbf b|^2</span>가 양쪽에서 지워지고 남는 것이 ③. 그림은 <span class="m" data-tex="\mathbf a = (3, 1)">\mathbf a = (3, 1)</span>, <span class="m" data-tex="\mathbf b = (1, 2)">\mathbf b = (1, 2)</span>: <span class="m" data-tex="|\mathbf b - \mathbf a|^2 = 5 = 10 + 5 - 2 \cdot 5">|\mathbf b - \mathbf a|^2 = 5 = 10 + 5 - 2 \cdot 5</span>.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>주황 a와 빨강 b의 끝을 끌어 보세요. 아래 칸의 두 계산, 성분 곱의 합과 <span class="m" data-tex="|\mathbf a||\mathbf b|\cos\theta">|\mathbf a||\mathbf b|\cos\theta</span>가 늘 같습니다.</li>
+      <li>초록 점선은 <span class="m" data-tex="\mathbf b - \mathbf a">\mathbf b - \mathbf a</span>: 유도 띠 ①의 셋째 변입니다.</li>
+      <li>b를 a와 같은 방향으로 놓으면 <span class="m" data-tex="\mathbf a\cdot\mathbf b = |\mathbf a||\mathbf b|">\mathbf a\cdot\mathbf b = |\mathbf a||\mathbf b|</span>, 반대 방향이면 <span class="m" data-tex="-|\mathbf a||\mathbf b|">-|\mathbf a||\mathbf b|</span>.</li>
+    </ol></div>
+    <canvas id="cv3" aria-label="끌 수 있는 두 vector, 사이각, b − a 변을 보여 주는 그림"></canvas>
+    <div class="read tex" id="r3" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\Co{\mathbf a}\cdot\Cr{\mathbf b} = a_1b_1 + a_2b_2 + \cdots + a_nb_n = \Co{|\mathbf a|}\,\Cr{|\mathbf b|}\cos\Cv{\theta} \qquad \mathbf a\cdot\mathbf a = |\mathbf a|^2"></div>
+  <p class="say">말로 하면: 왼쪽은 계산하기 쉬운 얼굴 (어느 Rⁿ에서나 곱해서 더하기), 오른쪽은 뜻이 보이는 얼굴 (길이와 각)입니다. 두 얼굴이 같은 수라서, 성분만 알면 각을 알 수 있습니다. 4차원 이상에서는 거꾸로 이 식으로 '각'을 정의합니다. 순서를 바꿔도 같고 (<span class="m" data-tex="\mathbf a\cdot\mathbf b = \mathbf b\cdot\mathbf a">\mathbf a\cdot\mathbf b = \mathbf b\cdot\mathbf a</span>), 덧셈에 대해 나눠집니다.</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <ol>
+      <li><span class="m" data-tex="\mathbf a = (3, 1)">\mathbf a = (3, 1)</span>, <span class="m" data-tex="\mathbf b = (1, 2)">\mathbf b = (1, 2)</span>: <span class="m" data-tex="\mathbf a\cdot\mathbf b = 3 + 2 = 5">\mathbf a\cdot\mathbf b = 3 + 2 = 5</span>, <span class="m" data-tex="|\mathbf a| = \sqrt{10}">|\mathbf a| = \sqrt{10}</span>, <span class="m" data-tex="|\mathbf b| = \sqrt5">|\mathbf b| = \sqrt5</span>, <span class="m" data-tex="\cos\theta = 5/\sqrt{50} = \sqrt2/2">\cos\theta = 5/\sqrt{50} = \sqrt2/2</span> → <span class="m" data-tex="\theta = 45°">\theta = 45°</span>.</li>
+      <li><span class="m" data-tex="(1, 2, -1)\cdot(3, 0, 1) = 3 + 0 - 1 = 2">(1, 2, -1)\cdot(3, 0, 1) = 3 + 0 - 1 = 2</span>, <span class="m" data-tex="\cos\theta = 2/(\sqrt6\sqrt{10}) \approx 0.2582">\cos\theta = 2/(\sqrt6\sqrt{10}) \approx 0.2582</span> → <span class="m" data-tex="\theta \approx 75.04°">\theta \approx 75.04°</span>.</li>
+    </ol></div>
+  <p class="ref">더 읽기: <b>ULA §6.1</b> (The dot product), <b>OpenStax Calculus Vol. 3 §2.3</b>, <b>MIT 18.06 Lecture 14</b>.</p>
+  <p class="key"><b>기억할 한 줄.</b> <span class="m" data-tex="\mathbf a\cdot\mathbf b">\mathbf a\cdot\mathbf b</span> = 성분 곱의 합 = <span class="m" data-tex="|\mathbf a||\mathbf b|\cos\theta">|\mathbf a||\mathbf b|\cos\theta</span> (cosine 법칙에서).</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="각과 직교"><span class="no">4</span>각과 직교</h2>
+  <div class="ask"><p class="tag">질문</p><p>dot product의 부호만 보고 각이 예각인지 둔각인지 알 수 있을까요? 두 vector는 언제 수직일까요?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt>orthogonal, ⟂</dt><dd>수직. Rⁿ에서는 <span class="m" data-tex="\mathbf a\cdot\mathbf b = 0">\mathbf a\cdot\mathbf b = 0</span>을 수직의 정의로 씁니다. 0 vector는 모든 vector와 수직.</dd>
+    <dt>예각, 둔각</dt><dd>90°보다 작은 각, 큰 각.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>빨간 b의 끝을 끌어 보세요. 연한 주황 쪽 (a와 같은 편)에서는 <span class="m" data-tex="\mathbf a\cdot\mathbf b \gt 0">\mathbf a\cdot\mathbf b \gt 0</span> (예각), 점선 위에서는 0 (수직), 반대편에서는 음수 (둔각).</li>
+      <li>오른쪽 그래프: <span class="m" data-tex="\cos\theta">\cos\theta</span>가 90°에서 0을 지나며 부호가 바뀝니다. 점이 지금의 θ.</li>
+      <li>a의 끝을 끌면 점선 (a와 수직인 직선)이 함께 돕니다.</li>
+    </ol></div>
+    <div class="row2">
+      <canvas id="cv4" aria-label="a와 같은 편 반평면, 수직선, 끌 수 있는 b"></canvas>
+      <canvas id="cv4g" aria-label="cos θ 그래프와 지금의 각"></canvas>
+    </div>
+    <div class="read tex" id="r4" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\cos\Cv{\theta} = \frac{\Co{\mathbf a}\cdot\Cr{\mathbf b}}{\Co{|\mathbf a|}\,\Cr{|\mathbf b|}} \qquad \Co{\mathbf a}\perp\Cr{\mathbf b} \iff \Co{\mathbf a}\cdot\Cr{\mathbf b} = 0 \qquad |\mathbf a + \mathbf b|^2 = |\mathbf a|^2 + |\mathbf b|^2 \iff \mathbf a\cdot\mathbf b = 0"></div>
+  <p class="say">말로 하면: 길이는 늘 양수이니 <span class="m" data-tex="\mathbf a\cdot\mathbf b">\mathbf a\cdot\mathbf b</span>의 부호 = <span class="m" data-tex="\cos\theta">\cos\theta</span>의 부호입니다. 양수 → 예각, 0 → 수직, 음수 → 둔각. 수직이면 피타고라스 정리가 Rⁿ에서도 성립합니다: <span class="m" data-tex="|\mathbf a + \mathbf b|^2 = |\mathbf a|^2 + 2\,\mathbf a\cdot\mathbf b + |\mathbf b|^2">|\mathbf a + \mathbf b|^2 = |\mathbf a|^2 + 2\,\mathbf a\cdot\mathbf b + |\mathbf b|^2</span>에서 가운데 항이 0이 되는 경우가 바로 수직.</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <ol>
+      <li><span class="m" data-tex="(1, 2, 2)\cdot(2, 1, -2) = 2 + 2 - 4 = 0">(1, 2, 2)\cdot(2, 1, -2) = 2 + 2 - 4 = 0</span>: 수직. 확인: <span class="m" data-tex="|\mathbf a + \mathbf b|^2 = |(3, 3, 0)|^2 = 18 = 9 + 9">|\mathbf a + \mathbf b|^2 = |(3, 3, 0)|^2 = 18 = 9 + 9</span>.</li>
+      <li><span class="m" data-tex="(1, k, 3) \perp (2, -1, 1)">(1, k, 3) \perp (2, -1, 1)</span>이 되는 k: <span class="m" data-tex="2 - k + 3 = 0">2 - k + 3 = 0</span> → <span class="m" data-tex="k = 5">k = 5</span>.</li>
+    </ol></div>
+  <p class="ref">더 읽기: <b>ULA §6.1</b>, <b>MIT 18.06 Lecture 14</b> (Orthogonal vectors and subspaces).</p>
+  <p class="key"><b>기억할 한 줄.</b> <span class="m" data-tex="\mathbf a\cdot\mathbf b \gt 0">\mathbf a\cdot\mathbf b \gt 0</span> 예각, <span class="m" data-tex="= 0">= 0</span> 수직, <span class="m" data-tex="\lt 0">\lt 0</span> 둔각.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="Projection"><span class="no">5</span>Projection: 그림자 길이와 그림자 vector</h2>
+  <div class="ask"><p class="tag">질문</p><p>b가 a 방향으로 얼마나 가는지 (그림자)를 어떻게 잴까요? a를 몇 배 해야 b에 가장 가까워질까요?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt><span class="m" data-tex="\operatorname{proj}_{\mathbf a}\mathbf b">\operatorname{proj}_{\mathbf a}\mathbf b</span></dt><dd>b의 a 위 projection (그림자 vector) p. a의 직선 위에서 b에 가장 가까운 점.</dd>
+    <dt><span class="m" data-tex="\operatorname{comp}_{\mathbf a}\mathbf b">\operatorname{comp}_{\mathbf a}\mathbf b</span></dt><dd>scalar projection: 그림자의 부호 있는 길이 <span class="m" data-tex="\mathbf a\cdot\mathbf b/|\mathbf a|">\mathbf a\cdot\mathbf b/|\mathbf a|</span>.</dd>
+    <dt>오차 e</dt><dd><span class="m" data-tex="\mathbf e = \mathbf b - \mathbf p">\mathbf e = \mathbf b - \mathbf p</span>: b에서 그림자를 뺀 나머지 (a에 수직인 부분).</dd>
+  </dl></div>
+  <div class="derive" aria-label="Projection 유도 띠: 직선 위의 후보, 수직 조건, c의 값">
+    <div class="dstep"><span class="dn">1</span><canvas id="d5a" aria-label="아무 c로 고른 그림자 후보와 비스듬한 오차"></canvas>
+      <p class="dt">그림자는 a의 직선 위: <span class="m" data-tex="\mathbf p = c\,\mathbf a">\mathbf p = c\,\mathbf a</span>. 오차는 <span class="m" data-tex="\mathbf e = \mathbf b - c\,\mathbf a">\mathbf e = \mathbf b - c\,\mathbf a</span>. 아무 c (그림은 1.2)나 고르면 e가 비스듬합니다.</p>
+      <div class="dm" data-tex="\Cv{\mathbf p} = c\,\Co{\mathbf a},\qquad \Cg{\mathbf e} = \Cr{\mathbf b} - c\,\Co{\mathbf a}"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d5b" aria-label="오차가 a와 수직이 된 가장 가까운 그림자"></canvas>
+      <p class="dt">가장 가까운 c에서는 e가 a와 수직입니다. 비스듬한 오차는 직각삼각형의 빗변이라 늘 더 깁니다.</p>
+      <div class="dm" data-tex="\Co{\mathbf a}\cdot(\Cr{\mathbf b} - c\,\Co{\mathbf a}) = 0"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d5c" aria-label="c = a·b / a·a로 정한 그림자 vector"></canvas>
+      <p class="dt">괄호를 풀면 <span class="m" data-tex="\mathbf a\cdot\mathbf b - c\,\mathbf a\cdot\mathbf a = 0">\mathbf a\cdot\mathbf b - c\,\mathbf a\cdot\mathbf a = 0</span>, 그래서 c = a·b / a·a. 그림: <span class="m" data-tex="c = 6/10 = 0.6">c = 6/10 = 0.6</span>.</p>
+      <div class="dm" data-tex="c = \frac{\Co{\mathbf a}\cdot\Cr{\mathbf b}}{\Co{\mathbf a}\cdot\Co{\mathbf a}},\qquad \Cv{\mathbf p} = c\,\Co{\mathbf a}"></div></div>
+  </div>
+  <p class="derive-cap">세 그림은 같은 <span class="m" data-tex="\mathbf a = (3, 1)">\mathbf a = (3, 1)</span>, <span class="m" data-tex="\mathbf b = (1, 3)">\mathbf b = (1, 3)</span>입니다. ②의 직각이 핵심입니다: 이 '오차 ⟂ 방향' 조건이 11장 least squares의 normal equation과 같은 생각입니다 (a 하나 대신 column 여러 개).</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>slider c로 검은 점 <span class="m" data-tex="c\,\mathbf a">c\,\mathbf a</span>를 직선 위에서 움직이면 초록 점선 <span class="m" data-tex="\mathbf b - c\,\mathbf a">\mathbf b - c\,\mathbf a</span>의 길이가 바뀝니다. 가장 짧을 때가 보라 그림자 p.</li>
+      <li>'가장 가까운 c'를 누르세요. 그때 초록 실선 e는 a와 수직 (직각 표시)이고, b를 중심으로 하는 회색 원이 직선에 닿는 점이 p입니다.</li>
+      <li>a, b의 끝을 끌어도 p는 늘 b에서 직선에 내린 수선의 발입니다. b가 a와 반대편이면 c < 0.</li>
+    </ol></div>
+    <div class="ctl">
+      <label>c <input type="range" id="i5c" min="-1" max="2" step="0.05" value="1.2"><output id="o5c"></output></label>
+      <button type="button" id="b5c">가장 가까운 c</button>
+    </div>
+    <canvas id="cv5" aria-label="b의 a 위 그림자, 오차, 후보 c a를 보여 주는 그림"></canvas>
+    <div class="read tex" id="r5" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\Cv{\operatorname{proj}_{\mathbf a}\mathbf b} = \frac{\Co{\mathbf a}\cdot\Cr{\mathbf b}}{\Co{\mathbf a}\cdot\Co{\mathbf a}}\,\Co{\mathbf a} \qquad \operatorname{comp}_{\mathbf a}\mathbf b = \frac{\Co{\mathbf a}\cdot\Cr{\mathbf b}}{\Co{|\mathbf a|}} \qquad \Cr{\mathbf b} = \Cv{\mathbf p} + \Cg{\mathbf e},\ \ \Cg{\mathbf e}\perp\Co{\mathbf a}"></div>
+  <p class="say">말로 하면: 그림자 vector는 a 방향으로 c배 간 것이고, c는 '오차가 a와 수직'이라는 조건 하나로 정해집니다. 그러면 b = 그림자 + 수직 성분으로 깔끔하게 나뉘고 (orthogonal decomposition), <span class="m" data-tex="|\mathbf e|">|\mathbf e|</span>는 b의 끝에서 a의 직선까지의 거리입니다. a를 몇 배 해도 그림자는 같습니다 (식의 분자와 분모가 같이 늘어남).</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <ol>
+      <li><span class="m" data-tex="\mathbf a = (3, 1)">\mathbf a = (3, 1)</span>, <span class="m" data-tex="\mathbf b = (1, 3)">\mathbf b = (1, 3)</span>: <span class="m" data-tex="\mathbf a\cdot\mathbf b = 6">\mathbf a\cdot\mathbf b = 6</span>, <span class="m" data-tex="\mathbf a\cdot\mathbf a = 10">\mathbf a\cdot\mathbf a = 10</span>, <span class="m" data-tex="c = 3/5">c = 3/5</span>, <span class="m" data-tex="\mathbf p = (1.8, 0.6)">\mathbf p = (1.8, 0.6)</span>, <span class="m" data-tex="\mathbf e = (-0.8, 2.4)">\mathbf e = (-0.8, 2.4)</span>, <span class="m" data-tex="\mathbf a\cdot\mathbf e = -2.4 + 2.4 = 0">\mathbf a\cdot\mathbf e = -2.4 + 2.4 = 0</span>. 거리 <span class="m" data-tex="|\mathbf e| \approx 2.530">|\mathbf e| \approx 2.530</span>, 그림자 길이 <span class="m" data-tex="6/\sqrt{10} \approx 1.897">6/\sqrt{10} \approx 1.897</span>. 후보 <span class="m" data-tex="c = 1">c = 1</span>이면 <span class="m" data-tex="|\mathbf b - \mathbf a| \approx 2.828">|\mathbf b - \mathbf a| \approx 2.828</span>로 더 깁니다.</li>
+      <li>3D: <span class="m" data-tex="\mathbf a = (1, 2, 2)">\mathbf a = (1, 2, 2)</span>, <span class="m" data-tex="\mathbf b = (3, 0, 3)">\mathbf b = (3, 0, 3)</span>: <span class="m" data-tex="c = 9/9 = 1">c = 9/9 = 1</span>, <span class="m" data-tex="\mathbf p = (1, 2, 2)">\mathbf p = (1, 2, 2)</span>, <span class="m" data-tex="\mathbf e = (2, -2, 1)">\mathbf e = (2, -2, 1)</span>, <span class="m" data-tex="\mathbf a\cdot\mathbf e = 2 - 4 + 2 = 0">\mathbf a\cdot\mathbf e = 2 - 4 + 2 = 0</span>, <span class="m" data-tex="|\mathbf e| = 3">|\mathbf e| = 3</span>.</li>
+    </ol></div>
+  <p class="ref">더 읽기: <b>ULA §6.3</b> (Orthogonal bases and projections), <b>OpenStax Calculus Vol. 3 §2.3</b>, <b>MIT 18.06 Lecture 15</b> (Projections onto subspaces).</p>
+  <p class="key"><b>기억할 한 줄.</b> 그림자 = <span class="m" data-tex="(\mathbf a\cdot\mathbf b/\mathbf a\cdot\mathbf a)\,\mathbf a">(\mathbf a\cdot\mathbf b/\mathbf a\cdot\mathbf a)\,\mathbf a</span>; 오차는 a와 수직이고 가장 짧다.</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="법선과 평면"><span class="no">6</span>법선 vector로 쓰는 직선과 평면</h2>
+  <div class="ask"><p class="tag">질문</p><p>1장의 식 <span class="m" data-tex="ax + by + cz = d">ax + by + cz = d</span>에서 계수 (a, b, c)는 그 평면과 어떤 관계일까요?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt>normal vector <span class="m" data-tex="\mathbf n">\mathbf n</span></dt><dd>평면 (2D에서는 직선)의 모든 방향과 수직인 vector.</dd>
+    <dt><span class="m" data-tex="\mathbf x_0">\mathbf x_0</span>, <span class="m" data-tex="P_0">P_0</span></dt><dd>평면 위의 한 점 (기준점).</dd>
+    <dt>point-normal form</dt><dd><span class="m" data-tex="\mathbf n\cdot(\mathbf x - \mathbf x_0) = 0">\mathbf n\cdot(\mathbf x - \mathbf x_0) = 0</span>: 한 점과 법선으로 쓴 평면의 식.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>n의 성분을 바꾸면 평면이 파란 n에 수직인 채로 돕니다. 아래 칸의 식의 계수가 바로 n입니다.</li>
+      <li>s, t로 평면 위의 점 X를 옮기세요. 초록 <span class="m" data-tex="X - P_0">X - P_0</span>은 늘 n과 수직이고 dot product는 0.</li>
+    </ol></div>
+    <div class="ctl">
+      <label><span class="m" data-tex="n_1">n_1</span> <input type="range" id="i6a" min="-3" max="3" step="1" value="2"><output id="o6a"></output></label>
+      <label><span class="m" data-tex="n_2">n_2</span> <input type="range" id="i6b" min="-3" max="3" step="1" value="-1"><output id="o6b"></output></label>
+      <label><span class="m" data-tex="n_3">n_3</span> <input type="range" id="i6c" min="-3" max="3" step="1" value="3"><output id="o6c"></output></label>
+      <label>s <input type="range" id="i6s" min="-1.5" max="1.5" step="0.25" value="1"><output id="o6s"></output></label>
+      <label>t <input type="range" id="i6t" min="-1.5" max="1.5" step="0.25" value="0.5"><output id="o6t"></output></label>
+    </div>
+    <canvas id="cv6" aria-label="법선 n과 그 평면, 평면 위의 점 X를 보여 주는 3D 그림"></canvas>
+    <div class="read tex" id="r6" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\Cb{\mathbf n}\cdot(\mathbf x - \mathbf x_0) = 0 \iff \Cb{n_1}x + \Cb{n_2}y + \Cb{n_3}z = \Cb{\mathbf n}\cdot\mathbf x_0 \qquad (\text{2D: } \Cb{a}x + \Cb{b}y = c,\ \ \Cb{\mathbf n} = (\Cb{a}, \Cb{b}))"></div>
+  <p class="say">말로 하면: 평면 위의 두 점을 잇는 vector는 모두 n과 수직이므로 <span class="m" data-tex="\mathbf n\cdot(\mathbf x - \mathbf x_0) = 0">\mathbf n\cdot(\mathbf x - \mathbf x_0) = 0</span>, 펼치면 <span class="m" data-tex="n_1x + n_2y + n_3z = d">n_1x + n_2y + n_3z = d</span>. 거꾸로, 식 <span class="m" data-tex="ax + by + cz = d">ax + by + cz = d</span>를 보면 계수 (a, b, c)가 법선입니다. 그래서 1장 row 그림의 식 하나하나는 '그 행 (계수)에 수직인 평면'이고, 두 평면 사이의 각은 법선 사이의 각입니다. 계수가 비례하면 평행한 평면.</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <ol>
+      <li><span class="m" data-tex="\mathbf n = (2, -1, 3)">\mathbf n = (2, -1, 3)</span>, <span class="m" data-tex="P_0 = (1, 2, 1)">P_0 = (1, 2, 1)</span>: <span class="m" data-tex="2x - y + 3z = 2 - 2 + 3 = 3">2x - y + 3z = 2 - 2 + 3 = 3</span>.</li>
+      <li>1장의 평면 <span class="m" data-tex="x + y + z = 6">x + y + z = 6</span>과 <span class="m" data-tex="2x + y - z = 1">2x + y - z = 1</span>: 법선 (1, 1, 1), (2, 1, −1), <span class="m" data-tex="\cos\theta = 2/(\sqrt3\sqrt6) \approx 0.4714">\cos\theta = 2/(\sqrt3\sqrt6) \approx 0.4714</span> → 사이각 ≈ 61.87°.</li>
+      <li>2D: 직선 <span class="m" data-tex="3x + 4y = 12">3x + 4y = 12</span>의 법선은 (3, 4); 방향 vector는 그와 수직인 (4, −3).</li>
+    </ol></div>
+  <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §2.5</b> (Equations of lines and planes in space), <b>ULA §6.2</b> (Orthogonal complements).</p>
+  <p class="key"><b>기억할 한 줄.</b> 식 <span class="m" data-tex="ax + by + cz = d">ax + by + cz = d</span>의 계수 (a, b, c) = 평면의 법선.</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="Cross product"><span class="no">7</span>Cross product: 넓이와 방향 (3D)</h2>
+  <div class="ask"><p class="tag">질문</p><p>3D에서 두 vector 모두에 수직인 vector를 한 번에 만들 수 있을까요? 그 길이는 무엇을 잴까요?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt><span class="m" data-tex="\mathbf a\times\mathbf b">\mathbf a\times\mathbf b</span></dt><dd>cross product: 3차원에서만 정의되는 곱. 결과는 a와 b 모두에 수직인 vector.</dd>
+    <dt>right-hand rule</dt><dd>오른손 법칙: 오른손 손가락을 a에서 b 쪽으로 감으면 엄지가 <span class="m" data-tex="\mathbf a\times\mathbf b">\mathbf a\times\mathbf b</span> 방향.</dd>
+    <dt>parallelogram</dt><dd>a, b로 만든 평행사변형. 넓이 = <span class="m" data-tex="|\mathbf a||\mathbf b|\sin\theta">|\mathbf a||\mathbf b|\sin\theta</span>.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>b의 성분을 바꾸어 보세요. 보라 <span class="m" data-tex="\mathbf a\times\mathbf b">\mathbf a\times\mathbf b</span>는 늘 주황 a와 빨강 b 모두에 수직이고, 길이 = 파란 평행사변형의 넓이입니다.</li>
+      <li>'b × a'를 누르면 같은 길이, 반대 방향 (오른손 법칙).</li>
+      <li>b = (1, 0.5, 0)으로 a와 나란히 놓으면 넓이 0, cross product는 0 vector.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i7s"><span>곱</span>
+        <button type="button" data-v="ab" aria-pressed="true">a × b</button>
+        <button type="button" data-v="ba" aria-pressed="false">b × a</button>
+      </div>
+      <label><span class="m" data-tex="b_1">b_1</span> <input type="range" id="i7a" min="-2" max="2" step="0.5" value="0"><output id="o7a"></output></label>
+      <label><span class="m" data-tex="b_2">b_2</span> <input type="range" id="i7b" min="-2" max="2" step="0.5" value="1"><output id="o7b"></output></label>
+      <label><span class="m" data-tex="b_3">b_3</span> <input type="range" id="i7c" min="-2" max="2" step="0.5" value="2"><output id="o7c"></output></label>
+    </div>
+    <canvas id="cv7" aria-label="a, b가 만든 평행사변형과 수직인 cross product 3D 그림"></canvas>
+    <div class="read tex" id="r7" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\Co{\mathbf a}\times\Cr{\mathbf b} = \begin{bmatrix} a_2b_3 - a_3b_2 \\ a_3b_1 - a_1b_3 \\ a_1b_2 - a_2b_1 \end{bmatrix} \qquad |\Co{\mathbf a}\times\Cr{\mathbf b}| = \Co{|\mathbf a|}\,\Cr{|\mathbf b|}\sin\Cv{\theta} \qquad \Cr{\mathbf b}\times\Co{\mathbf a} = -\,\Co{\mathbf a}\times\Cr{\mathbf b}"></div>
+  <p class="say">말로 하면: <span class="m" data-tex="\mathbf a\times\mathbf b">\mathbf a\times\mathbf b</span>는 방향이 '두 vector 모두에 수직 (오른손)', 길이가 '평행사변형의 넓이'인 vector입니다. dot product와 달리 결과가 vector이고, 순서를 바꾸면 부호가 바뀌며, 3차원에서만 씁니다. 성분 공식은 5장의 3×3 determinant로 외우기 쉽습니다. 평면 위의 세 점이 주어지면 두 변의 cross product가 바로 법선 (6절)입니다.</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <ol>
+      <li><span class="m" data-tex="(2, 1, 0)\times(0, 1, 2) = (1\cdot2 - 0\cdot1,\ 0\cdot0 - 2\cdot2,\ 2\cdot1 - 1\cdot0) = (2, -4, 2)">(2, 1, 0)\times(0, 1, 2) = (1\cdot2 - 0\cdot1,\ 0\cdot0 - 2\cdot2,\ 2\cdot1 - 1\cdot0) = (2, -4, 2)</span>. 넓이 <span class="m" data-tex="\sqrt{24} \approx 4.899">\sqrt{24} \approx 4.899</span> (삼각형은 그 절반 ≈ 2.449). 확인: <span class="m" data-tex="\mathbf a\cdot(\mathbf a\times\mathbf b) = 4 - 4 + 0 = 0">\mathbf a\cdot(\mathbf a\times\mathbf b) = 4 - 4 + 0 = 0</span>, <span class="m" data-tex="\mathbf b\cdot(\mathbf a\times\mathbf b) = 0 - 4 + 4 = 0">\mathbf b\cdot(\mathbf a\times\mathbf b) = 0 - 4 + 4 = 0</span>.</li>
+      <li>세 점 (1, 0, 0), (0, 1, 0), (0, 0, 1)을 지나는 평면: 두 변 (−1, 1, 0), (−1, 0, 1)의 cross product (1, 1, 1)이 법선 → <span class="m" data-tex="x + y + z = 1">x + y + z = 1</span>.</li>
+    </ol></div>
+  <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §2.4</b> (The cross product). 그림과 유도를 더 자세히: <a href="https://15weeks.github.io/calculus3/ch02-dot-cross-KR.html">Calculus III 2장 (dot·cross product)</a>.</p>
+  <p class="key"><b>기억할 한 줄.</b> <span class="m" data-tex="\mathbf a\times\mathbf b \perp \mathbf a, \mathbf b">\mathbf a\times\mathbf b \perp \mathbf a, \mathbf b</span>; 길이 = 평행사변형 넓이; <span class="m" data-tex="\mathbf b\times\mathbf a = -\,\mathbf a\times\mathbf b">\mathbf b\times\mathbf a = -\,\mathbf a\times\mathbf b</span>.</p>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2 data-short="응용"><span class="no">8</span>응용: 일과 점에서 평면까지 거리</h2>
+  <div class="ask"><p class="tag">질문</p><p>비스듬히 당긴 힘은 일을 얼마나 할까요? 점에서 평면까지 가장 짧은 거리는 어떻게 잴까요?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt>W</dt><dd>일 (work): 힘 F로 변위 d만큼 옮길 때 <span class="m" data-tex="W = \mathbf F\cdot\mathbf d">W = \mathbf F\cdot\mathbf d</span> (단위 J = N·m).</dd>
+    <dt>D</dt><dd>점 B에서 평면까지의 가장 짧은 거리 (평면에 수직으로 잰 거리).</dd>
+    <dt>수선의 발</dt><dd>B에서 평면에 수직으로 내린 선이 평면과 만나는 점.</dd>
+  </dl></div>
+  <div class="derive" aria-label="점-평면 거리 유도 띠: 평면 위의 점에서 B로, 법선 방향 그림자, 성분 공식">
+    <div class="dstep"><span class="dn">1</span><canvas id="d8a" aria-label="평면 위의 점 P₀에서 B로 가는 vector w"></canvas>
+      <p class="dt">평면 위의 아무 점 <span class="m" data-tex="P_0">P_0</span>에서 B로 가는 vector <span class="m" data-tex="\mathbf w = B - P_0">\mathbf w = B - P_0</span>을 그립니다. w는 보통 비스듬합니다.</p>
+      <div class="dm" data-tex="\Cr{\mathbf w} = B - P_0"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d8b" aria-label="w의 법선 방향 그림자"></canvas>
+      <p class="dt">가장 짧은 길은 평면에 수직, 곧 n 방향입니다. 그러니 거리는 w의 n 방향 그림자의 길이.</p>
+      <div class="dm" data-tex="D = \frac{|\Cb{\mathbf n}\cdot\Cr{\mathbf w}|}{|\Cb{\mathbf n}|}"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d8c" aria-label="B에서 평면까지의 수선과 그 발"></canvas>
+      <p class="dt">성분으로 쓰면 <span class="m" data-tex="P_0">P_0</span>가 사라지고 평면의 식만 남습니다. 그림: <span class="m" data-tex="x + 2y + 2z = 6">x + 2y + 2z = 6</span>, <span class="m" data-tex="B = (2, 4, 4)">B = (2, 4, 4)</span> → D = 12/3 = 4.</p>
+      <div class="dm" data-tex="D = \frac{|\Cb{n_1}x_1 + \Cb{n_2}y_1 + \Cb{n_3}z_1 - d|}{\sqrt{\Cb{n_1}^2 + \Cb{n_2}^2 + \Cb{n_3}^2}}"></div></div>
+  </div>
+  <p class="derive-cap">세 그림은 함께 돕니다. ②의 보라 선분이 w의 n 방향 그림자이고, ③에서 같은 길이의 선분을 B에서 평면까지 수직으로 내린 것입니다. <span class="m" data-tex="P_0">P_0</span>를 어디로 잡아도 ②의 그림자 길이는 같습니다.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>빨간 힘 F의 끝을 끌어 보세요. 보라 F∥ = 이동 방향 성분 (일을 하는 부분), 초록 점선 F⊥ = 수직 성분 (일을 하지 않음). 바닥 아래 검은 점선이 변위 d (단위가 m라 따로 그림).</li>
+      <li>F를 d와 수직으로 하면 W = 0, d와 반대쪽으로 하면 W < 0 (마찰처럼 일을 빼앗음).</li>
+      <li>'경사'를 누르면 변위가 비탈을 따라 d = (4, 3)이 됩니다.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i8s"><span>변위</span>
+        <button type="button" data-v="flat" aria-pressed="true">평지 d = (5, 0)</button>
+        <button type="button" data-v="slope" aria-pressed="false">경사 d = (4, 3)</button>
+      </div>
+    </div>
+    <canvas id="cv8" aria-label="힘 F, 변위 d, F의 d 방향 성분을 보여 주는 일 그림"></canvas>
+    <div class="read tex" id="r8" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="W = \Cr{\mathbf F}\cdot\mathbf d = |\Cr{\mathbf F}|\,|\mathbf d|\cos\alpha \qquad\qquad D = \frac{|\Cb{\mathbf n}\cdot(B - P_0)|}{|\Cb{\mathbf n}|}"></div>
+  <p class="say">말로 하면: 일은 '힘의 이동 방향 성분 × 이동 거리'라서 dot product 그 자체입니다. 거리도 그림자입니다: 평면 위 아무 점에서 B로 간 vector를 법선 방향으로 비추면 그 그림자 길이가 가장 짧은 거리. 둘 다 5절의 projection을 그대로 쓴 것입니다.</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <ol>
+      <li><span class="m" data-tex="\mathbf F = (6, 8)">\mathbf F = (6, 8)</span> N, <span class="m" data-tex="\mathbf d = (5, 0)">\mathbf d = (5, 0)</span> m: <span class="m" data-tex="W = 30">W = 30</span> J (<span class="m" data-tex="|\mathbf F| = 10">|\mathbf F| = 10</span> N이 수평과 53.13°, <span class="m" data-tex="10 \cdot 5 \cdot 0.6 = 30">10 \cdot 5 \cdot 0.6 = 30</span>). 경사: <span class="m" data-tex="\mathbf F = (10, 0)">\mathbf F = (10, 0)</span>, <span class="m" data-tex="\mathbf d = (4, 3)">\mathbf d = (4, 3)</span> → <span class="m" data-tex="W = 40">W = 40</span> J.</li>
+      <li><span class="m" data-tex="B = (2, 4, 4)">B = (2, 4, 4)</span>에서 <span class="m" data-tex="x + 2y + 2z = 6">x + 2y + 2z = 6</span>까지: <span class="m" data-tex="P_0 = (2, 0, 2)">P_0 = (2, 0, 2)</span>, <span class="m" data-tex="\mathbf w = (0, 4, 2)">\mathbf w = (0, 4, 2)</span>, <span class="m" data-tex="\mathbf n\cdot\mathbf w = 12">\mathbf n\cdot\mathbf w = 12</span>, <span class="m" data-tex="|\mathbf n| = 3">|\mathbf n| = 3</span> → <span class="m" data-tex="D = 4">D = 4</span>. 수선의 발 <span class="m" data-tex="B - \tfrac{12}{9}\mathbf n = (2/3, 4/3, 4/3)">B - \tfrac{12}{9}\mathbf n = (2/3, 4/3, 4/3)</span> (식에 넣으면 6).</li>
+    </ol></div>
+  <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §2.3</b> (work), <b>§2.5</b> (distance from a point to a plane), <b>MIT 18.06 Lecture 15</b>.</p>
+  <p class="key"><b>기억할 한 줄.</b> <span class="m" data-tex="W = \mathbf F\cdot\mathbf d">W = \mathbf F\cdot\mathbf d</span>; 점-평면 거리 = 법선 방향 그림자 <span class="m" data-tex="|\mathbf n\cdot(B - P_0)|/|\mathbf n|">|\mathbf n\cdot(B - P_0)|/|\mathbf n|</span>.</p>
+</section>
+
+<!-- 9 -->
+<section id="s9">
+  <h2 data-short="연습 문제"><span class="no">9</span>연습 문제</h2>
+  <div class="prob"><p class="q"><b>P1.</b> <span class="m" data-tex="\mathbf u = (2, -1, 2)">\mathbf u = (2, -1, 2)</span>, <span class="m" data-tex="\mathbf v = (1, 3, -1)">\mathbf v = (1, 3, -1)</span>의 길이, dot product, 사이각을 구하세요.</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="|\mathbf u| = 3">|\mathbf u| = 3</span>, <span class="m" data-tex="|\mathbf v| = \sqrt{11} \approx 3.317">|\mathbf v| = \sqrt{11} \approx 3.317</span>.</li><li><span class="m" data-tex="\mathbf u\cdot\mathbf v = 2 - 3 - 2 = -3">\mathbf u\cdot\mathbf v = 2 - 3 - 2 = -3</span> (음수 → 둔각).</li><li><span class="m" data-tex="\cos\theta = -3/(3\sqrt{11}) \approx -0.3015">\cos\theta = -3/(3\sqrt{11}) \approx -0.3015</span> → <span class="m" data-tex="\theta \approx 107.55°">\theta \approx 107.55°</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P2.</b> (3, −4) 방향의 unit vector와, 같은 방향으로 길이 10인 vector를 구하세요.</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li>길이 5 → unit vector (3/5, −4/5) = (0.6, −0.8).</li><li>길이 10: 10 × (0.6, −0.8) = (6, −8).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P3.</b> <span class="m" data-tex="(k, 2, 1)">(k, 2, 1)</span>과 <span class="m" data-tex="(3, k, -8)">(3, k, -8)</span>이 수직이 되는 k는?</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li>dot product = <span class="m" data-tex="3k + 2k - 8 = 5k - 8 = 0">3k + 2k - 8 = 5k - 8 = 0</span>.</li><li><span class="m" data-tex="k = 8/5 = 1.6">k = 8/5 = 1.6</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P4.</b> <span class="m" data-tex="\mathbf b = (4, 1, 2)">\mathbf b = (4, 1, 2)</span>의 <span class="m" data-tex="\mathbf a = (1, 1, 0)">\mathbf a = (1, 1, 0)</span> 위 projection p와 오차 e를 구하고, e ⟂ a를 확인하세요.</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="\mathbf a\cdot\mathbf b = 5">\mathbf a\cdot\mathbf b = 5</span>, <span class="m" data-tex="\mathbf a\cdot\mathbf a = 2">\mathbf a\cdot\mathbf a = 2</span> → <span class="m" data-tex="c = 5/2">c = 5/2</span>, <span class="m" data-tex="\mathbf p = (2.5, 2.5, 0)">\mathbf p = (2.5, 2.5, 0)</span>.</li><li><span class="m" data-tex="\mathbf e = \mathbf b - \mathbf p = (1.5, -1.5, 2)">\mathbf e = \mathbf b - \mathbf p = (1.5, -1.5, 2)</span>, <span class="m" data-tex="\mathbf a\cdot\mathbf e = 1.5 - 1.5 + 0 = 0">\mathbf a\cdot\mathbf e = 1.5 - 1.5 + 0 = 0</span>.</li><li>b에서 a의 직선까지 거리 <span class="m" data-tex="|\mathbf e| = \sqrt{34}/2 \approx 2.915">|\mathbf e| = \sqrt{34}/2 \approx 2.915</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P5.</b> 점 (2, −1, 3)을 지나고 법선이 (1, 4, −2)인 평면의 식은?</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="\mathbf n\cdot\mathbf x_0 = 2 - 4 - 6 = -8">\mathbf n\cdot\mathbf x_0 = 2 - 4 - 6 = -8</span>.</li><li><span class="m" data-tex="x + 4y - 2z = -8">x + 4y - 2z = -8</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P6.</b> <span class="m" data-tex="(1, 0, 2)\times(0, 3, 1)">(1, 0, 2)\times(0, 3, 1)</span>과 두 vector가 만드는 평행사변형의 넓이를 구하세요.</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="(0\cdot1 - 2\cdot3,\ 2\cdot0 - 1\cdot1,\ 1\cdot3 - 0\cdot0) = (-6, -1, 3)">(0\cdot1 - 2\cdot3,\ 2\cdot0 - 1\cdot1,\ 1\cdot3 - 0\cdot0) = (-6, -1, 3)</span>.</li><li>넓이 <span class="m" data-tex="\sqrt{36 + 1 + 9} = \sqrt{46} \approx 6.782">\sqrt{36 + 1 + 9} = \sqrt{46} \approx 6.782</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P7.</b> 점 (1, 1, 1)에서 평면 <span class="m" data-tex="2x - y + 2z = 9">2x - y + 2z = 9</span>까지의 거리는?</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="|2 - 1 + 2 - 9| = 6">|2 - 1 + 2 - 9| = 6</span>, <span class="m" data-tex="|\mathbf n| = \sqrt{4 + 1 + 4} = 3">|\mathbf n| = \sqrt{4 + 1 + 4} = 3</span>.</li><li><span class="m" data-tex="D = 6/3 = 2">D = 6/3 = 2</span>.</li></ol></details></div>
+</section>
+
+<!-- 10 exam-style problems -->
+<section id="sx">
+  <h2 data-short="시험 대비"><span class="no">10</span>시험 대비 문제</h2>
+  <div class="tip"><p class="tag">이 장에서 시험에 잘 나오는 것</p><ul class="plain">
+    <li>세 점이 만드는 삼각형의 각 (dot product), 넓이 (cross product), 직각 판정.</li>
+    <li>b를 a 방향 성분과 수직 성분으로 나누기 (projection과 오차), 점에서 직선까지 거리.</li>
+    <li>세 점을 지나는 평면의 식 (cross product로 법선), 두 평면의 각.</li>
+    <li>일 <span class="m" data-tex="W = \mathbf F\cdot\mathbf d">W = \mathbf F\cdot\mathbf d</span>, 점-평면 거리, 평행한 두 평면 사이의 거리.</li>
+    <li>참/거짓: dot·cross product의 성질.</li>
+  </ul></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 삼각형의 각과 넓이</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
+    <p class="q"><b>E1.</b> A(1, 0, 1), B(3, 2, 1), C(1, 2, 3)이 만드는 삼각형에 대해</p>
+    <ol class="parts"><li>A에서의 각을 구하세요.</li><li>세 변의 길이로 어떤 삼각형인지 말하세요.</li><li>cross product로 넓이를 구하세요.</li></ol>
+    <details><summary>풀이 보기</summary><ol class="stepsol">
+      <li><span class="m" data-tex="\overrightarrow{AB} = (2, 2, 0)">\overrightarrow{AB} = (2, 2, 0)</span>, <span class="m" data-tex="\overrightarrow{AC} = (0, 2, 2)">\overrightarrow{AC} = (0, 2, 2)</span>. dot product 4, 길이 모두 <span class="m" data-tex="\sqrt8">\sqrt8</span> → <span class="m" data-tex="\cos A = 4/8 = 1/2">\cos A = 4/8 = 1/2</span>, (a) <span class="m" data-tex="A = 60°">A = 60°</span>.</li>
+      <li>(b) <span class="m" data-tex="\overrightarrow{BC} = (-2, 0, 2)">\overrightarrow{BC} = (-2, 0, 2)</span>도 길이 <span class="m" data-tex="\sqrt8">\sqrt8</span>: 세 변이 같은 정삼각형 (각 60°씩).</li>
+      <li>(c) <span class="m" data-tex="\overrightarrow{AB}\times\overrightarrow{AC} = (4, -4, 4)">\overrightarrow{AB}\times\overrightarrow{AC} = (4, -4, 4)</span>, 길이 <span class="m" data-tex="\sqrt{48}">\sqrt{48}</span> → 넓이 <span class="m" data-tex="\sqrt{48}/2 = 2\sqrt3 \approx 3.464">\sqrt{48}/2 = 2\sqrt3 \approx 3.464</span>.</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> 넓이를 <span class="m" data-tex="|\mathbf a\times\mathbf b|">|\mathbf a\times\mathbf b|</span>로 두고 2로 나누지 않는 것. cross product의 길이는 평행사변형의 넓이입니다.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 평행 성분 + 수직 성분</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
+    <p class="q"><b>E2.</b> <span class="m" data-tex="\mathbf b = (3, 4, 5)">\mathbf b = (3, 4, 5)</span>를 <span class="m" data-tex="\mathbf a = (1, 1, 1)">\mathbf a = (1, 1, 1)</span>에 평행한 부분과 수직인 부분의 합으로 쓰고, b의 끝에서 a의 직선 (원점을 지남)까지의 거리를 구하세요.</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol">
+      <li><span class="m" data-tex="\mathbf a\cdot\mathbf b = 12">\mathbf a\cdot\mathbf b = 12</span>, <span class="m" data-tex="\mathbf a\cdot\mathbf a = 3">\mathbf a\cdot\mathbf a = 3</span> → <span class="m" data-tex="c = 4">c = 4</span>, 평행 부분 <span class="m" data-tex="\mathbf p = (4, 4, 4)">\mathbf p = (4, 4, 4)</span>.</li>
+      <li>수직 부분 <span class="m" data-tex="\mathbf e = \mathbf b - \mathbf p = (-1, 0, 1)">\mathbf e = \mathbf b - \mathbf p = (-1, 0, 1)</span>; 확인 <span class="m" data-tex="\mathbf a\cdot\mathbf e = -1 + 0 + 1 = 0">\mathbf a\cdot\mathbf e = -1 + 0 + 1 = 0</span>.</li>
+      <li><span class="m" data-tex="\mathbf b = (4, 4, 4) + (-1, 0, 1)">\mathbf b = (4, 4, 4) + (-1, 0, 1)</span>, 거리 <span class="m" data-tex="|\mathbf e| = \sqrt2 \approx 1.414">|\mathbf e| = \sqrt2 \approx 1.414</span>.</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> c를 <span class="m" data-tex="\mathbf a\cdot\mathbf b/|\mathbf a|">\mathbf a\cdot\mathbf b/|\mathbf a|</span>로 계산하는 것 (그건 그림자의 길이). vector로 쓸 때는 <span class="m" data-tex="\mathbf a\cdot\mathbf a">\mathbf a\cdot\mathbf a</span>로 나눕니다.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 세 점을 지나는 평면</span><span class="chip lvl">★★</span><span class="chip">약 10분</span></p>
+    <p class="q"><b>E3.</b> P(1, 0, 2), Q(2, 1, 1), R(0, 2, 3)에 대해</p>
+    <ol class="parts"><li>세 점을 지나는 평면의 식을 구하세요.</li><li>원점에서 이 평면까지의 거리는?</li><li>이 평면과 xy-평면 (<span class="m" data-tex="z = 0">z = 0</span>) 사이의 각은?</li></ol>
+    <details><summary>풀이 보기</summary><ol class="stepsol">
+      <li><span class="m" data-tex="\overrightarrow{PQ} = (1, 1, -1)">\overrightarrow{PQ} = (1, 1, -1)</span>, <span class="m" data-tex="\overrightarrow{PR} = (-1, 2, 1)">\overrightarrow{PR} = (-1, 2, 1)</span>, <span class="m" data-tex="\mathbf n = \overrightarrow{PQ}\times\overrightarrow{PR} = (3, 0, 3)">\mathbf n = \overrightarrow{PQ}\times\overrightarrow{PR} = (3, 0, 3)</span>, 간단히 (1, 0, 1).</li>
+      <li>(a) <span class="m" data-tex="x + z = 1 + 2 = 3">x + z = 1 + 2 = 3</span>. 확인: Q는 <span class="m" data-tex="2 + 1 = 3">2 + 1 = 3</span>, R은 <span class="m" data-tex="0 + 3 = 3">0 + 3 = 3</span>.</li>
+      <li>(b) <span class="m" data-tex="D = |0 + 0 - 3|/\sqrt2 = 3/\sqrt2 \approx 2.121">D = |0 + 0 - 3|/\sqrt2 = 3/\sqrt2 \approx 2.121</span>.</li>
+      <li>(c) 법선 (1, 0, 1)과 (0, 0, 1): <span class="m" data-tex="\cos\theta = 1/\sqrt2">\cos\theta = 1/\sqrt2</span> → 45°.</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> cross product 둘째 성분의 부호. <span class="m" data-tex="a_3b_1 - a_1b_3">a_3b_1 - a_1b_3</span> 순서를 지키거나, 결과가 두 변 모두와 수직인지 dot product로 확인하세요.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 일과 힘의 성분</span><span class="chip lvl">★★</span><span class="chip">약 6분</span></p>
+    <p class="q"><b>E4.</b> 힘 <span class="m" data-tex="\mathbf F = (2, -1, 3)">\mathbf F = (2, -1, 3)</span> N이 물체를 A(1, 1, 0)에서 B(4, 2, 2)로 옮깁니다 (m). 일, 이동 방향의 힘 성분, F와 이동 방향 사이의 각을 구하세요.</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol">
+      <li><span class="m" data-tex="\mathbf d = B - A = (3, 1, 2)">\mathbf d = B - A = (3, 1, 2)</span>, <span class="m" data-tex="W = 6 - 1 + 6 = 11">W = 6 - 1 + 6 = 11</span> J.</li>
+      <li><span class="m" data-tex="|\mathbf d| = \sqrt{14}">|\mathbf d| = \sqrt{14}</span> → 성분 <span class="m" data-tex="11/\sqrt{14} \approx 2.940">11/\sqrt{14} \approx 2.940</span> N.</li>
+      <li><span class="m" data-tex="|\mathbf F| = \sqrt{14}">|\mathbf F| = \sqrt{14}</span>이므로 <span class="m" data-tex="\cos\alpha = 11/14">\cos\alpha = 11/14</span> → <span class="m" data-tex="\alpha \approx 38.21°">\alpha \approx 38.21°</span>.</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> 변위 대신 끝점 B의 좌표를 쓰는 것. 일은 <span class="m" data-tex="\mathbf F\cdot(B - A)">\mathbf F\cdot(B - A)</span>입니다.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 평행한 두 평면</span><span class="chip lvl">★★★</span><span class="chip">약 10분</span></p>
+    <p class="q"><b>E5.</b> 평면 <span class="m" data-tex="x - 2y + 2z = 3">x - 2y + 2z = 3</span>과 <span class="m" data-tex="2x - 4y + 4z = 18">2x - 4y + 4z = 18</span>에 대해</p>
+    <ol class="parts"><li>두 평면이 평행함을 보이세요.</li><li>두 평면 사이의 거리를 구하세요.</li><li>첫 평면에서 원점에 가장 가까운 점을 구하세요.</li></ol>
+    <details><summary>풀이 보기</summary><ol class="stepsol">
+      <li>(a) 법선 (1, −2, 2)와 (2, −4, 4) = 2 × (1, −2, 2): 비례하므로 평행. 둘째 식은 <span class="m" data-tex="x - 2y + 2z = 9">x - 2y + 2z = 9</span>.</li>
+      <li>(b) 같은 법선으로 쓰면 거리 = <span class="m" data-tex="|9 - 3|/|\mathbf n| = 6/3 = 2">|9 - 3|/|\mathbf n| = 6/3 = 2</span>.</li>
+      <li>(c) 원점에서 법선 방향으로: <span class="m" data-tex="t\,(1, -2, 2)">t\,(1, -2, 2)</span>를 식에 넣으면 <span class="m" data-tex="9t = 3">9t = 3</span> → <span class="m" data-tex="t = 1/3">t = 1/3</span>, 점 <span class="m" data-tex="(1/3, -2/3, 2/3)">(1/3, -2/3, 2/3)</span>.</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> 두 식을 같은 법선으로 맞추지 않고 <span class="m" data-tex="|18 - 3|/3 = 5">|18 - 3|/3 = 5</span>로 계산하는 것. 먼저 둘째 식을 2로 나누세요.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 참/거짓과 이유</span><span class="chip lvl">★★</span><span class="chip">약 6분</span></p>
+    <p class="q"><b>E6.</b> 참이면 이유를, 거짓이면 반례를 드세요.</p>
+    <ol class="parts"><li><span class="m" data-tex="\mathbf a\cdot\mathbf b = 0">\mathbf a\cdot\mathbf b = 0</span>이면 a나 b 중 하나는 0 vector다.</li><li>늘 <span class="m" data-tex="|\mathbf a\cdot\mathbf b| \le |\mathbf a|\,|\mathbf b|">|\mathbf a\cdot\mathbf b| \le |\mathbf a|\,|\mathbf b|</span>이다.</li><li><span class="m" data-tex="\mathbf a\times\mathbf b = \mathbf b\times\mathbf a">\mathbf a\times\mathbf b = \mathbf b\times\mathbf a</span>이다.</li><li><span class="m" data-tex="\operatorname{proj}_{\mathbf a}\mathbf b = \operatorname{proj}_{\mathbf b}\mathbf a">\operatorname{proj}_{\mathbf a}\mathbf b = \operatorname{proj}_{\mathbf b}\mathbf a</span>이다.</li></ol>
+    <details><summary>풀이 보기</summary><ol class="stepsol">
+      <li>(a) 거짓: (1, 0)·(0, 1) = 0인데 둘 다 0이 아님 (수직일 뿐).</li>
+      <li>(b) 참: <span class="m" data-tex="|\mathbf a\cdot\mathbf b| = |\mathbf a||\mathbf b||\cos\theta|">|\mathbf a\cdot\mathbf b| = |\mathbf a||\mathbf b||\cos\theta|</span>이고 <span class="m" data-tex="|\cos\theta| \le 1">|\cos\theta| \le 1</span> (Cauchy–Schwarz, 10장).</li>
+      <li>(c) 거짓: <span class="m" data-tex="\mathbf b\times\mathbf a = -\,\mathbf a\times\mathbf b">\mathbf b\times\mathbf a = -\,\mathbf a\times\mathbf b</span> (0이 아니면 다름).</li>
+      <li>(d) 거짓: <span class="m" data-tex="\mathbf a = (2, 0)">\mathbf a = (2, 0)</span>, <span class="m" data-tex="\mathbf b = (1, 1)">\mathbf b = (1, 1)</span>이면 <span class="m" data-tex="\operatorname{proj}_{\mathbf a}\mathbf b = (1, 0)">\operatorname{proj}_{\mathbf a}\mathbf b = (1, 0)</span>, <span class="m" data-tex="\operatorname{proj}_{\mathbf b}\mathbf a = (1, 1)">\operatorname{proj}_{\mathbf b}\mathbf a = (1, 1)</span>. 그림자는 비추는 직선 위에 생깁니다.</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> (a)를 실수의 '곱이 0이면 하나가 0'과 혼동하는 것. dot product는 숫자의 곱이 아니라 곱들의 합입니다.</p></details></div>
+</section>
+
+<!-- 11 -->
+<section id="sm">
+  <h2 data-short="MATLAB 실습"><span class="no">11</span>MATLAB 실습</h2>
+  <p class="note">UMD MATH 240은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. 기대값은 같은 계산을 Python (tools/ch06_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
+  <div class="prob"><p class="q"><b>M1.</b> <b class="qt">dot product와 각</b> 두 얼굴이 같은지 확인하고 각을 도 단위로 구합니다.</p>
+    <div class="codebox"><pre>a = [3 1];  b = [1 3];
+d = dot(a, b)                          % 성분 곱의 합 / sum of products
+la = norm(a), lb = norm(b)
+theta = acosd(d / (la*lb))             % 도 단위 각 / angle in degrees
+check = la*lb*cosd(theta) - d          % 0이어야 함 / should be 0</pre></div>
+    <details><summary>기대값</summary><p class="mlout">d = 6
+la = 3.1623, lb = 3.1623
+theta = 53.1301
+check = 0  (반올림 오차 정도)</p></details></div>
+  <div class="prob"><p class="q"><b>M2.</b> <b class="qt">Projection과 오차</b> 그림자 p와 오차 e를 구하고 수직을 확인합니다.</p>
+    <div class="codebox"><pre>a = [1 2 2];  b = [3 0 3];
+c = dot(a, b) / dot(a, a)              % 그림자 계수 / shadow coefficient
+p = c * a                              % 그림자 vector / shadow vector
+e = b - p                              % 오차 / error
+dot(a, e)                              % 0 → 수직 / 0 → perpendicular
+quiver3(0,0,0, a(1),a(2),a(3), 0, 'Color', [0.8 0.5 0.1]); hold on
+quiver3(0,0,0, b(1),b(2),b(3), 0, 'r'); quiver3(0,0,0, p(1),p(2),p(3), 0, 'm', 'LineWidth', 2)
+plot3([p(1) b(1)], [p(2) b(2)], [p(3) b(3)], 'g--'); axis equal; grid on; view(30, 20)</pre></div>
+    <details><summary>기대값</summary><p class="mlout">c = 1
+p = 1 2 2
+e = 2 -2 1
+ans = 0</p></details></div>
+  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">세 점의 평면과 거리</b> cross로 법선을 만들고 원점까지의 거리를 구합니다.</p>
+    <div class="codebox"><pre>P = [1 0 2];  Q = [2 1 1];  R = [0 2 3];
+n = cross(Q - P, R - P)                % 법선 / normal
+d = dot(n, P)                          % 평면 n·x = d / the plane n·x = d
+[dot(n, Q) dot(n, R)]                  % 둘 다 d / both equal d
+dist0 = abs(d) / norm(n)               % 원점까지 거리 / distance to the origin</pre></div>
+    <details><summary>기대값</summary><p class="mlout">n = 3 0 3
+d = 9
+ans = 9 9
+dist0 = 2.1213</p><p>평면은 <span class="m" data-tex="3x + 3z = 9">3x + 3z = 9</span>, 곧 <span class="m" data-tex="x + z = 3">x + z = 3</span> (E3과 같은 답).</p></details></div>
+</section>
+
+<!-- 12 -->
+<section id="s10">
+  <h2 data-short="정리와 기호 사전"><span class="no">12</span>정리와 기호 사전</h2>
+  <div class="tbl"><table>
+    <caption>한눈에</caption>
+    <thead><tr><th class="num">§</th><th>기억할 것</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>vector = 화살표 = 숫자 목록; 성분 = 끝 − 시작, 출발점은 상관없음.</td></tr>
+      <tr><td class="num">2</td><td><span class="m" data-tex="|\mathbf v| = \sqrt{v_1^2 + \cdots + v_n^2}">|\mathbf v| = \sqrt{v_1^2 + \cdots + v_n^2}</span>, unit vector <span class="m" data-tex="\mathbf v/|\mathbf v|">\mathbf v/|\mathbf v|</span>, 거리 = 차의 길이.</td></tr>
+      <tr><td class="num">3</td><td><span class="m" data-tex="\mathbf a\cdot\mathbf b = \sum a_ib_i = |\mathbf a||\mathbf b|\cos\theta">\mathbf a\cdot\mathbf b = \sum a_ib_i = |\mathbf a||\mathbf b|\cos\theta</span> (cosine 법칙); <span class="m" data-tex="\mathbf a\cdot\mathbf a = |\mathbf a|^2">\mathbf a\cdot\mathbf a = |\mathbf a|^2</span>.</td></tr>
+      <tr><td class="num">4</td><td>부호 > 0 예각, = 0 수직, < 0 둔각; 수직이면 Rⁿ의 피타고라스.</td></tr>
+      <tr><td class="num">5</td><td><span class="m" data-tex="\operatorname{proj}_{\mathbf a}\mathbf b = (\mathbf a\cdot\mathbf b/\mathbf a\cdot\mathbf a)\,\mathbf a">\operatorname{proj}_{\mathbf a}\mathbf b = (\mathbf a\cdot\mathbf b/\mathbf a\cdot\mathbf a)\,\mathbf a</span>; 오차 ⟂ a, 가장 짧다.</td></tr>
+      <tr><td class="num">6</td><td><span class="m" data-tex="ax + by + cz = d">ax + by + cz = d</span>의 (a, b, c) = 법선; 두 평면의 각 = 법선의 각.</td></tr>
+      <tr><td class="num">7</td><td><span class="m" data-tex="\mathbf a\times\mathbf b">\mathbf a\times\mathbf b</span>: a, b에 수직, 길이 = 평행사변형 넓이, <span class="m" data-tex="\mathbf b\times\mathbf a = -\,\mathbf a\times\mathbf b">\mathbf b\times\mathbf a = -\,\mathbf a\times\mathbf b</span>.</td></tr>
+      <tr><td class="num">8</td><td><span class="m" data-tex="W = \mathbf F\cdot\mathbf d">W = \mathbf F\cdot\mathbf d</span>; 점-평면 거리 <span class="m" data-tex="|\mathbf n\cdot(B - P_0)|/|\mathbf n|">|\mathbf n\cdot(B - P_0)|/|\mathbf n|</span>.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl"><table>
+    <caption>기호 사전</caption>
+    <thead><tr><th>기호·용어</th><th>영어 이름</th><th>뜻</th></tr></thead>
+    <tbody>
+      <tr><td>PQ (→)</td><td>vector from P to Q</td><td>끝 − 시작</td></tr>
+      <tr><td>|v|</td><td>length, norm, magnitude</td><td>성분 제곱합의 제곱근</td></tr>
+      <tr><td>v/|v|</td><td>unit vector</td><td>길이 1, 방향만</td></tr>
+      <tr><td>a·b</td><td>dot product, inner product</td><td>성분 곱의 합 = |a||b| cos θ</td></tr>
+      <tr><td>θ</td><td>angle between vectors</td><td>cos θ = a·b / (|a||b|)</td></tr>
+      <tr><td>a ⟂ b</td><td>orthogonal</td><td>a·b = 0</td></tr>
+      <tr><td>proj_a b</td><td>(vector) projection</td><td>a의 직선 위의 그림자 vector</td></tr>
+      <tr><td>comp_a b</td><td>scalar projection</td><td>그림자의 부호 있는 길이</td></tr>
+      <tr><td>e = b − p</td><td>error, orthogonal component</td><td>a와 수직인 나머지</td></tr>
+      <tr><td>n</td><td>normal vector</td><td>평면에 수직인 vector</td></tr>
+      <tr><td>a × b</td><td>cross product</td><td>a, b에 수직, 길이 = 넓이 (3D)</td></tr>
+      <tr><td>W</td><td>work</td><td>F·d (J)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">다음 장: 7장 Rⁿ과 subspace. 숫자 n개짜리 vector, 늘이고 더해서 닿는 곳 전체 (span), 그리고 원점을 지나는 직선·평면을 일반화한 subspace를 봅니다.</p>
+</section>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/plan.js"></script>
+<script src="assets/la.js"></script>
+<script src="assets/la3d.js"></script>
+<script src="assets/la2d.js"></script>
+<script src="ch06.js"></script>
+</body>
+</html>

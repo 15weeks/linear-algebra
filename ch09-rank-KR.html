@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MATH240 9장 · Row space와 rank</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/la.css">
+</head>
+<body data-chapter="9" data-base="ch09-rank">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">MATH240 LINEAR ALGEBRA · 9장 · PART IV · WEEK 9</p>
+  <h1>Row space와 rank</h1>
+  <p class="topic">Row space, 행 연산은 row space를 지키고 column space는 바꾼다, rank = pivot 수 = dim Col = dim Row, rank–nullity theorem, 네 개의 기본 subspace (Row ⟂ Nul), rank와 해의 수, rank 1 행렬과 그림 압축</p>
+  <p class="lead">8장에서 column space와 null space의 basis를 구했습니다. 이 장은 행렬의 '행'이 만드는 공간 (<b>row space</b>)을 더해, 한 행렬에 붙은 네 subspace가 어떻게 맞물리는지 봅니다. 열쇠는 숫자 하나, <b>rank</b>입니다: pivot의 수이고, column space와 row space의 dimension이며, null space의 크기까지 정합니다. 이 장의 색: 첫째 행 (또는 column)은 <span class="c-miss"><span class="ck"></span>주황</span>, 둘째는 <span class="c-ok"><span class="ck"></span>초록</span>, 셋째는 <span class="c-sig"><span class="ck"></span>파랑</span>. 네 subspace는 Row A = <span class="c-sig"><span class="ck"></span>파랑</span> 평면, Nul A = <span class="c-vio"><span class="ck"></span>보라</span> 직선, Col A = <span class="c-ok"><span class="ck"></span>초록</span> 평면, Nul Aᵀ = <span class="c-miss"><span class="ck"></span>주황</span> 직선으로 그리고 늘 이름표를 붙입니다. 오른쪽 b는 <span class="c-fa"><span class="ck"></span>빨강</span>입니다. 그림에서 '검정'이라 부르는 선과 점은 어두운 화면에서는 흰색으로 보입니다.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 214" role="img" aria-label="9장 지도" style="font-family: var(--sans);">
+      <defs><marker id="m9a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">9장 지도 (상자를 누르면 그 절로 갑니다)</text>
+      <text x="16" y="44" font-size="11.5" font-weight="700" fill="var(--sig)">행이 만드는 공간</text>
+      <a href="#s1"><rect x="16" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">행들의 span</text><text x="101" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">① Row space</text></a>
+      <a href="#s2"><rect x="206" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">행 연산에도 그대로</text><text x="291" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② 행 연산과 Row A</text></a>
+      <a href="#s3"><rect x="396" y="52" width="170" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="481" y="76" font-size="11" text-anchor="middle" fill="var(--ink)">pivot = dim Col = dim Row</text><text x="481" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">③ Rank</text></a>
+      <text x="16" y="136" font-size="11.5" font-weight="700" fill="var(--fa)">큰 그림</text>
+      <a href="#s4"><rect x="16" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">rank + nullity = n</text><text x="101" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ Rank–nullity</text></a>
+      <a href="#s5"><rect x="206" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">Row ⟂ Nul, Col ⟂ Nul Aᵀ</text><text x="291" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ 네 subspace</text></a>
+      <a href="#s6"><rect x="396" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">rank A vs rank [A | b]</text><text x="481" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑥ 해의 수</text></a>
+      <text x="594" y="88" font-size="11.5" font-weight="700" fill="var(--ok)">응용</text>
+      <a href="#s7"><rect x="594" y="96" width="170" height="62" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="679" y="120" font-size="11" text-anchor="middle" fill="var(--ink)">u vᵀ + u vᵀ + ⋯</text><text x="679" y="144" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑦ 그림 압축</text></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M186 81H204" marker-end="url(#m9a)"/><path d="M376 81H394" marker-end="url(#m9a)"/><path d="M186 173H204" marker-end="url(#m9a)"/><path d="M376 173H394" marker-end="url(#m9a)"/><path d="M566 173H580V127H592" marker-end="url(#m9a)"/><path d="M481 110V122H101V142" stroke-dasharray="3 3" marker-end="url(#m9a)"/></g>
+      <text x="300" y="134" font-size="10.5" fill="var(--muted)">rank 하나가 크기를 모두 정한다</text>
+    </svg>
+  </div>
+</header>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="Row space"><span class="no">1</span>Row space: 행들이 만드는 공간</h2>
+  <div class="ask"><p class="tag">질문</p><p>행렬의 column이 공간 (Col A)을 만들듯, 행도 vector로 보면 공간을 만듭니다. 그 공간은 어떤 모양이고, <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>의 해와는 어떤 관계일까요?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt><span class="m" data-tex="r_1">r₁</span>, <span class="m" data-tex="r_2">r₂</span>, <span class="m" data-tex="r_3">r₃</span></dt><dd>A의 행을 vector로 본 것 (<span class="m" data-tex="\mathbb R^n">\mathbb R^n</span>의 vector, n = column 수).</dd>
+    <dt>Row A</dt><dd>row space: 행들의 span. <span class="m" data-tex="\text{Row } A = \text{Col } A^T">\text{Row } A = \text{Col } A^T</span>.</dd>
+    <dt>Aᵀ</dt><dd>전치: 행과 column을 바꾼 행렬 (2장).</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>세 행 <span class="m" data-tex="\mathbf r_1, \mathbf r_2, \mathbf r_3">\mathbf r_1, \mathbf r_2, \mathbf r_3</span>가 모두 파란 평면 (Row A) 안에 있습니다. <span class="m" data-tex="\mathbf r_3 = \mathbf r_1 + \mathbf r_2">\mathbf r_3 = \mathbf r_1 + \mathbf r_2</span>라 셋째 행은 새 방향을 더하지 못합니다.</li>
+      <li>'Nul A 보기'를 누르면 보라 직선이 나옵니다. 평면과 직각: <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>의 해는 모든 행과 수직입니다.</li>
+      <li>빈 곳을 끌어 돌리다 보면 평면이 선 하나로 보이는 각도가 있습니다. 그때 보라 직선은 그 선과 수직으로 보입니다.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i1s"><span>보기</span>
+        <button type="button" data-v="row" aria-pressed="true">행과 Row A</button>
+        <button type="button" data-v="nul" aria-pressed="false">Nul A 보기</button>
+      </div>
+    </div>
+    <canvas id="cv1" aria-label="세 행, row space 평면, null space 직선의 3D 그림"></canvas>
+    <div class="read tex" id="r1" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="A = \begin{bmatrix}\Co{1} & \Co{2} & \Co{1}\\ \Cg{2} & \Cg{4} & \Cg{3}\\ \Cb{3} & \Cb{6} & \Cb{4}\end{bmatrix},\qquad \text{Row } A = \text{span}\{\Co{\mathbf r_1}, \Cg{\mathbf r_2}, \Cb{\mathbf r_3}\} = \text{span}\{(1, 2, 0),\ (0, 0, 1)\}"></div>
+  <p class="say">말로 하면: <span class="m" data-tex="A\mathbf x">A\mathbf x</span>의 각 성분은 행과 x의 dot product입니다 (2장의 row 방식). 그래서 <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>은 'x가 모든 행과 수직'이라는 뜻이고, 행들의 조합 전체 (row space)와도 수직입니다. row space의 basis는 RREF의 0 아닌 행에서 바로 읽습니다 (2절에서 이유).</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <ol>
+      <li>위의 A: RREF <span class="m" data-tex="[1\ 2\ 0;\ 0\ 0\ 1;\ 0\ 0\ 0]">[1\ 2\ 0;\ 0\ 0\ 1;\ 0\ 0\ 0]</span>. Row A의 basis <span class="m" data-tex="\{(1, 2, 0), (0, 0, 1)\}">\{(1, 2, 0), (0, 0, 1)\}</span>, <span class="m" data-tex="\dim\text{Row } A = 2">\dim\text{Row } A = 2</span>: 평면 <span class="m" data-tex="2x - y = 0">2x - y = 0</span>.</li>
+      <li>Nul A = <span class="m" data-tex="\text{span}\{(-2, 1, 0)\}">\text{span}\{(-2, 1, 0)\}</span>. 확인: <span class="m" data-tex="\mathbf r_1\cdot(-2, 1, 0) = -2 + 2 + 0 = 0">\mathbf r_1\cdot(-2, 1, 0) = -2 + 2 + 0 = 0</span>, <span class="m" data-tex="\mathbf r_2\cdot(-2, 1, 0) = -4 + 4 + 0 = 0">\mathbf r_2\cdot(-2, 1, 0) = -4 + 4 + 0 = 0</span>, <span class="m" data-tex="\mathbf r_3\cdot(-2, 1, 0) = -6 + 6 + 0 = 0">\mathbf r_3\cdot(-2, 1, 0) = -6 + 6 + 0 = 0</span>.</li>
+    </ol></div>
+  <p class="ref">더 읽기: <b>MIT 18.06 Lecture 10</b> (The four fundamental subspaces), <b>ULA §3.5</b>.</p>
+  <p class="key"><b>기억할 한 줄.</b> Row A = 행들의 span (<span class="m" data-tex="\mathbb R^n">\mathbb R^n</span> 안). <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>의 해는 모든 행과 수직.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="행 연산과 Row A"><span class="no">2</span>행 연산은 row space를 지킨다</h2>
+  <div class="ask"><p class="tag">질문</p><p>소거를 하면 행이 바뀝니다. 그런데 row space의 basis를 RREF에서 읽어도 되는 이유는? column space는 왜 그렇게 못 할까요?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt>row equivalent</dt><dd>행 연산으로 서로 바꿀 수 있는 두 행렬. row space와 null space가 같습니다.</dd>
+    <dt><span class="m" data-tex="R_2">R₂</span> − 2<span class="m" data-tex="R_1">R₁</span></dt><dd>replacement: 행의 조합으로 행 하나를 바꾸기 (1장).</dd>
+  </dl></div>
+  <div class="derive" aria-label="row space 유도 띠: 두 행의 평면, 새 행도 같은 평면, RREF의 행">
+    <div class="dstep"><span class="dn">1</span><canvas id="d2a" aria-label="두 행과 그 평면"></canvas>
+      <p class="dt"><span class="m" data-tex="A = [1\ 2\ 1;\ 2\ 4\ 3]">A = [1\ 2\ 1;\ 2\ 4\ 3]</span>의 두 행이 평면 하나를 span합니다.</p>
+      <div class="dm" data-tex="\text{Row } A = \text{span}\{\Co{\mathbf r_1}, \Cg{\mathbf r_2}\}"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d2b" aria-label="새 행 r₂ − 2r₁도 같은 평면"></canvas>
+      <p class="dt"><span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span>이 만든 새 행은 옛 행의 조합이라 같은 평면 안. 거꾸로 <span class="m" data-tex="\mathbf r_2 = (\text{new}) + 2\mathbf r_1">\mathbf r_2 = (\text{new}) + 2\mathbf r_1</span>이니 잃는 방향도 없습니다.</p>
+      <div class="dm" data-tex="\Cg{\mathbf r_2} - 2\Co{\mathbf r_1} = \Cv{(0, 0, 1)}"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d2c" aria-label="RREF의 행: 같은 평면의 깔끔한 basis"></canvas>
+      <p class="dt">끝까지 하면 RREF의 행 <span class="m" data-tex="(1, 2, 0)">(1, 2, 0)</span>, <span class="m" data-tex="(0, 0, 1)">(0, 0, 1)</span>. 같은 평면의 더 깔끔한 basis입니다.</p>
+      <div class="dm" data-tex="\text{Row } A = \text{span}\{\Cv{(1, 2, 0)}, \Cv{(0, 0, 1)}\}"></div></div>
+  </div>
+  <p class="derive-cap">세 그림은 함께 돕니다. 행 연산 하나하나가 '되돌릴 수 있는 조합'이라 span이 줄지도 늘지도 않습니다. column은 다릅니다: 행 연산은 각 column의 성분을 섞으므로 column space 자체가 움직입니다 (아래 그림 오른쪽).</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>'다음'으로 행 연산을 하나씩 하세요. 왼쪽 (행): 행은 바뀌어도 파란 평면 Row A는 그대로입니다.</li>
+      <li>오른쪽 (column): column이 만드는 초록 평면은 단계마다 기울어, 끝에는 바닥 z = 0이 됩니다.</li>
+      <li>두 그림은 함께 돕니다. 끝까지 가도 rank (평면의 dimension 2)는 양쪽 모두 같습니다.</li>
+    </ol></div>
+    <div class="ctl stepbar">
+      <button type="button" id="b2r">⏮ 처음</button>
+      <button type="button" id="b2b">◀ 이전</button>
+      <button type="button" id="b2n">다음 ▶</button>
+      <span class="slab" id="l2"></span>
+      <span class="sop" id="o2"></span>
+    </div>
+    <div class="mats2"><div id="m2"></div></div>
+    <div class="row2"><canvas id="cv2a" aria-label="행 vector와 row space 평면"></canvas><canvas id="cv2b" aria-label="column vector와 column space 평면"></canvas></div>
+    <div class="read tex" id="r2" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="A \sim R\ (\text{row equivalent}) \;\Longrightarrow\; \text{Row } A = \text{Row } R,\quad \text{Nul } A = \text{Nul } R,\quad \text{but } \text{Col } A \ne \text{Col } R \text{ in general}"></div>
+  <p class="say">말로 하면: 행 연산은 행끼리 섞는 일이라 행들의 span은 그대로이고, <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>의 해도 그대로입니다 (1장 4절). 하지만 column은 행 연산을 할 때마다 성분이 바뀌어 다른 공간을 span합니다. 그래서 basis를 읽는 규칙이 다릅니다: Row A는 RREF의 0 아닌 행, Col A는 A 자신의 pivot column (8장).</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <p><span class="m" data-tex="A = [1\ 2\ 1;\ 2\ 4\ 3;\ 3\ 6\ 4]">A = [1\ 2\ 1;\ 2\ 4\ 3;\ 3\ 6\ 4]</span>: RREF의 column은 <span class="m" data-tex="(1, 0, 0), (2, 0, 0), (0, 1, 0)">(1, 0, 0), (2, 0, 0), (0, 1, 0)</span>이라 바닥 <span class="m" data-tex="z = 0">z = 0</span>을 span하지만, A의 column space는 법선이 <span class="m" data-tex="(-1, -1, 1)">(-1, -1, 1)</span>인 평면 <span class="m" data-tex="-x - y + z = 0">-x - y + z = 0</span>입니다. 둘 다 dimension 2.</p></div>
+  <p class="ref">더 읽기: <b>MIT 18.06 Lecture 10</b>, <b>ULA §3.5</b>.</p>
+  <p class="key"><b>기억할 한 줄.</b> 행 연산: Row A와 Nul A는 그대로, Col A는 움직인다 (dimension은 그대로).</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="Rank"><span class="no">3</span>Rank: 숫자 하나, 뜻 셋</h2>
+  <div class="ask"><p class="tag">질문</p><p>pivot의 수, column space의 dimension, row space의 dimension. 세 숫자는 늘 같을까요?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt>rank A</dt><dd>pivot의 수 = dim Col A = dim Row A.</dd>
+    <dt>β, γ</dt><dd>그림의 손잡이: 둘째 행이 첫째에서, 셋째 행이 두 행의 평면에서 벗어난 정도.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>β = γ = 0: 세 행이 모두 <span class="m" data-tex="\mathbf r_1">\mathbf r_1</span>의 배수라 한 직선 위. rank 1.</li>
+      <li>β만 키우면 행들이 평면을 이룹니다 (rank 2). γ까지 키우면 보라 상자에 부피가 생겨 <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span> 전체 (rank 3).</li>
+      <li>아래 칸에서 pivot 수, dim Row, dim Col이 늘 같은지 보세요. <span class="m" data-tex="\det = 5\beta\gamma">\det = 5\beta\gamma</span>입니다.</li>
+    </ol></div>
+    <div class="ctl">
+      <label>β <input type="range" id="i3b" min="0" max="1.5" step="0.25" value="1"><output id="o3b"></output></label>
+      <label>γ <input type="range" id="i3g" min="0" max="1.5" step="0.25" value="0"><output id="o3g"></output></label>
+    </div>
+    <canvas id="cv3" aria-label="세 행이 만드는 직선, 평면, 상자의 3D 그림"></canvas>
+    <div class="read tex" id="r3" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\operatorname{rank} A = \#\text{pivots} = \dim\text{Col } A = \dim\text{Row } A,\qquad \operatorname{rank} A = \operatorname{rank} A^T"></div>
+  <p class="say">말로 하면: pivot 하나는 pivot column 하나 (Col A의 basis vector 하나)이고, 동시에 RREF의 0 아닌 행 하나 (Row A의 basis vector 하나)입니다. 그래서 세 숫자는 같은 개수를 세는 셈입니다. 놀라운 결과: column으로 센 '독립인 방향의 수'와 행으로 센 수가 늘 같습니다. 행이 m개, column이 n개면 rank ≤ min(m, n).</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <ol>
+      <li><span class="m" data-tex="\mathbf r_1 = (1, 2, 1)">\mathbf r_1 = (1, 2, 1)</span>, <span class="m" data-tex="\mathbf r_2 = (2, 4, 2 + \beta)">\mathbf r_2 = (2, 4, 2 + \beta)</span>, <span class="m" data-tex="\mathbf r_3 = (3 + 2\gamma, 6 - \gamma, 3 + \beta)">\mathbf r_3 = (3 + 2\gamma, 6 - \gamma, 3 + \beta)</span>: <span class="m" data-tex="\det = 5\beta\gamma">\det = 5\beta\gamma</span>. β = 0, γ = 0 → rank 1; β = 1, γ = 0 → rank 2 (1절의 A); β = 1, γ = 1 → rank 3.</li>
+      <li>4×7 행렬의 rank는 많아야 4입니다 (pivot은 행마다 하나뿐).</li>
+    </ol></div>
+  <p class="ref">더 읽기: <b>MIT 18.06 Lecture 10</b>, <b>ULA §3.5</b>.</p>
+  <p class="key"><b>기억할 한 줄.</b> rank = pivot 수 = dim Col A = dim Row A ≤ min(m, n).</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="Rank–nullity"><span class="no">4</span>Rank–nullity theorem</h2>
+  <div class="ask"><p class="tag">질문</p><p>rank를 알면 null space의 dimension도 정해질까요? 정해진다면 어떤 규칙으로?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt>nullity</dt><dd><span class="m" data-tex="\dim\text{Nul } A">\dim\text{Nul } A</span>: free variable의 수.</dd>
+    <dt>n</dt><dd>A의 column 수 = 미지수의 수.</dd>
+  </dl></div>
+  <div class="derive" aria-label="rank–nullity 유도 띠: column마다 pivot 아니면 free, pivot column, special solution">
+    <div class="dstep"><span class="dn">1</span><canvas id="d4a" aria-label="RREF의 column에 pivot·free 표시"></canvas>
+      <p class="dt">RREF의 column은 pivot column이거나 free column, 둘 중 하나입니다.</p>
+      <div class="dm" data-tex="n = \Cb{\#\text{pivot}} + \Cv{\#\text{free}}"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d4b" aria-label="pivot column이 Col A의 basis"></canvas>
+      <p class="dt">pivot column마다 Col A의 basis vector 하나 (8장): 그 수가 rank.</p>
+      <div class="dm" data-tex="\Cb{\#\text{pivot}} = \operatorname{rank} A"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d4c" aria-label="free column마다 special solution 하나"></canvas>
+      <p class="dt">free column마다 special solution 하나. 자기 자리의 1 때문에 서로 독립이라 그 수가 nullity.</p>
+      <div class="dm" data-tex="\operatorname{rank} A + \Cv{\dim\text{Nul } A} = n"></div></div>
+  </div>
+  <p class="derive-cap">그림의 예는 8장 6절의 <span class="m" data-tex="A = [1\ 2\ 0\ 1;\ 2\ 4\ 1\ 4;\ 3\ 6\ 1\ 5]">A = [1\ 2\ 0\ 1;\ 2\ 4\ 1\ 4;\ 3\ 6\ 1\ 5]</span>: pivot column 1, 3 (rank 2), free column 2, 4 (nullity 2), 합 4 = n.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>행렬을 바꿔 보세요. 위는 RREF (파란 테두리 = pivot), 아래 막대는 column마다 pivot (파랑) 또는 free (보라).</li>
+      <li>막대의 파란 칸 수 + 보라 칸 수가 늘 column 수 n입니다. 아래 칸에 special solution이 나옵니다.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i4s"><span>행렬</span>
+        <button type="button" data-v="0" aria-pressed="true">3×4</button>
+        <button type="button" data-v="1" aria-pressed="false">3×5</button>
+        <button type="button" data-v="2" aria-pressed="false">2×3</button>
+        <button type="button" data-v="3" aria-pressed="false">4×3</button>
+      </div>
+    </div>
+    <canvas id="cv4" aria-label="RREF와 pivot·free 막대 그림"></canvas>
+    <div class="read tex" id="r4" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\underbrace{\operatorname{rank} A}_{\dim\text{Col } A} + \underbrace{\dim\text{Nul } A}_{\text{nullity}} = n \quad (\text{number of columns})"></div>
+  <p class="say">말로 하면: 미지수 n개는 pivot이 정하는 것 (basic variable)과 마음대로 고르는 것 (free variable)으로 나뉩니다. 앞의 수가 rank, 뒤의 수가 nullity라 합은 n. 변환으로 보면: n차원의 입력 중 rank만큼은 출력 공간 (Col A)으로 살아남고, nullity만큼은 0으로 눌려 사라집니다.</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <ol>
+      <li>3×5 <span class="m" data-tex="[1\ 2\ 0\ 1\ 0;\ 0\ 0\ 1\ 1\ 0;\ 2\ 4\ 1\ 3\ 1]">[1\ 2\ 0\ 1\ 0;\ 0\ 0\ 1\ 1\ 0;\ 2\ 4\ 1\ 3\ 1]</span>: rank 3, nullity 2, <span class="m" data-tex="3 + 2 = 5">3 + 2 = 5</span>.</li>
+      <li>2×3 <span class="m" data-tex="[1\ 2\ 3;\ 2\ 4\ 6]">[1\ 2\ 3;\ 2\ 4\ 6]</span>: rank 1, nullity 2 (special solution <span class="m" data-tex="(-2, 1, 0)">(-2, 1, 0)</span>, <span class="m" data-tex="(-3, 0, 1)">(-3, 0, 1)</span>). 4×3 <span class="m" data-tex="[1\ 0\ 1;\ 0\ 1\ 1;\ 1\ 1\ 0;\ 1\ 1\ 1]">[1\ 0\ 1;\ 0\ 1\ 1;\ 1\ 1\ 0;\ 1\ 1\ 1]</span>: rank 3, nullity 0.</li>
+    </ol></div>
+  <p class="ref">더 읽기: <b>MIT 18.06 Lecture 10</b>, <b>ULA §3.5</b>.</p>
+  <p class="key"><b>기억할 한 줄.</b> rank + nullity = n: pivot column 수 + free column 수 = column 수.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="네 subspace"><span class="no">5</span>네 개의 기본 subspace</h2>
+  <div class="ask"><p class="tag">질문</p><p>m×n 행렬 A에는 subspace가 넷 붙어 있습니다: <span class="m" data-tex="\mathbb R^n">\mathbb R^n</span> 안의 Row A, Nul A와 <span class="m" data-tex="\mathbb R^m">\mathbb R^m</span> 안의 Col A, Nul Aᵀ. 이 넷은 어떻게 맞물릴까요?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt>Nul Aᵀ</dt><dd>left null space: <span class="m" data-tex="A^T\mathbf y = \mathbf 0">A^T\mathbf y = \mathbf 0</span>의 해 (<span class="m" data-tex="\mathbb R^m">\mathbb R^m</span> 안). 행을 0으로 만드는 조합의 계수입니다.</dd>
+    <dt>W⊥</dt><dd>orthogonal complement: W의 모든 vector와 수직인 vector 전체 (10장에서 자세히).</dd>
+  </dl></div>
+  <div class="derive" aria-label="수직 유도 띠: Ax의 성분은 dot product, 해는 행과 수직, 평면 전체와 수직">
+    <div class="dstep"><span class="dn">1</span><canvas id="d5a" aria-label="행과 row space 평면"></canvas>
+      <p class="dt"><span class="m" data-tex="A\mathbf x">A\mathbf x</span>의 성분 하나하나는 행과 x의 dot product입니다.</p>
+      <div class="dm" data-tex="A\mathbf x = \begin{bmatrix}\Co{\mathbf r_1}\cdot\mathbf x\\ \Cg{\mathbf r_2}\cdot\mathbf x\\ \Cb{\mathbf r_3}\cdot\mathbf x\end{bmatrix}"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d5b" aria-label="해 x는 각 행과 수직"></canvas>
+      <p class="dt"><span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>이면 dot product가 모두 0: x는 각 행과 수직 (직각 표시).</p>
+      <div class="dm" data-tex="A\mathbf x = \mathbf 0 \iff \mathbf r_i \cdot \Cv{\mathbf x} = 0"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d5c" aria-label="해 직선이 평면 전체와 수직"></canvas>
+      <p class="dt">행의 모든 조합과도 수직이라 평면 전체와 수직. dimension은 2 + 1 = 3 = n.</p>
+      <div class="dm" data-tex="\Cv{\text{Nul } A} = (\text{Row } A)^{\perp}"></div></div>
+  </div>
+  <p class="derive-cap">같은 논리를 <span class="m" data-tex="A^T">A^T</span>에 쓰면 <span class="m" data-tex="\text{Nul } A^T = (\text{Col } A)^{\perp}">\text{Nul } A^T = (\text{Col } A)^{\perp}</span>. 세 그림은 함께 돕니다.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>행렬을 바꾸면 '큰 그림'의 칸 크기 (dimension)가 바뀝니다. 왼쪽 <span class="m" data-tex="\mathbb R^n">\mathbb R^n</span> = Row A ⊕ Nul A, 오른쪽 <span class="m" data-tex="\mathbb R^m">\mathbb R^m</span> = Col A ⊕ Nul Aᵀ.</li>
+      <li>A는 Row A를 Col A로 하나씩 짝지어 보내고, Nul A는 모두 0으로 보냅니다.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i5s"><span>행렬</span>
+        <button type="button" data-v="0" aria-pressed="true">3×3, rank 2</button>
+        <button type="button" data-v="1" aria-pressed="false">3×4, rank 2</button>
+        <button type="button" data-v="2" aria-pressed="false">2×3, rank 1</button>
+        <button type="button" data-v="3" aria-pressed="false">4×3, rank 3</button>
+      </div>
+    </div>
+    <canvas id="cv5" aria-label="네 subspace의 큰 그림"></canvas>
+    <div class="read tex" id="r5" aria-live="polite"></div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>t를 움직이면 x가 Nul A 방향 (보라)으로만 움직입니다. 오른쪽 Ax는 꼼짝하지 않습니다: A는 null space 성분을 지웁니다.</li>
+      <li>s를 움직이면 x의 row space 성분이 바뀌고, Ax가 초록 평면 Col A 위에서 움직입니다.</li>
+    </ol></div>
+    <div class="ctl">
+      <label>s <input type="range" id="i5a" min="-0.4" max="0.4" step="0.05" value="0.2"><output id="o5a"></output></label>
+      <label>t <input type="range" id="i5t" min="-1" max="1" step="0.1" value="0.5"><output id="o5t"></output></label>
+    </div>
+    <div class="row2"><canvas id="cv5d" aria-label="입력 공간: Row A 평면, Nul A 직선, 점 x"></canvas><canvas id="cv5c" aria-label="출력 공간: Col A 평면, Nul Aᵀ 직선, 점 Ax"></canvas></div>
+    <div class="read tex" id="r5b" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\mathbb R^n = \underbrace{\text{Row } A}_{\dim r} \oplus \underbrace{\Cv{\text{Nul } A}}_{\dim n - r},\qquad \mathbb R^m = \underbrace{\Cg{\text{Col } A}}_{\dim r} \oplus \underbrace{\Co{\text{Nul } A^T}}_{\dim m - r},\qquad \text{Row} \perp \text{Nul},\ \ \text{Col} \perp \text{Nul } A^T"></div>
+  <p class="say">말로 하면: 입력 공간 <span class="m" data-tex="\mathbb R^n">\mathbb R^n</span>은 서로 수직인 두 조각, Row A (dim r)와 Nul A (dim n − r)로 나뉩니다. 출력 공간 <span class="m" data-tex="\mathbb R^m">\mathbb R^m</span>도 Col A (dim r)와 Nul Aᵀ (dim m − r)로 나뉩니다. 입력 x = (row space 성분) + (null space 성분)이고, A는 null space 성분을 지우고 row space 성분을 Col A로 보냅니다. 그래서 Ax = b의 해는 Row A 안에서는 하나뿐입니다.</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <ol>
+      <li>1절의 A (3×3, rank 2): Row A = <span class="m" data-tex="\text{span}\{(1, 2, 0), (0, 0, 1)\}">\text{span}\{(1, 2, 0), (0, 0, 1)\}</span>, Nul A = <span class="m" data-tex="\text{span}\{(-2, 1, 0)\}">\text{span}\{(-2, 1, 0)\}</span>, Col A = <span class="m" data-tex="\text{span}\{(1, 2, 3), (1, 3, 4)\}">\text{span}\{(1, 2, 3), (1, 3, 4)\}</span>, Nul Aᵀ = <span class="m" data-tex="\text{span}\{(-1, -1, 1)\}">\text{span}\{(-1, -1, 1)\}</span>. dimension 2 + 1 = 3 = n, 2 + 1 = 3 = m.</li>
+      <li><span class="m" data-tex="\mathbf x = s(1, 2, 0) + (0, 0, 1) + t(-2, 1, 0)">\mathbf x = s(1, 2, 0) + (0, 0, 1) + t(-2, 1, 0)</span>이면 <span class="m" data-tex="A\mathbf x = (5s + 1,\ 10s + 3,\ 15s + 4)">A\mathbf x = (5s + 1,\ 10s + 3,\ 15s + 4)</span>: t가 사라집니다. Nul Aᵀ의 <span class="m" data-tex="(-1, -1, 1)">(-1, -1, 1)</span>은 '셋째 행 − 첫째 − 둘째 = 0'을 뜻합니다.</li>
+    </ol></div>
+  <p class="ref">더 읽기: <b>MIT 18.06 Lecture 10</b> (The four fundamental subspaces), <b>MIT 18.06 Lecture 14</b> (Orthogonal vectors and subspaces), <b>ULA §6.2</b>.</p>
+  <p class="key"><b>기억할 한 줄.</b> <span class="m" data-tex="\mathbb R^n">\mathbb R^n</span> = Row A ⊥ Nul A (r + (n − r)), <span class="m" data-tex="\mathbb R^m">\mathbb R^m</span> = Col A ⊥ Nul Aᵀ (r + (m − r)).</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="해의 수"><span class="no">6</span>Rank와 해의 수</h2>
+  <div class="ask"><p class="tag">질문</p><p><span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>에 해가 있는지, 몇 개인지를 rank 두 개 (A와 [A | b])로 말할 수 있을까요?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt>rank [A | b]</dt><dd>augmented matrix의 rank. b가 Col A 밖이면 rank A보다 1 큽니다.</dd>
+    <dt>h</dt><dd>그림의 손잡이: b가 Col A 평면에서 벗어난 정도 (법선 <span class="m" data-tex="(-1, -1, 1)">(-1, -1, 1)</span> 방향).</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>h = 0이면 빨간 b가 초록 평면 Col A 위에 있어 해가 있습니다. rank A = rank [A | b] = 2.</li>
+      <li>h를 바꾸면 b가 평면을 떠나고 (점선 = 평면까지의 거리) rank [A | b]가 3이 됩니다: 해 없음.</li>
+    </ol></div>
+    <div class="ctl">
+      <label>h <input type="range" id="i6h" min="-1.5" max="1.5" step="0.25" value="0"><output id="o6h"></output></label>
+    </div>
+    <canvas id="cv6" aria-label="column space 평면과 b의 3D 그림"></canvas>
+    <div class="read tex" id="r6" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="A\mathbf x = \mathbf b \text{ is consistent} \iff \Cr{\mathbf b} \in \Cg{\text{Col } A} \iff \operatorname{rank} A = \operatorname{rank}[A \mid \Cr{\mathbf b}]"></div>
+  <div class="tbl"><table>
+    <caption>m×n, rank r일 때 해의 수</caption>
+    <thead><tr><th>경우</th><th>b에 따라</th><th>이유</th></tr></thead>
+    <tbody>
+      <tr><td>r = m = n</td><td>늘 하나</td><td>Col A = Rᵐ, free variable 없음</td></tr>
+      <tr><td>r = n &lt; m</td><td>0개 또는 1개</td><td>b가 Col A 밖일 수 있음, free variable 없음</td></tr>
+      <tr><td>r = m &lt; n</td><td>늘 무수히 많음</td><td>Col A = Rᵐ, free variable n − r개</td></tr>
+      <tr><td>r &lt; m, r &lt; n</td><td>0개 또는 무수히</td><td>둘 다 가능</td></tr>
+    </tbody>
+  </table></div>
+  <p class="say">말로 하면: 해가 있는지는 'b가 Col A 안에 있는지' 하나로 정해지고, 그것은 b를 붙여도 rank가 그대로인지로 판정합니다. 해가 있으면 몇 개인지는 nullity (= n − r)가 정합니다: 0이면 하나, 1 이상이면 무수히 많음.</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <p>1절의 A, <span class="m" data-tex="\mathbf b = (2, 5, 7) + h(-1, -1, 1)">\mathbf b = (2, 5, 7) + h(-1, -1, 1)</span>. h = 0: <span class="m" data-tex="\mathbf b = \mathbf a_1 + \mathbf a_3">\mathbf b = \mathbf a_1 + \mathbf a_3</span> (첫째 + 셋째 column)이라 Col A 안, 해 <span class="m" data-tex="\mathbf x = (1, 0, 1) + t(-2, 1, 0)">\mathbf x = (1, 0, 1) + t(-2, 1, 0)</span> (nullity 1이라 무수히). h = 1: rank [A | b] = 3, 해 없음. b에서 평면까지 거리 <span class="m" data-tex="|h|\sqrt3 \approx 1.732|h|">|h|\sqrt3 \approx 1.732|h|</span>.</p></div>
+  <p class="ref">더 읽기: <b>MIT 18.06 Lecture 8</b> (Solving Ax = b), <b>ULA §1.4</b>.</p>
+  <p class="key"><b>기억할 한 줄.</b> 해가 있다 ⇔ rank A = rank [A | b]; 그때 해의 수는 n − r = 0이면 1개, 아니면 무수히.</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="그림 압축"><span class="no">7</span>응용: rank 1 조각으로 그림 압축</h2>
+  <div class="ask"><p class="tag">질문</p><p>rank가 1인 행렬은 어떻게 생겼을까요? 그림 (숫자의 표)을 rank 1 조각 몇 개의 합으로 쓰면 숫자를 얼마나 아낄 수 있을까요?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt>u vᵀ</dt><dd>outer product: column u × 행 vᵀ. (i, j) 성분은 <span class="m" data-tex="u_i v_j">u_i v_j</span>. rank 1.</dd>
+    <dt><span class="m" data-tex="A_k">A_k</span></dt><dd>rank k 근사: 가장 중요한 rank 1 조각 k개의 합 (조각을 고르는 방법은 SVD, 이 과목 다음 단계).</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>u (왼쪽 column)와 v (위의 행)의 모양을 바꿔 보세요. 판의 모든 행이 vᵀ의 배수, 모든 column이 u의 배수입니다: 바둑판 무늬.</li>
+      <li>파랑 = 양수, 빨강 = 음수, 바탕색 = 0. 144칸이 숫자 24개 (u 12개 + v 12개)로 정해집니다.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i7u"><span>u</span>
+        <button type="button" data-v="wave" aria-pressed="true">물결</button>
+        <button type="button" data-v="ramp" aria-pressed="false">비탈</button>
+        <button type="button" data-v="step" aria-pressed="false">계단</button>
+      </div>
+      <div class="seg" id="i7v"><span>v</span>
+        <button type="button" data-v="wave" aria-pressed="false">물결</button>
+        <button type="button" data-v="ramp" aria-pressed="true">비탈</button>
+        <button type="button" data-v="step" aria-pressed="false">계단</button>
+      </div>
+    </div>
+    <canvas id="cv7a" aria-label="rank 1 행렬 u vᵀ의 무늬"></canvas>
+    <div class="read tex" id="r7a" aria-live="polite"></div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>왼쪽은 32×32 숫자 표로 그린 그림 (집과 해). 오른쪽은 rank k 근사. k = 1이면 가로·세로 무늬 하나뿐입니다.</li>
+      <li>k를 늘려 보세요. 조각 하나에 숫자 65개 (u 32 + v 32 + 크기 1)가 듭니다. k = 4면 260개 (원래 1024개의 25%)로 오차 15.6%.</li>
+    </ol></div>
+    <div class="ctl">
+      <label>k <input type="range" id="i7k" min="1" max="13" step="1" value="4"><output id="o7k"></output></label>
+    </div>
+    <canvas id="cv7b" aria-label="원래 그림과 rank k 근사"></canvas>
+    <div class="read tex" id="r7b" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\mathbf u\mathbf v^T = \begin{bmatrix}u_1\\ u_2\\ \vdots\end{bmatrix}\begin{bmatrix}v_1 & v_2 & \cdots\end{bmatrix} = \begin{bmatrix}u_1v_1 & u_1v_2 & \cdots\\ u_2v_1 & u_2v_2 & \cdots\\ \vdots & & \ddots\end{bmatrix},\qquad A \approx A_k = \sum_{i=1}^{k} \sigma_i\,\mathbf u_i\mathbf v_i^T"></div>
+  <p class="say">말로 하면: rank 1 행렬은 '한 column × 한 행'이라 행이 전부 같은 모양 (vᵀ)의 배수입니다. 어떤 행렬이든 rank r이면 rank 1 조각 r개의 합으로 쓸 수 있고, 큰 조각 몇 개만 남기면 숫자를 크게 줄이면서도 그림의 큰 모양을 지킵니다. 실제 그림 압축은 조각 고르기에 SVD를 씁니다 (이 과목 다음 단계).</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <ol>
+      <li><span class="m" data-tex="\mathbf u = (1, 2, 3)">\mathbf u = (1, 2, 3)</span>, <span class="m" data-tex="\mathbf v = (1, 0, -1)">\mathbf v = (1, 0, -1)</span>: <span class="m" data-tex="\mathbf u\mathbf v^T = [1\ 0\ {-1};\ 2\ 0\ {-2};\ 3\ 0\ {-3}]">\mathbf u\mathbf v^T = [1\ 0\ {-1};\ 2\ 0\ {-2};\ 3\ 0\ {-3}]</span>. 모든 행이 <span class="m" data-tex="(1, 0, -1)">(1, 0, -1)</span>의 배수, rank 1.</li>
+      <li>그림의 32×32 표: rank 13. 오차 (Frobenius norm 비율): k = 1이면 41.9%, k = 4이면 15.6%, k = 8이면 5.4%, k = 12이면 1.6%.</li>
+    </ol></div>
+  <p class="ref">더 읽기: <b>MIT 18.06 Lecture 11</b> (Matrix spaces; rank 1), <b>ULA §3.3</b> (Image compression), <b>ULA §7.5</b> (rank k approximations).</p>
+  <p class="key"><b>기억할 한 줄.</b> rank 1 = column × 행 (uvᵀ). rank r 행렬 = rank 1 조각 r개의 합, 큰 조각만 남기면 압축.</p>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2 data-short="연습 문제"><span class="no">8</span>연습 문제</h2>
+  <div class="prob"><p class="q"><b>P1.</b> <span class="m" data-tex="A = [1\ 2\ 1;\ 2\ 4\ 3;\ 3\ 6\ 4]">A = [1\ 2\ 1;\ 2\ 4\ 3;\ 3\ 6\ 4]</span>의 row space의 basis와 rank는?</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li>RREF <span class="m" data-tex="[1\ 2\ 0;\ 0\ 0\ 1;\ 0\ 0\ 0]">[1\ 2\ 0;\ 0\ 0\ 1;\ 0\ 0\ 0]</span>.</li><li>Row A의 basis <span class="m" data-tex="\{(1, 2, 0), (0, 0, 1)\}">\{(1, 2, 0), (0, 0, 1)\}</span>, rank 2.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P2.</b> <span class="m" data-tex="(3, 6, 1)">(3, 6, 1)</span>은 P1의 A의 row space 안에 있나요?</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="(3, 6, 1) = 3(1, 2, 0) + 1(0, 0, 1)">(3, 6, 1) = 3(1, 2, 0) + 1(0, 0, 1)</span>: 예.</li><li>다른 확인: Nul A의 <span class="m" data-tex="(-2, 1, 0)">(-2, 1, 0)</span>과 dot product <span class="m" data-tex="-6 + 6 + 0 = 0">-6 + 6 + 0 = 0</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P3.</b> 4×7 행렬 A의 rank가 3입니다. dim Nul A, dim Col A, dim Row A, dim Nul Aᵀ는?</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li>dim Col A = dim Row A = 3.</li><li>dim Nul A = 7 − 3 = 4, dim Nul Aᵀ = 4 − 3 = 1.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P4.</b> 5×3 행렬이 rank 2이면서 null space의 dimension이 2일 수 있나요?</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li>rank + nullity = n = 3이어야 하는데 2 + 2 = 4.</li><li>불가능. nullity 2라면 rank는 1이어야 합니다.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P5.</b> <span class="m" data-tex="A = [1\ 1\ 1;\ 1\ 2\ 3]">A = [1\ 1\ 1;\ 1\ 2\ 3]</span>의 Nul A의 basis를 구하고 두 행과 수직인지 확인하세요.</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li>RREF <span class="m" data-tex="[1\ 0\ {-1};\ 0\ 1\ 2]">[1\ 0\ {-1};\ 0\ 1\ 2]</span>, <span class="m" data-tex="x_3 = t">x_3 = t</span>: <span class="m" data-tex="\mathbf x = t(1, -2, 1)">\mathbf x = t(1, -2, 1)</span>.</li><li><span class="m" data-tex="(1, 1, 1)\cdot(1, -2, 1) = 0">(1, 1, 1)\cdot(1, -2, 1) = 0</span>, <span class="m" data-tex="(1, 2, 3)\cdot(1, -2, 1) = 1 - 4 + 3 = 0">(1, 2, 3)\cdot(1, -2, 1) = 1 - 4 + 3 = 0</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P6.</b> <span class="m" data-tex="A = [1\ 2;\ 2\ 4]">A = [1\ 2;\ 2\ 4]</span>에 대해 <span class="m" data-tex="\mathbf b = (3, 7)">\mathbf b = (3, 7)</span>과 <span class="m" data-tex="\mathbf b = (3, 6)">\mathbf b = (3, 6)</span>일 때 rank A, rank [A | b]와 해의 수는?</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li>rank A = 1. <span class="m" data-tex="\mathbf b = (3, 7)">\mathbf b = (3, 7)</span>: rank [A | b] = 2 → 해 없음.</li><li><span class="m" data-tex="\mathbf b = (3, 6)">\mathbf b = (3, 6)</span>: rank [A | b] = 1 → 해 있음, nullity 1이라 무수히 (<span class="m" data-tex="x_1 + 2x_2 = 3">x_1 + 2x_2 = 3</span>).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P7.</b> <span class="m" data-tex="[2\ 4\ 6;\ 1\ 2\ 3;\ 3\ 6\ 9]">[2\ 4\ 6;\ 1\ 2\ 3;\ 3\ 6\ 9]</span>를 <span class="m" data-tex="\mathbf u\mathbf v^T">\mathbf u\mathbf v^T</span>로 쓰세요.</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li>모든 행이 <span class="m" data-tex="(1, 2, 3)">(1, 2, 3)</span>의 배수 (2배, 1배, 3배).</li><li><span class="m" data-tex="\mathbf u = (2, 1, 3)">\mathbf u = (2, 1, 3)</span>, <span class="m" data-tex="\mathbf v = (1, 2, 3)">\mathbf v = (1, 2, 3)</span>. rank 1.</li></ol></details></div>
+</section>
+
+<!-- 9 exam-style problems -->
+<section id="sx">
+  <h2 data-short="시험 대비"><span class="no">9</span>시험 대비 문제</h2>
+  <div class="tip"><p class="tag">이 장에서 시험에 잘 나오는 것</p><ul class="plain">
+    <li>한 행렬의 네 subspace (Row, Col, Nul, Nul Aᵀ)의 basis와 dimension.</li>
+    <li>rank–nullity로 dimension 추론하기 (행렬 크기와 rank만 주어질 때).</li>
+    <li>rank A와 rank [A | b]로 해의 유무와 개수 판정, 문자 h가 있는 b.</li>
+    <li>row space와 null space의 수직 관계, rank 1 행렬.</li>
+  </ul></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 네 subspace의 basis</span><span class="chip lvl">★★★</span><span class="chip">약 12분</span></p>
+    <p class="q"><b>E1.</b> 다음 A의 네 subspace의 basis와 dimension을 구하고, dimension 관계를 확인하세요.</p>
+    <div class="eq" data-tex="A = \begin{bmatrix}1 & 2 & 0 & 1\\ 2 & 4 & 1 & 4\\ 3 & 6 & 1 & 5\end{bmatrix}"></div>
+    <details><summary>풀이 보기</summary><ol class="stepsol">
+      <li>RREF <span class="m" data-tex="[1\ 2\ 0\ 1;\ 0\ 0\ 1\ 2;\ 0\ 0\ 0\ 0]">[1\ 2\ 0\ 1;\ 0\ 0\ 1\ 2;\ 0\ 0\ 0\ 0]</span>, rank 2.</li>
+      <li>Row A: <span class="m" data-tex="(1, 2, 0, 1), (0, 0, 1, 2)">(1, 2, 0, 1), (0, 0, 1, 2)</span> (dim 2). Col A: A의 column 1, 3 <span class="m" data-tex="= (1, 2, 3), (0, 1, 1)">= (1, 2, 3), (0, 1, 1)</span> (dim 2).</li>
+      <li>Nul A: <span class="m" data-tex="(-2, 1, 0, 0), (-1, 0, -2, 1)">(-2, 1, 0, 0), (-1, 0, -2, 1)</span> (dim 2). Nul Aᵀ: 셋째 행 = 첫째 + 둘째라 <span class="m" data-tex="(-1, -1, 1)">(-1, -1, 1)</span> (dim 1).</li>
+      <li>확인: 2 + 2 = 4 = n, 2 + 1 = 3 = m.</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> Row A의 basis로 A의 행 1, 2를 쓰는 것 자체는 틀리지 않지만 (독립이므로), Col A의 basis로 RREF의 column을 쓰는 것은 틀립니다.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: rank–nullity 추론</span><span class="chip lvl">★★</span><span class="chip">약 6분</span></p>
+    <p class="q"><b>E2.</b> 답과 이유를 쓰세요.</p>
+    <ol class="parts"><li>6×9 행렬 A의 rank가 6입니다. <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>는 모든 b에 대해 풀리나요? 해의 집합의 dimension은?</li><li>9×6 행렬 A의 rank가 6입니다. 해는 많아야 몇 개?</li></ol>
+    <details><summary>풀이 보기</summary><ol class="stepsol">
+      <li>(a) rank = m = 6이라 Col A = <span class="m" data-tex="\mathbb R^6">\mathbb R^6</span>: 모든 b에 대해 풀립니다. nullity = 9 − 6 = 3, 해 집합은 3차원 (평행이동한 Nul A).</li>
+      <li>(b) nullity = 6 − 6 = 0: 해는 많아야 하나. b가 Col A (6차원, <span class="m" data-tex="\mathbb R^9">\mathbb R^9</span> 안) 밖이면 해 없음.</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> m과 n을 바꿔 쓰는 것. nullity는 column 수 n에서 빼고, Nul Aᵀ는 행 수 m에서 뺍니다.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: b가 Col A 안에 있는 조건</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
+    <p class="q"><b>E3.</b> <span class="m" data-tex="A = [1\ 2;\ 2\ 5;\ 1\ 3]">A = [1\ 2;\ 2\ 5;\ 1\ 3]</span>, <span class="m" data-tex="\mathbf b = (1, 3, h)">\mathbf b = (1, 3, h)</span>. 해가 있는 h를 구하고, 그때의 해를 구하세요. 해는 몇 개인가요?</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol">
+      <li><span class="m" data-tex="[A \mid \mathbf b]">[A \mid \mathbf b]</span>: <span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span> → <span class="m" data-tex="(0, 1 \mid 1)">(0, 1 \mid 1)</span>; <span class="m" data-tex="R_3 - R_1">R_3 - R_1</span> → <span class="m" data-tex="(0, 1 \mid h - 1)">(0, 1 \mid h - 1)</span>; <span class="m" data-tex="R_3 - R_2">R_3 - R_2</span> → <span class="m" data-tex="(0, 0 \mid h - 2)">(0, 0 \mid h - 2)</span>.</li>
+      <li>rank A = 2. h = 2이면 rank [A | b] = 2라 해가 있고, 아니면 3이라 없습니다.</li>
+      <li>h = 2: <span class="m" data-tex="x_2 = 1">x_2 = 1</span>, <span class="m" data-tex="x_1 = 1 - 2 = -1">x_1 = 1 - 2 = -1</span>. nullity 0이라 해는 하나 <span class="m" data-tex="(-1, 1)">(-1, 1)</span>.</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> 식이 3개, 미지수 2개라 '해가 없다'고 바로 답하는 것. b가 Col A 안에 있으면 해가 있습니다.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 두 vector에 수직인 vector 전체</span><span class="chip lvl">★★</span><span class="chip">약 6분</span></p>
+    <p class="q"><b>E4.</b> <span class="m" data-tex="(1, 2, 1)">(1, 2, 1)</span>과 <span class="m" data-tex="(2, 4, 3)">(2, 4, 3)</span>에 모두 수직인 vector 전체를 구하세요. 그 집합은 어떤 subspace인가요?</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol">
+      <li>두 vector를 행으로 하는 <span class="m" data-tex="A = [1\ 2\ 1;\ 2\ 4\ 3]">A = [1\ 2\ 1;\ 2\ 4\ 3]</span>의 Nul A를 구하면 됩니다 (<span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span> ⇔ 두 행과 수직).</li>
+      <li>RREF <span class="m" data-tex="[1\ 2\ 0;\ 0\ 0\ 1]">[1\ 2\ 0;\ 0\ 0\ 1]</span> → <span class="m" data-tex="\mathbf x = t(-2, 1, 0)">\mathbf x = t(-2, 1, 0)</span>.</li>
+      <li>Nul A = (Row A)⊥, 원점을 지나는 직선 (dim 3 − 2 = 1).</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> 두 vector를 column으로 세워 null space를 구하는 것. 수직 조건은 행과의 dot product입니다.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: rank 1 행렬</span><span class="chip lvl">★</span><span class="chip">약 5분</span></p>
+    <p class="q"><b>E5.</b> <span class="m" data-tex="M = [1\ 2;\ 3\ 6;\ 2\ 4]">M = [1\ 2;\ 3\ 6;\ 2\ 4]</span>의 rank를 구하고 <span class="m" data-tex="\mathbf u\mathbf v^T">\mathbf u\mathbf v^T</span>로 쓰세요. 이렇게 저장하면 숫자가 몇 개 필요한가요?</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol">
+      <li>모든 행이 <span class="m" data-tex="(1, 2)">(1, 2)</span>의 배수 (1, 3, 2배): rank 1.</li>
+      <li><span class="m" data-tex="\mathbf u = (1, 3, 2)">\mathbf u = (1, 3, 2)</span>, <span class="m" data-tex="\mathbf v = (1, 2)">\mathbf v = (1, 2)</span>. 숫자 3 + 2 = 5개 (원래 6개).</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> u와 v의 크기를 바꾸는 것: u는 행 수 (3), v는 column 수 (2)만큼의 성분.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 참/거짓과 이유</span><span class="chip lvl">★★</span><span class="chip">약 6분</span></p>
+    <p class="q"><b>E6.</b> 참이면 이유를, 거짓이면 반례를 드세요.</p>
+    <ol class="parts"><li>rank A = rank Aᵀ.</li><li>행 연산은 column space를 바꾸지 않는다.</li><li>A가 3×5이면 dim Nul A ≥ 2.</li><li><span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>의 해가 0뿐이면 A의 column은 <span class="m" data-tex="\mathbb R^m">\mathbb R^m</span>을 span한다.</li></ol>
+    <details><summary>풀이 보기</summary><ol class="stepsol">
+      <li>(a) 참: dim Row A = dim Col A, 그리고 Row A = Col Aᵀ.</li>
+      <li>(b) 거짓: 1절의 A에서 Col A는 <span class="m" data-tex="-x - y + z = 0">-x - y + z = 0</span>, RREF의 column space는 <span class="m" data-tex="z = 0">z = 0</span> (2절).</li>
+      <li>(c) 참: rank ≤ 3이라 nullity = 5 − rank ≥ 2.</li>
+      <li>(d) 거짓: <span class="m" data-tex="A = [1\ 0;\ 0\ 1;\ 0\ 0]">A = [1\ 0;\ 0\ 1;\ 0\ 0]</span>은 해가 0뿐이지만 column은 <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span>의 평면만 span합니다.</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> (d)에서 '독립'과 'span'을 같은 것으로 보는 것. 정사각 행렬이 아니면 둘은 따로 갑니다.</p></details></div>
+</section>
+
+<!-- 10 -->
+<section id="sm">
+  <h2 data-short="MATLAB 실습"><span class="no">10</span>MATLAB 실습</h2>
+  <p class="note">UMD MATH 240은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. 기대값은 같은 계산을 Python (tools/ch09_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
+  <div class="prob"><p class="q"><b>M1.</b> <b class="qt">rank와 네 subspace</b> basis를 구하고 수직 관계를 확인합니다.</p>
+    <div class="codebox"><pre>A = [1 2 1; 2 4 3; 3 6 4];
+r = rank(A)
+R = rref(A);
+rowbasis = R(1:r, :)          % RREF의 0 아닌 행 / nonzero rows of the RREF
+N = null(A, 'r')              % Nul A
+L = null(A', 'r')             % Nul A^T (left null space)
+check1 = rowbasis * N         % 0: Row ⟂ Nul
+check2 = A' * L               % 0: Col ⟂ Nul A^T</pre></div>
+    <details><summary>기대값</summary><p class="mlout">r = 2
+rowbasis = [1 2 0; 0 0 1]
+N = -2 1 0
+L = -1 -1 1
+check1 = 0 0,  check2 = 0 0 0</p></details></div>
+  <div class="prob"><p class="q"><b>M2.</b> <b class="qt">rank–nullity 확인</b> 무작위 정수 행렬로 여러 번 해 봅니다.</p>
+    <div class="codebox"><pre>for trial = 1:5
+  A = randi([-3 3], 4, 6);        % 4×6 무작위 / random 4×6
+  r = rank(A);
+  k = size(null(A), 2);           % nullity
+  fprintf('rank %d + nullity %d = %d\n', r, k, r + k)
+end</pre></div>
+    <details><summary>기대값</summary><p class="mlout">rank 4 + nullity 2 = 6   (거의 늘 / almost always)</p><p>무작위 4×6 행렬은 거의 늘 rank 4입니다. 어떤 경우든 합은 늘 6 (column 수).</p></details></div>
+  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">rank k 근사로 그림 압축</b> 7절의 집 그림을 만들고 svd로 근사합니다.</p>
+    <div class="codebox"><pre>N = 32;  [J, I] = meshgrid(0:N-1, 0:N-1);   % I = 행, J = column (0부터) / I = row, J = column (from 0)
+A = 0.15 + 0.30*(I >= 22);                   % 하늘과 땅 / sky and ground
+A(I >= 14 & I <= 27 & J >= 5 & J <= 20) = 0.85;                       % 집 / house
+A(I >= 5 & I <= 13 & J >= 12-(I-5) & J <= 13+(I-5)) = 0.6;            % 지붕 / roof
+A(I >= 20 & I <= 27 & J >= 11 & J <= 14) = 0.35;                      % 문 / door
+A(I >= 16 & I <= 19 & ((J >= 7 & J <= 9) | (J >= 16 & J <= 18))) = 0.35;  % 창문 / windows
+A((I-6).^2 + (J-26).^2 <= 12.25) = 0.95;     % 해 / sun
+[U, S, V] = svd(A);
+for k = [1 4 8]
+  Ak = U(:,1:k) * S(1:k,1:k) * V(:,1:k)';
+  err = norm(A - Ak, 'fro') / norm(A, 'fro');
+  fprintf('k = %d: error %.4f\n', k, err)
+end
+rank(A)
+imagesc(Ak); colormap gray; axis image</pre></div>
+    <details><summary>기대값</summary><p class="mlout">k = 1: error 0.4187
+k = 4: error 0.1556
+k = 8: error 0.0543
+ans = 13</p></details></div>
+</section>
+
+<!-- 11 -->
+<section id="s9">
+  <h2 data-short="정리와 기호 사전"><span class="no">11</span>정리와 기호 사전</h2>
+  <div class="tbl"><table>
+    <caption>한눈에</caption>
+    <thead><tr><th class="num">§</th><th>기억할 것</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>Row A = 행들의 span; <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>의 해는 모든 행과 수직.</td></tr>
+      <tr><td class="num">2</td><td>행 연산: Row A, Nul A는 그대로, Col A는 움직인다.</td></tr>
+      <tr><td class="num">3</td><td>rank = pivot 수 = dim Col A = dim Row A ≤ min(m, n).</td></tr>
+      <tr><td class="num">4</td><td>rank + nullity = n.</td></tr>
+      <tr><td class="num">5</td><td>Rⁿ = Row ⊥ Nul, Rᵐ = Col ⊥ Nul Aᵀ; A는 null 성분을 지운다.</td></tr>
+      <tr><td class="num">6</td><td>해 있음 ⇔ rank A = rank [A | b]; 개수는 nullity가 정한다.</td></tr>
+      <tr><td class="num">7</td><td>rank 1 = uvᵀ; 큰 rank 1 조각 몇 개로 그림 압축.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl"><table>
+    <caption>기호 사전</caption>
+    <thead><tr><th>기호·용어</th><th>영어 이름</th><th>뜻</th></tr></thead>
+    <tbody>
+      <tr><td>Row A</td><td>row space</td><td>행들의 span (Rⁿ 안)</td></tr>
+      <tr><td>Col A</td><td>column space</td><td>column들의 span (Rᵐ 안)</td></tr>
+      <tr><td>Nul A</td><td>null space</td><td>Ax = 0의 해 (Rⁿ 안)</td></tr>
+      <tr><td>Nul Aᵀ</td><td>left null space</td><td>Aᵀy = 0의 해 (Rᵐ 안)</td></tr>
+      <tr><td>rank A</td><td>rank</td><td>pivot 수 = dim Col = dim Row</td></tr>
+      <tr><td>nullity</td><td>nullity</td><td>dim Nul A = free variable 수</td></tr>
+      <tr><td>A ∼ R</td><td>row equivalent</td><td>행 연산으로 바뀌는 두 행렬</td></tr>
+      <tr><td>W⊥</td><td>orthogonal complement</td><td>W와 수직인 vector 전체</td></tr>
+      <tr><td>u vᵀ</td><td>outer product</td><td>column × 행, rank 1</td></tr>
+      <tr><td><span class="m" data-tex="A_k">A_k</span></td><td>rank-k approximation</td><td>rank 1 조각 k개의 합</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">다음 장: 10장 직교와 Gram–Schmidt. 이 장에서 본 '수직'을 Rⁿ의 길이·각으로 넓히고, 기울어진 basis를 서로 수직인 basis로 바꾸는 방법을 봅니다.</p>
+</section>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/plan.js"></script>
+<script src="assets/la.js"></script>
+<script src="assets/la3d.js"></script>
+<script src="assets/la2d.js"></script>
+<script src="ch09.js"></script>
+</body>
+</html>

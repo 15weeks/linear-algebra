@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MATH240 Ch 14 · Diagonalization and Symmetric Matrices</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/la.css">
+</head>
+<body data-chapter="14" data-base="ch14-diagonalization">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">MATH240 LINEAR ALGEBRA · CHAPTER 14 · PART VI · WEEK 14</p>
+  <h1>Diagonalization and Symmetric Matrices</h1>
+  <p class="topic">A = PDP⁻¹ (in eigenvector coordinates A only stretches), when diagonalization works, fast powers Aᵏ (Fibonacci), similar matrices, real eigenvalues and perpendicular eigenvectors of symmetric matrices, orthogonal diagonalization (the spectral theorem), the spectral decomposition</p>
+  <p class="lead">In chapter 13 an eigenvector was a vector whose direction A does not change. This chapter takes that idea all the way: use the eigenvectors as new coordinate axes, and A becomes a diagonal matrix D that only stretches along each axis. That is <span class="m" data-tex="A = PDP^{-1}">A = PDP^{-1}</span> (change coordinates → stretch → change back), and it makes powers like <span class="m" data-tex="A^k">A^k</span> easy. The second half shows why symmetric matrices are especially nice: their eigenvalues are real and their eigenvectors are perpendicular, so the change of coordinates is a single rotation (an orthogonal matrix Q): the spectral theorem. Colours in this chapter: the first eigenvector <span class="m" data-tex="\mathbf v_1">\mathbf v_1</span> and <span class="m" data-tex="\lambda_1">\lambda_1</span> are <span class="c-miss"><span class="ck"></span>orange</span>, the second <span class="m" data-tex="\mathbf v_2">\mathbf v_2</span> and <span class="m" data-tex="\lambda_2">\lambda_2</span> <span class="c-ok"><span class="ck"></span>green</span>, the input vector x black and the result Ax <span class="c-vio"><span class="ck"></span>violet</span>. Lines and dots called 'black' in the figures appear white in dark mode.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 214" role="img" aria-label="Chapter 14 map" style="font-family: var(--sans);">
+      <defs><marker id="m14a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">Chapter map (click a box to jump to its section)</text>
+      <text x="16" y="44" font-size="11.5" font-weight="700" fill="var(--sig)">Diagonalization</text>
+      <a href="#s1"><rect x="16" y="52" width="170" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="101" y="76" font-size="11" text-anchor="middle" fill="var(--ink)">A = PDP⁻¹</text><text x="101" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">① Only stretching</text></a>
+      <a href="#s2"><rect x="206" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">n eigenvectors</text><text x="291" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② When it works</text></a>
+      <a href="#s3"><rect x="396" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">Aᵏ = PDᵏP⁻¹</text><text x="481" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">③ Powers</text></a>
+      <text x="594" y="44" font-size="11.5" font-weight="700" fill="var(--ok)">Same map, new coordinates</text>
+      <a href="#s4"><rect x="594" y="52" width="170" height="58" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="679" y="76" font-size="11" text-anchor="middle" fill="var(--ink)">B = P⁻¹AP</text><text x="679" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ Similar matrices</text></a>
+      <text x="16" y="136" font-size="11.5" font-weight="700" fill="var(--fa)">Symmetric matrices (S = Sᵀ)</text>
+      <a href="#s5"><rect x="16" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="168" font-size="11" text-anchor="middle" fill="var(--muted)"><tspan font-style="italic">v</tspan><tspan dy="3.3" font-size="7.92">1</tspan><tspan dy="-3.3"> · </tspan><tspan font-style="italic">v</tspan><tspan dy="3.3" font-size="7.92">2</tspan><tspan dy="-3.3"> = 0</tspan></text><text x="101" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ Perpendicular</text></a>
+      <a href="#s6"><rect x="206" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">S = QDQᵀ</text><text x="291" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑥ Spectral theorem</text></a>
+      <a href="#s7"><rect x="396" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">Σ λᵢ qᵢqᵢᵀ</text><text x="481" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑦ Rank-one pieces</text></a>
+      <a href="ch15-applications.html"><rect x="594" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-dasharray="4 3"/><text x="679" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">ODEs, axes, power method</text><text x="679" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">→ Ch 15 applications</text></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M186 81H204" marker-end="url(#m14a)"/><path d="M376 81H394" marker-end="url(#m14a)"/><path d="M566 81H592" marker-end="url(#m14a)"/><path d="M186 173H204" marker-end="url(#m14a)"/><path d="M376 173H394" marker-end="url(#m14a)"/><path d="M566 173H592" marker-end="url(#m14a)"/><path d="M481 110V122H291V142" stroke-dasharray="3 3" marker-end="url(#m14a)"/></g>
+      <text x="300" y="135" font-size="10.5" fill="var(--muted)">if S is symmetric, P is a rotation</text>
+    </svg>
+  </div>
+</header>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="PDP⁻¹: only stretching"><span class="no">1</span>A = PDP⁻¹: in eigenvector coordinates A only stretches</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p><span class="m" data-tex="A = \begin{bmatrix}4 &amp; 1\\ 2 &amp; 3\end{bmatrix}">A = \begin{bmatrix}4 &amp; 1\\ 2 &amp; 3\end{bmatrix}</span> seems to drag the plane at a slant. What does it do if we use its two eigenvectors as the coordinate axes?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt><span class="m" data-tex="\mathbf v_1">\mathbf v_1</span>, <span class="m" data-tex="\mathbf v_2">\mathbf v_2</span></dt><dd>A's eigenvectors: <span class="m" data-tex="\mathbf v_1 = (1, 1)">\mathbf v_1 = (1, 1)</span> (<span class="m" data-tex="\lambda_1 = 5">\lambda_1 = 5</span>) and <span class="m" data-tex="\mathbf v_2 = (1, -2)">\mathbf v_2 = (1, -2)</span> (<span class="m" data-tex="\lambda_2 = 2">\lambda_2 = 2</span>).</dd>
+    <dt>P, D</dt><dd>P = the matrix with the eigenvectors as columns; D = the diagonal matrix with the eigenvalues in the same order.</dd>
+    <dt>c = P⁻¹x</dt><dd>The eigen-coordinates of x: the <span class="m" data-tex="(c_1, c_2)">(c_1, c_2)</span> with <span class="m" data-tex="\mathbf x = c_1\mathbf v_1 + c_2\mathbf v_2">\mathbf x = c_1\mathbf v_1 + c_2\mathbf v_2</span>.</dd>
+    <dt>diagonalization</dt><dd>Writing A as <span class="m" data-tex="PDP^{-1}">PDP^{-1}</span>.</dd>
+  </dl></div>
+  <div class="derive" aria-label="PDP⁻¹ derivation strip: find the eigen-coordinates, stretch each one, go back to the plane">
+    <div class="dstep"><span class="dn">1</span><canvas id="d1a" aria-label="x split into two copies of $\mathbf v_1$ and one of $\mathbf v_2$"></canvas>
+      <p class="dt"><span class="m" data-tex="P^{-1}">P^{-1}</span>: split x into eigenvectors. <span class="m" data-tex="\mathbf x = (3, 0) = 2\mathbf v_1 + 1\mathbf v_2">\mathbf x = (3, 0) = 2\mathbf v_1 + 1\mathbf v_2</span>, so the eigen-coordinates are c = (2, 1).</p>
+      <div class="dm" data-tex="P^{-1}\mathbf x = \mathbf c = (\Co{2},\ \Cg{1})"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d1b" aria-label="In the eigen-coordinate plane: 5 times across, 2 times up"></canvas>
+      <p class="dt">D: in eigen-coordinates A just multiplies each coordinate by its λ: the first ×5, the second ×2.</p>
+      <div class="dm" data-tex="D\mathbf c = (\Co{5\cdot 2},\ \Cg{2\cdot 1}) = (\Co{10},\ \Cg{2})"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d1c" aria-label="10 $\mathbf v_1$ + 2 $\mathbf v_2$ landing on Ax"></canvas>
+      <p class="dt">P: rebuild the point of the plane from the new coordinates. <span class="m" data-tex="10\mathbf v_1 + 2\mathbf v_2 = (12, 6)">10\mathbf v_1 + 2\mathbf v_2 = (12, 6)</span> is exactly Ax.</p>
+      <div class="dm" data-tex="P(D\mathbf c) = \Co{10}\,\mathbf v_1 + \Cg{2}\,\mathbf v_2 = \Cv{(12,\ 6)} = A\mathbf x"></div></div>
+  </div>
+  <p class="derive-cap">Read <span class="m" data-tex="PDP^{-1}\mathbf x">PDP^{-1}\mathbf x</span> from the right: go to eigen-coordinates (P⁻¹), stretch (D), come back (P). D is diagonal, so the two coordinates never mix.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Drag the black point x. It splits into the orange <span class="m" data-tex="c_1\mathbf v_1">c_1\mathbf v_1</span> and the green <span class="m" data-tex="c_2\mathbf v_2">c_2\mathbf v_2</span> (its eigen-coordinates); the dashed arrows <span class="m" data-tex="\lambda_1c_1\mathbf v_1 + \lambda_2c_2\mathbf v_2">\lambda_1c_1\mathbf v_1 + \lambda_2c_2\mathbf v_2</span> end at Ax (violet).</li>
+      <li>Move 'progress' from 0 to 1. The whole plane (the faint grid) stretches 5 times along <span class="m" data-tex="\mathbf v_1">\mathbf v_1</span> and 2 times along <span class="m" data-tex="\mathbf v_2">\mathbf v_2</span> while x travels to Ax; nothing turns.</li>
+      <li>Put x on the orange line (<span class="m" data-tex="\mathbf v_1">\mathbf v_1</span>): Ax = 5x, the direction stays.</li>
+    </ol></div>
+    <div class="ctl">
+      <label>progress <input type="range" id="i1s" min="0" max="1" step="0.05" value="1"><output id="o1s"></output></label>
+    </div>
+    <canvas id="cv1" aria-label="Figure splitting x into eigenvectors and stretching each by its λ to build Ax"></canvas>
+    <div class="read tex" id="r1" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="A = PDP^{-1} = \begin{bmatrix}\Co{1} & \Cg{1}\\ \Co{1} & \Cg{-2}\end{bmatrix}\begin{bmatrix}\Co{5} & 0\\ 0 & \Cg{2}\end{bmatrix}\begin{bmatrix}\tfrac23 & \tfrac13\\ \tfrac13 & -\tfrac13\end{bmatrix} \qquad\Longleftrightarrow\qquad AP = PD"></div>
+  <p class="say">In words: <span class="m" data-tex="PDP^{-1}">PDP^{-1}</span> means 'change coordinates → stretch → change back'. <span class="m" data-tex="P^{-1}">P^{-1}</span> finds the eigen-coordinates c of x, D multiplies each coordinate by its λ, and P builds the point of the plane again from those coordinates. So in eigenvector coordinates all A does is stretch along each axis. Read column by column, <span class="m" data-tex="AP = PD">AP = PD</span> says <span class="m" data-tex="A\mathbf v_i = \lambda_i\mathbf v_i">A\mathbf v_i = \lambda_i\mathbf v_i</span>, which is just the definition of an eigenvector.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <ol>
+      <li><span class="m" data-tex="\det P = -2 - 1 = -3">\det P = -2 - 1 = -3</span>, so <span class="m" data-tex="P^{-1} = -\tfrac13\begin{bmatrix}-2 &amp; -1\\ -1 &amp; 1\end{bmatrix} = \begin{bmatrix}\tfrac23 &amp; \tfrac13\\ \tfrac13 &amp; -\tfrac13\end{bmatrix}">P^{-1} = -\tfrac13\begin{bmatrix}-2 &amp; -1\\ -1 &amp; 1\end{bmatrix} = \begin{bmatrix}\tfrac23 &amp; \tfrac13\\ \tfrac13 &amp; -\tfrac13\end{bmatrix}</span>.</li>
+      <li>x = (3, 0): <span class="m" data-tex="\mathbf c = P^{-1}\mathbf x = (2, 1)">\mathbf c = P^{-1}\mathbf x = (2, 1)</span>, <span class="m" data-tex="D\mathbf c = (10, 2)">D\mathbf c = (10, 2)</span>, <span class="m" data-tex="P(10, 2) = (12, 6)">P(10, 2) = (12, 6)</span>. Directly: <span class="m" data-tex="A(3, 0) = (12, 6)">A(3, 0) = (12, 6)</span>. They agree.</li>
+      <li>Product check: <span class="m" data-tex="PD = \begin{bmatrix}5 &amp; 2\\ 5 &amp; -4\end{bmatrix}">PD = \begin{bmatrix}5 &amp; 2\\ 5 &amp; -4\end{bmatrix}</span> and <span class="m" data-tex="PDP^{-1} = \begin{bmatrix}4 &amp; 1\\ 2 &amp; 3\end{bmatrix} = A">PDP^{-1} = \begin{bmatrix}4 &amp; 1\\ 2 &amp; 3\end{bmatrix} = A</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §4.3</b> (Diagonalization, similarity, and powers of a matrix), <b>MIT 18.06 Lecture 22</b> (Diagonalization and powers of A).</p>
+  <p class="key"><b>One line to remember.</b> <span class="m" data-tex="A = PDP^{-1}">A = PDP^{-1}</span> ⇔ <span class="m" data-tex="AP = PD">AP = PD</span> ⇔ <span class="m" data-tex="A\mathbf v_i = \lambda_i\mathbf v_i">A\mathbf v_i = \lambda_i\mathbf v_i</span>; in eigenvector coordinates A only stretches.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="When it works"><span class="no">2</span>When can a matrix be diagonalized?</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Can every matrix be written as <span class="m" data-tex="PDP^{-1}">PDP^{-1}</span>? What has to be missing for it to fail?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>algebraic multiplicity</dt><dd>How many times λ is a root of the characteristic polynomial.</dd>
+    <dt>geometric multiplicity</dt><dd>The dimension of the eigenspace <span class="m" data-tex="E_\lambda">E_\lambda</span> = Nul(A − λI): how many independent eigenvectors λ has.</dd>
+    <dt>defective</dt><dd>A matrix lacking eigenvectors for some λ (geometric < algebraic), so it cannot be diagonalized.</dd>
+    <dt>shear</dt><dd><span class="m" data-tex="\begin{bmatrix}1 &amp; 1\\ 0 &amp; 1\end{bmatrix}">\begin{bmatrix}1 &amp; 1\\ 0 &amp; 1\end{bmatrix}</span>: the map that slides horizontal lines sideways.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Drag the black point u around the unit circle; the violet arrow is Au. The directions where u and Au lie on one line (the orange and green lines) are the eigenvectors. Grey segments show where 16 points of the circle go under A.</li>
+      <li>'Shear': only the x axis works. λ = 1 is a double root but there is only one eigenvector line, so P cannot be built.</li>
+      <li>In '2I' every direction is an eigenvector (a double λ = 2 is fine); 'rotation' has no real direction at all (complex eigenvalues).</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i2s"><span>Matrix</span>
+        <button type="button" data-v="dist" aria-pressed="true">distinct λ</button>
+        <button type="button" data-v="shear" aria-pressed="false">shear</button>
+        <button type="button" data-v="scal" aria-pressed="false">2I</button>
+        <button type="button" data-v="rot" aria-pressed="false">rotation</button>
+      </div>
+    </div>
+    <canvas id="cv2" aria-label="Figure of u on the unit circle, Au, and the eigenvector lines"></canvas>
+    <div class="read tex" id="r2" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="A = PDP^{-1}\ \text{possible} \iff A \text{ has } n \text{ independent eigenvectors} \iff \sum_{\lambda} \dim E_\lambda = n"></div>
+  <p class="say">In words: diagonalization needs exactly n independent eigenvectors to serve as the columns of P. Distinct eigenvalues always give them (eigenvectors of different λ are independent). When a λ repeats, check that its eigenspace dimension (geometric multiplicity) matches the repeat count (algebraic multiplicity). The shear has λ = 1 twice but only one eigenvector line, so it falls short. With no real eigenvalues, like a rotation, there is no real diagonalization (a complex one exists).</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li>Shear <span class="m" data-tex="\begin{bmatrix}1 &amp; 1\\ 0 &amp; 1\end{bmatrix}">\begin{bmatrix}1 &amp; 1\\ 0 &amp; 1\end{bmatrix}</span>: <span class="m" data-tex="(\lambda - 1)^2">(\lambda - 1)^2</span>; the null space of <span class="m" data-tex="A - I = \begin{bmatrix}0 &amp; 1\\ 0 &amp; 0\end{bmatrix}">A - I = \begin{bmatrix}0 &amp; 1\\ 0 &amp; 0\end{bmatrix}</span> is the single line through (1, 0). Dimension 1 &lt; 2 → not diagonalizable.</li>
+      <li>3×3 with a repeated λ that still works: <span class="m" data-tex="\begin{bmatrix}2 &amp; 0 &amp; 0\\ 0 &amp; 2 &amp; 0\\ 1 &amp; 1 &amp; 3\end{bmatrix}">\begin{bmatrix}2 &amp; 0 &amp; 0\\ 0 &amp; 2 &amp; 0\\ 1 &amp; 1 &amp; 3\end{bmatrix}</span> has <span class="m" data-tex="(\lambda - 2)^2(\lambda - 3)">(\lambda - 2)^2(\lambda - 3)</span> and <span class="m" data-tex="E_2">E_2</span> = span{(−1, 1, 0), (−1, 0, 1)}, dimension 2 → diagonalizable.</li>
+      <li>One that fails: <span class="m" data-tex="\begin{bmatrix}2 &amp; 1 &amp; 0\\ 0 &amp; 2 &amp; 0\\ 0 &amp; 0 &amp; 3\end{bmatrix}">\begin{bmatrix}2 &amp; 1 &amp; 0\\ 0 &amp; 2 &amp; 0\\ 0 &amp; 0 &amp; 3\end{bmatrix}</span> also has <span class="m" data-tex="(\lambda - 2)^2(\lambda - 3)">(\lambda - 2)^2(\lambda - 3)</span>, but <span class="m" data-tex="E_2">E_2</span> = span{(1, 0, 0)}, dimension 1 → not diagonalizable.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §4.3</b> (Diagonalization of matrices), <b>MIT 18.06 Lecture 22</b>.</p>
+  <p class="key"><b>One line to remember.</b> Diagonalizable = n independent eigenvectors; always so with distinct λ, and with a repeated λ check the eigenspace size.</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="Powers, Fibonacci"><span class="no">3</span>Fast powers Aᵏ: Fibonacci</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Can <span class="m" data-tex="A^{100}">A^{100}</span>, A multiplied by itself 100 times, be found by hand? Why does the Fibonacci ratio <span class="m" data-tex="F_{k+1}/F_k">F_{k+1}/F_k</span> approach 1.618…?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>Dᵏ</dt><dd>The k-th power of a diagonal matrix = each diagonal entry to the k-th power.</dd>
+    <dt>Fibonacci</dt><dd><span class="m" data-tex="F_0 = 0">F_0 = 0</span>, <span class="m" data-tex="F_1 = 1">F_1 = 1</span>, <span class="m" data-tex="F_{k+1} = F_k + F_{k-1}">F_{k+1} = F_k + F_{k-1}</span>: 0, 1, 1, 2, 3, 5, 8, 13, …</dd>
+    <dt>φ, ψ</dt><dd><span class="m" data-tex="\varphi = (1 + \sqrt5)/2 \approx 1.618">\varphi = (1 + \sqrt5)/2 \approx 1.618</span> (the golden ratio) and <span class="m" data-tex="\psi = (1 - \sqrt5)/2 \approx -0.618">\psi = (1 - \sqrt5)/2 \approx -0.618</span>: the eigenvalues of the Fibonacci matrix.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Powers derivation strip: the middle P⁻¹P cancels, the small eigenvalue's share shrinks, the direction turns to $\mathbf v_1$">
+    <div class="dstep"><span class="dn">1</span><canvas id="d3a" aria-label="Flow diagram of PDP⁻¹ twice, with the middle P⁻¹P cancelled"></canvas>
+      <p class="dt">Multiply twice and the middle 'come back, then go again' <span class="m" data-tex="P^{-1}P = I">P^{-1}P = I</span> cancels.</p>
+      <div class="dm" data-tex="A^2 = PD\,\Dm{P^{-1}P}\,D P^{-1} = PD^2P^{-1}"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d3b" aria-label="The green bar shrinking with k"></canvas>
+      <p class="dt">k times = k stretches in eigen-coordinates: <span class="m" data-tex="5^k">5^k</span> and <span class="m" data-tex="2^k">2^k</span>. The green share relative to the orange one, <span class="m" data-tex="\tfrac12(2/5)^k">\tfrac12(2/5)^k</span>, shrinks: 0.5, 0.2, 0.08, …</p>
+      <div class="dm" data-tex="A^k = PD^kP^{-1},\quad D^k = \begin{bmatrix}\Co{5^k} & 0\\ 0 & \Cg{2^k}\end{bmatrix}"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d3c" aria-label="Directions of x, Ax, A²x, … turning toward $\mathbf v_1$"></canvas>
+      <p class="dt">So the direction of <span class="m" data-tex="A^k\mathbf x">A^k\mathbf x</span> heads for <span class="m" data-tex="\mathbf v_1">\mathbf v_1</span>, the eigenvector of the larger λ: 0°, 26.6°, 37.9°, 42.2°, … → 45°.</p>
+      <div class="dm" data-tex="A^k\mathbf x = 2\cdot\Co{5^k}\,\mathbf v_1 + \Cg{2^k}\,\mathbf v_2"></div></div>
+  </div>
+  <p class="derive-cap">① is why the computation is easy; ② and ③ show what the result looks like. The larger |λ| always wins, and chapter 15's power method uses exactly that.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Increase k: in the left graph the ratio <span class="m" data-tex="F_{k+1}/F_k">F_{k+1}/F_k</span> swings up and down while settling on φ ≈ 1.618 (dashed). It swings because ψ is negative.</li>
+      <li>Right: the direction of <span class="m" data-tex="(F_{k+1}, F_k)">(F_{k+1}, F_k)</span> (violet) turns onto the orange eigenvector (φ, 1); the share of the green eigenvector (ψ, 1) shrinks like <span class="m" data-tex="|\psi/\varphi|^k = 0.382^k">|\psi/\varphi|^k = 0.382^k</span>.</li>
+    </ol></div>
+    <div class="ctl">
+      <label>k <input type="range" id="i3k" min="1" max="20" step="1" value="6"><output id="o3k"></output></label>
+    </div>
+    <canvas id="cv3" aria-label="Graph of the Fibonacci ratios and the vector directions approaching the eigenvector"></canvas>
+    <div class="read tex" id="r3" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\begin{bmatrix}F_{k+1}\\ F_k\end{bmatrix} = \begin{bmatrix}1 & 1\\ 1 & 0\end{bmatrix}^k\begin{bmatrix}1\\ 0\end{bmatrix},\qquad F_k = \frac{\Co{\varphi^k} - \Cg{\psi^k}}{\sqrt5},\qquad \Co{\varphi} = \frac{1 + \sqrt5}{2},\ \ \Cg{\psi} = \frac{1 - \sqrt5}{2}"></div>
+  <p class="say">In words: in <span class="m" data-tex="A^k = PD^kP^{-1}">A^k = PD^kP^{-1}</span> every middle <span class="m" data-tex="P^{-1}P">P^{-1}P</span> cancels, so you go to eigen-coordinates once, stretch k times and come back once. Stretching by <span class="m" data-tex="\lambda^k">\lambda^k</span> lets the largest |λ| overwhelm the rest, which is why the direction of <span class="m" data-tex="A^k\mathbf x">A^k\mathbf x</span> turns to its eigenvector. Fibonacci numbers are powers of <span class="m" data-tex="\begin{bmatrix}1 &amp; 1\\ 1 &amp; 0\end{bmatrix}">\begin{bmatrix}1 &amp; 1\\ 1 &amp; 0\end{bmatrix}</span>; since |ψ| &lt; 1 the ψᵏ term dies quickly and <span class="m" data-tex="F_k">F_k</span> is <span class="m" data-tex="\varphi^k/\sqrt5">\varphi^k/\sqrt5</span> rounded (Binet's formula).</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="A^3 = P\begin{bmatrix}125 &amp; 0\\ 0 &amp; 8\end{bmatrix}P^{-1} = \begin{bmatrix}86 &amp; 39\\ 78 &amp; 47\end{bmatrix}">A^3 = P\begin{bmatrix}125 &amp; 0\\ 0 &amp; 8\end{bmatrix}P^{-1} = \begin{bmatrix}86 &amp; 39\\ 78 &amp; 47\end{bmatrix}</span>. Check: <span class="m" data-tex="A^2 = \begin{bmatrix}18 &amp; 7\\ 14 &amp; 11\end{bmatrix}">A^2 = \begin{bmatrix}18 &amp; 7\\ 14 &amp; 11\end{bmatrix}</span> and <span class="m" data-tex="A^2A = \begin{bmatrix}86 &amp; 39\\ 78 &amp; 47\end{bmatrix}">A^2A = \begin{bmatrix}86 &amp; 39\\ 78 &amp; 47\end{bmatrix}</span>.</li>
+      <li>x = (3, 0): <span class="m" data-tex="A\mathbf x = (12, 6)">A\mathbf x = (12, 6)</span>, <span class="m" data-tex="A^2\mathbf x = (54, 42)">A^2\mathbf x = (54, 42)</span>, <span class="m" data-tex="A^3\mathbf x = (258, 234)">A^3\mathbf x = (258, 234)</span>, <span class="m" data-tex="A^4\mathbf x = (1266, 1218)">A^4\mathbf x = (1266, 1218)</span>, at angles 26.57°, 37.87°, 42.21°, 43.89° → 45°.</li>
+      <li><span class="m" data-tex="F_{10} = 55">F_{10} = 55</span>, <span class="m" data-tex="F_{20} = 6765">F_{20} = 6765</span>, <span class="m" data-tex="F_{30} = 832040">F_{30} = 832040</span>. <span class="m" data-tex="\varphi^{10}/\sqrt5 \approx 55.0036">\varphi^{10}/\sqrt5 \approx 55.0036</span> → 55. <span class="m" data-tex="F_{11}/F_{10} = 1.618182">F_{11}/F_{10} = 1.618182</span> (off from φ by <span class="m" data-tex="1.48 \times 10^{-4}">1.48 \times 10^{-4}</span>); <span class="m" data-tex="F_{21}/F_{20}">F_{21}/F_{20}</span> is off by <span class="m" data-tex="9.8 \times 10^{-9}">9.8 \times 10^{-9}</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §4.3</b> (Powers of a diagonalizable matrix), <b>MIT 18.06 Lecture 22</b> (Diagonalization and powers of A).</p>
+  <p class="key"><b>One line to remember.</b> <span class="m" data-tex="A^k = PD^kP^{-1}">A^k = PD^kP^{-1}</span>: the largest |λ| wins and the direction of <span class="m" data-tex="A^k\mathbf x">A^k\mathbf x</span> goes to its eigenvector.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="Similar matrices"><span class="no">4</span>Similar matrices</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>The same transformation gets different matrix entries in a different coordinate system (basis). What stays the same?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>similar</dt><dd>A and B are similar if <span class="m" data-tex="B = P^{-1}AP">B = P^{-1}AP</span> for some invertible P.</dd>
+    <dt>matrix in a basis 𝓑</dt><dd>Column j = <span class="m" data-tex="A\mathbf b_j">A\mathbf b_j</span> read in the coordinates of the basis <span class="m" data-tex="\{\mathbf b_1, \mathbf b_2\}">\{\mathbf b_1, \mathbf b_2\}</span>.</dd>
+    <dt>trace</dt><dd>The sum of the diagonal entries (= the sum of the eigenvalues).</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Switch the basis. The faint violet grid is the plane moved by A, identical in all three (one transformation). What changes is the ruler: the orange <span class="m" data-tex="\mathbf b_1">\mathbf b_1</span>, the green <span class="m" data-tex="\mathbf b_2">\mathbf b_2</span> and their cell (grey).</li>
+      <li>The violet parallelogram is the image of that cell; the dashed arrows are <span class="m" data-tex="A\mathbf b_1">A\mathbf b_1</span> and <span class="m" data-tex="A\mathbf b_2">A\mathbf b_2</span>. The matrix below records them measured in <span class="m" data-tex="\mathbf b_1">\mathbf b_1</span>, <span class="m" data-tex="\mathbf b_2">\mathbf b_2</span>.</li>
+      <li>In the eigenbasis <span class="m" data-tex="A\mathbf b_1 = 5\mathbf b_1">A\mathbf b_1 = 5\mathbf b_1</span> and <span class="m" data-tex="A\mathbf b_2 = 2\mathbf b_2">A\mathbf b_2 = 2\mathbf b_2</span>: the image only stretches along the same edges, so the matrix is diagonal. Trace 7, det 10 and λ = 5, 2 never change.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i4s"><span>basis</span>
+        <button type="button" data-v="std" aria-pressed="false">standard <span class="m" data-tex="\mathbf e_1">\mathbf e_1</span>, <span class="m" data-tex="\mathbf e_2">\mathbf e_2</span></button>
+        <button type="button" data-v="q" aria-pressed="true">(1, 1), (0, 1)</button>
+        <button type="button" data-v="eig" aria-pressed="false">eigenbasis</button>
+      </div>
+    </div>
+    <canvas id="cv4" aria-label="Figure measuring the same map with three different basis cells"></canvas>
+    <div class="read tex" id="r4" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="B = P^{-1}AP \;\Longrightarrow\; \det(B - \lambda I) = \det\!\big(P^{-1}(A - \lambda I)P\big) = \det(A - \lambda I),\qquad \operatorname{tr}B = \operatorname{tr}A,\quad \det B = \det A"></div>
+  <p class="say">In words: a matrix records 'transformation + coordinates' together. <span class="m" data-tex="B = P^{-1}AP">B = P^{-1}AP</span> is the same transformation written in the coordinates of P's columns (the new basis): P takes new coordinates to standard ones, A transforms, and <span class="m" data-tex="P^{-1}">P^{-1}</span> returns to new coordinates. So everything that does not depend on coordinates (eigenvalues, trace, determinant, rank) is shared. Diagonalizing means finding the coordinates (eigenvectors) in which the map looks simplest.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <ol>
+      <li>Basis <span class="m" data-tex="\mathbf b_1 = (1, 1)">\mathbf b_1 = (1, 1)</span>, <span class="m" data-tex="\mathbf b_2 = (0, 1)">\mathbf b_2 = (0, 1)</span>: <span class="m" data-tex="P = \begin{bmatrix}1 &amp; 0\\ 1 &amp; 1\end{bmatrix}">P = \begin{bmatrix}1 &amp; 0\\ 1 &amp; 1\end{bmatrix}</span>, <span class="m" data-tex="P^{-1} = \begin{bmatrix}1 &amp; 0\\ -1 &amp; 1\end{bmatrix}">P^{-1} = \begin{bmatrix}1 &amp; 0\\ -1 &amp; 1\end{bmatrix}</span>, <span class="m" data-tex="B = P^{-1}AP = \begin{bmatrix}5 &amp; 1\\ 0 &amp; 2\end{bmatrix}">B = P^{-1}AP = \begin{bmatrix}5 &amp; 1\\ 0 &amp; 2\end{bmatrix}</span>.</li>
+      <li>Column by column: <span class="m" data-tex="A\mathbf b_1 = (5, 5) = 5\mathbf b_1 + 0\mathbf b_2">A\mathbf b_1 = (5, 5) = 5\mathbf b_1 + 0\mathbf b_2</span> and <span class="m" data-tex="A\mathbf b_2 = (1, 3) = 1\mathbf b_1 + 2\mathbf b_2">A\mathbf b_2 = (1, 3) = 1\mathbf b_1 + 2\mathbf b_2</span> → columns (5, 0) and (1, 2).</li>
+      <li>Trace <span class="m" data-tex="5 + 2 = 7 = 4 + 3">5 + 2 = 7 = 4 + 3</span>, det <span class="m" data-tex="10 = 12 - 2">10 = 12 - 2</span>, eigenvalues 5 and 2 (read off the diagonal of the triangular B).</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §4.3</b> (similarity), <b>MIT 18.06 Lecture 28</b> (Similar matrices and Jordan form).</p>
+  <p class="key"><b>One line to remember.</b> Similar matrices = one transformation in different coordinates; eigenvalues, trace and det agree.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="Symmetric: perpendicular"><span class="no">5</span>Symmetric matrices: real λ, perpendicular eigenvectors</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>What is special about a matrix with <span class="m" data-tex="S = S^T">S = S^T</span>? At what angle do the two eigenvectors of <span class="m" data-tex="S = \begin{bmatrix}5 &amp; 2\\ 2 &amp; 2\end{bmatrix}">S = \begin{bmatrix}5 &amp; 2\\ 2 &amp; 2\end{bmatrix}</span> meet?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>symmetric</dt><dd><span class="m" data-tex="S = S^T">S = S^T</span>: mirror-symmetric across the diagonal (<span class="m" data-tex="s_{ij} = s_{ji}">s_{ij} = s_{ji}</span>).</dd>
+    <dt>orthogonal</dt><dd>Perpendicular: the dot product is 0 (chapter 6).</dd>
+    <dt>image of the unit circle</dt><dd>The curve made by moving every point of the unit circle by S; an ellipse for a 2×2 matrix.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>'Symmetric S': the unit circle becomes an ellipse whose long and short axes (grey dashed) lie exactly on the eigenvector lines (orange, green), which are perpendicular.</li>
+      <li>Drag the black point x around the circle. Only on an axis does Sx (violet) point the same way as x.</li>
+      <li>'Non-symmetric A': the eigenvectors (orange, green) are 108° apart and do not match the ellipse's axes (grey dashed).</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i5s"><span>Matrix</span>
+        <button type="button" data-v="S" aria-pressed="true">symmetric S</button>
+        <button type="button" data-v="A" aria-pressed="false">non-symmetric A</button>
+      </div>
+    </div>
+    <canvas id="cv5" aria-label="The unit circle, its image ellipse, the eigenvector lines and the ellipse axes"></canvas>
+    <div class="read tex" id="r5" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\Co{\lambda_1}\,\mathbf v_1\cdot\mathbf v_2 = (S\mathbf v_1)\cdot\mathbf v_2 = \mathbf v_1\cdot(S\mathbf v_2) = \Cg{\lambda_2}\,\mathbf v_1\cdot\mathbf v_2 \;\Longrightarrow\; (\Co{\lambda_1} - \Cg{\lambda_2})\,\mathbf v_1\cdot\mathbf v_2 = 0"></div>
+  <p class="say">In words: for a symmetric S, <span class="m" data-tex="(S\mathbf v)\cdot\mathbf w = \mathbf v^TS^T\mathbf w = \mathbf v\cdot(S\mathbf w)">(S\mathbf v)\cdot\mathbf w = \mathbf v^TS^T\mathbf w = \mathbf v\cdot(S\mathbf w)</span>: S can sit on either side of the dot product. In the equation above, <span class="m" data-tex="\lambda_1 \ne \lambda_2">\lambda_1 \ne \lambda_2</span> forces <span class="m" data-tex="\mathbf v_1\cdot\mathbf v_2 = 0">\mathbf v_1\cdot\mathbf v_2 = 0</span>: eigenvectors of different eigenvalues are perpendicular. Symmetric matrices also always have real eigenvalues (no complex ones, as a rotation would have). In the picture, S just stretches along two perpendicular directions, so the unit circle becomes an ellipse with those two directions as its axes.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li>S: <span class="m" data-tex="\det(S - \lambda I) = \lambda^2 - 7\lambda + 6 = (\lambda - 6)(\lambda - 1)">\det(S - \lambda I) = \lambda^2 - 7\lambda + 6 = (\lambda - 6)(\lambda - 1)</span>. λ = 6: <span class="m" data-tex="\mathbf v_1 = (2, 1)">\mathbf v_1 = (2, 1)</span>; λ = 1: <span class="m" data-tex="\mathbf v_2 = (1, -2)">\mathbf v_2 = (1, -2)</span>. <span class="m" data-tex="\mathbf v_1\cdot\mathbf v_2 = 2 - 2 = 0">\mathbf v_1\cdot\mathbf v_2 = 2 - 2 = 0</span>.</li>
+      <li>Compare: A's eigenvectors (1, 1) and (1, −2) have dot product −1, an angle of 108.43°. A's ellipse has semi-axes 5.117 and 1.954, not the eigenvalues 5 and 2.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §7.1</b> (Symmetric matrices and variance), <b>MIT 18.06 Lecture 25</b> (Symmetric matrices and positive definiteness).</p>
+  <p class="key"><b>One line to remember.</b> Symmetric ⇒ real λ, perpendicular eigenvectors for different λ, and the unit circle maps to an ellipse with the eigenvectors as axes.</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="S = QDQᵀ"><span class="no">6</span>Orthogonal diagonalization (the spectral theorem)</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>With perpendicular eigenvectors we can scale them to length 1 and get an orthonormal basis. What does <span class="m" data-tex="P^{-1}">P^{-1}</span> become then?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt><span class="m" data-tex="\mathbf q_1">\mathbf q_1</span>, <span class="m" data-tex="\mathbf q_2">\mathbf q_2</span></dt><dd>Unit eigenvectors: <span class="m" data-tex="\mathbf q_1 = (2, 1)/\sqrt5">\mathbf q_1 = (2, 1)/\sqrt5</span>, <span class="m" data-tex="\mathbf q_2 = (-1, 2)/\sqrt5">\mathbf q_2 = (-1, 2)/\sqrt5</span>.</dd>
+    <dt>orthogonal matrix Q</dt><dd>A square matrix with orthonormal columns: <span class="m" data-tex="Q^TQ = I">Q^TQ = I</span>, so <span class="m" data-tex="Q^{-1} = Q^T">Q^{-1} = Q^T</span>; a rotation or a reflection in 2D.</dd>
+    <dt>spectral theorem</dt><dd>Every real symmetric matrix can be written <span class="m" data-tex="S = QDQ^T">S = QDQ^T</span>.</dd>
+  </dl></div>
+  <div class="derive" aria-label="QDQᵀ derivation strip: rotate to line up the axes, stretch along them, rotate back">
+    <div class="dstep"><span class="dn">1</span><canvas id="d6a" aria-label="The unit circle with the tilted $\mathbf q_1$, $\mathbf q_2$ axes"></canvas>
+      <p class="dt"><span class="m" data-tex="Q^T">Q^T</span>: the q-coordinates of x are two dot products (no inverse to compute); in the picture, a −26.6° turn that puts <span class="m" data-tex="\mathbf q_1">\mathbf q_1</span> on the horizontal axis.</p>
+      <div class="dm" data-tex="\mathbf c = Q^T\mathbf x = (\Co{\mathbf q_1\cdot\mathbf x},\ \Cg{\mathbf q_2\cdot\mathbf x})"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d6b" aria-label="The ellipse stretched 6 times and 1 time along the axes"></canvas>
+      <p class="dt">D: stretch along the axes, 6 times across and 1 time up → an axis-aligned ellipse.</p>
+      <div class="dm" data-tex="D\mathbf c = (\Co{6}\,c_1,\ \Cg{1}\,c_2)"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d6c" aria-label="The ellipse turned back to its tilt"></canvas>
+      <p class="dt">Q: turn back by +26.6°. The result is the unit circle moved by S, an ellipse with axes <span class="m" data-tex="\mathbf q_1">\mathbf q_1</span> and <span class="m" data-tex="\mathbf q_2">\mathbf q_2</span>.</p>
+      <div class="dm" data-tex="S\mathbf x = Q\,D\,Q^T\mathbf x"></div></div>
+  </div>
+  <p class="derive-cap">The same three steps as <span class="m" data-tex="PDP^{-1}">PDP^{-1}</span> in section 1, but the change of coordinates is a rotation, so nothing gets skewed; <span class="m" data-tex="Q^T">Q^T</span> (dot products) replaces <span class="m" data-tex="P^{-1}">P^{-1}</span>.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Move 'stage' from 0 to 1: the whole picture (circle, orange and green diameters, black point x) turns −26.6° so <span class="m" data-tex="\mathbf q_1">\mathbf q_1</span> lies on the horizontal axis (<span class="m" data-tex="Q^T">Q^T</span>).</li>
+      <li>1 → 2: 6 times across, 1 time up (D). 2 → 3: back by +26.6° (Q). The final shape = the unit circle moved by S. The black point is the unit vector along x = (1, 3), and it ends where S sends it.</li>
+    </ol></div>
+    <div class="ctl">
+      <label>stage <input type="range" id="i6s" min="0" max="3" step="0.05" value="3"><output id="o6s"></output></label>
+    </div>
+    <canvas id="cv6" aria-label="The unit circle rotated, stretched and rotated back in three stages"></canvas>
+    <div class="read tex" id="r6" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="S = QDQ^T = \underbrace{\frac{1}{\sqrt5}\begin{bmatrix}\Co{2} & \Cg{-1}\\ \Co{1} & \Cg{2}\end{bmatrix}}_{Q}\begin{bmatrix}\Co{6} & 0\\ 0 & \Cg{1}\end{bmatrix}\underbrace{\frac{1}{\sqrt5}\begin{bmatrix}\Co{2} & \Co{1}\\ \Cg{-1} & \Cg{2}\end{bmatrix}}_{Q^T}"></div>
+  <p class="say">In words: scaling the eigenvectors to length 1 makes the columns of Q orthonormal, so <span class="m" data-tex="Q^TQ = I">Q^TQ = I</span>: the inverse is the transpose (<span class="m" data-tex="Q^{-1} = Q^T">Q^{-1} = Q^T</span>). The computation gets easier and so does the picture: a rotation (or reflection) → a stretch along the axes → the rotation back. That is the spectral theorem: every real symmetric matrix can be written this way, and every matrix written this way is symmetric (<span class="m" data-tex="(QDQ^T)^T = QDQ^T">(QDQ^T)^T = QDQ^T</span>).</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <ol>
+      <li><span class="m" data-tex="\det Q = (4 + 1)/5 = 1">\det Q = (4 + 1)/5 = 1</span>: a rotation by <span class="m" data-tex="\theta = \arctan(1/2) \approx 26.57°">\theta = \arctan(1/2) \approx 26.57°</span>.</li>
+      <li>x = (1, 3): <span class="m" data-tex="\mathbf c = Q^T\mathbf x = \big((2 + 3)/\sqrt5,\ (-1 + 6)/\sqrt5\big) = (\sqrt5, \sqrt5) \approx (2.236, 2.236)">\mathbf c = Q^T\mathbf x = \big((2 + 3)/\sqrt5,\ (-1 + 6)/\sqrt5\big) = (\sqrt5, \sqrt5) \approx (2.236, 2.236)</span>.</li>
+      <li><span class="m" data-tex="D\mathbf c = (6\sqrt5, \sqrt5) \approx (13.416, 2.236)">D\mathbf c = (6\sqrt5, \sqrt5) \approx (13.416, 2.236)</span> and <span class="m" data-tex="Q(D\mathbf c) = (11, 8)">Q(D\mathbf c) = (11, 8)</span>. Directly: <span class="m" data-tex="S(1, 3) = (5 + 6, 2 + 6) = (11, 8)">S(1, 3) = (5 + 6, 2 + 6) = (11, 8)</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §7.1</b> (Symmetric matrices and orthogonal diagonalization), <b>MIT 18.06 Lecture 25</b>.</p>
+  <p class="key"><b>One line to remember.</b> <span class="m" data-tex="S = S^T">S = S^T</span> ⇔ <span class="m" data-tex="S = QDQ^T">S = QDQ^T</span> with Q orthogonal: rotate → stretch → rotate back.</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="Spectral decomposition"><span class="no">7</span>Spectral decomposition: a sum of rank-one pieces</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>If <span class="m" data-tex="QDQ^T">QDQ^T</span> is expanded column by row, which pieces add up to S?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>q qᵀ</dt><dd><span class="m" data-tex="\mathbf q\mathbf q^T\mathbf x = (\mathbf q\cdot\mathbf x)\,\mathbf q">\mathbf q\mathbf q^T\mathbf x = (\mathbf q\cdot\mathbf x)\,\mathbf q</span>: the shadow of x on the line of q (a projection matrix of rank 1).</dd>
+    <dt>spectral decomposition</dt><dd><span class="m" data-tex="S = \lambda_1\mathbf q_1\mathbf q_1^T + \lambda_2\mathbf q_2\mathbf q_2^T + \cdots">S = \lambda_1\mathbf q_1\mathbf q_1^T + \lambda_2\mathbf q_2\mathbf q_2^T + \cdots</span></dd>
+    <dt>rank 1 approximation</dt><dd>Keeping only the piece with the largest |λ|.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Drag the black point x. The orange arrow is its shadow <span class="m" data-tex="\mathbf p_1">\mathbf p_1</span> on the <span class="m" data-tex="\mathbf q_1">\mathbf q_1</span> line, the green arrow its shadow <span class="m" data-tex="\mathbf p_2">\mathbf p_2</span> on the <span class="m" data-tex="\mathbf q_2">\mathbf q_2</span> line (dotted lines drop perpendicularly).</li>
+      <li><span class="m" data-tex="S\mathbf x = 6\mathbf p_1 + 1\mathbf p_2">S\mathbf x = 6\mathbf p_1 + 1\mathbf p_2</span>: stretch each shadow by its own λ and chain them; the end is the violet Sx.</li>
+      <li>'Largest piece only' keeps just <span class="m" data-tex="6\mathbf p_1">6\mathbf p_1</span>; the difference from Sx is exactly the small piece <span class="m" data-tex="1\mathbf p_2">1\mathbf p_2</span>.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i7s"><span>Pieces</span>
+        <button type="button" data-v="both" aria-pressed="true">both pieces</button>
+        <button type="button" data-v="one" aria-pressed="false">largest piece only</button>
+      </div>
+    </div>
+    <canvas id="cv7" aria-label="Figure building Sx from the two shadows of x stretched by their λ"></canvas>
+    <div class="read tex" id="r7" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="S = \Co{\lambda_1}\,\mathbf q_1\mathbf q_1^T + \Cg{\lambda_2}\,\mathbf q_2\mathbf q_2^T = \Co{6}\begin{bmatrix}\tfrac45 & \tfrac25\\ \tfrac25 & \tfrac15\end{bmatrix} + \Cg{1}\begin{bmatrix}\tfrac15 & -\tfrac25\\ -\tfrac25 & \tfrac45\end{bmatrix} = \begin{bmatrix}5 & 2\\ 2 & 2\end{bmatrix}"></div>
+  <p class="say">In words: expanding <span class="m" data-tex="QDQ^T">QDQ^T</span> as 'columns of Q × D × rows of Qᵀ' gives the sum of the pieces <span class="m" data-tex="\lambda_i\mathbf q_i\mathbf q_i^T">\lambda_i\mathbf q_i\mathbf q_i^T</span>. Since <span class="m" data-tex="\mathbf q\mathbf q^T\mathbf x = (\mathbf q\cdot\mathbf x)\mathbf q">\mathbf q\mathbf q^T\mathbf x = (\mathbf q\cdot\mathbf x)\mathbf q</span> is the shadow of x on the line of q (projection, chapter 10), S 'drops a shadow on each eigenvector line, stretches it by λ, and adds'. Every piece has rank 1, and the two shadows add back to x (<span class="m" data-tex="\mathbf q_1\mathbf q_1^T + \mathbf q_2\mathbf q_2^T = I">\mathbf q_1\mathbf q_1^T + \mathbf q_2\mathbf q_2^T = I</span>). Keeping only the largest-|λ| piece gives the best rank-one approximation of S (the same idea as image compression in chapter 9).</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <ol>
+      <li><span class="m" data-tex="\mathbf q_1\mathbf q_1^T = \tfrac15\begin{bmatrix}4 &amp; 2\\ 2 &amp; 1\end{bmatrix}">\mathbf q_1\mathbf q_1^T = \tfrac15\begin{bmatrix}4 &amp; 2\\ 2 &amp; 1\end{bmatrix}</span>, <span class="m" data-tex="\mathbf q_2\mathbf q_2^T = \tfrac15\begin{bmatrix}1 &amp; -2\\ -2 &amp; 4\end{bmatrix}">\mathbf q_2\mathbf q_2^T = \tfrac15\begin{bmatrix}1 &amp; -2\\ -2 &amp; 4\end{bmatrix}</span>; together they make I.</li>
+      <li>x = (0.5, 1): <span class="m" data-tex="\mathbf p_1 = (0.8, 0.4)">\mathbf p_1 = (0.8, 0.4)</span>, <span class="m" data-tex="\mathbf p_2 = (-0.3, 0.6)">\mathbf p_2 = (-0.3, 0.6)</span>, <span class="m" data-tex="\mathbf p_1 + \mathbf p_2 = \mathbf x">\mathbf p_1 + \mathbf p_2 = \mathbf x</span>. <span class="m" data-tex="S\mathbf x = 6\mathbf p_1 + \mathbf p_2 = (4.5, 3)">S\mathbf x = 6\mathbf p_1 + \mathbf p_2 = (4.5, 3)</span>; directly <span class="m" data-tex="S(0.5, 1) = (2.5 + 2,\ 1 + 2) = (4.5, 3)">S(0.5, 1) = (2.5 + 2,\ 1 + 2) = (4.5, 3)</span>.</li>
+      <li>Largest piece only: <span class="m" data-tex="6\mathbf q_1\mathbf q_1^T = \begin{bmatrix}4.8 &amp; 2.4\\ 2.4 &amp; 1.2\end{bmatrix}">6\mathbf q_1\mathbf q_1^T = \begin{bmatrix}4.8 &amp; 2.4\\ 2.4 &amp; 1.2\end{bmatrix}</span>, <span class="m" data-tex="6\mathbf p_1 = (4.8, 2.4)">6\mathbf p_1 = (4.8, 2.4)</span>, error <span class="m" data-tex="(-0.3, 0.6) = \mathbf p_2">(-0.3, 0.6) = \mathbf p_2</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §7.1</b>, <b>MIT 18.06 Lecture 25</b>.</p>
+  <p class="key"><b>One line to remember.</b> <span class="m" data-tex="S = \sum \lambda_i\mathbf q_i\mathbf q_i^T">S = \sum \lambda_i\mathbf q_i\mathbf q_i^T</span>: drop a shadow on each eigenvector line, stretch it by λ, and add.</p>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2 data-short="Problems"><span class="no">8</span>Problems</h2>
+  <div class="prob"><p class="q"><b>P1.</b> Diagonalize <span class="m" data-tex="A = \begin{bmatrix}3 &amp; 1\\ 0 &amp; 2\end{bmatrix}">A = \begin{bmatrix}3 &amp; 1\\ 0 &amp; 2\end{bmatrix}</span> as <span class="m" data-tex="PDP^{-1}">PDP^{-1}</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>Triangular, so the eigenvalues are the diagonal entries: 3 and 2.</li><li>λ = 3: <span class="m" data-tex="A - 3I = \begin{bmatrix}0 &amp; 1\\ 0 &amp; -1\end{bmatrix}">A - 3I = \begin{bmatrix}0 &amp; 1\\ 0 &amp; -1\end{bmatrix}</span> → (1, 0). λ = 2: <span class="m" data-tex="A - 2I = \begin{bmatrix}1 &amp; 1\\ 0 &amp; 0\end{bmatrix}">A - 2I = \begin{bmatrix}1 &amp; 1\\ 0 &amp; 0\end{bmatrix}</span> → (1, −1).</li><li><span class="m" data-tex="P = \begin{bmatrix}1 &amp; 1\\ 0 &amp; -1\end{bmatrix}">P = \begin{bmatrix}1 &amp; 1\\ 0 &amp; -1\end{bmatrix}</span>, <span class="m" data-tex="D = \begin{bmatrix}3 &amp; 0\\ 0 &amp; 2\end{bmatrix}">D = \begin{bmatrix}3 &amp; 0\\ 0 &amp; 2\end{bmatrix}</span>, <span class="m" data-tex="P^{-1} = \begin{bmatrix}1 &amp; 1\\ 0 &amp; -1\end{bmatrix}">P^{-1} = \begin{bmatrix}1 &amp; 1\\ 0 &amp; -1\end{bmatrix}</span> (P is its own inverse). Check: <span class="m" data-tex="PDP^{-1} = A">PDP^{-1} = A</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P2.</b> Is <span class="m" data-tex="\begin{bmatrix}2 &amp; 1\\ 0 &amp; 2\end{bmatrix}">\begin{bmatrix}2 &amp; 1\\ 0 &amp; 2\end{bmatrix}</span> diagonalizable?</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="(\lambda - 2)^2">(\lambda - 2)^2</span>: λ = 2 twice (algebraic multiplicity 2).</li><li>The null space of <span class="m" data-tex="A - 2I = \begin{bmatrix}0 &amp; 1\\ 0 &amp; 0\end{bmatrix}">A - 2I = \begin{bmatrix}0 &amp; 1\\ 0 &amp; 0\end{bmatrix}</span> is the single line through (1, 0) (geometric multiplicity 1).</li><li>1 &lt; 2: only one independent eigenvector, so it is not diagonalizable (a shear scaled by 2).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P3.</b> Using P1, compute <span class="m" data-tex="A^5">A^5</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="A^5 = PD^5P^{-1}">A^5 = PD^5P^{-1}</span> with <span class="m" data-tex="D^5 = \begin{bmatrix}243 &amp; 0\\ 0 &amp; 32\end{bmatrix}">D^5 = \begin{bmatrix}243 &amp; 0\\ 0 &amp; 32\end{bmatrix}</span>.</li><li><span class="m" data-tex="PD^5 = \begin{bmatrix}243 &amp; 32\\ 0 &amp; -32\end{bmatrix}">PD^5 = \begin{bmatrix}243 &amp; 32\\ 0 &amp; -32\end{bmatrix}</span> and <span class="m" data-tex="A^5 = \begin{bmatrix}243 &amp; 32\\ 0 &amp; -32\end{bmatrix}\begin{bmatrix}1 &amp; 1\\ 0 &amp; -1\end{bmatrix} = \begin{bmatrix}243 &amp; 211\\ 0 &amp; 32\end{bmatrix}">A^5 = \begin{bmatrix}243 &amp; 32\\ 0 &amp; -32\end{bmatrix}\begin{bmatrix}1 &amp; 1\\ 0 &amp; -1\end{bmatrix} = \begin{bmatrix}243 &amp; 211\\ 0 &amp; 32\end{bmatrix}</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P4.</b> Are <span class="m" data-tex="A = \begin{bmatrix}1 &amp; 2\\ 0 &amp; 3\end{bmatrix}">A = \begin{bmatrix}1 &amp; 2\\ 0 &amp; 3\end{bmatrix}</span> and <span class="m" data-tex="B = \begin{bmatrix}3 &amp; 0\\ 1 &amp; 1\end{bmatrix}">B = \begin{bmatrix}3 &amp; 0\\ 1 &amp; 1\end{bmatrix}</span> similar?</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>Both are triangular with eigenvalues 1 and 3 (distinct) → both are diagonalizable.</li><li>Both are similar to <span class="m" data-tex="\begin{bmatrix}1 &amp; 0\\ 0 &amp; 3\end{bmatrix}">\begin{bmatrix}1 &amp; 0\\ 0 &amp; 3\end{bmatrix}</span>, hence to each other (trace 4 and det 3 agree as well).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P5.</b> Write <span class="m" data-tex="S = \begin{bmatrix}2 &amp; 2\\ 2 &amp; -1\end{bmatrix}">S = \begin{bmatrix}2 &amp; 2\\ 2 &amp; -1\end{bmatrix}</span> as <span class="m" data-tex="QDQ^T">QDQ^T</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="\lambda^2 - \lambda - 6 = (\lambda - 3)(\lambda + 2)">\lambda^2 - \lambda - 6 = (\lambda - 3)(\lambda + 2)</span>: λ = 3, −2.</li><li>λ = 3: (2, 1); λ = −2: (−1, 2). Perpendicular (dot 0); divide by the length √5.</li><li><span class="m" data-tex="Q = \tfrac{1}{\sqrt5}\begin{bmatrix}2 &amp; -1\\ 1 &amp; 2\end{bmatrix}">Q = \tfrac{1}{\sqrt5}\begin{bmatrix}2 &amp; -1\\ 1 &amp; 2\end{bmatrix}</span>, <span class="m" data-tex="D = \begin{bmatrix}3 &amp; 0\\ 0 &amp; -2\end{bmatrix}">D = \begin{bmatrix}3 &amp; 0\\ 0 &amp; -2\end{bmatrix}</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P6.</b> Check that the eigenvectors of <span class="m" data-tex="S = \begin{bmatrix}4 &amp; -2\\ -2 &amp; 1\end{bmatrix}">S = \begin{bmatrix}4 &amp; -2\\ -2 &amp; 1\end{bmatrix}</span> are perpendicular.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="\lambda^2 - 5\lambda = \lambda(\lambda - 5)">\lambda^2 - 5\lambda = \lambda(\lambda - 5)</span>: λ = 5, 0.</li><li>λ = 5: (2, −1); λ = 0: (1, 2). Dot product <span class="m" data-tex="2 - 2 = 0">2 - 2 = 0</span>: perpendicular. (λ = 0, so S is singular, of rank 1.)</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P7.</b> Write the spectral decomposition of <span class="m" data-tex="S = \begin{bmatrix}3 &amp; 1\\ 1 &amp; 3\end{bmatrix}">S = \begin{bmatrix}3 &amp; 1\\ 1 &amp; 3\end{bmatrix}</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>λ = 4: <span class="m" data-tex="\mathbf q_1 = (1, 1)/\sqrt2">\mathbf q_1 = (1, 1)/\sqrt2</span>; λ = 2: <span class="m" data-tex="\mathbf q_2 = (1, -1)/\sqrt2">\mathbf q_2 = (1, -1)/\sqrt2</span>.</li><li><span class="m" data-tex="S = 4\cdot\tfrac12\begin{bmatrix}1 &amp; 1\\ 1 &amp; 1\end{bmatrix} + 2\cdot\tfrac12\begin{bmatrix}1 &amp; -1\\ -1 &amp; 1\end{bmatrix} = \begin{bmatrix}2 &amp; 2\\ 2 &amp; 2\end{bmatrix} + \begin{bmatrix}1 &amp; -1\\ -1 &amp; 1\end{bmatrix}">S = 4\cdot\tfrac12\begin{bmatrix}1 &amp; 1\\ 1 &amp; 1\end{bmatrix} + 2\cdot\tfrac12\begin{bmatrix}1 &amp; -1\\ -1 &amp; 1\end{bmatrix} = \begin{bmatrix}2 &amp; 2\\ 2 &amp; 2\end{bmatrix} + \begin{bmatrix}1 &amp; -1\\ -1 &amp; 1\end{bmatrix}</span>.</li></ol></details></div>
+</section>
+
+<!-- 9 exam-style problems -->
+<section id="sx">
+  <h2 data-short="Exam prep"><span class="no">9</span>Exam-style problems</h2>
+  <div class="tip"><p class="tag">WHAT EXAMS USUALLY ASK FROM THIS CHAPTER</p><ul class="plain">
+    <li>Diagonalizing a 3×3 matrix: eigenvalues, eigenvectors, P and D, and checking <span class="m" data-tex="P^{-1}AP = D">P^{-1}AP = D</span>.</li>
+    <li>When a matrix with a letter (k) is diagonalizable: counting the eigenspace dimension of a repeated λ.</li>
+    <li>A formula for <span class="m" data-tex="A^k">A^k</span> and its limit as <span class="m" data-tex="k \to \infty">k \to \infty</span> (Markov-type matrices).</li>
+    <li>Orthogonal diagonalization of a symmetric matrix (Gram–Schmidt inside a repeated eigenspace).</li>
+    <li>True/false on diagonalizability, invertibility, similarity and the spectral theorem.</li>
+  </ul></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: diagonalize a 3×3</span><span class="chip lvl">★★</span><span class="chip">about 10 min</span></p>
+    <p class="q"><b>E1.</b> Diagonalize <span class="m" data-tex="A = \begin{bmatrix}1 &amp; 0 &amp; 0\\ 2 &amp; 2 &amp; 0\\ 1 &amp; 1 &amp; 3\end{bmatrix}">A = \begin{bmatrix}1 &amp; 0 &amp; 0\\ 2 &amp; 2 &amp; 0\\ 1 &amp; 1 &amp; 3\end{bmatrix}</span> (give P and D and check <span class="m" data-tex="P^{-1}AP = D">P^{-1}AP = D</span>).</p>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>Lower triangular: λ = 1, 2, 3, all different → diagonalizable.</li>
+      <li>λ = 1: the rows of <span class="m" data-tex="A - I">A - I</span> give <span class="m" data-tex="2x + y = 0">2x + y = 0</span> and <span class="m" data-tex="x + y + 2z = 0">x + y + 2z = 0</span> → (2, −4, 1).</li>
+      <li>λ = 2: <span class="m" data-tex="x = 0">x = 0</span>, <span class="m" data-tex="y + z = 0">y + z = 0</span> → (0, 1, −1). λ = 3: <span class="m" data-tex="x = y = 0">x = y = 0</span> → (0, 0, 1).</li>
+      <li><span class="m" data-tex="P = \begin{bmatrix}2 &amp; 0 &amp; 0\\ -4 &amp; 1 &amp; 0\\ 1 &amp; -1 &amp; 1\end{bmatrix}">P = \begin{bmatrix}2 &amp; 0 &amp; 0\\ -4 &amp; 1 &amp; 0\\ 1 &amp; -1 &amp; 1\end{bmatrix}</span> (<span class="m" data-tex="\det P = 2 \ne 0">\det P = 2 \ne 0</span>), <span class="m" data-tex="D = \operatorname{diag}(1, 2, 3)">D = \operatorname{diag}(1, 2, 3)</span>. Checking <span class="m" data-tex="AP = PD">AP = PD</span> column by column gives <span class="m" data-tex="P^{-1}AP = D">P^{-1}AP = D</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Ordering P's columns differently from D's diagonal. The eigenvector in column j pairs with the λ in diagonal slot j.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: diagonalizability with a letter</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E2.</b> Find every k for which each matrix is diagonalizable.</p>
+    <ol class="parts"><li><span class="m" data-tex="\begin{bmatrix}2 &amp; k &amp; 0\\ 0 &amp; 2 &amp; 0\\ 0 &amp; 0 &amp; 3\end{bmatrix}">\begin{bmatrix}2 &amp; k &amp; 0\\ 0 &amp; 2 &amp; 0\\ 0 &amp; 0 &amp; 3\end{bmatrix}</span></li><li><span class="m" data-tex="\begin{bmatrix}2 &amp; 0 &amp; k\\ 0 &amp; 2 &amp; 0\\ 0 &amp; 0 &amp; 3\end{bmatrix}">\begin{bmatrix}2 &amp; 0 &amp; k\\ 0 &amp; 2 &amp; 0\\ 0 &amp; 0 &amp; 3\end{bmatrix}</span></li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>Both are upper triangular with λ = 2 (twice) and 3. λ = 3 needs one eigenvector, so only check whether the eigenspace of λ = 2 has dimension 2.</li>
+      <li>(a) <span class="m" data-tex="A - 2I = \begin{bmatrix}0 &amp; k &amp; 0\\ 0 &amp; 0 &amp; 0\\ 0 &amp; 0 &amp; 1\end{bmatrix}">A - 2I = \begin{bmatrix}0 &amp; k &amp; 0\\ 0 &amp; 0 &amp; 0\\ 0 &amp; 0 &amp; 1\end{bmatrix}</span>: for k ≠ 0 the rank is 2 → nullity 1 → not diagonalizable. Only k = 0 works (it is already diagonal).</li>
+      <li>(b) <span class="m" data-tex="A - 2I = \begin{bmatrix}0 &amp; 0 &amp; k\\ 0 &amp; 0 &amp; 0\\ 0 &amp; 0 &amp; 1\end{bmatrix}">A - 2I = \begin{bmatrix}0 &amp; 0 &amp; k\\ 0 &amp; 0 &amp; 0\\ 0 &amp; 0 &amp; 1\end{bmatrix}</span>: rank 1 for every k → nullity 2 → diagonalizable for all k (the eigenvector of λ = 3 is (k, 0, 1)).</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Memorizing 'a repeated λ means not diagonalizable'. Count the eigenspace dimension: the same k gives different answers depending on where it sits.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: Aᵏ and its limit</span><span class="chip lvl">★★</span><span class="chip">about 10 min</span></p>
+    <p class="q"><b>E3.</b> <span class="m" data-tex="A = \begin{bmatrix}0.8 &amp; 0.3\\ 0.2 &amp; 0.7\end{bmatrix}">A = \begin{bmatrix}0.8 &amp; 0.3\\ 0.2 &amp; 0.7\end{bmatrix}</span> (columns sum to 1).</p>
+    <ol class="parts"><li>Find the eigenvalues and eigenvectors.</li><li>Write <span class="m" data-tex="A^k">A^k</span> as a formula in k.</li><li>For <span class="m" data-tex="\mathbf x_0 = (1, 0)">\mathbf x_0 = (1, 0)</span>, find <span class="m" data-tex="A^3\mathbf x_0">A^3\mathbf x_0</span> and <span class="m" data-tex="\lim A^k\mathbf x_0">\lim A^k\mathbf x_0</span>.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>Trace 1.5, det 0.5: <span class="m" data-tex="\lambda^2 - 1.5\lambda + 0.5 = (\lambda - 1)(\lambda - 0.5)">\lambda^2 - 1.5\lambda + 0.5 = (\lambda - 1)(\lambda - 0.5)</span>. λ = 1: (3, 2); λ = 0.5: (1, −1).</li>
+      <li><span class="m" data-tex="A^k = \begin{bmatrix}3 &amp; 1\\ 2 &amp; -1\end{bmatrix}\begin{bmatrix}1 &amp; 0\\ 0 &amp; 0.5^k\end{bmatrix}\tfrac15\begin{bmatrix}1 &amp; 1\\ 2 &amp; -3\end{bmatrix} = \tfrac15\begin{bmatrix}3 + 2(0.5)^k &amp; 3 - 3(0.5)^k\\ 2 - 2(0.5)^k &amp; 2 + 3(0.5)^k\end{bmatrix}">A^k = \begin{bmatrix}3 &amp; 1\\ 2 &amp; -1\end{bmatrix}\begin{bmatrix}1 &amp; 0\\ 0 &amp; 0.5^k\end{bmatrix}\tfrac15\begin{bmatrix}1 &amp; 1\\ 2 &amp; -3\end{bmatrix} = \tfrac15\begin{bmatrix}3 + 2(0.5)^k &amp; 3 - 3(0.5)^k\\ 2 - 2(0.5)^k &amp; 2 + 3(0.5)^k\end{bmatrix}</span>.</li>
+      <li><span class="m" data-tex="A^3\mathbf x_0">A^3\mathbf x_0</span> = the first column at k = 3: <span class="m" data-tex="(0.6 + 0.05,\ 0.4 - 0.05) = (0.65, 0.35)">(0.6 + 0.05,\ 0.4 - 0.05) = (0.65, 0.35)</span>. As <span class="m" data-tex="k \to \infty">k \to \infty</span>: <span class="m" data-tex="(0.6, 0.4)">(0.6, 0.4)</span>, the λ = 1 eigenvector (3, 2) scaled to sum 1.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Stopping at <span class="m" data-tex="PD^k">PD^k</span> without the final <span class="m" data-tex="P^{-1}">P^{-1}</span>. Multiply all the way, then check that k = 1 gives back A.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: 3×3 orthogonal diagonalization</span><span class="chip lvl">★★★</span><span class="chip">about 12 min</span></p>
+    <p class="q"><b>E4.</b> Write <span class="m" data-tex="S = \begin{bmatrix}2 &amp; 1 &amp; 1\\ 1 &amp; 2 &amp; 1\\ 1 &amp; 1 &amp; 2\end{bmatrix}">S = \begin{bmatrix}2 &amp; 1 &amp; 1\\ 1 &amp; 2 &amp; 1\\ 1 &amp; 1 &amp; 2\end{bmatrix}</span> as <span class="m" data-tex="QDQ^T">QDQ^T</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li><span class="m" data-tex="S = I + J">S = I + J</span> (J = all ones). J has eigenvalues 3, 0, 0, so S has λ = 4, 1, 1.</li>
+      <li>λ = 4: (1, 1, 1). λ = 1: the plane <span class="m" data-tex="x + y + z = 0">x + y + z = 0</span> (dimension 2); choose a perpendicular basis in it by Gram–Schmidt: (1, −1, 0), then (1, 1, −2).</li>
+      <li>Divide by the lengths: <span class="m" data-tex="Q = \begin{bmatrix}1/\sqrt3 &amp; 1/\sqrt2 &amp; 1/\sqrt6\\ 1/\sqrt3 &amp; -1/\sqrt2 &amp; 1/\sqrt6\\ 1/\sqrt3 &amp; 0 &amp; -2/\sqrt6\end{bmatrix}">Q = \begin{bmatrix}1/\sqrt3 &amp; 1/\sqrt2 &amp; 1/\sqrt6\\ 1/\sqrt3 &amp; -1/\sqrt2 &amp; 1/\sqrt6\\ 1/\sqrt3 &amp; 0 &amp; -2/\sqrt6\end{bmatrix}</span>, <span class="m" data-tex="D = \operatorname{diag}(4, 1, 1)">D = \operatorname{diag}(4, 1, 1)</span>, and <span class="m" data-tex="Q^TQ = I">Q^TQ = I</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Taking any two eigenvectors of the repeated λ (e.g. (−1, 1, 0) and (−1, 0, 1)) as they are; they are not perpendicular, so Q would not be orthogonal.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: spectral decomposition and rank-one approximation</span><span class="chip lvl">★★</span><span class="chip">about 6 min</span></p>
+    <p class="q"><b>E5.</b> Find the rank-one approximation <span class="m" data-tex="S_1">S_1</span> of <span class="m" data-tex="S = \begin{bmatrix}5 &amp; 2\\ 2 &amp; 2\end{bmatrix}">S = \begin{bmatrix}5 &amp; 2\\ 2 &amp; 2\end{bmatrix}</span> (the piece with the largest λ) and the error <span class="m" data-tex="S - S_1">S - S_1</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>λ = 6 with <span class="m" data-tex="\mathbf q_1 = (2, 1)/\sqrt5">\mathbf q_1 = (2, 1)/\sqrt5</span>: <span class="m" data-tex="S_1 = 6\mathbf q_1\mathbf q_1^T = \tfrac65\begin{bmatrix}4 &amp; 2\\ 2 &amp; 1\end{bmatrix} = \begin{bmatrix}4.8 &amp; 2.4\\ 2.4 &amp; 1.2\end{bmatrix}">S_1 = 6\mathbf q_1\mathbf q_1^T = \tfrac65\begin{bmatrix}4 &amp; 2\\ 2 &amp; 1\end{bmatrix} = \begin{bmatrix}4.8 &amp; 2.4\\ 2.4 &amp; 1.2\end{bmatrix}</span>.</li>
+      <li>Error <span class="m" data-tex="S - S_1 = \begin{bmatrix}0.2 &amp; -0.4\\ -0.4 &amp; 0.8\end{bmatrix} = 1\cdot\mathbf q_2\mathbf q_2^T">S - S_1 = \begin{bmatrix}0.2 &amp; -0.4\\ -0.4 &amp; 0.8\end{bmatrix} = 1\cdot\mathbf q_2\mathbf q_2^T</span>: the remaining piece, with eigenvalues 1 and 0.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Building <span class="m" data-tex="\mathbf v\mathbf v^T">\mathbf v\mathbf v^T</span> from the non-unit (2, 1) instead of <span class="m" data-tex="\mathbf q_1">\mathbf q_1</span>: it comes out 5 times too big. Divide by <span class="m" data-tex="\mathbf v\cdot\mathbf v">\mathbf v\cdot\mathbf v</span>.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: true or false, with a reason</span><span class="chip lvl">★★</span><span class="chip">about 6 min</span></p>
+    <p class="q"><b>E6.</b> If true, give a reason; if false, give a counterexample.</p>
+    <ol class="parts"><li>An n × n matrix with n distinct eigenvalues is diagonalizable.</li><li>A diagonalizable matrix is invertible.</li><li>Similar matrices have the same eigenvectors.</li><li>A real symmetric matrix always has an orthonormal basis of eigenvectors.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) True: eigenvectors of distinct λ are independent, and n of them make P.</li>
+      <li>(b) False: <span class="m" data-tex="\begin{bmatrix}1 &amp; 0\\ 0 &amp; 0\end{bmatrix}">\begin{bmatrix}1 &amp; 0\\ 0 &amp; 0\end{bmatrix}</span> is already diagonal but has det 0. Diagonalizable and invertible are separate questions (λ = 0 is allowed).</li>
+      <li>(c) False: the eigenvalues agree, but eigenvectors change by P (<span class="m" data-tex="B = P^{-1}AP">B = P^{-1}AP</span> has eigenvectors <span class="m" data-tex="P^{-1}\mathbf v">P^{-1}\mathbf v</span>). Section 4: A's eigenvector (1, 1) becomes (1, 0) for B.</li>
+      <li>(d) True: the spectral theorem (<span class="m" data-tex="S = QDQ^T">S = QDQ^T</span>).</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Mixing up 'eigenvalue 0' with 'not diagonalizable' in (b). A zero eigenvalue only makes det 0; it says nothing about how many eigenvectors there are.</p></details></div>
+</section>
+
+<!-- 10 -->
+<section id="sm">
+  <h2 data-short="MATLAB practice"><span class="no">10</span>MATLAB practice</h2>
+  <p class="note">UMD MATH 240 uses MATLAB in every section. Copy the code below into MATLAB. The expected values were checked by doing the same calculation in Python (tools/ch14_numbers.py); MATLAB itself was not available here, so the order of the eigenvalues and the signs of the eigenvectors returned by eig may differ.</p>
+  <div class="prob"><p class="q"><b>M1.</b> <b class="qt">Diagonalizing with eig</b> Get P and D from [P, D] = eig(A) and check <span class="m" data-tex="PDP^{-1}">PDP^{-1}</span>.</p>
+    <div class="codebox"><pre>A = [4 1; 2 3];
+[P, D] = eig(A)          % columns are unit eigenvectors
+back = P*D/P             % the same as P*D*inv(P)
+v1 = P(:,1) / P(1,1)     % scale the first entry to 1</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">D = diag(5, 2)   (the order may differ)
+P = ±(0.7071, 0.7071) and ±(-0.4472, 0.8944)
+back = 4 1
+       2 3</p></details></div>
+  <div class="prob"><p class="q"><b>M2.</b> <b class="qt">Aᵏ two ways</b> Compare <span class="m" data-tex="A^{10}">A^{10}</span> by repeated multiplication with <span class="m" data-tex="PD^{10}P^{-1}">PD^{10}P^{-1}</span>.</p>
+    <div class="codebox"><pre>A = [4 1; 2 3];  [P, D] = eig(A);
+A10a = A^10
+A10b = P * D^10 / P
+diffAB = norm(A10a - A10b) / norm(A10a)   % relative difference
+F = [1 1; 1 0];  F^10                     % Fibonacci: F11, F10, F9</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">A10a = 6510758   3254867
+       6509734   3255891
+A10b = (the same up to round-off)
+F^10 = 89 55
+       55 34</p></details></div>
+  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">Symmetric: QᵀQ and the ellipse</b> For a symmetric matrix eig returns an orthonormal Q; plot the unit circle and its image.</p>
+    <div class="codebox"><pre>S = [5 2; 2 2];
+[Q, D] = eig(S)            % Q is orthogonal for a symmetric S
+check1 = Q'*Q              % the identity
+check2 = Q*D*Q'            % gives S back
+t = linspace(0, 2*pi, 200);  C = [cos(t); sin(t)];
+E = S*C;                   % the image of the unit circle
+plot(C(1,:), C(2,:), E(1,:), E(2,:)); axis equal; grid on; hold on
+quiver([0 0], [0 0], Q(1,:).*diag(D)', Q(2,:).*diag(D)', 0)   % the semi-axes</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">D = diag(1, 6)
+Q = ±(0.4472, -0.8944) and ±(0.8944, 0.4472)
+check1 = 1 0      check2 = 5 2
+         0 1               2 2</p><p>The ellipse's semi-axes are 1 along <span class="m" data-tex="\mathbf q_2">\mathbf q_2</span> and 6 along <span class="m" data-tex="\mathbf q_1">\mathbf q_1</span>.</p></details></div>
+</section>
+
+<!-- 11 -->
+<section id="s9">
+  <h2 data-short="Summary and dictionary"><span class="no">11</span>Summary and dictionary</h2>
+  <div class="tbl"><table>
+    <caption>At a glance</caption>
+    <thead><tr><th class="num">§</th><th>What to remember</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td><span class="m" data-tex="A = PDP^{-1}">A = PDP^{-1}</span>: go to eigen-coordinates (P⁻¹), stretch (D), come back (P).</td></tr>
+      <tr><td class="num">2</td><td>Diagonalizable = n independent eigenvectors; always with distinct λ, check the eigenspace for a repeated λ.</td></tr>
+      <tr><td class="num">3</td><td><span class="m" data-tex="A^k = PD^kP^{-1}">A^k = PD^kP^{-1}</span>; the largest |λ| wins and the direction goes to its eigenvector (Fibonacci → φ).</td></tr>
+      <tr><td class="num">4</td><td><span class="m" data-tex="B = P^{-1}AP">B = P^{-1}AP</span>: one map, other coordinates; λ, trace and det agree.</td></tr>
+      <tr><td class="num">5</td><td>Symmetric: real λ, perpendicular eigenvectors, unit circle → an ellipse on the eigenvector axes.</td></tr>
+      <tr><td class="num">6</td><td><span class="m" data-tex="S = QDQ^T">S = QDQ^T</span> with <span class="m" data-tex="Q^{-1} = Q^T">Q^{-1} = Q^T</span>: rotate → stretch → rotate back.</td></tr>
+      <tr><td class="num">7</td><td><span class="m" data-tex="S = \sum \lambda_i\mathbf q_i\mathbf q_i^T">S = \sum \lambda_i\mathbf q_i\mathbf q_i^T</span>: drop shadows, stretch by λ, add; the largest piece = the rank-one approximation.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl"><table>
+    <caption>Dictionary</caption>
+    <thead><tr><th>Term</th><th>Full name</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>PDP⁻¹</td><td>diagonalization</td><td>stretching in eigenvector coordinates</td></tr>
+      <tr><td>D</td><td>diagonal matrix</td><td>a matrix with entries only on the diagonal</td></tr>
+      <tr><td>alg. mult.</td><td>algebraic multiplicity</td><td>how often λ is a root</td></tr>
+      <tr><td>dim E_λ</td><td>geometric multiplicity</td><td>the number of independent eigenvectors</td></tr>
+      <tr><td>defective</td><td>defective matrix</td><td>short of eigenvectors</td></tr>
+      <tr><td>φ</td><td>golden ratio</td><td>(1 + √5)/2 ≈ 1.618</td></tr>
+      <tr><td>B = P⁻¹AP</td><td>similar matrices</td><td>one map, another basis</td></tr>
+      <tr><td>tr A</td><td>trace</td><td>sum of the diagonal = sum of the λ</td></tr>
+      <tr><td>S = Sᵀ</td><td>symmetric matrix</td><td>mirror-symmetric across the diagonal</td></tr>
+      <tr><td>Q</td><td>orthogonal matrix</td><td>QᵀQ = I, a rotation or reflection</td></tr>
+      <tr><td>QDQᵀ</td><td>spectral theorem</td><td>orthogonal diagonalization of a symmetric matrix</td></tr>
+      <tr><td>q qᵀ</td><td>projection matrix (rank 1)</td><td>the shadow on the line of q</td></tr>
+      <tr><td>Σ λᵢqᵢqᵢᵀ</td><td>spectral decomposition</td><td>a sum of rank-one pieces</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Next: chapter 15, applications. Differential equations <span class="m" data-tex="\mathbf x' = A\mathbf x">\mathbf x' = A\mathbf x</span> (<span class="m" data-tex="e^{\lambda t}">e^{\lambda t}</span> along each eigenvector), the principal axes of quadratic forms (the spectral theorem) and the power method (the large λ wins in <span class="m" data-tex="A^k">A^k</span>) all use this chapter's diagonalization directly.</p>
+</section>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/plan.js"></script>
+<script src="assets/la.js"></script>
+<script src="assets/la3d.js"></script>
+<script src="assets/la2d.js"></script>
+<script src="ch14.js"></script>
+</body>
+</html>

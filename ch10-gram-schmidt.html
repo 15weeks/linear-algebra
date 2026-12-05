@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MATH240 Ch 10 · Orthogonality and Gram–Schmidt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/la.css">
+</head>
+<body data-chapter="10" data-base="ch10-gram-schmidt">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">MATH240 LINEAR ALGEBRA · CHAPTER 10 · PART IV · WEEK 10</p>
+  <h1>Orthogonality and Gram–Schmidt</h1>
+  <p class="topic">Length and angle in Rⁿ (Cauchy–Schwarz), orthogonal sets and orthonormal bases (coordinates = dot products), projection onto a subspace, the orthogonal complement, Gram–Schmidt, QR factorization, orthogonal matrices</p>
+  <p class="lead">In chapter 6 the dot product measured the angle between two vectors and the shadow of one on the other. This chapter carries that to all of Rⁿ. The key idea is a single one: when the basis vectors are mutually orthogonal, each coordinate is a single dot product, and the shadow on a subspace (the projection) is just the sum of the shadows on the basis directions. That is why Gram–Schmidt, which turns a slanted basis into an orthogonal one, matters, and the record of its arithmetic is the QR factorization. At the end come the matrices that keep lengths and angles (rotations and reflections). Colours in this chapter: the first basis vector is <span class="c-miss"><span class="ck"></span>orange</span>, the second <span class="c-ok"><span class="ck"></span>green</span>, the third <span class="c-sig"><span class="ck"></span>blue</span>, the vector b casting a shadow <span class="c-fa"><span class="ck"></span>red</span>, and shadows, errors and newly built orthogonal vectors <span class="c-vio"><span class="ck"></span>violet</span>. Lines and dots called 'black' in the figures appear white in dark mode.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 214" role="img" aria-label="Chapter 10 map" style="font-family: var(--sans);">
+      <defs><marker id="m10a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">Chapter map (click a box to jump to its section)</text>
+      <text x="16" y="44" font-size="11.5" font-weight="700" fill="var(--sig)">Length, angle, shadow</text>
+      <a href="#s1"><rect x="16" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">|u·v| ≤ |u| |v|</text><text x="101" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">① Cauchy–Schwarz</text></a>
+      <a href="#s2"><rect x="206" y="52" width="170" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="291" y="76" font-size="11" text-anchor="middle" fill="var(--ink)">c = b·u / u·u</text><text x="291" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② Orthogonal bases</text></a>
+      <a href="#s3"><rect x="396" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">p = <tspan font-style="italic">p</tspan><tspan dy="3.3" font-size="7.92">1</tspan><tspan dy="-3.3"> + </tspan><tspan font-style="italic">p</tspan><tspan dy="3.3" font-size="7.92">2</tspan><tspan dy="-3.3"></tspan></text><text x="481" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">③ Projection</text></a>
+      <text x="16" y="136" font-size="11.5" font-weight="700" fill="var(--fa)">Making things orthogonal</text>
+      <a href="#s4"><rect x="16" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">b = p + e</text><text x="101" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ W⊥</text></a>
+      <a href="#s5"><rect x="206" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">v − shadows</text><text x="291" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ Gram–Schmidt</text></a>
+      <a href="#s6"><rect x="396" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">R = QᵀA</text><text x="481" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑥ A = QR</text></a>
+      <text x="594" y="88" font-size="11.5" font-weight="700" fill="var(--ok)">Length-keeping matrices</text>
+      <a href="#s7"><rect x="594" y="96" width="170" height="62" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="679" y="120" font-size="11" text-anchor="middle" fill="var(--ink)">QᵀQ = I</text><text x="679" y="144" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑦ Orthogonal matrix</text></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M186 81H204" marker-end="url(#m10a)"/><path d="M376 81H394" marker-end="url(#m10a)"/><path d="M186 173H204" marker-end="url(#m10a)"/><path d="M376 173H394" marker-end="url(#m10a)"/><path d="M566 173H580V127H592" marker-end="url(#m10a)"/><path d="M481 110V122H176V142" stroke-dasharray="3 3" marker-end="url(#m10a)"/></g>
+      <text x="300" y="134" font-size="10.5" fill="var(--muted)">the error e lives in W⊥</text>
+    </svg>
+  </div>
+</header>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="Cauchy–Schwarz"><span class="no">1</span>Length and angle in Rⁿ: Cauchy–Schwarz</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Do vectors in R⁴ or R¹⁰⁰ have an 'angle' between them? What must be guaranteed before one dot product can measure length and angle?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>|v|</dt><dd>Length (norm): <span class="m" data-tex="|\mathbf v| = \sqrt{\mathbf v\cdot\mathbf v} = \sqrt{v_1^2 + \cdots + v_n^2}">|\mathbf v| = \sqrt{\mathbf v\cdot\mathbf v} = \sqrt{v_1^2 + \cdots + v_n^2}</span>.</dd>
+    <dt>orthogonal</dt><dd>Orthogonal: <span class="m" data-tex="\mathbf u\cdot\mathbf v = 0">\mathbf u\cdot\mathbf v = 0</span>; the zero vector is orthogonal to every vector.</dd>
+    <dt>Cauchy–Schwarz</dt><dd>The inequality <span class="m" data-tex="|\mathbf u\cdot\mathbf v| \le |\mathbf u|\,|\mathbf v|">|\mathbf u\cdot\mathbf v| \le |\mathbf u|\,|\mathbf v|</span>, with equality only for parallel vectors.</dd>
+    <dt>triangle inequality</dt><dd><span class="m" data-tex="|\mathbf u + \mathbf v| \le |\mathbf u| + |\mathbf v|">|\mathbf u + \mathbf v| \le |\mathbf u| + |\mathbf v|</span>: a detour is never shorter than the straight road.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Cauchy–Schwarz derivation strip: the shadow, the dot product as an area, comparison with the bigger rectangle">
+    <div class="dstep"><span class="dn">1</span><canvas id="d1a" aria-label="The shadow of v on the line of u"></canvas>
+      <p class="dt">Drop a perpendicular from v to the line of u: the shadow (violet) has length <span class="m" data-tex="|\mathbf v|\cos\theta">|\mathbf v|\cos\theta</span>. Here u is laid horizontally.</p>
+      <div class="dm" data-tex="\text{shadow} = \Cv{|\mathbf v|\cos\theta}"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d1b" aria-label="The rectangle with base |u| and the shadow as its height"></canvas>
+      <p class="dt">The dot product = |u| × the shadow's length: the area of the violet rectangle with base <span class="m" data-tex="|\mathbf u|">|\mathbf u|</span> and the shadow as its height.</p>
+      <div class="dm" data-tex="\mathbf u\cdot\mathbf v = |\Co{\mathbf u}|\;\Cv{|\mathbf v|\cos\theta}"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d1c" aria-label="The violet rectangle fits inside the |u| × |v| rectangle"></canvas>
+      <p class="dt">A shadow cannot be longer than the hypotenuse <span class="m" data-tex="|\mathbf v|">|\mathbf v|</span>, so the violet rectangle fits inside the <span class="m" data-tex="|\mathbf u| \times |\mathbf v|">|\mathbf u| \times |\mathbf v|</span> rectangle (dashed).</p>
+      <div class="dm" data-tex="|\mathbf u\cdot\mathbf v| \le |\Co{\mathbf u}|\,|\Cg{\mathbf v}|"></div></div>
+  </div>
+  <p class="derive-cap">Two vectors u, v in Rⁿ always lie in one plane through the origin, so this picture, drawn in that plane, is the general case whatever n is.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Drag the tips of the orange u and the green v. The violet arrow is the shadow v casts on the line of u.</li>
+      <li>Check below that <span class="m" data-tex="|\mathbf u\cdot\mathbf v|">|\mathbf u\cdot\mathbf v|</span> never exceeds <span class="m" data-tex="|\mathbf u|\,|\mathbf v|">|\mathbf u|\,|\mathbf v|</span>; they are equal only when the vectors are parallel.</li>
+      <li>Make v perpendicular to u: the shadow vanishes and <span class="m" data-tex="\mathbf u\cdot\mathbf v = 0">\mathbf u\cdot\mathbf v = 0</span>. At an obtuse angle the shadow points backward and the dot product is negative.</li>
+    </ol></div>
+    <canvas id="cv1" aria-label="Figure of two vectors, the shadow and the angle"></canvas>
+    <div class="read tex" id="r1" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="|\mathbf u\cdot\mathbf v| \le |\Co{\mathbf u}|\,|\Cg{\mathbf v}| \qquad \cos\theta = \frac{\mathbf u\cdot\mathbf v}{|\mathbf u|\,|\mathbf v|} \in [-1, 1] \qquad |\mathbf u + \mathbf v| \le |\mathbf u| + |\mathbf v|"></div>
+  <p class="say">In words: a shadow is never longer than the hypotenuse, so <span class="m" data-tex="|\mathbf u\cdot\mathbf v| \le |\mathbf u|\,|\mathbf v|">|\mathbf u\cdot\mathbf v| \le |\mathbf u|\,|\mathbf v|</span>; therefore <span class="m" data-tex="\cos\theta = \mathbf u\cdot\mathbf v/(|\mathbf u|\,|\mathbf v|)">\cos\theta = \mathbf u\cdot\mathbf v/(|\mathbf u|\,|\mathbf v|)</span> always lies between −1 and 1 and angles are well defined in Rⁿ. The triangle inequality follows: <span class="m" data-tex="|\mathbf u + \mathbf v|^2 = |\mathbf u|^2 + 2\,\mathbf u\cdot\mathbf v + |\mathbf v|^2 \le (|\mathbf u| + |\mathbf v|)^2">|\mathbf u + \mathbf v|^2 = |\mathbf u|^2 + 2\,\mathbf u\cdot\mathbf v + |\mathbf v|^2 \le (|\mathbf u| + |\mathbf v|)^2</span>.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="\mathbf u = (3, 1)">\mathbf u = (3, 1)</span>, <span class="m" data-tex="\mathbf v = (1, 2)">\mathbf v = (1, 2)</span>: <span class="m" data-tex="\mathbf u\cdot\mathbf v = 5">\mathbf u\cdot\mathbf v = 5</span>, <span class="m" data-tex="|\mathbf u| = \sqrt{10} \approx 3.162">|\mathbf u| = \sqrt{10} \approx 3.162</span>, <span class="m" data-tex="|\mathbf v| = \sqrt5 \approx 2.236">|\mathbf v| = \sqrt5 \approx 2.236</span>, <span class="m" data-tex="|\mathbf u|\,|\mathbf v| = \sqrt{50} \approx 7.071 \ge 5">|\mathbf u|\,|\mathbf v| = \sqrt{50} \approx 7.071 \ge 5</span>. <span class="m" data-tex="\cos\theta = 5/\sqrt{50} \approx 0.7071">\cos\theta = 5/\sqrt{50} \approx 0.7071</span>, so <span class="m" data-tex="\theta = 45°">\theta = 45°</span>; the shadow is <span class="m" data-tex="5/\sqrt{10} \approx 1.581">5/\sqrt{10} \approx 1.581</span> long.</li>
+      <li>In R⁴: <span class="m" data-tex="\mathbf a = (1, 2, 2, 0)">\mathbf a = (1, 2, 2, 0)</span>, <span class="m" data-tex="\mathbf b = (2, 0, 1, 2)">\mathbf b = (2, 0, 1, 2)</span>. <span class="m" data-tex="\mathbf a\cdot\mathbf b = 4">\mathbf a\cdot\mathbf b = 4</span>, <span class="m" data-tex="|\mathbf a| = |\mathbf b| = 3">|\mathbf a| = |\mathbf b| = 3</span>, <span class="m" data-tex="\cos\theta = 4/9">\cos\theta = 4/9</span> → <span class="m" data-tex="\theta \approx 63.61°">\theta \approx 63.61°</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §6.1</b> (The dot product), <b>MIT 18.06 Lecture 14</b> (Orthogonal vectors and subspaces).</p>
+  <p class="key"><b>One line to remember.</b> Shadow ≤ hypotenuse gives <span class="m" data-tex="|\mathbf u\cdot\mathbf v| \le |\mathbf u|\,|\mathbf v|">|\mathbf u\cdot\mathbf v| \le |\mathbf u|\,|\mathbf v|</span>, so <span class="m" data-tex="\cos\theta = \mathbf u\cdot\mathbf v/(|\mathbf u|\,|\mathbf v|)">\cos\theta = \mathbf u\cdot\mathbf v/(|\mathbf u|\,|\mathbf v|)</span> works in Rⁿ too.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="Orthogonal bases"><span class="no">2</span>Orthogonal bases: each coordinate is one dot product</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Finding coordinates in a basis usually means solving a system (chapter 8). What becomes easy when the basis vectors are mutually orthogonal?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>orthogonal set</dt><dd>Vectors that are orthogonal in every pair: <span class="m" data-tex="\mathbf u_i\cdot\mathbf u_j = 0">\mathbf u_i\cdot\mathbf u_j = 0</span> (<span class="m" data-tex="i \ne j">i \ne j</span>).</dd>
+    <dt>orthonormal</dt><dd>Orthogonal and all of length 1, usually written <span class="m" data-tex="\mathbf q_1, \mathbf q_2, \ldots">\mathbf q_1, \mathbf q_2, \ldots</span>.</dd>
+    <dt><span class="m" data-tex="c_1">c₁</span>, <span class="m" data-tex="c_2">c₂</span></dt><dd>Coordinates: the multiples in <span class="m" data-tex="\mathbf b = c_1\mathbf u_1 + c_2\mathbf u_2">\mathbf b = c_1\mathbf u_1 + c_2\mathbf u_2</span>.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Drag the tip of the red b. With an orthogonal basis, the shadows of b on the two lines (orange, green) add up exactly to b: each coordinate is one dot product.</li>
+      <li>Drag the tip of the orange <span class="m" data-tex="\mathbf u_1">\mathbf u_1</span>: the whole basis turns (<span class="m" data-tex="\mathbf u_2">\mathbf u_2</span> stays perpendicular).</li>
+      <li>Press 'slanted basis' and drag the green vector too. The sum of the shadows (black dot) misses b; the true coordinates need a system (grey parallelogram).</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i2s"><span>basis</span>
+        <button type="button" data-v="orth" aria-pressed="true">orthogonal basis</button>
+        <button type="button" data-v="slant" aria-pressed="false">slanted basis</button>
+      </div>
+    </div>
+    <canvas id="cv2" aria-label="Figure splitting b into its shadows on the two basis lines"></canvas>
+    <div class="read tex" id="r2" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\Cr{\mathbf b} = c_1\Co{\mathbf u_1} + c_2\Cg{\mathbf u_2} + \cdots + c_n\mathbf u_n,\qquad c_i = \frac{\Cr{\mathbf b}\cdot\mathbf u_i}{\mathbf u_i\cdot\mathbf u_i} \quad (\mathbf u_i\cdot\mathbf u_j = 0 \text{ for } i \ne j)"></div>
+  <p class="say">In words: dot both sides of <span class="m" data-tex="\mathbf b = c_1\mathbf u_1 + c_2\mathbf u_2 + \cdots">\mathbf b = c_1\mathbf u_1 + c_2\mathbf u_2 + \cdots</span> with <span class="m" data-tex="\mathbf u_i">\mathbf u_i</span>; orthogonality kills every other term and leaves <span class="m" data-tex="c_i(\mathbf u_i\cdot\mathbf u_i)">c_i(\mathbf u_i\cdot\mathbf u_i)</span>. So <span class="m" data-tex="c_i = \mathbf b\cdot\mathbf u_i/\mathbf u_i\cdot\mathbf u_i">c_i = \mathbf b\cdot\mathbf u_i/\mathbf u_i\cdot\mathbf u_i</span>, with no system to solve. The same computation shows that nonzero orthogonal vectors are always linearly independent (only <span class="m" data-tex="c = 0">c = 0</span> gives 0). For an orthonormal basis the denominators are 1 and <span class="m" data-tex="c_i = \mathbf b\cdot\mathbf q_i">c_i = \mathbf b\cdot\mathbf q_i</span>.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="\mathbf u_1 = (2, 1)">\mathbf u_1 = (2, 1)</span>, <span class="m" data-tex="\mathbf u_2 = (-1, 2)">\mathbf u_2 = (-1, 2)</span> (<span class="m" data-tex="\mathbf u_1\cdot\mathbf u_2 = 0">\mathbf u_1\cdot\mathbf u_2 = 0</span>), <span class="m" data-tex="\mathbf b = (3, 4)">\mathbf b = (3, 4)</span>: <span class="m" data-tex="c_1 = 10/5 = 2">c_1 = 10/5 = 2</span>, <span class="m" data-tex="c_2 = 5/5 = 1">c_2 = 5/5 = 1</span>. Check: <span class="m" data-tex="2(2, 1) + (-1, 2) = (3, 4)">2(2, 1) + (-1, 2) = (3, 4)</span>.</li>
+      <li>In R³, <span class="m" data-tex="(1, 1, 1)">(1, 1, 1)</span>, <span class="m" data-tex="(1, -1, 0)">(1, -1, 0)</span>, <span class="m" data-tex="(1, 1, -2)">(1, 1, -2)</span> are mutually orthogonal; the coordinates of <span class="m" data-tex="\mathbf x = (3, 1, 2)">\mathbf x = (3, 1, 2)</span> are <span class="m" data-tex="(6/3,\ 2/2,\ 0/6) = (2, 1, 0)">(6/3,\ 2/2,\ 0/6) = (2, 1, 0)</span>.</li>
+      <li>With the slanted basis <span class="m" data-tex="(2, 1)">(2, 1)</span>, <span class="m" data-tex="(1, 2)">(1, 2)</span> the shadows add up to <span class="m" data-tex="(31/5, 32/5) \ne (3, 4)">(31/5, 32/5) \ne (3, 4)</span>; the true coordinates, from a system, are <span class="m" data-tex="(2/3, 5/3)">(2/3, 5/3)</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §6.3</b> (Orthogonal bases and projections), <b>MIT 18.06 Lecture 17</b>.</p>
+  <p class="key"><b>One line to remember.</b> In an orthogonal basis <span class="m" data-tex="c_i = \mathbf b\cdot\mathbf u_i/\mathbf u_i\cdot\mathbf u_i">c_i = \mathbf b\cdot\mathbf u_i/\mathbf u_i\cdot\mathbf u_i</span>: dot products instead of a system.</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="Projection"><span class="no">3</span>Projection onto a subspace</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Which point of a plane W is closest to b? How do you compute it if you know an orthogonal basis of W?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt><span class="m" data-tex="\mathbf p = \operatorname{proj}_W\mathbf b">\mathbf p = \operatorname{proj}_W\mathbf b</span></dt><dd>The projection (shadow) of b on W: the point of W closest to b.</dd>
+    <dt>e = b − p</dt><dd>The error: orthogonal to W; its length <span class="m" data-tex="|\mathbf e|">|\mathbf e|</span> is the distance from b to W.</dd>
+    <dt><span class="m" data-tex="p_1">p₁</span>, <span class="m" data-tex="p_2">p₂</span></dt><dd>The shadows of b on the lines of <span class="m" data-tex="\mathbf u_1">\mathbf u_1</span> and <span class="m" data-tex="\mathbf u_2">\mathbf u_2</span>.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Projection-onto-a-plane derivation strip: b and the plane, a shadow on each line, the sum of shadows and the perpendicular error">
+    <div class="dstep"><span class="dn">1</span><canvas id="d3a" aria-label="The plane W with its orthogonal basis and b off the plane"></canvas>
+      <p class="dt">W is the plane spanned by the orthogonal basis <span class="m" data-tex="\mathbf u_1 \perp \mathbf u_2">\mathbf u_1 \perp \mathbf u_2</span>; b lies off W.</p>
+      <div class="dm" data-tex="W = \operatorname{span}\{\Co{\mathbf u_1}, \Cg{\mathbf u_2}\},\quad \Co{\mathbf u_1}\cdot\Cg{\mathbf u_2} = 0"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d3b" aria-label="The shadows on the two basis lines"></canvas>
+      <p class="dt">Shine b onto each basis line: the projection of chapter 6, twice.</p>
+      <div class="dm" data-tex="\Co{\mathbf p_1} = \tfrac{\mathbf b\cdot\mathbf u_1}{\mathbf u_1\cdot\mathbf u_1}\mathbf u_1,\ \ \Cg{\mathbf p_2} = \tfrac{\mathbf b\cdot\mathbf u_2}{\mathbf u_2\cdot\mathbf u_2}\mathbf u_2"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d3c" aria-label="The sum of the shadows p and the error e perpendicular to the plane"></canvas>
+      <p class="dt">Add the two shadows to get p. The rest, <span class="m" data-tex="\mathbf e = \mathbf b - \mathbf p">\mathbf e = \mathbf b - \mathbf p</span>, is orthogonal to both <span class="m" data-tex="\mathbf u_1">\mathbf u_1</span> and <span class="m" data-tex="\mathbf u_2">\mathbf u_2</span>, hence to all of W.</p>
+      <div class="dm" data-tex="\Cv{\mathbf p} = \Co{\mathbf p_1} + \Cg{\mathbf p_2},\quad \Cv{\mathbf e} = \Cr{\mathbf b} - \Cv{\mathbf p} \perp W"></div></div>
+  </div>
+  <p class="derive-cap">The three pictures rotate together; check from several angles in ③ that e is perpendicular to the plane. If <span class="m" data-tex="\mathbf u_1">\mathbf u_1</span> and <span class="m" data-tex="\mathbf u_2">\mathbf u_2</span> were not orthogonal, the shadows of ② would not add up to p (the slanted basis of section 2).</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Move the red b with the sliders. The violet p is its shadow on the plane; the violet dashed e is perpendicular to the plane.</li>
+      <li>The orange and green arrows are the shadows <span class="m" data-tex="\mathbf p_1">\mathbf p_1</span>, <span class="m" data-tex="\mathbf p_2">\mathbf p_2</span> on the two lines; the dashed parallelogram shows <span class="m" data-tex="\mathbf p = \mathbf p_1 + \mathbf p_2">\mathbf p = \mathbf p_1 + \mathbf p_2</span>.</li>
+      <li>Put b on the plane, for example (2, 0, 1): then <span class="m" data-tex="\mathbf e = \mathbf 0">\mathbf e = \mathbf 0</span> and <span class="m" data-tex="\mathbf p = \mathbf b">\mathbf p = \mathbf b</span>.</li>
+    </ol></div>
+    <div class="ctl">
+      <label><span class="m" data-tex="b_1">b₁</span> <input type="range" id="i3a" min="-1" max="5" step="0.5" value="3"><output id="o3a"></output></label>
+      <label><span class="m" data-tex="b_2">b₂</span> <input type="range" id="i3b" min="-2" max="3" step="0.5" value="1"><output id="o3b"></output></label>
+      <label><span class="m" data-tex="b_3">b₃</span> <input type="range" id="i3c" min="-1" max="5" step="0.5" value="4"><output id="o3c"></output></label>
+    </div>
+    <canvas id="cv3" aria-label="3D figure projecting b onto the plane W"></canvas>
+    <div class="read tex" id="r3" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\Cv{\mathbf p} = \frac{\Cr{\mathbf b}\cdot\Co{\mathbf u_1}}{\Co{\mathbf u_1}\cdot\Co{\mathbf u_1}}\Co{\mathbf u_1} + \frac{\Cr{\mathbf b}\cdot\Cg{\mathbf u_2}}{\Cg{\mathbf u_2}\cdot\Cg{\mathbf u_2}}\Cg{\mathbf u_2} + \cdots,\qquad \Cv{\mathbf e} = \Cr{\mathbf b} - \Cv{\mathbf p} \perp W,\qquad \operatorname{dist}(\mathbf b, W) = |\Cv{\mathbf e}|"></div>
+  <p class="say">In words: with an orthogonal basis of W, adding the shadows of b on the basis lines gives its shadow p on W. The rest, e, is orthogonal to all of W, so p is the point of W closest to b. Pythagoras: for any other w in W, <span class="m" data-tex="|\mathbf b - \mathbf w|^2 = |\mathbf e|^2 + |\mathbf p - \mathbf w|^2 \ge |\mathbf e|^2">|\mathbf b - \mathbf w|^2 = |\mathbf e|^2 + |\mathbf p - \mathbf w|^2 \ge |\mathbf e|^2</span>. Without an orthogonal basis, make one first with Gram–Schmidt (section 5).</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p><span class="m" data-tex="\mathbf u_1 = (1, 1, 0)">\mathbf u_1 = (1, 1, 0)</span>, <span class="m" data-tex="\mathbf u_2 = (1, -1, 1)">\mathbf u_2 = (1, -1, 1)</span> (<span class="m" data-tex="\mathbf u_1\cdot\mathbf u_2 = 0">\mathbf u_1\cdot\mathbf u_2 = 0</span>), <span class="m" data-tex="\mathbf b = (3, 1, 4)">\mathbf b = (3, 1, 4)</span>: <span class="m" data-tex="\mathbf p_1 = (4/2)\mathbf u_1 = (2, 2, 0)">\mathbf p_1 = (4/2)\mathbf u_1 = (2, 2, 0)</span>, <span class="m" data-tex="\mathbf p_2 = (6/3)\mathbf u_2 = (2, -2, 2)">\mathbf p_2 = (6/3)\mathbf u_2 = (2, -2, 2)</span>, <span class="m" data-tex="\mathbf p = (4, 0, 2)">\mathbf p = (4, 0, 2)</span>, <span class="m" data-tex="\mathbf e = (-1, 1, 2)">\mathbf e = (-1, 1, 2)</span>. Check: <span class="m" data-tex="\mathbf e\cdot\mathbf u_1 = 0">\mathbf e\cdot\mathbf u_1 = 0</span>, <span class="m" data-tex="\mathbf e\cdot\mathbf u_2 = 0">\mathbf e\cdot\mathbf u_2 = 0</span>. The distance from b to W is <span class="m" data-tex="|\mathbf e| = \sqrt6 \approx 2.449">|\mathbf e| = \sqrt6 \approx 2.449</span>.</p></div>
+  <p class="ref">Read more: <b>ULA §6.3</b> (orthogonal projections), <b>MIT 18.06 Lecture 15</b> (Projections onto subspaces).</p>
+  <p class="key"><b>One line to remember.</b> With an orthogonal basis, p = the sum of the shadows on the basis lines; <span class="m" data-tex="\mathbf e = \mathbf b - \mathbf p \perp W">\mathbf e = \mathbf b - \mathbf p \perp W</span> and <span class="m" data-tex="|\mathbf e|">|\mathbf e|</span> is the distance.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="W⊥"><span class="no">4</span>The orthogonal complement</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>What shape do all vectors perpendicular to W form? Where does the error e of section 3 live?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>W⊥</dt><dd>'W perp': all vectors orthogonal to every vector of W; always a subspace.</dd>
+    <dt>Nul</dt><dd>The null space: all solutions of <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span> (chapters 4 and 7).</dd>
+    <dt>dim</dt><dd>Dimension: the number of vectors in a basis (chapter 8).</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>'W = plane': W⊥ is the line perpendicular to the plane (violet). The red b splits into its W part p (black) and its W⊥ part e (violet).</li>
+      <li>'W = line': now W⊥ is a plane. Drag an empty spot to rotate and check the right angle.</li>
+      <li>In both cases <span class="m" data-tex="\dim W + \dim W^{\perp} = 3">\dim W + \dim W^{\perp} = 3</span>.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i4s"><span>W</span>
+        <button type="button" data-v="plane" aria-pressed="true">W = plane</button>
+        <button type="button" data-v="line" aria-pressed="false">W = line</button>
+      </div>
+    </div>
+    <canvas id="cv4" aria-label="3D figure of W, W⊥ and the splitting of b"></canvas>
+    <div class="read tex" id="r4" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="W^{\perp} = \{\mathbf x : \mathbf x\cdot\mathbf w = 0 \ \text{for every}\ \mathbf w \in W\} = \operatorname{Nul}\begin{bmatrix} \Co{\mathbf u_1^{T}} \\ \Cg{\mathbf u_2^{T}} \end{bmatrix},\qquad \dim W + \dim W^{\perp} = n,\qquad \Cr{\mathbf b} = \mathbf p + \Cv{\mathbf e}"></div>
+  <p class="say">In words: if x is orthogonal to every basis vector of W, it is orthogonal to all their combinations, that is, to all of W. So W⊥ is the null space of the matrix whose rows are the basis vectors, and for any matrix A the row space and the null space are each other's orthogonal complements (the big picture of chapter 9). Every b splits in exactly one way as <span class="m" data-tex="\mathbf b = \mathbf p + \mathbf e">\mathbf b = \mathbf p + \mathbf e</span> with <span class="m" data-tex="\mathbf p \in W">\mathbf p \in W</span>, <span class="m" data-tex="\mathbf e \in W^{\perp}">\mathbf e \in W^{\perp}</span>, and that p is the projection of section 3.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="W = \operatorname{span}\{(1, 1, 0), (1, -1, 1)\}">W = \operatorname{span}\{(1, 1, 0), (1, -1, 1)\}</span>: <span class="m" data-tex="W^{\perp} = \operatorname{Nul}[1\ 1\ 0;\ 1\ {-1}\ 1] = \operatorname{span}\{(1, -1, -2)\}">W^{\perp} = \operatorname{Nul}[1\ 1\ 0;\ 1\ {-1}\ 1] = \operatorname{span}\{(1, -1, -2)\}</span> (the direction of the cross product of the two vectors). The <span class="m" data-tex="\mathbf e = (-1, 1, 2) = -(1, -1, -2)">\mathbf e = (-1, 1, 2) = -(1, -1, -2)</span> of section 3 lies right on W⊥.</li>
+      <li><span class="m" data-tex="W = \operatorname{span}\{(1, 2, 2)\}">W = \operatorname{span}\{(1, 2, 2)\}</span>: W⊥ is the plane <span class="m" data-tex="x + 2y + 2z = 0">x + 2y + 2z = 0</span> (basis <span class="m" data-tex="(-2, 1, 0)">(-2, 1, 0)</span>, <span class="m" data-tex="(-2, 0, 1)">(-2, 0, 1)</span>). <span class="m" data-tex="\mathbf b = (3, 1, 4)">\mathbf b = (3, 1, 4)</span> splits into <span class="m" data-tex="\mathbf p = \tfrac{13}{9}(1, 2, 2) \approx (1.444, 2.889, 2.889)">\mathbf p = \tfrac{13}{9}(1, 2, 2) \approx (1.444, 2.889, 2.889)</span> and <span class="m" data-tex="\mathbf e = (14/9, -17/9, 10/9)">\mathbf e = (14/9, -17/9, 10/9)</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §6.2</b> (Orthogonal complements and the matrix transpose), <b>MIT 18.06 Lecture 14</b>.</p>
+  <p class="key"><b>One line to remember.</b> W⊥ = the null space of the basis vectors stacked as rows; <span class="m" data-tex="\dim W + \dim W^{\perp} = n">\dim W + \dim W^{\perp} = n</span>; <span class="m" data-tex="\mathbf b = \mathbf p + \mathbf e">\mathbf b = \mathbf p + \mathbf e</span> splits in only one way.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="Gram–Schmidt"><span class="no">5</span>Gram–Schmidt: straightening a basis</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>How do you turn a slanted basis <span class="m" data-tex="\mathbf v_1, \mathbf v_2, \mathbf v_3">\mathbf v_1, \mathbf v_2, \mathbf v_3</span> into an orthogonal basis of the same space?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt><span class="m" data-tex="v_1">v₁</span>, <span class="m" data-tex="v_2">v₂</span>, <span class="m" data-tex="v_3">v₃</span></dt><dd>The starting basis (not orthogonal).</dd>
+    <dt><span class="m" data-tex="u_1">u₁</span>, <span class="m" data-tex="u_2">u₂</span>, <span class="m" data-tex="u_3">u₃</span></dt><dd>The orthogonal basis Gram–Schmidt builds; at every step <span class="m" data-tex="\operatorname{span}\{\mathbf u_1, \ldots, \mathbf u_k\} = \operatorname{span}\{\mathbf v_1, \ldots, \mathbf v_k\}">\operatorname{span}\{\mathbf u_1, \ldots, \mathbf u_k\} = \operatorname{span}\{\mathbf v_1, \ldots, \mathbf v_k\}</span>.</dd>
+    <dt>q = u / |u|</dt><dd>The orthonormal vector obtained by dividing by the length.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Gram–Schmidt derivation strip: u₁ = v₁, subtract a shadow from v₂, subtract the shadow on a plane from v₃">
+    <div class="dstep"><span class="dn">1</span><canvas id="d5a" aria-label="u₁ = v₁ and the shadow of v₂"></canvas>
+      <p class="dt">Keep the first vector: <span class="m" data-tex="\mathbf u_1 = \mathbf v_1">\mathbf u_1 = \mathbf v_1</span>. Look at the shadow of <span class="m" data-tex="\mathbf v_2">\mathbf v_2</span> on <span class="m" data-tex="\mathbf u_1">\mathbf u_1</span> (orange dashed).</p>
+      <div class="dm" data-tex="\Cv{\mathbf u_1} = \Co{\mathbf v_1}"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d5b" aria-label="u₂, with the shadow removed, at a right angle to u₁"></canvas>
+      <p class="dt">Subtract that shadow from <span class="m" data-tex="\mathbf v_2">\mathbf v_2</span>: the remainder <span class="m" data-tex="\mathbf u_2">\mathbf u_2</span> is at a right angle to <span class="m" data-tex="\mathbf u_1">\mathbf u_1</span> (the same reason as the e of section 3).</p>
+      <div class="dm" data-tex="\Cv{\mathbf u_2} = \Cg{\mathbf v_2} - \tfrac{\mathbf v_2\cdot\mathbf u_1}{\mathbf u_1\cdot\mathbf u_1}\mathbf u_1"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d5c" aria-label="u₃, with the shadow on the u₁, u₂ plane removed"></canvas>
+      <p class="dt">Subtract from <span class="m" data-tex="\mathbf v_3">\mathbf v_3</span> its shadow on the plane of <span class="m" data-tex="\mathbf u_1">\mathbf u_1</span>, <span class="m" data-tex="\mathbf u_2">\mathbf u_2</span>: the remainder <span class="m" data-tex="\mathbf u_3">\mathbf u_3</span> is perpendicular to that plane.</p>
+      <div class="dm" data-tex="\Cv{\mathbf u_3} = \Cb{\mathbf v_3} - \tfrac{\mathbf v_3\cdot\mathbf u_1}{\mathbf u_1\cdot\mathbf u_1}\mathbf u_1 - \tfrac{\mathbf v_3\cdot\mathbf u_2}{\mathbf u_2\cdot\mathbf u_2}\mathbf u_2"></div></div>
+  </div>
+  <p class="derive-cap">The three pictures rotate together. Every step does the same thing: new vector − (its shadows on the orthogonal directions built so far). What is subtracted is a combination of earlier vectors, so the span does not change.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Step with 'next'. Check the right-angle marks: each new violet vector meets the earlier ones at right angles.</li>
+      <li>Drag an empty spot to rotate. At the last step <span class="m" data-tex="\mathbf q_1, \mathbf q_2, \mathbf q_3">\mathbf q_1, \mathbf q_2, \mathbf q_3</span> are three mutually perpendicular unit vectors; the grey circles are great circles of the unit sphere.</li>
+    </ol></div>
+    <div class="ctl stepbar">
+      <button type="button" id="b5r">⏮ Start</button>
+      <button type="button" id="b5b">◀ Back</button>
+      <button type="button" id="b5n">Next ▶</button>
+      <span class="slab" id="l5"></span>
+      <span class="sop" id="o5"></span>
+    </div>
+    <canvas id="cv5" aria-label="3D figure of Gram–Schmidt one step at a time"></canvas>
+    <div class="read tex" id="r5" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\Cv{\mathbf u_k} = \mathbf v_k - \sum_{i \lt k} \frac{\mathbf v_k\cdot\mathbf u_i}{\mathbf u_i\cdot\mathbf u_i}\,\mathbf u_i,\qquad \mathbf q_k = \frac{\Cv{\mathbf u_k}}{|\Cv{\mathbf u_k}|}"></div>
+  <p class="say">In words: subtract from a new vector its shadows on the orthogonal directions built so far, and the remainder is orthogonal to all of them. Repeating this one vector at a time is Gram–Schmidt. You may rescale a u to clear fractions, since only its direction matters. If some step gives <span class="m" data-tex="\mathbf u = \mathbf 0">\mathbf u = \mathbf 0</span>, that v depended on the earlier vectors.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <ol>
+      <li><span class="m" data-tex="\mathbf v_1 = (1, 1, 0)">\mathbf v_1 = (1, 1, 0)</span>, <span class="m" data-tex="\mathbf v_2 = (1, 0, 1)">\mathbf v_2 = (1, 0, 1)</span>, <span class="m" data-tex="\mathbf v_3 = (0, 1, 1)">\mathbf v_3 = (0, 1, 1)</span>. <span class="m" data-tex="\mathbf u_1 = (1, 1, 0)">\mathbf u_1 = (1, 1, 0)</span>.</li>
+      <li><span class="m" data-tex="\mathbf v_2\cdot\mathbf u_1 = 1">\mathbf v_2\cdot\mathbf u_1 = 1</span>, <span class="m" data-tex="\mathbf u_1\cdot\mathbf u_1 = 2">\mathbf u_1\cdot\mathbf u_1 = 2</span> → <span class="m" data-tex="\mathbf u_2 = \mathbf v_2 - \tfrac12\mathbf u_1 = (\tfrac12, -\tfrac12, 1)">\mathbf u_2 = \mathbf v_2 - \tfrac12\mathbf u_1 = (\tfrac12, -\tfrac12, 1)</span>; doubled, <span class="m" data-tex="(1, -1, 2)">(1, -1, 2)</span>.</li>
+      <li><span class="m" data-tex="\mathbf v_3\cdot\mathbf u_1 = 1">\mathbf v_3\cdot\mathbf u_1 = 1</span>, <span class="m" data-tex="\mathbf v_3\cdot(1, -1, 2) = 1">\mathbf v_3\cdot(1, -1, 2) = 1</span>, <span class="m" data-tex="(1, -1, 2)\cdot(1, -1, 2) = 6">(1, -1, 2)\cdot(1, -1, 2) = 6</span> → <span class="m" data-tex="\mathbf u_3 = \mathbf v_3 - \tfrac12(1, 1, 0) - \tfrac16(1, -1, 2) = (-\tfrac23, \tfrac23, \tfrac23)">\mathbf u_3 = \mathbf v_3 - \tfrac12(1, 1, 0) - \tfrac16(1, -1, 2) = (-\tfrac23, \tfrac23, \tfrac23)</span>; times 3/2, <span class="m" data-tex="(-1, 1, 1)">(-1, 1, 1)</span>.</li>
+      <li><span class="m" data-tex="\mathbf q_1 = (1, 1, 0)/\sqrt2">\mathbf q_1 = (1, 1, 0)/\sqrt2</span>, <span class="m" data-tex="\mathbf q_2 = (1, -1, 2)/\sqrt6">\mathbf q_2 = (1, -1, 2)/\sqrt6</span>, <span class="m" data-tex="\mathbf q_3 = (-1, 1, 1)/\sqrt3">\mathbf q_3 = (-1, 1, 1)/\sqrt3</span>. Check: all three pairwise dot products are 0.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §6.4</b> (Finding orthogonal bases), <b>MIT 18.06 Lecture 17</b> (Orthogonal matrices and Gram-Schmidt).</p>
+  <p class="key"><b>One line to remember.</b> <span class="m" data-tex="\mathbf u_k = \mathbf v_k -">\mathbf u_k = \mathbf v_k -</span> (the sum of its shadows on the earlier u's); divide by lengths at the end for an orthonormal basis.</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="QR"><span class="no">6</span>QR factorization</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>If you keep the dot products used in Gram–Schmidt instead of throwing them away, what do you get?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>Q</dt><dd>The matrix with orthonormal columns <span class="m" data-tex="\mathbf q_1, \mathbf q_2, \ldots">\mathbf q_1, \mathbf q_2, \ldots</span>; <span class="m" data-tex="Q^{T}Q = I">Q^{T}Q = I</span>.</dd>
+    <dt>R</dt><dd>An upper triangular matrix (zeros below the diagonal), <span class="m" data-tex="r_{ij} = \mathbf q_i\cdot\mathbf a_j">r_{ij} = \mathbf q_i\cdot\mathbf a_j</span>.</dd>
+    <dt>A = QR</dt><dd>Always possible when the columns of A are independent (Gram–Schmidt).</dd>
+  </dl></div>
+  <div class="derive" aria-label="QR derivation strip: a₁ = r₁₁q₁, a₂ = shadow + height, reading R off the q grid">
+    <div class="dstep"><span class="dn">1</span><canvas id="d6a" aria-label="The unit vector q₁ along a₁"></canvas>
+      <p class="dt"><span class="m" data-tex="\mathbf q_1">\mathbf q_1</span> is the unit vector along <span class="m" data-tex="\mathbf a_1">\mathbf a_1</span>: <span class="m" data-tex="\mathbf a_1 = r_{11}\mathbf q_1">\mathbf a_1 = r_{11}\mathbf q_1</span> with <span class="m" data-tex="r_{11} = |\mathbf a_1| = 5">r_{11} = |\mathbf a_1| = 5</span>.</p>
+      <div class="dm" data-tex="\Co{\mathbf a_1} = \Cv{5}\,\mathbf q_1"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d6b" aria-label="a₂ split into its shadow on q₁ and its height"></canvas>
+      <p class="dt"><span class="m" data-tex="\mathbf a_2">\mathbf a_2</span> = its shadow on <span class="m" data-tex="\mathbf q_1">\mathbf q_1</span> (<span class="m" data-tex="r_{12} = \mathbf q_1\cdot\mathbf a_2 = 2">r_{12} = \mathbf q_1\cdot\mathbf a_2 = 2</span>) + the perpendicular height (<span class="m" data-tex="r_{22} = 1">r_{22} = 1</span>) times <span class="m" data-tex="\mathbf q_2">\mathbf q_2</span>.</p>
+      <div class="dm" data-tex="\Cg{\mathbf a_2} = \Cv{2}\,\mathbf q_1 + \Cv{1}\,\mathbf q_2"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d6c" aria-label="The coordinates of a₁, a₂ in the q₁, q₂ grid"></canvas>
+      <p class="dt">The columns of R = the coordinates of <span class="m" data-tex="\mathbf a_1">\mathbf a_1</span>, <span class="m" data-tex="\mathbf a_2">\mathbf a_2</span> in the q grid (violet). <span class="m" data-tex="\mathbf a_1">\mathbf a_1</span> has no <span class="m" data-tex="\mathbf q_2">\mathbf q_2</span> part, so the lower-left entry is 0.</p>
+      <div class="dm" data-tex="A = Q\begin{bmatrix} \Cv{5} & \Cv{2} \\ 0 & \Cv{1} \end{bmatrix}"></div></div>
+  </div>
+  <p class="derive-cap">Do the same with n columns: each <span class="m" data-tex="\mathbf a_j">\mathbf a_j</span> uses only <span class="m" data-tex="\mathbf q_1, \ldots, \mathbf q_j">\mathbf q_1, \ldots, \mathbf q_j</span>, so R is always upper triangular.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Drag the tips of the orange <span class="m" data-tex="\mathbf a_1">\mathbf a_1</span> and the green <span class="m" data-tex="\mathbf a_2">\mathbf a_2</span>. The violet <span class="m" data-tex="\mathbf q_1">\mathbf q_1</span>, <span class="m" data-tex="\mathbf q_2">\mathbf q_2</span> always have length 1 and stay perpendicular.</li>
+      <li>The thick violet segment is the shadow <span class="m" data-tex="r_{12}">r_{12}</span> of <span class="m" data-tex="\mathbf a_2">\mathbf a_2</span>, the green dashed segment its height <span class="m" data-tex="r_{22}">r_{22}</span>; find both in R below.</li>
+      <li>Make <span class="m" data-tex="\mathbf a_2">\mathbf a_2</span> parallel to <span class="m" data-tex="\mathbf a_1">\mathbf a_1</span>: <span class="m" data-tex="r_{22} = 0">r_{22} = 0</span>, and with dependent columns Q cannot be built.</li>
+    </ol></div>
+    <canvas id="cv6" aria-label="Figure of the QR factorization of two columns"></canvas>
+    <div class="read tex" id="r6" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\begin{bmatrix} \Co{\mathbf a_1} & \Cg{\mathbf a_2} & \Cb{\mathbf a_3} \end{bmatrix} = \begin{bmatrix} \mathbf q_1 & \mathbf q_2 & \mathbf q_3 \end{bmatrix} \begin{bmatrix} \mathbf q_1\cdot\Co{\mathbf a_1} & \mathbf q_1\cdot\Cg{\mathbf a_2} & \mathbf q_1\cdot\Cb{\mathbf a_3} \\ 0 & \mathbf q_2\cdot\Cg{\mathbf a_2} & \mathbf q_2\cdot\Cb{\mathbf a_3} \\ 0 & 0 & \mathbf q_3\cdot\Cb{\mathbf a_3} \end{bmatrix} = QR,\qquad R = Q^{T}A"></div>
+  <p class="say">In words: in Gram–Schmidt each <span class="m" data-tex="\mathbf a_j">\mathbf a_j</span> is written with <span class="m" data-tex="\mathbf q_1, \ldots, \mathbf q_j">\mathbf q_1, \ldots, \mathbf q_j</span> only. Those coefficients (the coordinates of section 2, that is, dot products) form column j of R, which is why R is upper triangular. Q has orthonormal columns, so <span class="m" data-tex="Q^{T}Q = I">Q^{T}Q = I</span> and <span class="m" data-tex="R = Q^{T}A">R = Q^{T}A</span>. QR is the standard, numerically stable way to solve least squares (chapter 11).</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li>2D: <span class="m" data-tex="\mathbf a_1 = (3, 4)">\mathbf a_1 = (3, 4)</span>, <span class="m" data-tex="\mathbf a_2 = (2, 1)">\mathbf a_2 = (2, 1)</span>. <span class="m" data-tex="\mathbf q_1 = (0.6, 0.8)">\mathbf q_1 = (0.6, 0.8)</span>, <span class="m" data-tex="r_{11} = 5">r_{11} = 5</span>; <span class="m" data-tex="r_{12} = \mathbf q_1\cdot\mathbf a_2 = 2">r_{12} = \mathbf q_1\cdot\mathbf a_2 = 2</span>; <span class="m" data-tex="\mathbf a_2 - 2\mathbf q_1 = (0.8, -0.6)">\mathbf a_2 - 2\mathbf q_1 = (0.8, -0.6)</span>, so <span class="m" data-tex="r_{22} = 1">r_{22} = 1</span> and <span class="m" data-tex="\mathbf q_2 = (0.8, -0.6)">\mathbf q_2 = (0.8, -0.6)</span>. <span class="m" data-tex="Q = [0.6\ 0.8;\ 0.8\ {-0.6}]">Q = [0.6\ 0.8;\ 0.8\ {-0.6}]</span>, <span class="m" data-tex="R = [5\ 2;\ 0\ 1]">R = [5\ 2;\ 0\ 1]</span>, <span class="m" data-tex="QR = A">QR = A</span>.</li>
+      <li>For the A = [<span class="m" data-tex="v_1">v₁</span> <span class="m" data-tex="v_2">v₂</span> <span class="m" data-tex="v_3">v₃</span>] of section 5: <span class="m" data-tex="R = Q^{T}A = [\sqrt2\ \ \tfrac{\sqrt2}{2}\ \ \tfrac{\sqrt2}{2};\ 0\ \ \tfrac{\sqrt6}{2}\ \ \tfrac{\sqrt6}{6};\ 0\ \ 0\ \ \tfrac{2\sqrt3}{3}] \approx [1.414\ \ 0.707\ \ 0.707;\ 0\ \ 1.225\ \ 0.408;\ 0\ \ 0\ \ 1.155]">R = Q^{T}A = [\sqrt2\ \ \tfrac{\sqrt2}{2}\ \ \tfrac{\sqrt2}{2};\ 0\ \ \tfrac{\sqrt6}{2}\ \ \tfrac{\sqrt6}{6};\ 0\ \ 0\ \ \tfrac{2\sqrt3}{3}] \approx [1.414\ \ 0.707\ \ 0.707;\ 0\ \ 1.225\ \ 0.408;\ 0\ \ 0\ \ 1.155]</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §6.4</b> (QR factorizations), <b>MIT 18.06 Lecture 17</b>.</p>
+  <p class="key"><b>One line to remember.</b> <span class="m" data-tex="A = QR">A = QR</span>: Q holds the orthonormal columns from Gram–Schmidt, and <span class="m" data-tex="R = Q^{T}A">R = Q^{T}A</span> holds the dot products used (upper triangular).</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="Orthogonal matrices"><span class="no">7</span>Orthogonal matrices keep lengths and angles</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Which matrices keep every length and angle? What is the inverse of such a matrix?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>orthogonal matrix</dt><dd>A square matrix with orthonormal columns: <span class="m" data-tex="Q^{T}Q = I">Q^{T}Q = I</span>, <span class="m" data-tex="Q^{-1} = Q^{T}">Q^{-1} = Q^{T}</span>.</dd>
+    <dt>rotation, reflection</dt><dd>A 2×2 orthogonal matrix is a rotation (det = 1) or a reflection (det = −1).</dd>
+    <dt>shear</dt><dd>For comparison: a map that slides one way, like <span class="m" data-tex="[1\ k;\ 0\ 1]">[1\ k;\ 0\ 1]</span>; not orthogonal.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>'Rotation': changing θ turns the orange x and the green y together (dashed = start). Their lengths and the angle between them stay put, and the unit circle goes to itself.</li>
+      <li>'Reflection': the mirror image in the violet dashed line. Lengths and angles stay, but det = −1 (the sense of turning flips).</li>
+      <li>'Shear (compare)': not an orthogonal matrix. The unit circle becomes an ellipse and lengths and angles change.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i7s"><span>Matrix</span>
+        <button type="button" data-v="rot" aria-pressed="true">rotation</button>
+        <button type="button" data-v="ref" aria-pressed="false">reflection</button>
+        <button type="button" data-v="shear" aria-pressed="false">shear (compare)</button>
+      </div>
+      <label>θ <input type="range" id="i7t" min="-180" max="180" step="1" value="53"><output id="o7t"></output></label>
+    </div>
+    <canvas id="cv7" aria-label="What a rotation, a reflection and a shear do to vectors and the unit circle"></canvas>
+    <div class="read tex" id="r7" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="Q^{T}Q = I \;\Longrightarrow\; |Q\mathbf x|^2 = (Q\mathbf x)^{T}(Q\mathbf x) = \mathbf x^{T}Q^{T}Q\,\mathbf x = |\mathbf x|^2,\qquad (Q\mathbf x)\cdot(Q\mathbf y) = \mathbf x\cdot\mathbf y,\qquad Q^{-1} = Q^{T}"></div>
+  <p class="say">In words: <span class="m" data-tex="Q^{T}Q = I">Q^{T}Q = I</span> says the columns are orthonormal, and then Q keeps every dot product; with dot products kept, lengths (<span class="m" data-tex="\sqrt{\mathbf x\cdot\mathbf x}">\sqrt{\mathbf x\cdot\mathbf x}</span>) and angles (cos θ) are kept too. In 2×2 the only ones are rotations and reflections, and the inverse needs no computation: <span class="m" data-tex="Q^{-1} = Q^{T}">Q^{-1} = Q^{T}</span>. That is why Q is a safe matrix in numerical work: it does not magnify errors.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="Q = [3/5\ \ {-4/5};\ 4/5\ \ 3/5]">Q = [3/5\ \ {-4/5};\ 4/5\ \ 3/5]</span> (a rotation by about 53.13°): <span class="m" data-tex="Q^{T}Q = I">Q^{T}Q = I</span>. For <span class="m" data-tex="\mathbf x = (3, 4)">\mathbf x = (3, 4)</span>, <span class="m" data-tex="Q\mathbf x = (-7/5, 24/5)">Q\mathbf x = (-7/5, 24/5)</span> and <span class="m" data-tex="|Q\mathbf x| = 5 = |\mathbf x|">|Q\mathbf x| = 5 = |\mathbf x|</span>.</li>
+      <li>Compare the shear <span class="m" data-tex="S = [1\ 1;\ 0\ 1]">S = [1\ 1;\ 0\ 1]</span> with <span class="m" data-tex="\mathbf x = (2, 1)">\mathbf x = (2, 1)</span>: <span class="m" data-tex="|S\mathbf x| = \sqrt{10} \approx 3.162">|S\mathbf x| = \sqrt{10} \approx 3.162</span> but <span class="m" data-tex="|\mathbf x| = \sqrt5 \approx 2.236">|\mathbf x| = \sqrt5 \approx 2.236</span>; the length changes.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>ULA §6.3</b>, <b>MIT 18.06 Lecture 17</b> (Orthogonal matrices and Gram-Schmidt).</p>
+  <p class="key"><b>One line to remember.</b> <span class="m" data-tex="Q^{T}Q = I">Q^{T}Q = I</span> ⇔ orthonormal columns ⇔ lengths and angles preserved; <span class="m" data-tex="Q^{-1} = Q^{T}">Q^{-1} = Q^{T}</span>.</p>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2 data-short="Problems"><span class="no">8</span>Problems</h2>
+  <div class="prob"><p class="q"><b>P1.</b> Find the angle between <span class="m" data-tex="\mathbf a = (1, 2, 2, 0)">\mathbf a = (1, 2, 2, 0)</span> and <span class="m" data-tex="\mathbf b = (2, 0, 1, 2)">\mathbf b = (2, 0, 1, 2)</span> in R⁴, and check Cauchy–Schwarz.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="\mathbf a\cdot\mathbf b = 2 + 0 + 2 + 0 = 4">\mathbf a\cdot\mathbf b = 2 + 0 + 2 + 0 = 4</span>, <span class="m" data-tex="|\mathbf a| = 3">|\mathbf a| = 3</span>, <span class="m" data-tex="|\mathbf b| = 3">|\mathbf b| = 3</span>.</li><li><span class="m" data-tex="4 \le 9">4 \le 9</span> holds; <span class="m" data-tex="\cos\theta = 4/9">\cos\theta = 4/9</span> → <span class="m" data-tex="\theta \approx 63.61°">\theta \approx 63.61°</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P2.</b> Check that <span class="m" data-tex="\mathbf u_1 = (1, 1, 1)">\mathbf u_1 = (1, 1, 1)</span>, <span class="m" data-tex="\mathbf u_2 = (1, -1, 0)">\mathbf u_2 = (1, -1, 0)</span>, <span class="m" data-tex="\mathbf u_3 = (1, 1, -2)">\mathbf u_3 = (1, 1, -2)</span> form an orthogonal basis, and find the coordinates of <span class="m" data-tex="\mathbf x = (4, 2, 0)">\mathbf x = (4, 2, 0)</span> by dot products.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="\mathbf u_1\cdot\mathbf u_2 = 0">\mathbf u_1\cdot\mathbf u_2 = 0</span>, <span class="m" data-tex="\mathbf u_1\cdot\mathbf u_3 = 0">\mathbf u_1\cdot\mathbf u_3 = 0</span>, <span class="m" data-tex="\mathbf u_2\cdot\mathbf u_3 = 0">\mathbf u_2\cdot\mathbf u_3 = 0</span>: three nonzero orthogonal vectors, so a basis of R³.</li><li><span class="m" data-tex="c_1 = 6/3 = 2">c_1 = 6/3 = 2</span>, <span class="m" data-tex="c_2 = 2/2 = 1">c_2 = 2/2 = 1</span>, <span class="m" data-tex="c_3 = 6/6 = 1">c_3 = 6/6 = 1</span>.</li><li>Check: <span class="m" data-tex="2(1, 1, 1) + (1, -1, 0) + (1, 1, -2) = (4, 2, 0)">2(1, 1, 1) + (1, -1, 0) + (1, 1, -2) = (4, 2, 0)</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P3.</b> Find the projection of <span class="m" data-tex="\mathbf b = (1, 2, 3)">\mathbf b = (1, 2, 3)</span> onto the line along <span class="m" data-tex="\mathbf a = (1, 1, 1)">\mathbf a = (1, 1, 1)</span> and the distance from b to that line.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="\mathbf p = (6/3)\mathbf a = (2, 2, 2)">\mathbf p = (6/3)\mathbf a = (2, 2, 2)</span>.</li><li><span class="m" data-tex="\mathbf e = (-1, 0, 1)">\mathbf e = (-1, 0, 1)</span>, <span class="m" data-tex="\mathbf e\cdot\mathbf a = 0">\mathbf e\cdot\mathbf a = 0</span>; distance <span class="m" data-tex="|\mathbf e| = \sqrt2 \approx 1.414">|\mathbf e| = \sqrt2 \approx 1.414</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P4.</b> For <span class="m" data-tex="W = \operatorname{span}\{(1, 0, 1), (1, 1, -1)\}">W = \operatorname{span}\{(1, 0, 1), (1, 1, -1)\}</span>, find the projection of <span class="m" data-tex="\mathbf b = (2, 3, 4)">\mathbf b = (2, 3, 4)</span> on W and the distance from b to W.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>The two vectors are orthogonal (<span class="m" data-tex="1 + 0 - 1 = 0">1 + 0 - 1 = 0</span>), so the formula of section 3 applies directly.</li><li><span class="m" data-tex="\mathbf p = \tfrac62(1, 0, 1) + \tfrac13(1, 1, -1) = (10/3, 1/3, 8/3)">\mathbf p = \tfrac62(1, 0, 1) + \tfrac13(1, 1, -1) = (10/3, 1/3, 8/3)</span>.</li><li><span class="m" data-tex="\mathbf e = (-4/3, 8/3, 4/3)">\mathbf e = (-4/3, 8/3, 4/3)</span>, with zero dot products against both basis vectors; distance <span class="m" data-tex="|\mathbf e| = \tfrac43\sqrt6 \approx 3.266">|\mathbf e| = \tfrac43\sqrt6 \approx 3.266</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P5.</b> Find a basis and the dimension of W⊥ for <span class="m" data-tex="W = \operatorname{span}\{(1, 2, -1)\}">W = \operatorname{span}\{(1, 2, -1)\}</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>W⊥ = the plane <span class="m" data-tex="x + 2y - z = 0">x + 2y - z = 0</span> = <span class="m" data-tex="\operatorname{Nul}[1\ 2\ {-1}]">\operatorname{Nul}[1\ 2\ {-1}]</span>.</li><li>With y, z free: basis <span class="m" data-tex="(-2, 1, 0)">(-2, 1, 0)</span>, <span class="m" data-tex="(1, 0, 1)">(1, 0, 1)</span>; dimension 2 (<span class="m" data-tex="1 + 2 = 3">1 + 2 = 3</span>).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P6.</b> Apply Gram–Schmidt to <span class="m" data-tex="\mathbf v_1 = (1, 2, 2)">\mathbf v_1 = (1, 2, 2)</span>, <span class="m" data-tex="\mathbf v_2 = (3, 3, 0)">\mathbf v_2 = (3, 3, 0)</span> to get an orthonormal basis.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="\mathbf u_1 = (1, 2, 2)">\mathbf u_1 = (1, 2, 2)</span>, <span class="m" data-tex="\mathbf u_1\cdot\mathbf u_1 = 9">\mathbf u_1\cdot\mathbf u_1 = 9</span>, <span class="m" data-tex="\mathbf v_2\cdot\mathbf u_1 = 9">\mathbf v_2\cdot\mathbf u_1 = 9</span>.</li><li><span class="m" data-tex="\mathbf u_2 = \mathbf v_2 - \mathbf u_1 = (2, 1, -2)">\mathbf u_2 = \mathbf v_2 - \mathbf u_1 = (2, 1, -2)</span>.</li><li>Both have length 3: <span class="m" data-tex="\mathbf q_1 = \tfrac13(1, 2, 2)">\mathbf q_1 = \tfrac13(1, 2, 2)</span>, <span class="m" data-tex="\mathbf q_2 = \tfrac13(2, 1, -2)">\mathbf q_2 = \tfrac13(2, 1, -2)</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P7.</b> Show that <span class="m" data-tex="Q = \tfrac13[1\ 2\ 2;\ 2\ 1\ {-2};\ 2\ {-2}\ 1]">Q = \tfrac13[1\ 2\ 2;\ 2\ 1\ {-2};\ 2\ {-2}\ 1]</span> is an orthogonal matrix and solve <span class="m" data-tex="Q\mathbf x = (3, 0, 0)">Q\mathbf x = (3, 0, 0)</span> without computing an inverse.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>Column dot products: <span class="m" data-tex="(2 + 2 - 4)/9 = 0">(2 + 2 - 4)/9 = 0</span>, <span class="m" data-tex="(2 - 4 + 2)/9 = 0">(2 - 4 + 2)/9 = 0</span>, <span class="m" data-tex="(4 - 2 - 2)/9 = 0">(4 - 2 - 2)/9 = 0</span>; every length is <span class="m" data-tex="\sqrt9/3 = 1">\sqrt9/3 = 1</span>, so <span class="m" data-tex="Q^{T}Q = I">Q^{T}Q = I</span>.</li><li><span class="m" data-tex="\mathbf x = Q^{T}(3, 0, 0) = (1, 2, 2)">\mathbf x = Q^{T}(3, 0, 0) = (1, 2, 2)</span>. Check: <span class="m" data-tex="Q\mathbf x = \tfrac13(9, 0, 0) = (3, 0, 0)">Q\mathbf x = \tfrac13(9, 0, 0) = (3, 0, 0)</span>.</li></ol></details></div>
+</section>
+
+<!-- 9 exam-style problems -->
+<section id="sx">
+  <h2 data-short="Exam prep"><span class="no">9</span>Exam-style problems</h2>
+  <div class="tip"><p class="tag">WHAT EXAMS USUALLY ASK FROM THIS CHAPTER</p><ul class="plain">
+    <li>Gram–Schmidt on about three vectors for an orthogonal or orthonormal basis, then R in the QR factorization.</li>
+    <li>Projection onto a subspace and the distance to it (Gram–Schmidt first if the basis is not orthogonal).</li>
+    <li>A basis of W⊥ as a null space, checking <span class="m" data-tex="\dim W + \dim W^{\perp} = n">\dim W + \dim W^{\perp} = n</span>.</li>
+    <li>Properties of orthogonal matrices (fill in entries, det, inverse = transpose).</li>
+    <li>Angles and <span class="m" data-tex="|\mathbf u \pm \mathbf v|">|\mathbf u \pm \mathbf v|</span> from lengths and dot products only; true/false.</li>
+  </ul></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: Gram–Schmidt + QR</span><span class="chip lvl">★★</span><span class="chip">about 12 min</span></p>
+    <p class="q"><b>E1.</b> For <span class="m" data-tex="\mathbf v_1 = (1, 1, 1, 1)">\mathbf v_1 = (1, 1, 1, 1)</span>, <span class="m" data-tex="\mathbf v_2 = (1, 1, 0, 0)">\mathbf v_2 = (1, 1, 0, 0)</span>, <span class="m" data-tex="\mathbf v_3 = (1, 0, 0, 0)">\mathbf v_3 = (1, 0, 0, 0)</span> in R⁴</p>
+    <ol class="parts"><li>build an orthogonal basis with Gram–Schmidt;</li><li>write the orthonormal basis <span class="m" data-tex="\mathbf q_1, \mathbf q_2, \mathbf q_3">\mathbf q_1, \mathbf q_2, \mathbf q_3</span>;</li><li>find R in <span class="m" data-tex="A = [\mathbf v_1\ \mathbf v_2\ \mathbf v_3] = QR">A = [\mathbf v_1\ \mathbf v_2\ \mathbf v_3] = QR</span>.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li><span class="m" data-tex="\mathbf u_1 = (1, 1, 1, 1)">\mathbf u_1 = (1, 1, 1, 1)</span>. <span class="m" data-tex="\mathbf v_2\cdot\mathbf u_1 = 2">\mathbf v_2\cdot\mathbf u_1 = 2</span>, <span class="m" data-tex="\mathbf u_1\cdot\mathbf u_1 = 4">\mathbf u_1\cdot\mathbf u_1 = 4</span> → <span class="m" data-tex="\mathbf u_2 = \mathbf v_2 - \tfrac12\mathbf u_1 = (\tfrac12, \tfrac12, -\tfrac12, -\tfrac12)">\mathbf u_2 = \mathbf v_2 - \tfrac12\mathbf u_1 = (\tfrac12, \tfrac12, -\tfrac12, -\tfrac12)</span>.</li>
+      <li><span class="m" data-tex="\mathbf v_3\cdot\mathbf u_1 = 1">\mathbf v_3\cdot\mathbf u_1 = 1</span>, <span class="m" data-tex="\mathbf v_3\cdot\mathbf u_2 = \tfrac12">\mathbf v_3\cdot\mathbf u_2 = \tfrac12</span>, <span class="m" data-tex="\mathbf u_2\cdot\mathbf u_2 = 1">\mathbf u_2\cdot\mathbf u_2 = 1</span> → <span class="m" data-tex="\mathbf u_3 = \mathbf v_3 - \tfrac14\mathbf u_1 - \tfrac12\mathbf u_2 = (\tfrac12, -\tfrac12, 0, 0)">\mathbf u_3 = \mathbf v_3 - \tfrac14\mathbf u_1 - \tfrac12\mathbf u_2 = (\tfrac12, -\tfrac12, 0, 0)</span>.</li>
+      <li>(b) <span class="m" data-tex="\mathbf q_1 = \tfrac12(1, 1, 1, 1)">\mathbf q_1 = \tfrac12(1, 1, 1, 1)</span>, <span class="m" data-tex="\mathbf q_2 = \tfrac12(1, 1, -1, -1)">\mathbf q_2 = \tfrac12(1, 1, -1, -1)</span>, <span class="m" data-tex="\mathbf q_3 = \tfrac{1}{\sqrt2}(1, -1, 0, 0)">\mathbf q_3 = \tfrac{1}{\sqrt2}(1, -1, 0, 0)</span>.</li>
+      <li>(c) <span class="m" data-tex="r_{ij} = \mathbf q_i\cdot\mathbf v_j">r_{ij} = \mathbf q_i\cdot\mathbf v_j</span>: <span class="m" data-tex="R = [2\ \ 1\ \ \tfrac12;\ 0\ \ 1\ \ \tfrac12;\ 0\ \ 0\ \ \tfrac{1}{\sqrt2}]">R = [2\ \ 1\ \ \tfrac12;\ 0\ \ 1\ \ \tfrac12;\ 0\ \ 0\ \ \tfrac{1}{\sqrt2}]</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Subtracting the shadow on <span class="m" data-tex="\mathbf v_2">\mathbf v_2</span> when building <span class="m" data-tex="\mathbf u_3">\mathbf u_3</span>. Subtract the shadows on the orthogonal vectors already built, <span class="m" data-tex="\mathbf u_1">\mathbf u_1</span> and <span class="m" data-tex="\mathbf u_2">\mathbf u_2</span>.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: closest point and distance to a plane</span><span class="chip lvl">★★</span><span class="chip">about 10 min</span></p>
+    <p class="q"><b>E2.</b> <span class="m" data-tex="W = \operatorname{span}\{(1, 1, 0), (1, 2, 1)\}">W = \operatorname{span}\{(1, 1, 0), (1, 2, 1)\}</span>, <span class="m" data-tex="\mathbf b = (2, 0, 3)">\mathbf b = (2, 0, 3)</span>.</p>
+    <ol class="parts"><li>Find an orthogonal basis of W.</li><li>Find the point of W closest to b.</li><li>Find the distance from b to W and check it with a normal vector.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) <span class="m" data-tex="\mathbf u_1 = (1, 1, 0)">\mathbf u_1 = (1, 1, 0)</span>; <span class="m" data-tex="(1, 2, 1) - \tfrac32(1, 1, 0) = (-\tfrac12, \tfrac12, 1)">(1, 2, 1) - \tfrac32(1, 1, 0) = (-\tfrac12, \tfrac12, 1)</span>, doubled: <span class="m" data-tex="\mathbf u_2 = (-1, 1, 2)">\mathbf u_2 = (-1, 1, 2)</span>.</li>
+      <li>(b) <span class="m" data-tex="\mathbf p = \tfrac22\mathbf u_1 + \tfrac46\mathbf u_2 = (1, 1, 0) + \tfrac23(-1, 1, 2) = (\tfrac13, \tfrac53, \tfrac43)">\mathbf p = \tfrac22\mathbf u_1 + \tfrac46\mathbf u_2 = (1, 1, 0) + \tfrac23(-1, 1, 2) = (\tfrac13, \tfrac53, \tfrac43)</span>.</li>
+      <li>(c) <span class="m" data-tex="\mathbf e = (\tfrac53, -\tfrac53, \tfrac53)">\mathbf e = (\tfrac53, -\tfrac53, \tfrac53)</span>, <span class="m" data-tex="|\mathbf e| = \tfrac53\sqrt3 \approx 2.887">|\mathbf e| = \tfrac53\sqrt3 \approx 2.887</span>. With the normal <span class="m" data-tex="\mathbf n = (1, 1, 0)\times(1, 2, 1) = (1, -1, 1)">\mathbf n = (1, 1, 0)\times(1, 2, 1) = (1, -1, 1)</span>: <span class="m" data-tex="|\mathbf b\cdot\mathbf n|/|\mathbf n| = 5/\sqrt3 \approx 2.887">|\mathbf b\cdot\mathbf n|/|\mathbf n| = 5/\sqrt3 \approx 2.887</span>, the same.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Adding the shadows on the non-orthogonal <span class="m" data-tex="(1, 1, 0)">(1, 1, 0)</span>, <span class="m" data-tex="(1, 2, 1)">(1, 2, 1)</span> directly. Make the basis orthogonal first.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: a basis of W⊥</span><span class="chip lvl">★★</span><span class="chip">about 7 min</span></p>
+    <p class="q"><b>E3.</b> In R⁴, find a basis of W⊥ for <span class="m" data-tex="W = \operatorname{span}\{(1, 2, 0, 1), (0, 1, 1, -1)\}">W = \operatorname{span}\{(1, 2, 0, 1), (0, 1, 1, -1)\}</span> and check <span class="m" data-tex="\dim W + \dim W^{\perp} = 4">\dim W + \dim W^{\perp} = 4</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>W⊥ = <span class="m" data-tex="\operatorname{Nul}[1\ 2\ 0\ 1;\ 0\ 1\ 1\ {-1}]">\operatorname{Nul}[1\ 2\ 0\ 1;\ 0\ 1\ 1\ {-1}]</span>. <span class="m" data-tex="R_1 - 2R_2">R_1 - 2R_2</span> gives the RREF <span class="m" data-tex="[1\ 0\ {-2}\ 3;\ 0\ 1\ 1\ {-1}]">[1\ 0\ {-2}\ 3;\ 0\ 1\ 1\ {-1}]</span>.</li>
+      <li>With <span class="m" data-tex="x_3 = s">x_3 = s</span>, <span class="m" data-tex="x_4 = t">x_4 = t</span>: <span class="m" data-tex="x_1 = 2s - 3t">x_1 = 2s - 3t</span>, <span class="m" data-tex="x_2 = -s + t">x_2 = -s + t</span> → basis <span class="m" data-tex="(2, -1, 1, 0)">(2, -1, 1, 0)</span>, <span class="m" data-tex="(-3, 1, 0, 1)">(-3, 1, 0, 1)</span>.</li>
+      <li>Check: both have zero dot product with W's basis; dimensions <span class="m" data-tex="2 + 2 = 4">2 + 2 = 4</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Placing W's basis as columns before taking the null space. W⊥ is the null space of the matrix with the basis as its rows.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: completing an orthogonal matrix</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E4.</b> <span class="m" data-tex="Q = \begin{bmatrix} 3/5 &amp; x \\ 4/5 &amp; y \end{bmatrix}">Q = \begin{bmatrix} 3/5 &amp; x \\ 4/5 &amp; y \end{bmatrix}</span>.</p>
+    <ol class="parts"><li>find every (x, y) that makes Q orthogonal;</li><li>give det and say rotation or reflection in each case;</li><li>check <span class="m" data-tex="|Q\mathbf v| = |\mathbf v|">|Q\mathbf v| = |\mathbf v|</span> for <span class="m" data-tex="\mathbf v = (1, 2)">\mathbf v = (1, 2)</span>;</li><li>write <span class="m" data-tex="Q^{-1}">Q^{-1}</span>.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) The second column must be a unit vector perpendicular to the first: <span class="m" data-tex="(x, y) = (-4/5, 3/5)">(x, y) = (-4/5, 3/5)</span> or <span class="m" data-tex="(4/5, -3/5)">(4/5, -3/5)</span>.</li>
+      <li>(b) <span class="m" data-tex="(-4/5, 3/5)">(-4/5, 3/5)</span>: det = 1, a rotation by about 53.13°. <span class="m" data-tex="(4/5, -3/5)">(4/5, -3/5)</span>: det = −1, a reflection.</li>
+      <li>(c) Rotation: <span class="m" data-tex="Q\mathbf v = (-1, 2)">Q\mathbf v = (-1, 2)</span>; reflection: <span class="m" data-tex="Q\mathbf v = (11/5, -2/5)">Q\mathbf v = (11/5, -2/5)</span>. Both have <span class="m" data-tex="|Q\mathbf v|^2 = 5 = |\mathbf v|^2">|Q\mathbf v|^2 = 5 = |\mathbf v|^2</span>.</li>
+      <li>(d) <span class="m" data-tex="Q^{-1} = Q^{T}">Q^{-1} = Q^{T}</span> (swap rows and columns).</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Giving only one answer. There are two perpendicular directions (±), so two orthogonal matrices.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: from lengths and a dot product only</span><span class="chip lvl">★</span><span class="chip">about 5 min</span></p>
+    <p class="q"><b>E5.</b> Given <span class="m" data-tex="|\mathbf u| = 3">|\mathbf u| = 3</span>, <span class="m" data-tex="|\mathbf v| = 4">|\mathbf v| = 4</span>, <span class="m" data-tex="\mathbf u\cdot\mathbf v = 6">\mathbf u\cdot\mathbf v = 6</span>, find <span class="m" data-tex="|\mathbf u + \mathbf v|">|\mathbf u + \mathbf v|</span>, <span class="m" data-tex="|\mathbf u - \mathbf v|">|\mathbf u - \mathbf v|</span>, the angle between them, and the largest value <span class="m" data-tex="\mathbf u\cdot\mathbf v">\mathbf u\cdot\mathbf v</span> could have.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li><span class="m" data-tex="|\mathbf u + \mathbf v|^2 = 9 + 2\cdot6 + 16 = 37">|\mathbf u + \mathbf v|^2 = 9 + 2\cdot6 + 16 = 37</span> → <span class="m" data-tex="\sqrt{37} \approx 6.083">\sqrt{37} \approx 6.083</span>; <span class="m" data-tex="|\mathbf u - \mathbf v|^2 = 9 - 12 + 16 = 13">|\mathbf u - \mathbf v|^2 = 9 - 12 + 16 = 13</span> → <span class="m" data-tex="\sqrt{13} \approx 3.606">\sqrt{13} \approx 3.606</span>.</li>
+      <li><span class="m" data-tex="\cos\theta = 6/12 = 1/2">\cos\theta = 6/12 = 1/2</span> → <span class="m" data-tex="\theta = 60°">\theta = 60°</span>. By Cauchy–Schwarz the largest possible value is <span class="m" data-tex="3 \cdot 4 = 12">3 \cdot 4 = 12</span> (parallel vectors).</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Writing <span class="m" data-tex="|\mathbf u + \mathbf v| = |\mathbf u| + |\mathbf v| = 7">|\mathbf u + \mathbf v| = |\mathbf u| + |\mathbf v| = 7</span>, which holds only for vectors pointing the same way.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: true or false, with a reason</span><span class="chip lvl">★★</span><span class="chip">about 6 min</span></p>
+    <p class="q"><b>E6.</b> If true, give a reason; if false, give a counterexample.</p>
+    <ol class="parts"><li>An orthogonal set of nonzero vectors is always linearly independent.</li><li>If Q is 3×2 with orthonormal columns, then <span class="m" data-tex="QQ^{T} = I">QQ^{T} = I</span>.</li><li>Gram–Schmidt applied to dependent vectors produces a zero vector at some step.</li><li><span class="m" data-tex="\operatorname{proj}_W\mathbf b">\operatorname{proj}_W\mathbf b</span> depends on which orthogonal basis of W is used.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) True: dotting <span class="m" data-tex="\sum c_i\mathbf u_i = \mathbf 0">\sum c_i\mathbf u_i = \mathbf 0</span> with <span class="m" data-tex="\mathbf u_j">\mathbf u_j</span> gives <span class="m" data-tex="c_j(\mathbf u_j\cdot\mathbf u_j) = 0">c_j(\mathbf u_j\cdot\mathbf u_j) = 0</span>, so <span class="m" data-tex="c_j = 0">c_j = 0</span>.</li>
+      <li>(b) False: <span class="m" data-tex="Q^{T}Q = I">Q^{T}Q = I</span> (2×2), but <span class="m" data-tex="QQ^{T}">QQ^{T}</span> (3×3) is the projection onto Col Q, of rank 2, not I. Example: <span class="m" data-tex="Q = [1\ 0;\ 0\ 1;\ 0\ 0]">Q = [1\ 0;\ 0\ 1;\ 0\ 0]</span>.</li>
+      <li>(c) True: if <span class="m" data-tex="\mathbf v_k">\mathbf v_k</span> is a combination of earlier vectors, its shadow on their span is itself, so <span class="m" data-tex="\mathbf u_k = \mathbf 0">\mathbf u_k = \mathbf 0</span>.</li>
+      <li>(d) False: the projection is 'the closest point of W', which is unique whatever basis is used.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Treating <span class="m" data-tex="Q^{T}Q">Q^{T}Q</span> and <span class="m" data-tex="QQ^{T}">QQ^{T}</span> in (b) as the same thing; even their sizes differ (2×2 versus 3×3).</p></details></div>
+</section>
+
+<!-- 10 -->
+<section id="sm">
+  <h2 data-short="MATLAB practice"><span class="no">10</span>MATLAB practice</h2>
+  <p class="note">UMD MATH 240 uses MATLAB in every section. Copy the code below into MATLAB. The expected values were checked by doing the same calculation in Python (tools/ch10_numbers.py); MATLAB itself was not available here, so check the plots yourself.</p>
+  <div class="prob"><p class="q"><b>M1.</b> <b class="qt">Gram–Schmidt as a loop</b> Run classical Gram–Schmidt on the three vectors of section 5 and check <span class="m" data-tex="Q^{T}Q = I">Q^{T}Q = I</span>.</p>
+    <div class="codebox"><pre>V = [1 1 0; 1 0 1; 0 1 1]';     % columns are v1, v2, v3
+Q = zeros(3);
+for j = 1:3
+    w = V(:, j);
+    for i = 1:j-1
+        w = w - (Q(:, i)' * V(:, j)) * Q(:, i);   % subtract the shadow
+    end
+    Q(:, j) = w / norm(w);                       % normalise
+end
+Q
+check = Q' * Q                   % should be I</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">Q = 0.7071  0.4082 -0.5774
+    0.7071 -0.4082  0.5774
+         0  0.8165  0.5774
+check = 1 0 0; 0 1 0; 0 0 1  (up to round-off)</p></details></div>
+  <div class="prob"><p class="q"><b>M2.</b> <b class="qt">MATLAB's qr</b> Compare with the built-in qr; signs may differ.</p>
+    <div class="codebox"><pre>A = [1 1 0; 1 0 1; 0 1 1]';
+[Q, R] = qr(A, 0)                % economy-size QR
+err = norm(Q*R - A)              % close to 0</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">R = -1.4142 -0.7071 -0.7071
+         0  1.2247  0.4082
+         0       0  1.1547
+err ≈ 1e-16</p><p>MATLAB (Householder-based) may return the first row of R and the first column of Q with a minus sign (the values above are numpy's, from the same LAPACK family). Flipping both signs together gives the R of section 6.</p></details></div>
+  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">The projection matrix</b> Build the projection onto the plane W of section 3 from an orthonormal basis.</p>
+    <div class="codebox"><pre>q1 = [1 1 0]' / sqrt(2);  q2 = [1 -1 1]' / sqrt(3);
+Q2 = [q1 q2];
+P = Q2 * Q2'                     % projection onto W
+p = P * [3; 1; 4]                % the p of section 3
+idem = norm(P*P - P)             % P² = P (chapter 11)</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">P = 0.8333  0.1667  0.3333
+    0.1667  0.8333 -0.3333
+    0.3333 -0.3333  0.3333
+p = 4 0 2
+idem ≈ 2e-16</p></details></div>
+</section>
+
+<!-- 11 -->
+<section id="s9">
+  <h2 data-short="Summary and dictionary"><span class="no">11</span>Summary and dictionary</h2>
+  <div class="tbl"><table>
+    <caption>At a glance</caption>
+    <thead><tr><th class="num">§</th><th>What to remember</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td><span class="m" data-tex="|\mathbf u\cdot\mathbf v| \le |\mathbf u|\,|\mathbf v|">|\mathbf u\cdot\mathbf v| \le |\mathbf u|\,|\mathbf v|</span> (shadow ≤ hypotenuse); <span class="m" data-tex="\cos\theta = \mathbf u\cdot\mathbf v/(|\mathbf u|\,|\mathbf v|)">\cos\theta = \mathbf u\cdot\mathbf v/(|\mathbf u|\,|\mathbf v|)</span> in Rⁿ too.</td></tr>
+      <tr><td class="num">2</td><td>Coordinates in an orthogonal basis: <span class="m" data-tex="c_i = \mathbf b\cdot\mathbf u_i/\mathbf u_i\cdot\mathbf u_i">c_i = \mathbf b\cdot\mathbf u_i/\mathbf u_i\cdot\mathbf u_i</span>; orthogonal sets are independent.</td></tr>
+      <tr><td class="num">3</td><td><span class="m" data-tex="\mathbf p">\mathbf p</span> = the sum of shadows on an orthogonal basis; <span class="m" data-tex="\mathbf e = \mathbf b - \mathbf p \perp W">\mathbf e = \mathbf b - \mathbf p \perp W</span>, <span class="m" data-tex="|\mathbf e|">|\mathbf e|</span> = the distance.</td></tr>
+      <tr><td class="num">4</td><td>W⊥ = Nul (basis as rows); <span class="m" data-tex="\dim W + \dim W^{\perp} = n">\dim W + \dim W^{\perp} = n</span>; <span class="m" data-tex="\mathbf b = \mathbf p + \mathbf e">\mathbf b = \mathbf p + \mathbf e</span> is unique.</td></tr>
+      <tr><td class="num">5</td><td>Gram–Schmidt: <span class="m" data-tex="\mathbf u_k = \mathbf v_k -">\mathbf u_k = \mathbf v_k -</span> its shadows on the earlier u's; divide by lengths for the q's.</td></tr>
+      <tr><td class="num">6</td><td><span class="m" data-tex="A = QR">A = QR</span> with <span class="m" data-tex="R = Q^{T}A">R = Q^{T}A</span> upper triangular.</td></tr>
+      <tr><td class="num">7</td><td><span class="m" data-tex="Q^{T}Q = I">Q^{T}Q = I</span> → lengths and angles kept, <span class="m" data-tex="Q^{-1} = Q^{T}">Q^{-1} = Q^{T}</span>; in 2×2 a rotation (det 1) or a reflection (det −1).</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl"><table>
+    <caption>Dictionary</caption>
+    <thead><tr><th>Term</th><th>Full name</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>|v|</td><td>norm, length</td><td><span class="m" data-tex="\sqrt{\mathbf v\cdot\mathbf v}">\sqrt{\mathbf v\cdot\mathbf v}</span></td></tr>
+      <tr><td>u ⟂ v</td><td>orthogonal</td><td><span class="m" data-tex="\mathbf u\cdot\mathbf v = 0">\mathbf u\cdot\mathbf v = 0</span></td></tr>
+      <tr><td>|u·v| ≤ |u||v|</td><td>Cauchy–Schwarz inequality</td><td>shadow ≤ hypotenuse</td></tr>
+      <tr><td><span class="m" data-tex="q_1">q₁</span>, <span class="m" data-tex="q_2">q₂</span>, …</td><td>orthonormal set</td><td>orthogonal, each of length 1</td></tr>
+      <tr><td><span class="m" data-tex="\operatorname{proj}_W\mathbf b">\operatorname{proj}_W\mathbf b</span></td><td>orthogonal projection</td><td>the point of W closest to b</td></tr>
+      <tr><td>e = b − p</td><td>error, residual</td><td>the remainder, orthogonal to W</td></tr>
+      <tr><td>W⊥</td><td>orthogonal complement</td><td>all vectors orthogonal to W</td></tr>
+      <tr><td>v → u → q</td><td>Gram–Schmidt process</td><td>subtract shadows to make it orthogonal</td></tr>
+      <tr><td>A = QR</td><td>QR factorization</td><td>orthonormal × upper triangular</td></tr>
+      <tr><td>QᵀQ = I</td><td>orthogonal matrix</td><td>a square matrix that keeps lengths and angles</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Next: chapter 11, least squares. When <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span> has no solution, solve for the projection of b on the column space to get the 'closest' answer; this chapter's projection and QR are exactly the tools.</p>
+</section>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/plan.js"></script>
+<script src="assets/la.js"></script>
+<script src="assets/la3d.js"></script>
+<script src="assets/la2d.js"></script>
+<script src="ch10.js"></script>
+</body>
+</html>
