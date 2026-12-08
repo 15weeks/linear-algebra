@@ -479,7 +479,7 @@ const LA_PLAN = [
     n: 14, file: "ch14-diagonalization", ready: true, week: 14,
     name: { ko: "Diagonalization과 symmetric matrix", en: "Diagonalization" },
     topic: { ko: "A = PDP⁻¹ (eigenvector 좌표에서는 늘이기만), diagonalization 조건, Aᵏ 빠르게 (Fibonacci), 닮은 matrix, symmetric matrix의 실수 eigenvalue와 orthogonal eigenvector, orthogonal diagonalization (spectral theorem), spectral 분해", en: "A = PDP⁻¹ (in eigenvector coordinates A only stretches), when diagonalization works, fast powers Aᵏ (Fibonacci), similar matrices, real eigenvalues and perpendicular eigenvectors of symmetric matrices, orthogonal diagonalization (the spectral theorem), the spectral decomposition" },
-    goal: { ko: "PDP⁻¹을 '좌표 바꾸기 → 늘이기 → 되돌리기' 세 동작으로 그려 보고, symmetric matrix에서는 그 좌표 바꾸기가 orthogonality (회전)임을 본다.", en: "Draw PDP⁻¹ as three moves, change coordinates → stretch → change back, and see that for a symmetric matrix the coordinate change is orthogonal (a rotation)." },
+    goal: { ko: "PDP⁻¹을 '좌표 바꾸기 → 늘이기 → 되돌리기' 세 동작으로 그려 보고, symmetric matrix에서는 그 좌표 바꾸기가 orthogonal (회전)임을 본다.", en: "Draw PDP⁻¹ as three moves, change coordinates → stretch → change back, and see that for a symmetric matrix the coordinate change is orthogonal (a rotation)." },
     lab: { ko: "MATLAB: [P, D] = eig(A), P*D/P, A^k와 P*D^k/P, symmetric: Q'*A*Q", en: "MATLAB: [P, D] = eig(A), P*D/P, A^k versus P*D^k/P, symmetric: Q'*A*Q" },
     ref: { ko: "ULA §4.3, 7.1 · MIT 18.06 L22, L25, L28 · UMD 주제: Diagonalization, Orthogonal diagonalization, Symmetric matrices", en: "ULA §4.3, 7.1 · MIT 18.06 L22, L25, L28 · UMD topic: Diagonalization, Orthogonal diagonalization, Symmetric matrices" },
     sections: [
