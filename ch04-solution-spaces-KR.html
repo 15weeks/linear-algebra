@@ -15,8 +15,8 @@
 <header class="ch-head">
   <p class="kicker">MATH240 LINEAR ALGEBRA · 4장 · PART I · WEEK 4</p>
   <h1>해 공간</h1>
-  <p class="topic">Homogeneous system Ax = 0, null space (해들이 이루는 직선·평면), parametric vector form, Ax = b의 해 = 특수해 + null space, 해가 있을 조건 (b가 column space 안에), pivot 수로 보는 해의 개수, 화학 반응식 맞추기</p>
-  <p class="lead">1장에서는 해를 하나씩 찾았습니다. 이 장은 해 <b>전체</b>의 모양을 봅니다. 오른쪽이 0인 연립방정식 <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>의 해는 늘 원점을 지나는 직선이나 평면 (<b>null space</b>)이고, <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>의 해는 그것을 통째로 옮긴 것 (특수해 + null space)입니다. 해가 있는지 없는지는 b가 A의 column들이 만드는 평면 (<b>column space</b>) 위에 있는지로 정해집니다. 이 장의 색: 첫째·둘째·셋째 식 (또는 column, free variable)은 <span class="c-miss"><span class="ck"></span>주황</span>·<span class="c-ok"><span class="ck"></span>초록</span>·<span class="c-sig"><span class="ck"></span>파랑</span>, 오른쪽 b는 <span class="c-fa"><span class="ck"></span>빨강</span>, null space와 해는 <span class="c-vio"><span class="ck"></span>보라</span>입니다. 특수해 p는 검정 점으로 그립니다. 그림에서 '검정'이라 부르는 선과 점은 어두운 화면에서는 흰색으로 보입니다.</p>
+  <p class="topic">Homogeneous system Ax = 0, null space (해들이 이루는 직선·평면), parametric vector form, Ax = b의 해 = particular solution + null space, 해가 있을 조건 (b가 column space 안에), pivot 수로 보는 해의 개수, 화학 반응식 맞추기</p>
+  <p class="lead">1장에서는 해를 하나씩 찾았습니다. 이 장은 해 <b>전체</b>의 모양을 봅니다. 오른쪽이 0인 연립방정식 <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>의 해는 늘 원점을 지나는 직선이나 평면 (<b>null space</b>)이고, <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>의 해는 그것을 통째로 옮긴 것 (particular solution + null space)입니다. 해가 있는지 없는지는 b가 A의 column들이 만드는 평면 (<b>column space</b>) 위에 있는지로 정해집니다. 이 장의 색: 첫째·둘째·셋째 식 (또는 column, free variable)은 <span class="c-miss"><span class="ck"></span>주황</span>·<span class="c-ok"><span class="ck"></span>초록</span>·<span class="c-sig"><span class="ck"></span>파랑</span>, 오른쪽 b는 <span class="c-fa"><span class="ck"></span>빨강</span>, null space와 해는 <span class="c-vio"><span class="ck"></span>보라</span>입니다. particular solution p는 검정 점으로 그립니다. 그림에서 '검정'이라 부르는 선과 점은 어두운 화면에서는 흰색으로 보입니다.</p>
   <div class="stage mapstage">
     <svg viewBox="0 0 780 214" role="img" aria-label="4장 지도" style="font-family: var(--sans);">
       <defs><marker id="m4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
@@ -26,7 +26,7 @@
       <a href="#s2"><rect x="206" y="52" width="170" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="291" y="76" font-size="11" text-anchor="middle" fill="var(--ink)">A가 0으로 보내는 것</text><text x="291" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② Null space</text></a>
       <a href="#s3"><rect x="396" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">x = s <tspan font-style="italic">v</tspan><tspan dy="3.3" font-size="7.92">1</tspan><tspan dy="-3.3"> + t </tspan><tspan font-style="italic">v</tspan><tspan dy="3.3" font-size="7.92">2</tspan><tspan dy="-3.3"></tspan></text><text x="481" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">③ Parametric form</text></a>
       <text x="16" y="136" font-size="11.5" font-weight="700" fill="var(--fa)">Ax = b: 옮긴 해, 있을 조건</text>
-      <a href="#s4"><rect x="16" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">x = p + h</text><text x="101" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ 특수해 + null space</text></a>
+      <a href="#s4"><rect x="16" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">x = p + h</text><text x="101" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ particular solution + null space</text></a>
       <a href="#s5"><rect x="206" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">b가 평면 위?</text><text x="291" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ Column space</text></a>
       <a href="#s6"><rect x="396" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">m, n, r</text><text x="481" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑥ pivot 수</text></a>
       <text x="594" y="44" font-size="11.5" font-weight="700" fill="var(--ok)">응용</text>
@@ -42,7 +42,7 @@
   <h2 data-short="0은 늘 해"><span class="no">1</span>Ax = 0: 0은 늘 해</h2>
   <div class="ask"><p class="tag">질문</p><p>오른쪽이 모두 0인 연립방정식 <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>에는 해가 반드시 있습니다. 왜일까요? 그리고 0 말고 다른 해는 언제 생길까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
-    <dt>homogeneous system</dt><dd>오른쪽이 모두 0인 연립방정식 <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span> (동차).</dd>
+    <dt>homogeneous system</dt><dd>오른쪽이 모두 0인 연립방정식 <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span> (homogeneous).</dd>
     <dt>trivial solution</dt><dd>늘 있는 해 <span class="m" data-tex="\mathbf x = \mathbf 0">\mathbf x = \mathbf 0</span> (모든 미지수 0).</dd>
     <dt>nontrivial solution</dt><dd>0이 아닌 해. free variable이 있어야 생깁니다.</dd>
   </dl></div>
@@ -63,7 +63,7 @@
     <div class="read tex" id="r1" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="A\mathbf 0 = \mathbf 0 \ \ (\text{trivial solution}),\qquad A\mathbf x = \mathbf 0 \text{ has a nontrivial solution} \iff \text{at least one free variable}"></div>
-  <p class="say">말로 하면: 오른쪽이 0이면 <span class="m" data-tex="\mathbf x = \mathbf 0">\mathbf x = \mathbf 0</span>을 넣어 모든 식이 <span class="m" data-tex="0 = 0">0 = 0</span>이 되니 해가 늘 있습니다. 그림으로는 모든 평면이 원점을 지납니다. 0이 아닌 해가 있으려면 소거 뒤에 free variable이 하나라도 남아야 합니다. 미지수가 식보다 많으면 pivot이 모자라 free variable이 반드시 생기므로, 0이 아닌 해도 반드시 있습니다.</p>
+  <p class="say">쉽게 말하면: 오른쪽이 0이면 <span class="m" data-tex="\mathbf x = \mathbf 0">\mathbf x = \mathbf 0</span>을 넣어 모든 식이 <span class="m" data-tex="0 = 0">0 = 0</span>이 되니 해가 늘 있습니다. 그림으로는 모든 평면이 원점을 지납니다. 0이 아닌 해가 있으려면 elimination 뒤에 free variable이 하나라도 남아야 합니다. 미지수가 식보다 많으면 pivot이 모자라 free variable이 반드시 생기므로, 0이 아닌 해도 반드시 있습니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li><span class="m" data-tex="x + 2y - z = 0">x + 2y - z = 0</span>, <span class="m" data-tex="2x + 4y + z = 0">2x + 4y + z = 0</span>: <span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span> → <span class="m" data-tex="3z = 0">3z = 0</span> → <span class="m" data-tex="z = 0">z = 0</span>, <span class="m" data-tex="x = -2y">x = -2y</span>. y가 free라 0 아닌 해가 있습니다: 예를 들어 <span class="m" data-tex="(-2, 1, 0)">(-2, 1, 0)</span>.</li>
@@ -76,11 +76,11 @@
 <!-- 2 -->
 <section id="s2">
   <h2 data-short="Null space"><span class="no">2</span>Null space: A가 0으로 보내는 vector 전체</h2>
-  <div class="ask"><p class="tag">질문</p><p><span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>의 해를 모두 모으면 어떤 모양일까요? 행렬을 평면을 옮기는 변환으로 보면 이 집합은 무엇일까요?</p></div>
+  <div class="ask"><p class="tag">질문</p><p><span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>의 해를 모두 모으면 어떤 모양일까요? matrix를 평면을 옮기는 transformation으로 보면 이 집합은 무엇일까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt>Nul A</dt><dd>null space: <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>을 만족하는 x 전체.</dd>
     <dt>닫혀 있다</dt><dd>두 해의 합과 해의 배수도 다시 해. 그래서 null space는 원점을 지나는 직선·평면·… (7장에서 subspace).</dd>
-    <dt>입력·출력</dt><dd>x를 넣으면 Ax가 나오는 변환으로 볼 때의 왼쪽 그림과 오른쪽 그림.</dd>
+    <dt>입력·출력</dt><dd>x를 넣으면 Ax가 나오는 transformation으로 볼 때의 왼쪽 그림과 오른쪽 그림.</dd>
   </dl></div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
@@ -96,7 +96,7 @@
     <div class="read tex" id="r2" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\operatorname{Nul} A = \{\,\mathbf x : A\mathbf x = \mathbf 0\,\},\qquad A\Cv{\mathbf u} = \mathbf 0,\ A\Cv{\mathbf v} = \mathbf 0 \;\Longrightarrow\; A(\Cv{\mathbf u} + \Cv{\mathbf v}) = \mathbf 0,\ \ A(c\,\Cv{\mathbf u}) = \mathbf 0"></div>
-  <p class="say">말로 하면: null space는 A가 0으로 '사라지게' 하는 입력 전체입니다. 두 해를 더해도, 해에 수를 곱해도 다시 해 (오른쪽이 0이라서)이므로, null space는 늘 원점을 지나는 직선이나 평면입니다. 예의 <span class="m" data-tex="A = \begin{bmatrix}2 &amp; 4\\ 1 &amp; 2\end{bmatrix}">A = \begin{bmatrix}2 &amp; 4\\ 1 &amp; 2\end{bmatrix}</span>는 두 행이 비례해서 평면을 직선 하나로 납작하게 하고, 그때 원점으로 떨어지는 방향 <span class="m" data-tex="(-2, 1)">(-2, 1)</span>이 null space입니다.</p>
+  <p class="say">쉽게 말하면: null space는 A가 0으로 '사라지게' 하는 입력 전체입니다. 두 해를 더해도, 해에 수를 곱해도 다시 해 (오른쪽이 0이라서)이므로, null space는 늘 원점을 지나는 직선이나 평면입니다. 예의 <span class="m" data-tex="A = \begin{bmatrix}2 &amp; 4\\ 1 &amp; 2\end{bmatrix}">A = \begin{bmatrix}2 &amp; 4\\ 1 &amp; 2\end{bmatrix}</span>는 두 행이 비례해서 평면을 직선 하나로 납작하게 하고, 그때 원점으로 떨어지는 방향 <span class="m" data-tex="(-2, 1)">(-2, 1)</span>이 null space입니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <p><span class="m" data-tex="A(-2, 1) = (0, 0)">A(-2, 1) = (0, 0)</span>, <span class="m" data-tex="A(2, -1) = (0, 0)">A(2, -1) = (0, 0)</span>: 둘 다 null space. <span class="m" data-tex="A(1, 1) = (6, 3)">A(1, 1) = (6, 3)</span>이고 <span class="m" data-tex="A(3, 0) = (6, 3)">A(3, 0) = (6, 3)</span>도 같습니다. 같은 출력으로 가는 두 입력의 차이 <span class="m" data-tex="(1, 1) - (3, 0) = (-2, 1)">(1, 1) - (3, 0) = (-2, 1)</span>은 null space 안에 있습니다 (4절의 바탕).</p></div>
   <p class="ref">더 읽기: <b>ULA §3.5</b> (The null space of A), <b>MIT 18.06 Lecture 6</b> (Column space and nullspace).</p>
@@ -137,7 +137,7 @@
     <div class="read tex" id="r3" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix} = \begin{bmatrix}-2x_2 + x_3\\ x_2\\ x_3\end{bmatrix} = \Co{x_2}\Co{\begin{bmatrix}-2\\1\\0\end{bmatrix}} + \Cg{x_3}\Cg{\begin{bmatrix}1\\0\\1\end{bmatrix}}"></div>
-  <p class="say">말로 하면: parametric vector form은 '해 = (free variable) × (해 vector)'의 합입니다. 해 vector의 수 = free variable의 수 = (미지수 수) − (pivot 수). 이 vector들의 모든 조합이 곧 null space이고, 7장에서는 이것을 그 vector들의 span이라 부릅니다.</p>
+  <p class="say">쉽게 말하면: parametric vector form은 '해 = (free variable) × (해 vector)'의 합입니다. 해 vector의 수 = free variable의 수 = (미지수 수) − (pivot 수). 이 vector들의 모든 조합이 즉 null space이고, 7장에서는 이것을 그 vector들의 span이라 부릅니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li><span class="m" data-tex="s = 1">s = 1</span>, <span class="m" data-tex="t = 2">t = 2</span>: <span class="m" data-tex="\mathbf x = (-2, 1, 0) + 2(1, 0, 1) = (0, 1, 2)">\mathbf x = (-2, 1, 0) + 2(1, 0, 1) = (0, 1, 2)</span>. 확인: <span class="m" data-tex="0 + 2 - 2 = 0">0 + 2 - 2 = 0</span>.</li>
@@ -149,14 +149,14 @@
 
 <!-- 4 -->
 <section id="s4">
-  <h2 data-short="특수해 + null space"><span class="no">4</span>Ax = b의 해 = 특수해 + null space</h2>
+  <h2 data-short="Particular solution + null space"><span class="no">4</span>Ax = b의 해 = particular solution + null space</h2>
   <div class="ask"><p class="tag">질문</p><p><span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>의 해 전체와 <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>의 해 전체는 어떤 관계일까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt>particular solution p</dt><dd><span class="m" data-tex="A\mathbf p = \mathbf b">A\mathbf p = \mathbf b</span>인 해 하나 (보통 free variable을 0으로 놓고 얻음).</dd>
     <dt>h</dt><dd>null space의 vector (<span class="m" data-tex="A\mathbf h = \mathbf 0">A\mathbf h = \mathbf 0</span>, homogeneous solution).</dd>
     <dt>general solution</dt><dd>해 전체: <span class="m" data-tex="\mathbf x = \mathbf p + \mathbf h">\mathbf x = \mathbf p + \mathbf h</span>, h는 Nul A 전체를 돕니다.</dd>
   </dl></div>
-  <div class="derive" aria-label="특수해 더하기 동차해 유도 띠: 해 하나, null vector 더하기, 옮긴 직선">
+  <div class="derive" aria-label="particular solution 더하기 동차해 유도 띠: 해 하나, null vector 더하기, 옮긴 직선">
     <div class="dstep"><span class="dn">1</span><canvas id="d4a" aria-label="직선 x + 2y = 4 위의 해 하나 p"></canvas>
       <p class="dt">식 하나 <span class="m" data-tex="x + 2y = 4">x + 2y = 4</span> (A = [1 2], b = 4). free variable y를 0으로: 해 하나 p = (4, 0).</p>
       <div class="dm" data-tex="A\mathbf p = 4 + 2\cdot 0 = \Cr{4}"></div></div>
@@ -171,7 +171,7 @@
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
       <li><span class="m" data-tex="b_1">b₁</span>, <span class="m" data-tex="b_2">b₂</span>를 바꾸면 두 평면이 나란히 옮겨 가고, 해 직선 (보라 실선)도 따라 옮겨 갑니다. 방향은 늘 null space (보라 점선, 원점을 지남)와 같습니다.</li>
-      <li>검은 점 p는 y = 0으로 놓은 특수해. 검은 점선 화살표가 원점에서 p까지의 '옮김'입니다.</li>
+      <li>검은 점 p는 y = 0으로 놓은 particular solution. 검은 점선 화살표가 원점에서 p까지의 '옮김'입니다.</li>
       <li>b = (0, 0)으로 하면 해 직선이 null space와 겹칩니다.</li>
     </ol></div>
     <div class="ctl">
@@ -182,14 +182,14 @@
     <div class="read tex" id="r4" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\Cv{\mathbf x} = \underbrace{\begin{bmatrix}4\\0\\1\end{bmatrix}}_{\mathbf p} + t\,\Cv{\begin{bmatrix}-2\\1\\0\end{bmatrix}},\qquad A\mathbf p = \Cr{\mathbf b},\quad A\Cv{\mathbf h} = \mathbf 0"></div>
-  <p class="say">말로 하면: <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>의 해 전체 = (해 하나) + (<span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>의 해 전체). 그림으로는 null space (원점을 지나는 직선·평면)를 p만큼 평행이동한 것입니다. b가 바뀌면 해 집합은 옮겨 갈 뿐, 모양과 방향은 그대로입니다. 그래서 <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>을 한 번 풀어 두면, 어떤 b에 대해서든 특수해 하나만 더 찾으면 됩니다.</p>
+  <p class="say">쉽게 말하면: <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>의 해 전체 = (해 하나) + (<span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>의 해 전체). 그림으로는 null space (원점을 지나는 직선·평면)를 p만큼 평행이동한 것입니다. b가 바뀌면 해 집합은 옮겨 갈 뿐, 모양과 방향은 그대로입니다. 그래서 <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>을 한 번 풀어 두면, 어떤 b에 대해서든 particular solution 하나만 더 찾으면 됩니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li><span class="m" data-tex="A = \begin{bmatrix}1 &amp; 2 &amp; -1\\ 2 &amp; 4 &amp; 1\end{bmatrix}">A = \begin{bmatrix}1 &amp; 2 &amp; -1\\ 2 &amp; 4 &amp; 1\end{bmatrix}</span>, <span class="m" data-tex="\mathbf b = (3, 9)">\mathbf b = (3, 9)</span>: RREF <span class="m" data-tex="[1\ 2\ 0 \mid 4;\ 0\ 0\ 1 \mid 1]">[1\ 2\ 0 \mid 4;\ 0\ 0\ 1 \mid 1]</span> → <span class="m" data-tex="\mathbf x = (4, 0, 1) + t(-2, 1, 0)">\mathbf x = (4, 0, 1) + t(-2, 1, 0)</span> (1장 7절의 답).</li>
-      <li>같은 A, <span class="m" data-tex="\mathbf b = (0, 3)">\mathbf b = (0, 3)</span>: <span class="m" data-tex="\mathbf x = (1, 0, 1) + t(-2, 1, 0)">\mathbf x = (1, 0, 1) + t(-2, 1, 0)</span>. 특수해만 바뀌고 방향 <span class="m" data-tex="(-2, 1, 0)">(-2, 1, 0)</span>은 같습니다. 일반적으로 <span class="m" data-tex="\mathbf p = \big(\tfrac{b_1 + b_2}{3},\ 0,\ \tfrac{b_2 - 2b_1}{3}\big)">\mathbf p = \big(\tfrac{b_1 + b_2}{3},\ 0,\ \tfrac{b_2 - 2b_1}{3}\big)</span>.</li>
+      <li>같은 A, <span class="m" data-tex="\mathbf b = (0, 3)">\mathbf b = (0, 3)</span>: <span class="m" data-tex="\mathbf x = (1, 0, 1) + t(-2, 1, 0)">\mathbf x = (1, 0, 1) + t(-2, 1, 0)</span>. particular solution만 바뀌고 방향 <span class="m" data-tex="(-2, 1, 0)">(-2, 1, 0)</span>은 같습니다. 일반적으로 <span class="m" data-tex="\mathbf p = \big(\tfrac{b_1 + b_2}{3},\ 0,\ \tfrac{b_2 - 2b_1}{3}\big)">\mathbf p = \big(\tfrac{b_1 + b_2}{3},\ 0,\ \tfrac{b_2 - 2b_1}{3}\big)</span>.</li>
     </ol></div>
   <p class="ref">더 읽기: <b>ULA §1.4</b>, <b>ULA §2.4</b>, <b>MIT 18.06 Lecture 8</b> (Solving Ax = b: row reduced form R).</p>
-  <p class="key"><b>기억할 한 줄.</b> 모든 해 = 특수해 + null space. b가 바뀌면 해 집합은 평행이동만 한다.</p>
+  <p class="key"><b>기억할 한 줄.</b> 모든 해 = particular solution + null space. b가 바뀌면 해 집합은 평행이동만 한다.</p>
 </section>
 
 <!-- 5 -->
@@ -209,14 +209,14 @@
       <p class="dt">b = (2, 3, 5)는 평면 위 (<span class="m" data-tex="5 = 2 + 3">5 = 2 + 3</span>). 조합 2<span class="m" data-tex="a_1">a₁</span> + 3<span class="m" data-tex="a_2">a₂</span>가 정확히 b에 닿습니다: 해 있음.</p>
       <div class="dm" data-tex="\Cr{\mathbf b} = 2\,\Co{\mathbf a_1} + 3\,\Cg{\mathbf a_2}"></div></div>
     <div class="dstep last"><span class="dn">3</span><canvas id="d5c" aria-label="평면 밖의 b와 가장 가까운 점"></canvas>
-      <p class="dt">b = (2, 3, 4)는 평면 밖: 바로 위의 평면 점은 (2, 3, 5). 어떤 조합도 닿지 않고, 소거의 마지막 행이 <span class="m" data-tex="0 = b_3 - b_1 - b_2 = -1">0 = b_3 - b_1 - b_2 = -1</span>.</p>
+      <p class="dt">b = (2, 3, 4)는 평면 밖: 바로 위의 평면 점은 (2, 3, 5). 어떤 조합도 닿지 않고, elimination의 마지막 행이 <span class="m" data-tex="0 = b_3 - b_1 - b_2 = -1">0 = b_3 - b_1 - b_2 = -1</span>.</p>
       <div class="dm" data-tex="\left[\begin{array}{rr|r} 1 & 0 & b_1\\ 0 & 1 & b_2 \\ 0 & 0 & \Cr{b_3 - b_1 - b_2} \end{array}\right]"></div></div>
   </div>
   <p class="derive-cap">세 그림은 함께 돕니다. 평면에 나란히 보이도록 돌려 보면 ③의 b가 평면에서 떨어져 있는 것이 잘 보입니다.</p>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
       <li><span class="m" data-tex="b_3">b₃</span>를 움직여 빨간 b를 보라 평면 (Col A) 위에 올려 보세요. 올라가는 순간 <span class="m" data-tex="x_1\mathbf a_1 + x_2\mathbf a_2">x_1\mathbf a_1 + x_2\mathbf a_2</span> 사슬이 b에 닿습니다.</li>
-      <li>평면 밖이면 빨간 점선이 b와, 바로 위나 아래에 있는 평면의 점 (<span class="m" data-tex="b_1">b₁</span>, <span class="m" data-tex="b_2">b₂</span>, <span class="m" data-tex="b_1">b₁</span> + <span class="m" data-tex="b_2">b₂</span>)을 잇습니다. 그 길이 |<span class="m" data-tex="b_3">b₃</span> − <span class="m" data-tex="b_1">b₁</span> − <span class="m" data-tex="b_2">b₂</span>|가 소거 마지막 행의 수입니다 (평면까지의 가장 짧은 거리는 11장 least squares에서).</li>
+      <li>평면 밖이면 빨간 점선이 b와, 바로 위나 아래에 있는 평면의 점 (<span class="m" data-tex="b_1">b₁</span>, <span class="m" data-tex="b_2">b₂</span>, <span class="m" data-tex="b_1">b₁</span> + <span class="m" data-tex="b_2">b₂</span>)을 잇습니다. 그 길이 |<span class="m" data-tex="b_3">b₃</span> − <span class="m" data-tex="b_1">b₁</span> − <span class="m" data-tex="b_2">b₂</span>|가 elimination 마지막 행의 수입니다 (평면까지의 가장 짧은 거리는 11장 least squares에서).</li>
     </ol></div>
     <div class="ctl">
       <label><span class="m" data-tex="b_1">b₁</span> <input type="range" id="i5a" min="-1" max="3" step="0.5" value="2"><output id="o5a"></output></label>
@@ -228,7 +228,7 @@
     <div class="read tex" id="r5" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="A = \begin{bmatrix}\Co{1} & \Cg{0}\\ \Co{0} & \Cg{1}\\ \Co{1} & \Cg{1}\end{bmatrix}:\qquad A\mathbf x = \Cr{\mathbf b}\ \text{is consistent} \iff \Cr{\mathbf b} \in \operatorname{Col} A \iff b_3 = b_1 + b_2"></div>
-  <p class="say">말로 하면: Ax는 늘 A의 column들의 조합이므로, Ax가 닿을 수 있는 곳 = column space. 그래서 해가 있다 ⇔ b가 column space 안. 소거로는 '0이 된 행의 오른쪽도 0이어야 한다'는 조건으로 나옵니다 (여기서는 <span class="m" data-tex="b_3 - b_1 - b_2 = 0">b_3 - b_1 - b_2 = 0</span>). 모든 행에 pivot이 있으면 (pivot 수 = 행 수) column space가 공간 전체라 어떤 b든 해가 있습니다.</p>
+  <p class="say">쉽게 말하면: Ax는 늘 A의 column들의 조합이므로, Ax가 닿을 수 있는 곳 = column space. 그래서 해가 있다 ⇔ b가 column space 안. elimination으로는 '0이 된 행의 오른쪽도 0이어야 한다'는 조건으로 나옵니다 (여기서는 <span class="m" data-tex="b_3 - b_1 - b_2 = 0">b_3 - b_1 - b_2 = 0</span>). 모든 행에 pivot이 있으면 (pivot 수 = 행 수) column space가 공간 전체라 어떤 b든 해가 있습니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li>b = (2, 3, 5): <span class="m" data-tex="5 = 2 + 3">5 = 2 + 3</span>이라 해가 있고, <span class="m" data-tex="\mathbf x = (2, 3)">\mathbf x = (2, 3)</span>: <span class="m" data-tex="2\mathbf a_1 + 3\mathbf a_2 = (2, 3, 5)">2\mathbf a_1 + 3\mathbf a_2 = (2, 3, 5)</span>.</li>
@@ -241,7 +241,7 @@
 <!-- 6 -->
 <section id="s6">
   <h2 data-short="pivot 수"><span class="no">6</span>Pivot 수가 말해 주는 것</h2>
-  <div class="ask"><p class="tag">질문</p><p>행렬의 크기 m × n과 pivot 수 r만 알면, 풀기 전에 해가 몇 개인지 말할 수 있을까요?</p></div>
+  <div class="ask"><p class="tag">질문</p><p>matrix의 크기 m × n과 pivot 수 r만 알면, 풀기 전에 해가 몇 개인지 말할 수 있을까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt>m, n</dt><dd>행 수 (식 수)와 column 수 (미지수 수).</dd>
     <dt>r</dt><dd>pivot 수 (9장의 rank). <span class="m" data-tex="r \le m">r \le m</span>, <span class="m" data-tex="r \le n">r \le n</span>.</dd>
@@ -272,7 +272,7 @@
       <tr><td>r &lt; m, r &lt; n</td><td>아니오</td><td>무수히</td><td>3×4, r = 2: free 2개</td></tr>
     </tbody>
   </table></div>
-  <p class="say">말로 하면: pivot 수 r 하나로 세 가지가 정해집니다. (1) free variable은 n − r개 = <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>의 해 vector 수. (2) r = m이면 모든 행에 pivot이 있어 '0 = c' 행이 생길 수 없으니 모든 b에 해가 있습니다 (existence). (3) r = n이면 free variable이 없어 해가 있다면 하나뿐입니다 (uniqueness). r ≤ m이므로 '미지수가 식보다 많으면 (<span class="m" data-tex="n &gt; m">n &gt; m</span>) <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>에 0 아닌 해가 반드시 있다'도 여기서 나옵니다.</p>
+  <p class="say">쉽게 말하면: pivot 수 r 하나로 세 가지가 정해집니다. (1) free variable은 n − r개 = <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>의 해 vector 수. (2) r = m이면 모든 행에 pivot이 있어 '0 = c' 행이 생길 수 없으니 모든 b에 해가 있습니다 (existence). (3) r = n이면 free variable이 없어 해가 있다면 하나뿐입니다 (uniqueness). r ≤ m이므로 '미지수가 식보다 많으면 (<span class="m" data-tex="n &gt; m">n &gt; m</span>) <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>에 0 아닌 해가 반드시 있다'도 여기서 나옵니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li>3×4, r = 3: free 1개, 모든 b에 해가 있고 늘 무수히 많습니다 (해 직선).</li>
@@ -287,7 +287,7 @@
   <h2 data-short="응용: 화학 반응식"><span class="no">7</span>응용: 화학 반응식 맞추기</h2>
   <div class="ask"><p class="tag">질문</p><p>프로판이 탈 때 <span class="m" data-tex="\mathrm{C_3H_8} + \mathrm{O_2} \to \mathrm{CO_2} + \mathrm{H_2O}">\mathrm{C_3H_8} + \mathrm{O_2} \to \mathrm{CO_2} + \mathrm{H_2O}</span>. 원자 수가 양쪽에서 같으려면 분자 앞에 어떤 수를 붙여야 할까요? 이것이 왜 null space 문제일까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
-    <dt><span class="m" data-tex="x_1">x₁</span> … <span class="m" data-tex="x_4">x₄</span></dt><dd>각 분자의 개수 (계수): <span class="m" data-tex="x_1\,\mathrm{C_3H_8} + x_2\,\mathrm{O_2} \to x_3\,\mathrm{CO_2} + x_4\,\mathrm{H_2O}">x_1\,\mathrm{C_3H_8} + x_2\,\mathrm{O_2} \to x_3\,\mathrm{CO_2} + x_4\,\mathrm{H_2O}</span>.</dd>
+    <dt><span class="m" data-tex="x_1">x₁</span> … <span class="m" data-tex="x_4">x₄</span></dt><dd>각 분자의 개수 (coefficient): <span class="m" data-tex="x_1\,\mathrm{C_3H_8} + x_2\,\mathrm{O_2} \to x_3\,\mathrm{CO_2} + x_4\,\mathrm{H_2O}">x_1\,\mathrm{C_3H_8} + x_2\,\mathrm{O_2} \to x_3\,\mathrm{CO_2} + x_4\,\mathrm{H_2O}</span>.</dd>
     <dt>원자 식</dt><dd>원소마다 '왼쪽 개수 = 오른쪽 개수'. 오른쪽 것을 왼쪽으로 옮기면 오른쪽이 0인 식.</dd>
   </dl></div>
   <div class="stage">
@@ -307,11 +307,11 @@
     <div class="read tex" id="r7" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\begin{bmatrix} 3 & 0 & -1 & 0\\ 8 & 0 & 0 & -2\\ 0 & 2 & -2 & -1 \end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\\x_4\end{bmatrix} = \mathbf 0 \;\Longrightarrow\; \Cv{\mathbf x} = t\,\Cv{\begin{bmatrix}1/4\\5/4\\3/4\\1\end{bmatrix}},\quad t = 4:\ \Cv{(1,\ 5,\ 3,\ 4)}"></div>
-  <p class="say">말로 하면: 원소마다 '왼쪽 개수 − 오른쪽 개수 = 0'이 식 하나이므로 반응식 맞추기는 <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>입니다. 원소 셋, 분자 넷이라 free variable이 하나 → null space는 직선 하나 (t의 배수). 그 직선 위에서 가장 작은 양의 정수 vector를 고르면 반응식이 됩니다: <span class="m" data-tex="\mathrm{C_3H_8} + 5\,\mathrm{O_2} \to 3\,\mathrm{CO_2} + 4\,\mathrm{H_2O}">\mathrm{C_3H_8} + 5\,\mathrm{O_2} \to 3\,\mathrm{CO_2} + 4\,\mathrm{H_2O}</span>.</p>
+  <p class="say">쉽게 말하면: 원소마다 '왼쪽 개수 − 오른쪽 개수 = 0'이 식 하나이므로 반응식 맞추기는 <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>입니다. 원소 셋, 분자 넷이라 free variable이 하나 → null space는 직선 하나 (t의 배수). 그 직선 위에서 가장 작은 양의 정수 vector를 고르면 반응식이 됩니다: <span class="m" data-tex="\mathrm{C_3H_8} + 5\,\mathrm{O_2} \to 3\,\mathrm{CO_2} + 4\,\mathrm{H_2O}">\mathrm{C_3H_8} + 5\,\mathrm{O_2} \to 3\,\mathrm{CO_2} + 4\,\mathrm{H_2O}</span>.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <p>C: <span class="m" data-tex="3x_1 = x_3">3x_1 = x_3</span>, H: <span class="m" data-tex="8x_1 = 2x_4">8x_1 = 2x_4</span>, O: <span class="m" data-tex="2x_2 = 2x_3 + x_4">2x_2 = 2x_3 + x_4</span>. RREF에서 <span class="m" data-tex="x_1 = x_4/4">x_1 = x_4/4</span>, <span class="m" data-tex="x_2 = 5x_4/4">x_2 = 5x_4/4</span>, <span class="m" data-tex="x_3 = 3x_4/4">x_3 = 3x_4/4</span> (<span class="m" data-tex="x_4">x₄</span>가 free). <span class="m" data-tex="x_4 = 4">x_4 = 4</span>이면 (1, 5, 3, 4). 확인: C 3 = 3, H 8 = 8, O 10 = 6 + 4.</p></div>
   <p class="ref">더 읽기: <b>ULA §2.4</b> (homogeneous equations), <b>MIT 18.06 Lecture 7</b>.</p>
-  <p class="key"><b>기억할 한 줄.</b> 반응식 맞추기 = 원자 수 행렬의 null space에서 가장 작은 양의 정수 vector 찾기.</p>
+  <p class="key"><b>기억할 한 줄.</b> 반응식 맞추기 = 원자 수 matrix의 null space에서 가장 작은 양의 정수 vector 찾기.</p>
 </section>
 
 <!-- 8 -->
@@ -321,13 +321,13 @@
     <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span> → 0행. 식은 하나뿐: <span class="m" data-tex="x = -3y + 2z">x = -3y + 2z</span>, y와 z가 free.</li><li><span class="m" data-tex="\mathbf x = s(-3, 1, 0) + t(2, 0, 1)">\mathbf x = s(-3, 1, 0) + t(2, 0, 1)</span>: 원점을 지나는 평면.</li></ol></details></div>
   <div class="prob"><p class="q"><b>P2.</b> <span class="m" data-tex="A = \begin{bmatrix}1 &amp; -1 &amp; 2\\ 2 &amp; -1 &amp; 5\end{bmatrix}">A = \begin{bmatrix}1 &amp; -1 &amp; 2\\ 2 &amp; -1 &amp; 5\end{bmatrix}</span>의 null space를 구하세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span> → <span class="m" data-tex="(0, 1, 1)">(0, 1, 1)</span>; <span class="m" data-tex="R_1 + R_2">R_1 + R_2</span> → <span class="m" data-tex="(1, 0, 3)">(1, 0, 3)</span>. RREF <span class="m" data-tex="[1\ 0\ 3;\ 0\ 1\ 1]">[1\ 0\ 3;\ 0\ 1\ 1]</span>.</li><li><span class="m" data-tex="x = -3z">x = -3z</span>, <span class="m" data-tex="y = -z">y = -z</span> → Nul A = <span class="m" data-tex="\{t(-3, -1, 1)\}">\{t(-3, -1, 1)\}</span>: 원점을 지나는 직선.</li></ol></details></div>
-  <div class="prob"><p class="q"><b>P3.</b> P2의 A로 <span class="m" data-tex="A\mathbf x = (1, 3)">A\mathbf x = (1, 3)</span>을 풀고, 해를 특수해 + null space로 쓰세요.</p>
+  <div class="prob"><p class="q"><b>P3.</b> P2의 A로 <span class="m" data-tex="A\mathbf x = (1, 3)">A\mathbf x = (1, 3)</span>을 풀고, 해를 particular solution + null space로 쓰세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li>RREF <span class="m" data-tex="[1\ 0\ 3 \mid 2;\ 0\ 1\ 1 \mid 1]">[1\ 0\ 3 \mid 2;\ 0\ 1\ 1 \mid 1]</span> → <span class="m" data-tex="x = 2 - 3z">x = 2 - 3z</span>, <span class="m" data-tex="y = 1 - z">y = 1 - z</span>.</li><li><span class="m" data-tex="\mathbf x = (2, 1, 0) + t(-3, -1, 1)">\mathbf x = (2, 1, 0) + t(-3, -1, 1)</span>: P2의 직선을 (2, 1, 0)만큼 옮긴 것.</li></ol></details></div>
   <div class="prob"><p class="q"><b>P4.</b> <span class="m" data-tex="A = \begin{bmatrix}1 &amp; 2\\ 3 &amp; 4\\ 5 &amp; 6\end{bmatrix}">A = \begin{bmatrix}1 &amp; 2\\ 3 &amp; 4\\ 5 &amp; 6\end{bmatrix}</span>에서 <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>가 풀리는 b의 조건을 구하고, <span class="m" data-tex="\mathbf b = (1, 1, 1)">\mathbf b = (1, 1, 1)</span>과 <span class="m" data-tex="(1, 0, 0)">(1, 0, 0)</span>을 판정하세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="R_2 - 3R_1">R_2 - 3R_1</span>, <span class="m" data-tex="R_3 - 5R_1">R_3 - 5R_1</span>, <span class="m" data-tex="R_3 - 2R_2">R_3 - 2R_2</span> → 마지막 행 <span class="m" data-tex="[\,0\ \ 0 \mid b_1 - 2b_2 + b_3\,]">[\,0\ \ 0 \mid b_1 - 2b_2 + b_3\,]</span>. 조건: <span class="m" data-tex="b_1 - 2b_2 + b_3 = 0">b_1 - 2b_2 + b_3 = 0</span>.</li><li>(1, 1, 1): <span class="m" data-tex="1 - 2 + 1 = 0">1 - 2 + 1 = 0</span> → 풀림, <span class="m" data-tex="\mathbf x = (-1, 1)">\mathbf x = (-1, 1)</span>. (1, 0, 0): <span class="m" data-tex="1 \ne 0">1 \ne 0</span> → 해 없음.</li></ol></details></div>
-  <div class="prob"><p class="q"><b>P5.</b> 3×5 행렬 A의 echelon form에 pivot이 3개입니다. (a) free variable은 몇 개? (b) 모든 b에서 <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>가 풀리나요? (c) 해는 몇 개?</p>
+  <div class="prob"><p class="q"><b>P5.</b> 3×5 matrix A의 echelon form에 pivot이 3개입니다. (a) free variable은 몇 개? (b) 모든 b에서 <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>가 풀리나요? (c) 해는 몇 개?</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li>(a) <span class="m" data-tex="5 - 3 = 2">5 - 3 = 2</span>개.</li><li>(b) 예: r = m = 3이라 모든 행에 pivot.</li><li>(c) 늘 무수히 많음 (해 평면 하나).</li></ol></details></div>
-  <div class="prob"><p class="q"><b>P6.</b> 5×3 행렬 A에 pivot이 3개입니다. <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>의 해는? 모든 b에서 <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>가 풀리나요?</p>
+  <div class="prob"><p class="q"><b>P6.</b> 5×3 matrix A에 pivot이 3개입니다. <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>의 해는? 모든 b에서 <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>가 풀리나요?</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li>r = n = 3: free variable이 없어 <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>은 <span class="m" data-tex="\mathbf x = \mathbf 0">\mathbf x = \mathbf 0</span>만.</li><li>r = 3 &lt; m = 5: 0행이 둘이라 어떤 b에서는 해가 없습니다 (해가 있으면 하나).</li></ol></details></div>
   <div class="prob"><p class="q"><b>P7.</b> <span class="m" data-tex="x_1\,\mathrm{H_2} + x_2\,\mathrm{O_2} \to x_3\,\mathrm{H_2O}">x_1\,\mathrm{H_2} + x_2\,\mathrm{O_2} \to x_3\,\mathrm{H_2O}</span>을 null space로 맞추세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li>H: <span class="m" data-tex="2x_1 = 2x_3">2x_1 = 2x_3</span>, O: <span class="m" data-tex="2x_2 = x_3">2x_2 = x_3</span> → null space <span class="m" data-tex="t(1, \tfrac12, 1)">t(1, \tfrac12, 1)</span>.</li><li><span class="m" data-tex="t = 2">t = 2</span>: <span class="m" data-tex="2\,\mathrm{H_2} + \mathrm{O_2} \to 2\,\mathrm{H_2O}">2\,\mathrm{H_2} + \mathrm{O_2} \to 2\,\mathrm{H_2O}</span>.</li></ol></details></div>
@@ -351,18 +351,18 @@
       <li>(a) <span class="m" data-tex="\mathbf x = s(-2, 1, 0, 0) + t(-7, 0, -2, 1)">\mathbf x = s(-2, 1, 0, 0) + t(-7, 0, -2, 1)</span>.</li>
       <li>(b) <span class="m" data-tex="\mathbf x = (7, 0, 2, 0) + s(-2, 1, 0, 0) + t(-7, 0, -2, 1)">\mathbf x = (7, 0, 2, 0) + s(-2, 1, 0, 0) + t(-7, 0, -2, 1)</span>.</li>
       <li>(c) <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>의 해 집합은 null space (원점을 지나는 평면)를 <span class="m" data-tex="\mathbf p = (7, 0, 2, 0)">\mathbf p = (7, 0, 2, 0)</span>만큼 평행이동한 것.</li>
-    </ol><p class="pitfall"><b>자주 하는 실수</b> (b)에서 오른쪽 column을 null space vector에 섞는 것. 오른쪽 숫자는 특수해에만 들어가고, 방향 vector는 (a)와 똑같습니다.</p></details></div>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> (b)에서 오른쪽 column을 null space vector에 섞는 것. 오른쪽 숫자는 particular solution에만 들어가고, 방향 vector는 (a)와 똑같습니다.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: b의 조건과 column space</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
     <p class="q"><b>E2.</b> <span class="m" data-tex="A = \begin{bmatrix}1 &amp; -2 &amp; 1\\ 2 &amp; -3 &amp; 4\\ -1 &amp; 3 &amp; 1\end{bmatrix}">A = \begin{bmatrix}1 &amp; -2 &amp; 1\\ 2 &amp; -3 &amp; 4\\ -1 &amp; 3 &amp; 1\end{bmatrix}</span>일 때</p>
     <ol class="parts"><li><span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>가 풀리는 b의 조건을 구하세요.</li><li>Col A를 기하적으로 설명하세요.</li><li><span class="m" data-tex="\mathbf b = (1, 2, -1)">\mathbf b = (1, 2, -1)</span>이면 해를 모두 구하세요.</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li><span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span> → <span class="m" data-tex="(0, 1, 2 \mid b_2 - 2b_1)">(0, 1, 2 \mid b_2 - 2b_1)</span>; <span class="m" data-tex="R_3 + R_1">R_3 + R_1</span> → <span class="m" data-tex="(0, 1, 2 \mid b_3 + b_1)">(0, 1, 2 \mid b_3 + b_1)</span>; <span class="m" data-tex="R_3 - R_2">R_3 - R_2</span> → <span class="m" data-tex="(0, 0, 0 \mid 3b_1 - b_2 + b_3)">(0, 0, 0 \mid 3b_1 - b_2 + b_3)</span>.</li>
-      <li>(a) <span class="m" data-tex="3b_1 - b_2 + b_3 = 0">3b_1 - b_2 + b_3 = 0</span>. (b) 원점을 지나는 평면, 법선 (3, −1, 1) (pivot이 둘이라 Col A는 R³ 전체가 아님).</li>
+      <li>(a) <span class="m" data-tex="3b_1 - b_2 + b_3 = 0">3b_1 - b_2 + b_3 = 0</span>. (b) 원점을 지나는 평면, normal (3, −1, 1) (pivot이 둘이라 Col A는 R³ 전체가 아님).</li>
       <li>(c) <span class="m" data-tex="3 - 2 - 1 = 0">3 - 2 - 1 = 0</span>이라 풀림. RREF <span class="m" data-tex="[1\ 0\ 5 \mid 1;\ 0\ 1\ 2 \mid 0;\ 0\ 0\ 0 \mid 0]">[1\ 0\ 5 \mid 1;\ 0\ 1\ 2 \mid 0;\ 0\ 0\ 0 \mid 0]</span> → <span class="m" data-tex="\mathbf x = (1, 0, 0) + t(-5, -2, 1)">\mathbf x = (1, 0, 0) + t(-5, -2, 1)</span>.</li>
-    </ol><p class="pitfall"><b>자주 하는 실수</b> 오른쪽에 <span class="m" data-tex="b_1">b₁</span>, <span class="m" data-tex="b_2">b₂</span>, <span class="m" data-tex="b_3">b₃</span>를 쓰지 않고 소거해 조건을 잃는 것. 행 연산을 오른쪽 column에도 똑같이 하세요.</p></details></div>
-  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 참/거짓 (동차 연립방정식)</span><span class="chip lvl">★</span><span class="chip">약 5분</span></p>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> 오른쪽에 <span class="m" data-tex="b_1">b₁</span>, <span class="m" data-tex="b_2">b₂</span>, <span class="m" data-tex="b_3">b₃</span>를 쓰지 않고 소거해 조건을 잃는 것. row operation을 오른쪽 column에도 똑같이 하세요.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 참/거짓 (homogeneous 연립방정식)</span><span class="chip lvl">★</span><span class="chip">약 5분</span></p>
     <p class="q"><b>E3.</b> 참이면 이유를, 거짓이면 반례를 드세요.</p>
-    <ol class="parts"><li><span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>은 늘 consistent다.</li><li><span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>이 <span class="m" data-tex="\mathbf x = \mathbf 0">\mathbf x = \mathbf 0</span>만 해로 가지면, <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>의 해는 많아야 하나다.</li><li>3×4 동차 연립방정식에는 0 아닌 해가 늘 있다.</li><li><span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span> (<span class="m" data-tex="\mathbf b \ne \mathbf 0">\mathbf b \ne \mathbf 0</span>)의 해 집합은 원점을 지난다.</li></ol>
+    <ol class="parts"><li><span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>은 늘 consistent다.</li><li><span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>이 <span class="m" data-tex="\mathbf x = \mathbf 0">\mathbf x = \mathbf 0</span>만 해로 가지면, <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>의 해는 많아야 하나다.</li><li>3×4 homogeneous 연립방정식에는 0 아닌 해가 늘 있다.</li><li><span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span> (<span class="m" data-tex="\mathbf b \ne \mathbf 0">\mathbf b \ne \mathbf 0</span>)의 해 집합은 원점을 지난다.</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li>(a) 참: <span class="m" data-tex="\mathbf x = \mathbf 0">\mathbf x = \mathbf 0</span>이 늘 해.</li>
       <li>(b) 참: 해 = p + Nul A이고 Nul A = {0}이라 해가 있다면 p 하나뿐.</li>
@@ -370,7 +370,7 @@
       <li>(d) 거짓: <span class="m" data-tex="A\mathbf 0 = \mathbf 0 \ne \mathbf b">A\mathbf 0 = \mathbf 0 \ne \mathbf b</span>라 원점은 해가 아닙니다 (null space를 옮긴 것).</li>
     </ol><p class="pitfall"><b>자주 하는 실수</b> (b)를 '해가 꼭 하나 있다'로 읽는 것. uniqueness는 존재를 보장하지 않습니다 (b가 Col A 밖이면 해가 없음).</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 화학 반응식</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
-    <p class="q"><b>E4.</b> 에테인의 연소 <span class="m" data-tex="x_1\,\mathrm{C_2H_6} + x_2\,\mathrm{O_2} \to x_3\,\mathrm{CO_2} + x_4\,\mathrm{H_2O}">x_1\,\mathrm{C_2H_6} + x_2\,\mathrm{O_2} \to x_3\,\mathrm{CO_2} + x_4\,\mathrm{H_2O}</span>을 맞추세요: 원자 식, null space, 가장 작은 정수 계수.</p>
+    <p class="q"><b>E4.</b> 에테인의 연소 <span class="m" data-tex="x_1\,\mathrm{C_2H_6} + x_2\,\mathrm{O_2} \to x_3\,\mathrm{CO_2} + x_4\,\mathrm{H_2O}">x_1\,\mathrm{C_2H_6} + x_2\,\mathrm{O_2} \to x_3\,\mathrm{CO_2} + x_4\,\mathrm{H_2O}</span>을 맞추세요: 원자 식, null space, 가장 작은 정수 coefficient.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li>C: <span class="m" data-tex="2x_1 = x_3">2x_1 = x_3</span>, H: <span class="m" data-tex="6x_1 = 2x_4">6x_1 = 2x_4</span>, O: <span class="m" data-tex="2x_2 = 2x_3 + x_4">2x_2 = 2x_3 + x_4</span>.</li>
       <li><span class="m" data-tex="x_4">x₄</span>를 free로: <span class="m" data-tex="x_1 = x_4/3">x_1 = x_4/3</span>, <span class="m" data-tex="x_3 = 2x_4/3">x_3 = 2x_4/3</span>, <span class="m" data-tex="x_2 = 7x_4/6">x_2 = 7x_4/6</span> → null space <span class="m" data-tex="t(\tfrac13, \tfrac76, \tfrac23, 1)">t(\tfrac13, \tfrac76, \tfrac23, 1)</span>.</li>
@@ -383,7 +383,7 @@
       <li>셋째 pivot이 0이 되어 free variable이 생기려면 <span class="m" data-tex="h = 5">h = 5</span>.</li>
       <li><span class="m" data-tex="h = 5">h = 5</span>: <span class="m" data-tex="y = -z">y = -z</span>, <span class="m" data-tex="x = -2y - 3z = -z">x = -2y - 3z = -z</span> → Nul A <span class="m" data-tex="= \{t(-1, -1, 1)\}">= \{t(-1, -1, 1)\}</span>.</li>
     </ol><p class="pitfall"><b>자주 하는 실수</b> <span class="m" data-tex="h - 5 = 0">h - 5 = 0</span>인 경우만 보고 null space를 구하지 않는 것. '0 아닌 해를 구하라'면 방향 vector까지 적으세요.</p></details></div>
-  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 특수해 + null space 쓰기</span><span class="chip lvl">★★</span><span class="chip">약 6분</span></p>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: particular solution + null space 쓰기</span><span class="chip lvl">★★</span><span class="chip">약 6분</span></p>
     <p class="q"><b>E6.</b> <span class="m" data-tex="\mathbf p = (1, 2, -1)">\mathbf p = (1, 2, -1)</span>이 <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>의 해이고 Nul A <span class="m" data-tex="= \{t(1, 0, 2)\}">= \{t(1, 0, 2)\}</span>입니다.</p>
     <ol class="parts"><li>해 전체를 쓰세요.</li><li>(3, 2, 3)은 해인가요?</li><li>(2, 2, 0)은 해인가요?</li><li><span class="m" data-tex="A\mathbf x = 2\mathbf b">A\mathbf x = 2\mathbf b</span>의 해 전체는?</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
@@ -397,19 +397,19 @@
 <!-- 10 -->
 <section id="sm">
   <h2 data-short="MATLAB 실습"><span class="no">10</span>MATLAB 실습</h2>
-  <p class="note">UMD MATH 240은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. 기대값은 같은 계산을 Python (tools/ch04_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
+  <p class="note">UMD MATH 240은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. expected value는 같은 계산을 Python (tools/ch04_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
   <div class="prob"><p class="q"><b>M1.</b> <b class="qt">null space 구하기</b> null(A, 'r')는 free variable을 1로 놓은 해 vector를 돌려줍니다.</p>
     <div class="codebox"><pre>A = [1 2 -1; 2 4 1];
 R = rref(A)            % pivot column 1, 3 / pivots in columns 1, 3
 N = null(A, 'r')       % 유리수 basis / rational basis
 A*N                    % 0이어야 함 / should be 0</pre></div>
-    <details><summary>기대값</summary><p class="mlout">R = 1 2 0
+    <details><summary>expected value</summary><p class="mlout">R = 1 2 0
     0 0 1
 N = -2
      1
      0
 A*N = 0 0</p></details></div>
-  <div class="prob"><p class="q"><b>M2.</b> <b class="qt">특수해 + null space</b> rref로 특수해를 읽고, null space vector를 더해도 해인지 확인합니다.</p>
+  <div class="prob"><p class="q"><b>M2.</b> <b class="qt">particular solution + null space</b> rref로 particular solution을 읽고, null space vector를 더해도 해인지 확인합니다.</p>
     <div class="codebox"><pre>A = [1 2 -1; 2 4 1];  b = [3; 9];
 R = rref([A b])        % 마지막 column에서 p를 읽음 / read p from the last column
 p = [4; 0; 1];         % free variable y = 0 / free variable y = 0
@@ -417,16 +417,16 @@ n = null(A, 'r');
 for t = [-1 0 3]
     disp((A*(p + t*n) - b)')   % 늘 0 / always 0
 end</pre></div>
-    <details><summary>기대값</summary><p class="mlout">R = 1 2 0 4
+    <details><summary>expected value</summary><p class="mlout">R = 1 2 0 4
     0 0 1 1
 0 0   (×3)</p></details></div>
-  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">반응식 맞추기</b> 원자 수 행렬의 null space를 정수로 바꿉니다.</p>
+  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">반응식 맞추기</b> 원자 수 matrix의 null space를 정수로 바꿉니다.</p>
     <div class="codebox"><pre>% 열: C3H8, O2, CO2, H2O / 행: C, H, O
 M = [3 0 -1 0; 8 0 0 -2; 0 2 -2 -1];
 v = null(M, 'r')       % x4 = 1로 놓은 해 / the solution with x4 = 1
 x = 4*v                % 가장 작은 정수 / smallest integers
 M*x                    % 원자 수 차이 0 / atom differences 0</pre></div>
-    <details><summary>기대값</summary><p class="mlout">v = 0.2500 1.2500 0.7500 1.0000
+    <details><summary>expected value</summary><p class="mlout">v = 0.2500 1.2500 0.7500 1.0000
 x = 1 5 3 4
 M*x = 0 0 0</p></details></div>
 </section>
@@ -458,12 +458,12 @@ M*x = 0 0 0</p></details></div>
       <tr><td>s <span class="m" data-tex="v_1">v₁</span> + t <span class="m" data-tex="v_2">v₂</span></td><td>parametric vector form</td><td>해 vector의 조합으로 쓴 해 전체</td></tr>
       <tr><td><span class="m" data-tex="v_1">v₁</span>, <span class="m" data-tex="v_2">v₂</span></td><td>special solutions</td><td>free variable 하나만 1로 놓은 해</td></tr>
       <tr><td>p</td><td>particular solution</td><td>Ax = b의 해 하나</td></tr>
-      <tr><td>p + h</td><td>general solution</td><td>특수해 + null space</td></tr>
+      <tr><td>p + h</td><td>general solution</td><td>particular solution + null space</td></tr>
       <tr><td>m, n, r</td><td>rows, columns, number of pivots</td><td>행 수, column 수, pivot 수 (rank)</td></tr>
       <tr><td>존재·유일</td><td>existence, uniqueness</td><td>해가 있나 / 하나뿐인가</td></tr>
     </tbody>
   </table></div>
-  <p class="note">다음 장: 5장 determinant. 정사각 행렬이 넓이·부피를 몇 배로 늘이는지 재는 수 하나로, '해가 꼭 하나인가' (pivot이 n개인가)를 한 번에 판정합니다.</p>
+  <p class="note">다음 장: 5장 determinant. 정사각 matrix가 넓이·부피를 몇 배로 늘이는지 재는 수 하나로, '해가 꼭 하나인가' (pivot이 n개인가)를 한 번에 판정합니다.</p>
 </section>
 </main>
 </div>

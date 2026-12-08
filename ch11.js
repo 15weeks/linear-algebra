@@ -103,7 +103,7 @@ function lineLS(pts) {
   return { C: (stt * sy - st * sty) / det, D: (n * sty - st * sy) / det, n, st, stt, sy, sty };
 }
 const sse = (pts, C, D) => pts.reduce((s, p) => s + (p[1] - C - D * p[0]) ** 2, 0);
-/* 잔차와 그 정사각형 / residuals and their squares */
+/* residual과 그 정사각형 / residuals and their squares */
 function drawResid(P, c, pts, C, D, color, squares) {
   pts.forEach(([t, y]) => {
     const yh = C + D * t, r = y - yh;
@@ -170,7 +170,7 @@ const DATA3 = [[0, 1], [1, 3], [2, 2], [3, 4]];
     if (L) {
       const rs = pts.map(([t, y]) => y - L.C - L.D * t);
       parts.push({ tex: "\\begin{bmatrix} " + L.n + " & " + numTex(L.st) + " \\\\ " + numTex(L.st) + " & " + numTex(L.stt) + " \\end{bmatrix}\\begin{bmatrix} C \\\\ D \\end{bmatrix} = \\begin{bmatrix} " + numTex(L.sy) + " \\\\ " + numTex(L.sty) + " \\end{bmatrix} \\Rightarrow \\Cv{C = " + numTex(L.C, 3) + ",\\ D = " + numTex(L.D, 3) + "},\\ \\ \\text{SSE}_{\\min} = " + numTex(sse(pts, L.C, L.D), 3) }, { br: true },
-        mode === "ls" ? tr("잔차의 합 = " + fx(rs.reduce((a, b) => a + b, 0), 3) + " (늘 0).", "Sum of residuals = " + fx(rs.reduce((a, b) => a + b, 0), 3) + " (always 0).") : tr("내 직선의 SSE는 least squares보다 " + fx(s - sse(pts, L.C, L.D), 3) + " 큽니다.", "My line's SSE exceeds least squares by " + fx(s - sse(pts, L.C, L.D), 3) + "."));
+        mode === "ls" ? tr("residual의 합 = " + fx(rs.reduce((a, b) => a + b, 0), 3) + " (늘 0).", "Sum of residuals = " + fx(rs.reduce((a, b) => a + b, 0), 3) + " (always 0).") : tr("내 직선의 SSE는 least squares보다 " + fx(s - sse(pts, L.C, L.D), 3) + " 큽니다.", "My line's SSE exceeds least squares by " + fx(s - sse(pts, L.C, L.D), 3) + "."));
     }
     readMix("r3", parts);
     g.repaint();
@@ -204,14 +204,14 @@ const DATA3 = [[0, 1], [1, 3], [2, 2], [3, 4]];
     const coef = v => (Math.abs(Math.abs(v) - 1) < 5e-4 ? "" : numTex(Math.abs(v), 3));  // 1은 숨김 / hide a coefficient of 1
     const terms = F ? F.c.map((ck, k) => (k === 0 ? numTex(ck, 3) : (Math.abs(ck) < 5e-4 ? "" : (ck < 0 ? " - " : " + ") + coef(ck) + (k === 1 ? "t" : "t^{" + k + "}")))).join("") : "";
     readMix("r4", [{ tex: "y = \\Cv{" + terms + "},\\qquad \\text{SSE} = " + numTex(F ? F.sse : NaN, 3) }, { br: true },
-      tr("차수별 SSE: ", "SSE by degree: "), { tex: all.map((a, i) => (i + 1) + ":\\ " + numTex(a ? Math.max(0, a.sse) : NaN, 3)).join(",\\quad ") },
+      tr("degree별 SSE: ", "SSE by degree: "), { tex: all.map((a, i) => (i + 1) + ":\\ " + numTex(a ? Math.max(0, a.sse) : NaN, 3)).join(",\\quad ") },
       deg === 4 ? tr("  (4차: 다섯 점을 모두 지남, overfitting)", "  (degree 4 passes through all five points: overfitting)") : ""]);
   }
   bindSeg("i4s", v => { deg = +v; f.repaint(); upd(); });
   upd();
 })();
 
-/* ---------- §5 projection 행렬 / the projection matrix ---------- */
+/* ---------- §5 projection matrix / the projection matrix ---------- */
 const PM = (() => { const At = Mx.T(A1); return Mx.mm(Mx.mm(A1, Mx.inv(Mx.mm(At, A1))), At); })();
 function drawProjM(S, c, B, stage, again) {
   const p = Mx.mv(PM, B), e = V3.sub(B, p);
@@ -272,7 +272,7 @@ function drawProjM(S, c, B, stage, again) {
   }, VIEW);
   function upd() {
     if (mode === "q") readMix("r6", [{ tex: "Q^{T}\\Cr{\\mathbf b} = (\\mathbf q_1\\cdot\\mathbf b,\\ \\mathbf q_2\\cdot\\mathbf b) = (2\\sqrt3,\\ \\tfrac{\\sqrt2}{2}) \\approx (3.464,\\ 0.707),\\qquad \\Cv{\\mathbf p} = 2\\sqrt3\\,\\mathbf q_1 + \\tfrac{\\sqrt2}{2}\\,\\mathbf q_2 = (1.5,\\ 2,\\ 2.5)" }, { br: true },
-      tr("직교 방향이라 그림자 둘을 더하기만 하면 p.", "Orthogonal directions: just add the two shadows to get p.")]);
+      tr("orthogonal 방향이라 그림자 둘을 더하기만 하면 p.", "Orthogonal directions: just add the two shadows to get p.")]);
     else readMix("r6", [{ tex: "R\\hat{\\mathbf x} = Q^{T}\\mathbf b:\\ \\begin{bmatrix} \\sqrt3 & \\sqrt3 \\\\ 0 & \\sqrt2 \\end{bmatrix}\\begin{bmatrix} C \\\\ D \\end{bmatrix} = \\begin{bmatrix} 2\\sqrt3 \\\\ \\tfrac{\\sqrt2}{2} \\end{bmatrix} \\Rightarrow D = \\tfrac12,\\ C = 2 - D = \\tfrac32" }, { br: true },
       tr("R이 위삼각이라 아래 식부터 바로 풀립니다 (back substitution).", "R is upper triangular, so it solves from the bottom up (back substitution).")]);
   }

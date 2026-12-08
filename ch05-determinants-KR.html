@@ -15,8 +15,8 @@
 <header class="ch-head">
   <p class="kicker">MATH240 LINEAR ALGEBRA · 5장 · PART II · WEEK 5</p>
   <h1>Determinant</h1>
-  <p class="topic">2×2 determinant = 부호 있는 넓이 배율, ad − bc 유도, 3×3 = 부피 배율, 행 연산과 determinant, 소거로 계산 (pivot의 곱), minor와 cofactor expansion, det(AB) = det A · det B, Cramer's rule과 adjugate</p>
-  <p class="lead">정사각 행렬 A는 평면 (또는 공간)을 옮깁니다. 그때 넓이 (부피)가 몇 배가 되는지, 그리고 방향이 뒤집히는지를 숫자 하나로 적은 것이 <b>determinant</b> det A입니다. 이 장은 공식에서 시작하지 않습니다: 단위 정사각형이 평행사변형으로 바뀌는 그림에서 ad − bc를 유도하고, '행 연산을 하면 넓이가 어떻게 되나'라는 세 성질에서 소거로 계산하는 법, cofactor expansion, det(AB) = det A det B, Cramer's rule을 모두 끌어냅니다. 결론은 한 줄: det A ≠ 0 ⇔ 평면을 납작하게 하지 않음 ⇔ 역행렬이 있음 ⇔ 해가 꼭 하나. 이 장의 색: 첫째·둘째·셋째 column (또는 행)은 <span class="c-miss"><span class="ck"></span>주황</span>·<span class="c-ok"><span class="ck"></span>초록</span>·<span class="c-sig"><span class="ck"></span>파랑</span>, 넓이·부피는 부호가 +이면 <span class="c-vio"><span class="ck"></span>보라</span>, 방향이 뒤집힌 −이면 <span class="c-fa"><span class="ck"></span>빨강</span>, Cramer's rule의 b도 빨강입니다. 그림에서 '검정'이라 부르는 선과 점은 어두운 화면에서는 흰색으로 보입니다.</p>
+  <p class="topic">2×2 determinant = 부호 있는 넓이 배율, ad − bc 유도, 3×3 = 부피 배율, row operation과 determinant, elimination으로 계산 (pivot의 곱), minor와 cofactor expansion, det(AB) = det A · det B, Cramer's rule과 adjugate</p>
+  <p class="lead">정사각 matrix A는 평면 (또는 공간)을 옮깁니다. 그때 넓이 (부피)가 몇 배가 되는지, 그리고 방향이 뒤집히는지를 숫자 하나로 적은 것이 <b>determinant</b> det A입니다. 이 장은 공식에서 시작하지 않습니다: 단위 정사각형이 평행사변형으로 바뀌는 그림에서 ad − bc를 유도하고, 'row operation을 하면 넓이가 어떻게 되나'라는 세 성질에서 elimination으로 계산하는 법, cofactor expansion, det(AB) = det A det B, Cramer's rule을 모두 끌어냅니다. 결론은 한 줄: det A ≠ 0 ⇔ 평면을 납작하게 하지 않음 ⇔ inverse가 있음 ⇔ 해가 꼭 하나. 이 장의 색: 첫째·둘째·셋째 column (또는 행)은 <span class="c-miss"><span class="ck"></span>주황</span>·<span class="c-ok"><span class="ck"></span>초록</span>·<span class="c-sig"><span class="ck"></span>파랑</span>, 넓이·부피는 부호가 +이면 <span class="c-vio"><span class="ck"></span>보라</span>, 방향이 뒤집힌 −이면 <span class="c-fa"><span class="ck"></span>빨강</span>, Cramer's rule의 b도 빨강입니다. 그림에서 '검정'이라 부르는 선과 점은 어두운 화면에서는 흰색으로 보입니다.</p>
   <div class="stage mapstage">
     <svg viewBox="0 0 780 214" role="img" aria-label="5장 지도" style="font-family: var(--sans);">
       <defs><marker id="m5a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
@@ -26,11 +26,11 @@
       <a href="#s2"><rect x="206" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">직사각형 − 조각</text><text x="291" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② ad − bc</text></a>
       <a href="#s3"><rect x="396" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">밑넓이 × 높이</text><text x="481" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">③ 3×3 부피</text></a>
       <text x="16" y="136" font-size="11.5" font-weight="700" fill="var(--fa)">계산하는 법</text>
-      <a href="#s4"><rect x="16" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">shear는 그대로</text><text x="101" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ 행 연산</text></a>
-      <a href="#s5"><rect x="206" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">(−1)ˢ × pivot 곱</text><text x="291" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ 소거로 계산</text></a>
+      <a href="#s4"><rect x="16" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">shear는 그대로</text><text x="101" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ row operation</text></a>
+      <a href="#s5"><rect x="206" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">(−1)ˢ × pivot 곱</text><text x="291" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ elimination으로 계산</text></a>
       <a href="#s6"><rect x="396" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">행·열 지우기</text><text x="481" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑥ Cofactor expansion</text></a>
       <text x="594" y="44" font-size="11.5" font-weight="700" fill="var(--ok)">결과</text>
-      <a href="#s7"><rect x="594" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="679" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">배율의 곱, 역행렬</text><text x="679" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑦ det(AB)</text></a>
+      <a href="#s7"><rect x="594" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="679" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">배율의 곱, inverse</text><text x="679" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑦ det(AB)</text></a>
       <a href="#s8"><rect x="594" y="144" width="170" height="58" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="679" y="168" font-size="11" text-anchor="middle" fill="var(--ink)">넓이의 비</text><text x="679" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑧ Cramer's rule</text></a>
       <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M186 81H204" marker-end="url(#m5a)"/><path d="M376 81H394" marker-end="url(#m5a)"/><path d="M186 173H204" marker-end="url(#m5a)"/><path d="M376 173H394" marker-end="url(#m5a)"/><path d="M566 173H580V81H592" marker-end="url(#m5a)"/><path d="M679 110V142" marker-end="url(#m5a)"/><path d="M481 110V122H101V142" stroke-dasharray="3 3" marker-end="url(#m5a)"/></g>
       <text x="300" y="135" font-size="10.5" fill="var(--muted)">어떻게 계산하나</text>
@@ -41,7 +41,7 @@
 <!-- 1 -->
 <section id="s1">
   <h2 data-short="2×2 넓이 배율"><span class="no">1</span>2×2: 넓이가 몇 배가 되나</h2>
-  <div class="ask"><p class="tag">질문</p><p>행렬 A는 단위 정사각형 (<span class="m" data-tex="e_1">e₁</span>, <span class="m" data-tex="e_2">e₂</span>가 만드는 넓이 1인 정사각형)을 column <span class="m" data-tex="a_1">a₁</span>, <span class="m" data-tex="a_2">a₂</span>가 만드는 평행사변형으로 보냅니다 (2장). 넓이는 몇 배가 될까요? 방향이 뒤집힐 수도 있을까요?</p></div>
+  <div class="ask"><p class="tag">질문</p><p>matrix A는 단위 정사각형 (<span class="m" data-tex="e_1">e₁</span>, <span class="m" data-tex="e_2">e₂</span>가 만드는 넓이 1인 정사각형)을 column <span class="m" data-tex="a_1">a₁</span>, <span class="m" data-tex="a_2">a₂</span>가 만드는 평행사변형으로 보냅니다 (2장). 넓이는 몇 배가 될까요? 방향이 뒤집힐 수도 있을까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt>det A</dt><dd>determinant: 넓이 배율에 방향 부호를 붙인 수. <span class="m" data-tex="\begin{vmatrix}a &amp; b\\ c &amp; d\end{vmatrix}">\begin{vmatrix}a &amp; b\\ c &amp; d\end{vmatrix}</span>로도 씁니다.</dd>
     <dt>orientation</dt><dd>방향: <span class="m" data-tex="a_1">a₁</span>에서 <span class="m" data-tex="a_2">a₂</span>로 가는 짧은 회전이 반시계 (<span class="m" data-tex="e_1">e₁</span> → <span class="m" data-tex="e_2">e₂</span>와 같음)면 +, 시계면 − (거울에 비친 것처럼 뒤집힘).</dd>
@@ -64,15 +64,15 @@
     <div class="read tex" id="r1" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\det\begin{bmatrix}\Co{a} & \Cg{b}\\ \Co{c} & \Cg{d}\end{bmatrix} = ad - bc = \pm\,\text{area of the parallelogram of } \Co{\mathbf a_1} = \Co{(a, c)},\ \Cg{\mathbf a_2} = \Cg{(b, d)}"></div>
-  <p class="say">말로 하면: A는 평면의 모든 칸을 같은 모양의 평행사변형으로 바꾸므로, 어떤 도형이든 넓이가 같은 배율 |det A|로 늘거나 줄어듭니다. 부호는 방향입니다: <span class="m" data-tex="a_1">a₁</span>에서 <span class="m" data-tex="a_2">a₂</span>로 가는 회전이 <span class="m" data-tex="e_1">e₁</span>에서 <span class="m" data-tex="e_2">e₂</span>처럼 반시계면 +, 시계면 −. det A = 0이면 평행사변형이 납작해져 넓이가 0이고, 평면 전체가 직선 위로 떨어지니 되돌릴 수 없습니다.</p>
+  <p class="say">쉽게 말하면: A는 평면의 모든 칸을 같은 모양의 평행사변형으로 바꾸므로, 어떤 도형이든 넓이가 같은 배율 |det A|로 늘거나 줄어듭니다. 부호는 방향입니다: <span class="m" data-tex="a_1">a₁</span>에서 <span class="m" data-tex="a_2">a₂</span>로 가는 회전이 <span class="m" data-tex="e_1">e₁</span>에서 <span class="m" data-tex="e_2">e₂</span>처럼 반시계면 +, 시계면 −. det A = 0이면 평행사변형이 납작해져 넓이가 0이고, 평면 전체가 직선 위로 떨어지니 되돌릴 수 없습니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li><span class="m" data-tex="\det\begin{bmatrix}3 &amp; 1\\ 1 &amp; 2\end{bmatrix} = 3\cdot 2 - 1\cdot 1 = 5">\det\begin{bmatrix}3 &amp; 1\\ 1 &amp; 2\end{bmatrix} = 3\cdot 2 - 1\cdot 1 = 5</span>: 넓이가 5배, 방향 그대로.</li>
       <li>column을 바꾸면 <span class="m" data-tex="\det\begin{bmatrix}1 &amp; 3\\ 2 &amp; 1\end{bmatrix} = 1 - 6 = -5">\det\begin{bmatrix}1 &amp; 3\\ 2 &amp; 1\end{bmatrix} = 1 - 6 = -5</span>: 넓이는 같고 방향이 뒤집힘.</li>
-      <li><span class="m" data-tex="\det\begin{bmatrix}2 &amp; 4\\ 1 &amp; 2\end{bmatrix} = 4 - 4 = 0">\det\begin{bmatrix}2 &amp; 4\\ 1 &amp; 2\end{bmatrix} = 4 - 4 = 0</span>: 4장의 납작하게 하는 행렬 (null space가 직선).</li>
+      <li><span class="m" data-tex="\det\begin{bmatrix}2 &amp; 4\\ 1 &amp; 2\end{bmatrix} = 4 - 4 = 0">\det\begin{bmatrix}2 &amp; 4\\ 1 &amp; 2\end{bmatrix} = 4 - 4 = 0</span>: 4장의 납작하게 하는 matrix (null space가 직선).</li>
     </ol></div>
   <p class="ref">더 읽기: <b>ULA §3.4</b> (Determinants of 2×2 matrices), <b>MIT 18.06 Lecture 18</b> (Properties of determinants).</p>
-  <p class="key"><b>기억할 한 줄.</b> det A = 넓이 배율 × 방향 부호. 0이면 납작 = 역행렬 없음.</p>
+  <p class="key"><b>기억할 한 줄.</b> det A = 넓이 배율 × 방향 부호. 0이면 납작 = inverse 없음.</p>
 </section>
 
 <!-- 2 -->
@@ -110,7 +110,7 @@
     <div class="read tex" id="r2" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="(a + b)(c + d) - 2\cdot\Co{\tfrac{ac}{2}} - 2\cdot\Cg{\tfrac{bd}{2}} - 2\,bc = ac + ad + bc + bd - \Co{ac} - \Cg{bd} - 2bc = ad - bc"></div>
-  <p class="say">말로 하면: 비스듬한 평행사변형의 넓이를 직접 재지 않고, 다루기 쉬운 직사각형에서 직각삼각형과 직사각형을 뺍니다. 전개하면 ac와 bd가 지워지고 ad − bc만 남습니다. 3×3에서도 같은 생각 (평행육면체의 부피)이 통하지만 조각이 너무 많아, 4절부터는 성질을 써서 계산합니다.</p>
+  <p class="say">쉽게 말하면: 비스듬한 평행사변형의 넓이를 직접 재지 않고, 다루기 쉬운 직사각형에서 직각삼각형과 직사각형을 뺍니다. 전개하면 ac와 bd가 지워지고 ad − bc만 남습니다. 3×3에서도 같은 생각 (parallelepiped의 부피)이 통하지만 조각이 너무 많아, 4절부터는 성질을 써서 계산합니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <p><span class="m" data-tex="a_1">a₁</span> = (4, 1), <span class="m" data-tex="a_2">a₂</span> = (1, 3): 직사각형 <span class="m" data-tex="(4 + 1)(1 + 3) = 20">(4 + 1)(1 + 3) = 20</span>, 조각 <span class="m" data-tex="ac + bd + 2bc = 4 + 3 + 2 = 9">ac + bd + 2bc = 4 + 3 + 2 = 9</span>, 넓이 <span class="m" data-tex="20 - 9 = 11 = 4\cdot 3 - 1\cdot 1">20 - 9 = 11 = 4\cdot 3 - 1\cdot 1</span>.</p></div>
   <p class="ref">더 읽기: <b>ULA §3.4</b>, <b>MIT 18.06 Lecture 19</b> (Determinant formulas and cofactors).</p>
@@ -120,9 +120,9 @@
 <!-- 3 -->
 <section id="s3">
   <h2 data-short="3×3 부피"><span class="no">3</span>3×3: 부피 배율</h2>
-  <div class="ask"><p class="tag">질문</p><p>3×3 행렬은 단위 정육면체를 column 셋이 만드는 평행육면체로 보냅니다. 부피는 몇 배가 될까요?</p></div>
+  <div class="ask"><p class="tag">질문</p><p>3×3 matrix는 단위 정육면체를 column 셋이 만드는 parallelepiped로 보냅니다. 부피는 몇 배가 될까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
-    <dt>parallelepiped</dt><dd>평행육면체: 세 vector가 만드는 기울어진 상자.</dd>
+    <dt>parallelepiped</dt><dd>parallelepiped: 세 vector가 만드는 기울어진 상자.</dd>
     <dt>밑넓이 × 높이</dt><dd>부피 = (<span class="m" data-tex="a_1">a₁</span>, <span class="m" data-tex="a_2">a₂</span>의 평행사변형 넓이) × (<span class="m" data-tex="a_3">a₃</span>의 끝에서 밑면까지 수직 거리).</dd>
     <dt>부호</dt><dd><span class="m" data-tex="a_1">a₁</span>, <span class="m" data-tex="a_2">a₂</span>, <span class="m" data-tex="a_3">a₃</span>가 x, y, z처럼 오른손 순서면 +, 거울상이면 −.</dd>
   </dl></div>
@@ -135,15 +135,15 @@
     <div class="ctl">
       <label>h <input type="range" id="i3h" min="-1.5" max="2" step="0.25" value="1.5"><output id="o3h"></output></label>
     </div>
-    <canvas id="cv3" aria-label="column 세 개의 평행육면체와 높이 h를 보여 주는 3D 그림"></canvas>
+    <canvas id="cv3" aria-label="column 세 개의 parallelepiped와 높이 h를 보여 주는 3D 그림"></canvas>
     <div class="read tex" id="r3" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\det\begin{bmatrix}\Co{2} & \Cg{1} & \Cb{0.5}\\ \Co{0} & \Cg{1.5} & \Cb{0.5}\\ \Co{0} & \Cg{0} & \Cb{h}\end{bmatrix} = \underbrace{2 \times 1.5}_{\text{base area } 3} \times \underbrace{h}_{\text{height}} = 3h"></div>
-  <p class="say">말로 하면: 2×2와 같은 생각입니다. A는 모든 작은 정육면체를 같은 평행육면체로 바꾸므로 부피가 |det A|배가 됩니다. 부피 = 밑넓이 × 높이이고, 높이는 밑면에 수직으로 재므로 <span class="m" data-tex="a_3">a₃</span>를 밑면과 나란히 밀어도 (shear) 부피는 그대로입니다. 그래서 삼각행렬의 det는 대각선의 곱입니다. 3×3의 전개 공식 <span class="m" data-tex="a(ei - fh) - b(di - fg) + c(dh - eg)">a(ei - fh) - b(di - fg) + c(dh - eg)</span>는 6절의 cofactor expansion에서 나옵니다.</p>
+  <p class="say">쉽게 말하면: 2×2와 같은 생각입니다. A는 모든 작은 정육면체를 같은 parallelepiped로 바꾸므로 부피가 |det A|배가 됩니다. 부피 = 밑넓이 × 높이이고, 높이는 밑면에 수직으로 재므로 <span class="m" data-tex="a_3">a₃</span>를 밑면과 나란히 밀어도 (shear) 부피는 그대로입니다. 그래서 삼각행렬의 det는 대각선의 곱입니다. 3×3의 전개 공식 <span class="m" data-tex="a(ei - fh) - b(di - fg) + c(dh - eg)">a(ei - fh) - b(di - fg) + c(dh - eg)</span>는 6절의 cofactor expansion에서 나옵니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li><span class="m" data-tex="\det \operatorname{diag}(2, 3, 4) = 24">\det \operatorname{diag}(2, 3, 4) = 24</span>: 2 × 3 × 4 상자. <span class="m" data-tex="\det\begin{bmatrix}2 &amp; 1 &amp; 4\\ 0 &amp; 3 &amp; 5\\ 0 &amp; 0 &amp; 4\end{bmatrix} = 24">\det\begin{bmatrix}2 &amp; 1 &amp; 4\\ 0 &amp; 3 &amp; 5\\ 0 &amp; 0 &amp; 4\end{bmatrix} = 24</span>도 같음: 같은 밑넓이와 높이를 가진 기울어진 상자.</li>
-      <li>그림의 행렬: h = 1.5이면 det = 4.5, h = −1이면 −3, h = 0이면 0.</li>
+      <li>그림의 matrix: h = 1.5이면 det = 4.5, h = −1이면 −3, h = 0이면 0.</li>
     </ol></div>
   <p class="ref">더 읽기: <b>ULA §3.4</b>, <b>MIT 18.06 Lecture 20</b> (Cramer's rule, inverse matrix, and volume).</p>
   <p class="key"><b>기억할 한 줄.</b> 3×3 det = 부피 배율 (+/− 방향). 삼각행렬은 대각선의 곱.</p>
@@ -151,13 +151,13 @@
 
 <!-- 4 -->
 <section id="s4">
-  <h2 data-short="행 연산과 det"><span class="no">4</span>행 연산과 determinant</h2>
-  <div class="ask"><p class="tag">질문</p><p>소거에서 쓰는 세 행 연산은 det를 어떻게 바꿀까요?</p></div>
+  <h2 data-short="Row operation과 det"><span class="no">4</span>Row operation과 determinant</h2>
+  <div class="ask"><p class="tag">질문</p><p>elimination에서 쓰는 세 row operation은 det를 어떻게 바꿀까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt><span class="m" data-tex="r_1">r₁</span>, <span class="m" data-tex="r_2">r₂</span></dt><dd>A의 행 (vector로 봄). det Aᵀ = det A (7절)라서 두 행이 만드는 평행사변형의 넓이도 |det A|.</dd>
     <dt>shear</dt><dd>한 변을 다른 변 방향으로 미는 변형. 밑변과 높이가 그대로라 넓이가 그대로.</dd>
   </dl></div>
-  <div class="derive" aria-label="행 연산 유도 띠: replacement는 shear, swap은 부호, scale은 배">
+  <div class="derive" aria-label="row operation 유도 띠: replacement는 shear, swap은 부호, scale은 배">
     <div class="dstep"><span class="dn">1</span><canvas id="d4a" aria-label="r₂의 끝이 r₁ 방향으로 미끄러지는 shear"></canvas>
       <p class="dt"><span class="m" data-tex="R_2 \to R_2 + kR_1">R_2 \to R_2 + kR_1</span>: <span class="m" data-tex="r_2">r₂</span>의 끝이 <span class="m" data-tex="r_1">r₁</span>과 나란히 미끄러집니다 (shear). 밑변 <span class="m" data-tex="r_1">r₁</span>과 높이가 그대로라 넓이 그대로.</p>
       <div class="dm" data-tex="\det(\Co{\mathbf r_1},\ \Cg{\mathbf r_2} + k\Co{\mathbf r_1}) = \det(\Co{\mathbf r_1},\ \Cg{\mathbf r_2})"></div></div>
@@ -179,11 +179,11 @@
       <label>c <input type="range" id="i4c" min="-2" max="2" step="0.5" value="1"><output id="o4c"></output></label>
       <button type="button" id="b4s">행 바꾸기</button>
     </div>
-    <canvas id="cv4" aria-label="행 연산에 따라 바뀌는 두 행의 평행사변형"></canvas>
+    <canvas id="cv4" aria-label="row operation에 따라 바뀌는 두 행의 평행사변형"></canvas>
     <div class="read tex" id="r4" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="R_i \to R_i + kR_j:\ \det \text{ unchanged},\qquad R_i \leftrightarrow R_j:\ \det \to -\det,\qquad R_i \to c\,R_i:\ \det \to c\,\det"></div>
-  <p class="say">말로 하면: 소거의 주력인 replacement는 det를 바꾸지 않고, swap은 부호만, scaling은 곱한 수만큼 곱합니다. 그래서 소거하면서 swap 횟수와 곱한 수만 기록하면 원래 det를 되찾을 수 있습니다 (5절). 이 세 성질과 <span class="m" data-tex="\det I = 1">\det I = 1</span>만으로 det가 완전히 정해집니다.</p>
+  <p class="say">쉽게 말하면: elimination의 주력인 replacement는 det를 바꾸지 않고, swap은 부호만, scaling은 곱한 수만큼 곱합니다. 그래서 소거하면서 swap 횟수와 곱한 수만 기록하면 원래 det를 되찾을 수 있습니다 (5절). 이 세 성질과 <span class="m" data-tex="\det I = 1">\det I = 1</span>만으로 det가 완전히 정해집니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li><span class="m" data-tex="\det\begin{bmatrix}3 &amp; 1\\ 1 &amp; 2\end{bmatrix} = 5">\det\begin{bmatrix}3 &amp; 1\\ 1 &amp; 2\end{bmatrix} = 5</span>. <span class="m" data-tex="R_2 + 2R_1">R_2 + 2R_1</span> → <span class="m" data-tex="\begin{bmatrix}3 &amp; 1\\ 7 &amp; 4\end{bmatrix}">\begin{bmatrix}3 &amp; 1\\ 7 &amp; 4\end{bmatrix}</span>: <span class="m" data-tex="12 - 7 = 5">12 - 7 = 5</span> (그대로).</li>
@@ -195,15 +195,15 @@
 
 <!-- 5 -->
 <section id="s5">
-  <h2 data-short="소거로 계산"><span class="no">5</span>소거로 계산: pivot의 곱</h2>
+  <h2 data-short="Elimination으로 계산"><span class="no">5</span>Elimination으로 계산: pivot의 곱</h2>
   <div class="ask"><p class="tag">질문</p><p>3×3, 4×4의 det를 빠르게 계산하려면 어떻게 할까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
-    <dt>triangular matrix</dt><dd>대각선 아래 (또는 위)가 모두 0인 행렬. det = 대각선의 곱 (3절).</dd>
-    <dt>s</dt><dd>소거 중 행 바꾸기 (swap)의 횟수.</dd>
+    <dt>triangular matrix</dt><dd>대각선 아래 (또는 위)가 모두 0인 matrix. det = 대각선의 곱 (3절).</dd>
+    <dt>s</dt><dd>elimination 중 행 바꾸기 (swap)의 횟수.</dd>
   </dl></div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
-      <li>'다음'마다 행 연산 하나. 3D 그림은 세 행이 만드는 평행육면체입니다. replacement에서는 기울어지기만 하고 부피 (|det|)는 그대로.</li>
+      <li>'다음'마다 row operation 하나. 3D 그림은 세 행이 만드는 parallelepiped입니다. replacement에서는 기울어지기만 하고 부피 (|det|)는 그대로.</li>
       <li>swap에서는 부피가 같고 부호만 바뀝니다 (보라 ↔ 빨강).</li>
       <li>끝 (삼각 모양): det = (−1)^(swap 수) × pivot의 곱.</li>
     </ol></div>
@@ -215,15 +215,15 @@
       <span class="sop" id="o5"></span>
     </div>
     <div class="mats2"><div id="m5"></div></div>
-    <canvas id="cv5" aria-label="소거 단계마다 세 행의 평행육면체 3D 그림"></canvas>
+    <canvas id="cv5" aria-label="elimination 단계마다 세 행의 parallelepiped 3D 그림"></canvas>
     <div class="read tex" id="r5" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\det A = (-1)^{s}\times(\text{product of the pivots}) = (-1)^{1}\cdot 1\cdot 2\cdot\tfrac32 = -3"></div>
-  <p class="say">말로 하면: 소거로 위 삼각 모양 (echelon form)을 만들면 det는 대각선, 곧 pivot의 곱입니다. replacement는 det를 바꾸지 않았고 swap마다 부호가 한 번씩 바뀌었으니, <span class="m" data-tex="(-1)^s">(-1)^s</span>를 곱하면 원래 det가 나옵니다. cofactor로 n×n을 펼치면 항이 n!개지만 소거는 곱셈 약 n³/3번이면 됩니다. pivot이 n개가 안 되면 (0인 대각선이 생기면) det = 0입니다.</p>
+  <p class="say">쉽게 말하면: elimination으로 위 삼각 모양 (echelon form)을 만들면 det는 대각선, 즉 pivot의 곱입니다. replacement는 det를 바꾸지 않았고 swap마다 부호가 한 번씩 바뀌었으니, <span class="m" data-tex="(-1)^s">(-1)^s</span>를 곱하면 원래 det가 나옵니다. cofactor로 n×n을 펼치면 항이 n!개지만 elimination은 곱셈 약 n³/3번이면 됩니다. pivot이 n개가 안 되면 (0인 대각선이 생기면) det = 0입니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li><span class="m" data-tex="\begin{bmatrix}0 &amp; 2 &amp; 1\\ 1 &amp; 1 &amp; 1\\ 2 &amp; 1 &amp; 3\end{bmatrix}">\begin{bmatrix}0 &amp; 2 &amp; 1\\ 1 &amp; 1 &amp; 1\\ 2 &amp; 1 &amp; 3\end{bmatrix}</span>: <span class="m" data-tex="R_1 \leftrightarrow R_2">R_1 \leftrightarrow R_2</span>, <span class="m" data-tex="R_3 - 2R_1">R_3 - 2R_1</span> → <span class="m" data-tex="(0, -1, 1)">(0, -1, 1)</span>, <span class="m" data-tex="R_3 + \tfrac12 R_2">R_3 + \tfrac12 R_2</span> → <span class="m" data-tex="(0, 0, \tfrac32)">(0, 0, \tfrac32)</span>. pivot 1, 2, 3/2, swap 1번 → det = −3.</li>
-      <li>1장의 행렬 <span class="m" data-tex="\begin{bmatrix}1 &amp; 1 &amp; 1\\ 2 &amp; 1 &amp; -1\\ 1 &amp; -1 &amp; 2\end{bmatrix}">\begin{bmatrix}1 &amp; 1 &amp; 1\\ 2 &amp; 1 &amp; -1\\ 1 &amp; -1 &amp; 2\end{bmatrix}</span>: swap 없이 pivot 1, −1, 7 → det = −7.</li>
+      <li>1장의 matrix <span class="m" data-tex="\begin{bmatrix}1 &amp; 1 &amp; 1\\ 2 &amp; 1 &amp; -1\\ 1 &amp; -1 &amp; 2\end{bmatrix}">\begin{bmatrix}1 &amp; 1 &amp; 1\\ 2 &amp; 1 &amp; -1\\ 1 &amp; -1 &amp; 2\end{bmatrix}</span>: swap 없이 pivot 1, −1, 7 → det = −7.</li>
     </ol></div>
   <p class="ref">더 읽기: <b>ULA §3.4</b>, <b>MIT 18.06 Lecture 18</b>.</p>
   <p class="key"><b>기억할 한 줄.</b> det = (−1)^(swap 수) × pivot의 곱. pivot이 모자라면 0.</p>
@@ -232,9 +232,9 @@
 <!-- 6 -->
 <section id="s6">
   <h2 data-short="Cofactor expansion"><span class="no">6</span>Minor와 cofactor expansion</h2>
-  <div class="ask"><p class="tag">질문</p><p>소거 말고, det를 더 작은 det들로 쪼개는 공식은 없을까요? 0이 많은 행이 있으면 어떻게 쓸까요?</p></div>
+  <div class="ask"><p class="tag">질문</p><p>elimination 말고, det를 더 작은 det들로 쪼개는 공식은 없을까요? 0이 많은 행이 있으면 어떻게 쓸까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
-    <dt><span class="m" data-tex="M_{ij}">M_ij</span></dt><dd>minor: i행과 j열을 지우고 남은 (n−1)×(n−1) 행렬의 det.</dd>
+    <dt><span class="m" data-tex="M_{ij}">M_ij</span></dt><dd>minor: i행과 j열을 지우고 남은 (n−1)×(n−1) matrix의 det.</dd>
     <dt><span class="m" data-tex="C_{ij}">C_ij</span></dt><dd>cofactor: <span class="m" data-tex="C_{ij} = (-1)^{i+j} M_{ij}">C_{ij} = (-1)^{i+j} M_{ij}</span>. 부호는 체스판 무늬 (+ − + …).</dd>
   </dl></div>
   <div class="stage">
@@ -259,11 +259,11 @@
       <button type="button" id="b6n">다음 ▶</button>
       <span class="slab" id="l6"></span>
     </div>
-    <canvas id="cv6" aria-label="행과 열을 지워 minor를 만드는 3×3 행렬 그림과 부호 체스판"></canvas>
+    <canvas id="cv6" aria-label="행과 열을 지워 minor를 만드는 3×3 matrix 그림과 부호 체스판"></canvas>
     <div class="read tex" id="r6" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\det A = \sum_{j=1}^{n} a_{ij}\,C_{ij} = \sum_{i=1}^{n} a_{ij}\,C_{ij},\qquad C_{ij} = (-1)^{i+j} M_{ij}"></div>
-  <p class="say">말로 하면: cofactor expansion은 한 행 (또는 column)의 수마다 '그 수 × 부호 × 나머지의 det'를 더하는 것입니다. 어느 행·column으로 펼쳐도 같은 값이 나오므로 0이 가장 많은 줄을 고릅니다. 왜 맞을까요? det는 각 행에 대해 일차식이고 4절의 세 성질을 만족하는데, 이 공식도 그 성질을 모두 만족하기 때문입니다. 3×3을 첫 행으로 펼치면 <span class="m" data-tex="a(ei - fh) - b(di - fg) + c(dh - eg)">a(ei - fh) - b(di - fg) + c(dh - eg)</span>.</p>
+  <p class="say">쉽게 말하면: cofactor expansion은 한 행 (또는 column)의 수마다 '그 수 × 부호 × 나머지의 det'를 더하는 것입니다. 어느 행·column으로 펼쳐도 같은 값이 나오므로 0이 가장 많은 줄을 고릅니다. 왜 맞을까요? det는 각 행에 대해 일차식이고 4절의 세 성질을 만족하는데, 이 공식도 그 성질을 모두 만족하기 때문입니다. 3×3을 첫 행으로 펼치면 <span class="m" data-tex="a(ei - fh) - b(di - fg) + c(dh - eg)">a(ei - fh) - b(di - fg) + c(dh - eg)</span>.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <p><span class="m" data-tex="A = \begin{bmatrix}2 &amp; 1 &amp; 3\\ 0 &amp; 4 &amp; 1\\ 1 &amp; 0 &amp; 2\end{bmatrix}">A = \begin{bmatrix}2 &amp; 1 &amp; 3\\ 0 &amp; 4 &amp; 1\\ 1 &amp; 0 &amp; 2\end{bmatrix}</span>. 1행: <span class="m" data-tex="2\cdot 8 + 1\cdot 1 + 3\cdot(-4) = 5">2\cdot 8 + 1\cdot 1 + 3\cdot(-4) = 5</span> (<span class="m" data-tex="C_{11} = 8">C_{11} = 8</span>, <span class="m" data-tex="C_{12} = -(0 - 1) = 1">C_{12} = -(0 - 1) = 1</span>, <span class="m" data-tex="C_{13} = 0 - 4 = -4">C_{13} = 0 - 4 = -4</span>). 2열 (0이 하나): <span class="m" data-tex="1\cdot 1 + 4\cdot 1 + 0 = 5">1\cdot 1 + 4\cdot 1 + 0 = 5</span> (<span class="m" data-tex="C_{22} = 4 - 3 = 1">C_{22} = 4 - 3 = 1</span>).</p></div>
   <p class="ref">더 읽기: <b>ULA §3.4</b> (Cofactor expansions), <b>MIT 18.06 Lecture 19</b> (Determinant formulas and cofactors).</p>
@@ -272,12 +272,12 @@
 
 <!-- 7 -->
 <section id="s7">
-  <h2 data-short="det(AB)"><span class="no">7</span>곱의 규칙과 역행렬</h2>
-  <div class="ask"><p class="tag">질문</p><p>두 변환을 차례로 하면 넓이 배율은 얼마일까요? 역행렬의 det는요?</p></div>
+  <h2 data-short="det(AB)"><span class="no">7</span>곱의 규칙과 inverse</h2>
+  <div class="ask"><p class="tag">질문</p><p>두 transformation을 차례로 하면 넓이 배율은 얼마일까요? inverse의 det는요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt>AB</dt><dd>먼저 B, 그다음 A (2장).</dd>
-    <dt>Aᵀ</dt><dd>전치: 행과 column을 바꾼 것. det Aᵀ = det A.</dd>
-    <dt>invertible</dt><dd>역행렬이 있음 ⇔ det A ≠ 0.</dd>
+    <dt>Aᵀ</dt><dd>transpose: 행과 column을 바꾼 것. det Aᵀ = det A.</dd>
+    <dt>invertible</dt><dd>inverse가 있음 ⇔ det A ≠ 0.</dd>
   </dl></div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
@@ -297,11 +297,11 @@
     <div class="read tex" id="r7" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\det(AB) = \det A\,\det B,\qquad \det(A^{-1}) = \frac{1}{\det A},\qquad \det A^{T} = \det A"></div>
-  <p class="say">말로 하면: 넓이를 det B배 한 뒤 다시 det A배 하면 모두 det A · det B배입니다. 그래서 det(AB) = det A det B. <span class="m" data-tex="AA^{-1} = I">AA^{-1} = I</span>이고 det I = 1이므로 <span class="m" data-tex="\det A^{-1} = 1/\det A">\det A^{-1} = 1/\det A</span>이고, det A = 0이면 역행렬이 있을 수 없습니다. 거꾸로 det A ≠ 0이면 pivot이 n개라 역행렬이 있습니다: 3장의 invertible matrix theorem에 'det A ≠ 0'이 한 줄 더해집니다. 전치해도 det가 같아서, 행에 대한 성질은 모두 column에도 맞습니다.</p>
+  <p class="say">쉽게 말하면: 넓이를 det B배 한 뒤 다시 det A배 하면 모두 det A · det B배입니다. 그래서 det(AB) = det A det B. <span class="m" data-tex="AA^{-1} = I">AA^{-1} = I</span>이고 det I = 1이므로 <span class="m" data-tex="\det A^{-1} = 1/\det A">\det A^{-1} = 1/\det A</span>이고, det A = 0이면 inverse가 있을 수 없습니다. 거꾸로 det A ≠ 0이면 pivot이 n개라 inverse가 있습니다: 3장의 invertible matrix theorem에 'det A ≠ 0'이 한 줄 더해집니다. 전치해도 det가 같아서, 행에 대한 성질은 모두 column에도 맞습니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <p><span class="m" data-tex="A = \begin{bmatrix}3/2 &amp; 1/2\\ 0 &amp; 2\end{bmatrix}">A = \begin{bmatrix}3/2 &amp; 1/2\\ 0 &amp; 2\end{bmatrix}</span> (det 3), <span class="m" data-tex="B = \begin{bmatrix}1 &amp; -1\\ 1 &amp; 1\end{bmatrix}">B = \begin{bmatrix}1 &amp; -1\\ 1 &amp; 1\end{bmatrix}</span> (det 2): <span class="m" data-tex="AB = \begin{bmatrix}2 &amp; -1\\ 2 &amp; 2\end{bmatrix}">AB = \begin{bmatrix}2 &amp; -1\\ 2 &amp; 2\end{bmatrix}</span>, <span class="m" data-tex="\det AB = 4 + 2 = 6 = 3\cdot 2">\det AB = 4 + 2 = 6 = 3\cdot 2</span>. <span class="m" data-tex="\det A^{-1} = 1/3">\det A^{-1} = 1/3</span>.</p></div>
   <p class="ref">더 읽기: <b>ULA §3.4</b> (Determinants and invertibility), <b>MIT 18.06 Lecture 18</b>.</p>
-  <p class="key"><b>기억할 한 줄.</b> det(AB) = det A det B. det A ≠ 0 ⇔ 역행렬이 있다.</p>
+  <p class="key"><b>기억할 한 줄.</b> det(AB) = det A det B. det A ≠ 0 ⇔ inverse가 있다.</p>
 </section>
 
 <!-- 8 -->
@@ -309,9 +309,9 @@
   <h2 data-short="Cramer&#x27;s rule"><span class="no">8</span>Cramer's rule: 넓이의 비</h2>
   <div class="ask"><p class="tag">질문</p><p><span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>의 해를 det만으로 쓸 수 있을까요? 그림으로는 무슨 뜻일까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
-    <dt><span class="m" data-tex="A_i">A_i</span>(b)</dt><dd>A의 i번째 column을 b로 바꾼 행렬.</dd>
+    <dt><span class="m" data-tex="A_i">A_i</span>(b)</dt><dd>A의 i번째 column을 b로 바꾼 matrix.</dd>
     <dt>Cramer's rule</dt><dd><span class="m" data-tex="x_i = \det A_i(\mathbf b)/\det A">x_i = \det A_i(\mathbf b)/\det A</span> (det A ≠ 0일 때).</dd>
-    <dt>adj A</dt><dd>adjugate: cofactor <span class="m" data-tex="C_{ij}">C_{ij}</span>를 모은 행렬의 전치. <span class="m" data-tex="A^{-1} = \operatorname{adj} A/\det A">A^{-1} = \operatorname{adj} A/\det A</span>.</dd>
+    <dt>adj A</dt><dd>adjugate: cofactor <span class="m" data-tex="C_{ij}">C_{ij}</span>를 모은 matrix의 transpose. <span class="m" data-tex="A^{-1} = \operatorname{adj} A/\det A">A^{-1} = \operatorname{adj} A/\det A</span>.</dd>
   </dl></div>
   <div class="derive" aria-label="Cramer's rule 유도 띠: column 그림, b를 넣은 평행사변형, 넓이의 비">
     <div class="dstep"><span class="dn">1</span><canvas id="d8a" aria-label="b를 a₁, a₂로 만드는 그림과 평행사변형 (a₁, a₂)"></canvas>
@@ -341,14 +341,14 @@
     <div class="read tex" id="r8" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="x_i = \frac{\det A_i(\Cr{\mathbf b})}{\det A},\qquad A^{-1} = \frac{1}{\det A}\operatorname{adj} A,\qquad \begin{bmatrix}a & b\\ c & d\end{bmatrix}^{-1} = \frac{1}{ad - bc}\begin{bmatrix}d & -b\\ -c & a\end{bmatrix}"></div>
-  <p class="say">말로 하면: Cramer's rule은 해의 각 성분을 'b를 그 column 자리에 넣은 det ÷ det A'로 씁니다. 그림으로는 넓이 (부피)의 비입니다. det A = 0이면 나눌 수 없고, 해는 하나가 아닙니다. 식은 깔끔하지만 n이 크면 det를 n + 1번 구해야 해서, 실제 계산은 소거가 훨씬 빠릅니다. 같은 생각을 <span class="m" data-tex="\mathbf b = \mathbf e_j">\mathbf b = \mathbf e_j</span>에 쓰면 역행렬의 column이 나오고, 그것을 모은 것이 adjugate 공식입니다.</p>
+  <p class="say">쉽게 말하면: Cramer's rule은 해의 각 component를 'b를 그 column 자리에 넣은 det ÷ det A'로 씁니다. 그림으로는 넓이 (부피)의 비입니다. det A = 0이면 나눌 수 없고, 해는 하나가 아닙니다. 식은 깔끔하지만 n이 크면 det를 n + 1번 구해야 해서, 실제 계산은 elimination이 훨씬 빠릅니다. 같은 생각을 <span class="m" data-tex="\mathbf b = \mathbf e_j">\mathbf b = \mathbf e_j</span>에 쓰면 inverse의 column이 나오고, 그것을 모은 것이 adjugate 공식입니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li>1장의 3×3: det A = −7, det <span class="m" data-tex="A_1">A₁</span>(b) = −7, det <span class="m" data-tex="A_2">A₂</span>(b) = −14, det <span class="m" data-tex="A_3">A₃</span>(b) = −21 → (x, y, z) = (1, 2, 3).</li>
       <li><span class="m" data-tex="\begin{bmatrix}3 &amp; 1\\ 1 &amp; 2\end{bmatrix}^{-1} = \tfrac15\begin{bmatrix}2 &amp; -1\\ -1 &amp; 3\end{bmatrix}">\begin{bmatrix}3 &amp; 1\\ 1 &amp; 2\end{bmatrix}^{-1} = \tfrac15\begin{bmatrix}2 &amp; -1\\ -1 &amp; 3\end{bmatrix}</span>.</li>
     </ol></div>
   <p class="ref">더 읽기: <b>MIT 18.06 Lecture 20</b> (Cramer's rule, inverse matrix, and volume), <b>ULA §3.4</b>.</p>
-  <p class="key"><b>기억할 한 줄.</b> <span class="m" data-tex="x_i = \det A_i(\mathbf b)/\det A">x_i = \det A_i(\mathbf b)/\det A</span> = 넓이의 비. 계산은 소거가 더 빠르다.</p>
+  <p class="key"><b>기억할 한 줄.</b> <span class="m" data-tex="x_i = \det A_i(\mathbf b)/\det A">x_i = \det A_i(\mathbf b)/\det A</span> = 넓이의 비. 계산은 elimination이 더 빠르다.</p>
 </section>
 
 <!-- 9 -->
@@ -358,11 +358,11 @@
     <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="4\cdot 5 - 3\cdot 2 = 14">4\cdot 5 - 3\cdot 2 = 14</span>.</li><li>넓이 = |14| = 14 (부호 +: (4, 2)에서 (3, 5)로 반시계).</li></ol></details></div>
   <div class="prob"><p class="q"><b>P2.</b> <span class="m" data-tex="\det\begin{bmatrix}1 &amp; 2 &amp; 3\\ 0 &amp; 4 &amp; 5\\ 0 &amp; 0 &amp; 6\end{bmatrix}">\det\begin{bmatrix}1 &amp; 2 &amp; 3\\ 0 &amp; 4 &amp; 5\\ 0 &amp; 0 &amp; 6\end{bmatrix}</span>은?</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li>삼각행렬: 대각선의 곱 <span class="m" data-tex="1\cdot 4\cdot 6 = 24">1\cdot 4\cdot 6 = 24</span>.</li></ol></details></div>
-  <div class="prob"><p class="q"><b>P3.</b> 행 연산으로 <span class="m" data-tex="\det\begin{bmatrix}1 &amp; 2 &amp; 3\\ 2 &amp; 5 &amp; 7\\ 3 &amp; 7 &amp; 11\end{bmatrix}">\det\begin{bmatrix}1 &amp; 2 &amp; 3\\ 2 &amp; 5 &amp; 7\\ 3 &amp; 7 &amp; 11\end{bmatrix}</span>을 구하세요.</p>
+  <div class="prob"><p class="q"><b>P3.</b> row operation으로 <span class="m" data-tex="\det\begin{bmatrix}1 &amp; 2 &amp; 3\\ 2 &amp; 5 &amp; 7\\ 3 &amp; 7 &amp; 11\end{bmatrix}">\det\begin{bmatrix}1 &amp; 2 &amp; 3\\ 2 &amp; 5 &amp; 7\\ 3 &amp; 7 &amp; 11\end{bmatrix}</span>을 구하세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span> → <span class="m" data-tex="(0, 1, 1)">(0, 1, 1)</span>; <span class="m" data-tex="R_3 - 3R_1">R_3 - 3R_1</span> → <span class="m" data-tex="(0, 1, 2)">(0, 1, 2)</span>; <span class="m" data-tex="R_3 - R_2">R_3 - R_2</span> → <span class="m" data-tex="(0, 0, 1)">(0, 0, 1)</span>. replacement만 썼으니 det는 그대로.</li><li>pivot 1, 1, 1 → det = 1.</li></ol></details></div>
   <div class="prob"><p class="q"><b>P4.</b> 0이 많은 줄로 펼쳐 <span class="m" data-tex="\det\begin{bmatrix}3 &amp; 0 &amp; 2\\ 1 &amp; 4 &amp; -1\\ 2 &amp; 0 &amp; 5\end{bmatrix}">\det\begin{bmatrix}3 &amp; 0 &amp; 2\\ 1 &amp; 4 &amp; -1\\ 2 &amp; 0 &amp; 5\end{bmatrix}</span>을 구하세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li>2열에는 4만 남습니다: <span class="m" data-tex="\det A = 4\cdot C_{22}">\det A = 4\cdot C_{22}</span>, <span class="m" data-tex="C_{22} = (+1)(3\cdot 5 - 2\cdot 2) = 11">C_{22} = (+1)(3\cdot 5 - 2\cdot 2) = 11</span>.</li><li>det = 44.</li></ol></details></div>
-  <div class="prob"><p class="q"><b>P5.</b> 3×3 행렬에서 det A = 4, det B = −2입니다. det(AB), det(A⁻¹), det(Aᵀ), det(2A)는?</p>
+  <div class="prob"><p class="q"><b>P5.</b> 3×3 matrix에서 det A = 4, det B = −2입니다. det(AB), det(A⁻¹), det(Aᵀ), det(2A)는?</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li>det(AB) = 4 · (−2) = −8; det(A⁻¹) = 1/4; det(Aᵀ) = 4.</li><li>2A는 세 행을 모두 2배: <span class="m" data-tex="2^3\cdot 4 = 32">2^3\cdot 4 = 32</span>.</li></ol></details></div>
   <div class="prob"><p class="q"><b>P6.</b> Cramer's rule로 푸세요: <span class="m" data-tex="2x + y = 7">2x + y = 7</span>, <span class="m" data-tex="x - 3y = -7">x - 3y = -7</span>.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="\det A = -6 - 1 = -7">\det A = -6 - 1 = -7</span>.</li><li><span class="m" data-tex="x = \det\begin{bmatrix}7 &amp; 1\\ -7 &amp; -3\end{bmatrix}/(-7) = (-21 + 7)/(-7) = 2">x = \det\begin{bmatrix}7 &amp; 1\\ -7 &amp; -3\end{bmatrix}/(-7) = (-21 + 7)/(-7) = 2</span>, <span class="m" data-tex="y = \det\begin{bmatrix}2 &amp; 7\\ 1 &amp; -7\end{bmatrix}/(-7) = (-14 - 7)/(-7) = 3">y = \det\begin{bmatrix}2 &amp; 7\\ 1 &amp; -7\end{bmatrix}/(-7) = (-14 - 7)/(-7) = 3</span>.</li></ol></details></div>
@@ -374,14 +374,14 @@
 <section id="sx">
   <h2 data-short="시험 대비"><span class="no">10</span>시험 대비 문제</h2>
   <div class="tip"><p class="tag">이 장에서 시험에 잘 나오는 것</p><ul class="plain">
-    <li>4×4 det를 행 연산으로 (swap과 scaling을 기록하며), 또는 0이 많은 줄로 cofactor expansion.</li>
-    <li>성질 문제: det(AB), det(A⁻¹), det(Aᵀ), det(cA), 행 연산 뒤의 det.</li>
+    <li>4×4 det를 row operation으로 (swap과 scaling을 기록하며), 또는 0이 많은 줄로 cofactor expansion.</li>
+    <li>성질 문제: det(AB), det(A⁻¹), det(Aᵀ), det(cA), row operation 뒤의 det.</li>
     <li>det(A − λI) = 0이 되는 λ (eigenvalue의 예고), singular가 되는 문자 값.</li>
-    <li>Cramer's rule로 한 성분만 구하기, 역행렬의 한 성분을 cofactor로.</li>
-    <li>넓이·부피: 삼각형 넓이, 평행육면체 부피, 세 점이 한 직선 위인지.</li>
+    <li>Cramer's rule로 한 component만 구하기, inverse의 한 component를 cofactor로.</li>
+    <li>넓이·부피: 삼각형 넓이, parallelepiped 부피, 세 점이 한 직선 위인지.</li>
   </ul></div>
-  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 4×4 det를 소거로</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
-    <p class="q"><b>E1.</b> 행 연산으로 det를 구하세요.</p>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 4×4 det를 elimination으로</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
+    <p class="q"><b>E1.</b> row operation으로 det를 구하세요.</p>
     <div class="eq" data-tex="A = \begin{bmatrix} 2 & 1 & 0 & 1\\ 4 & 3 & 1 & 2\\ 2 & 3 & 3 & 1\\ 0 & 2 & 1 & 3 \end{bmatrix}"></div>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li><span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span> → <span class="m" data-tex="(0, 1, 1, 0)">(0, 1, 1, 0)</span>; <span class="m" data-tex="R_3 - R_1">R_3 - R_1</span> → <span class="m" data-tex="(0, 2, 3, 0)">(0, 2, 3, 0)</span>.</li>
@@ -389,8 +389,8 @@
       <li>replacement만 썼으니 det = pivot의 곱 <span class="m" data-tex="2\cdot 1\cdot 1\cdot 3 = 6">2\cdot 1\cdot 1\cdot 3 = 6</span>.</li>
     </ol><p class="pitfall"><b>자주 하는 실수</b> 행을 '바꿔서 빼는' 것 (<span class="m" data-tex="R_2 \to 2R_1 - R_2">R_2 \to 2R_1 - R_2</span>)은 replacement가 아니라 scaling이 섞여 det가 −1배가 됩니다. 늘 '자기 행 + k × 다른 행'으로 쓰세요.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 성질만으로 det 구하기</span><span class="chip lvl">★★</span><span class="chip">약 6분</span></p>
-    <p class="q"><b>E2.</b> 3×3 행렬 A의 det가 3일 때 다음을 구하세요.</p>
-    <ol class="parts"><li>det(−A)</li><li>det(A²)</li><li>det(2A⁻¹)</li><li>A의 두 행을 바꾸고, 한 행에 5를 곱한 행렬의 det</li></ol>
+    <p class="q"><b>E2.</b> 3×3 matrix A의 det가 3일 때 다음을 구하세요.</p>
+    <ol class="parts"><li>det(−A)</li><li>det(A²)</li><li>det(2A⁻¹)</li><li>A의 두 행을 바꾸고, 한 행에 5를 곱한 matrix의 det</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li>(a) 세 행에 −1: <span class="m" data-tex="(-1)^3\cdot 3 = -3">(-1)^3\cdot 3 = -3</span>. (b) <span class="m" data-tex="3\cdot 3 = 9">3\cdot 3 = 9</span>.</li>
       <li>(c) <span class="m" data-tex="2^3\cdot\tfrac13 = \tfrac83">2^3\cdot\tfrac13 = \tfrac83</span>. (d) <span class="m" data-tex="-1\cdot 5\cdot 3 = -15">-1\cdot 5\cdot 3 = -15</span>.</li>
@@ -401,8 +401,8 @@
       <li><span class="m" data-tex="\det(A - \lambda I) = (2 - \lambda)^2 - 1 = (\lambda - 1)(\lambda - 3)">\det(A - \lambda I) = (2 - \lambda)^2 - 1 = (\lambda - 1)(\lambda - 3)</span> → <span class="m" data-tex="\lambda = 1, 3">\lambda = 1, 3</span>.</li>
       <li>λ = 1: <span class="m" data-tex="\begin{bmatrix}1 &amp; 1\\ 1 &amp; 1\end{bmatrix}\mathbf x = \mathbf 0">\begin{bmatrix}1 &amp; 1\\ 1 &amp; 1\end{bmatrix}\mathbf x = \mathbf 0</span> → <span class="m" data-tex="\mathbf x = (1, -1)">\mathbf x = (1, -1)</span>. λ = 3: <span class="m" data-tex="\begin{bmatrix}-1 &amp; 1\\ 1 &amp; -1\end{bmatrix}\mathbf x = \mathbf 0">\begin{bmatrix}-1 &amp; 1\\ 1 &amp; -1\end{bmatrix}\mathbf x = \mathbf 0</span> → <span class="m" data-tex="\mathbf x = (1, 1)">\mathbf x = (1, 1)</span>.</li>
       <li>확인: <span class="m" data-tex="A(1, 1) = (3, 3) = 3(1, 1)">A(1, 1) = (3, 3) = 3(1, 1)</span>. 이것이 13장의 eigenvalue와 eigenvector입니다.</li>
-    </ol><p class="pitfall"><b>자주 하는 실수</b> A에서 λ를 대각선이 아닌 모든 성분에서 빼는 것. λI는 대각선에만 λ가 있습니다.</p></details></div>
-  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: Cramer's rule로 한 성분만</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> A에서 λ를 대각선이 아닌 모든 component에서 빼는 것. λI는 대각선에만 λ가 있습니다.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: Cramer's rule로 한 component만</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
     <p class="q"><b>E4.</b> Cramer's rule로 y만 구하세요.</p>
     <div class="eq" data-tex="2x + y + z = 3,\qquad x - y + 2z = 9,\qquad 3x - z = 0"></div>
     <details><summary>풀이 보기</summary><ol class="stepsol">
@@ -412,32 +412,32 @@
     </ol><p class="pitfall"><b>자주 하는 실수</b> b를 y의 column (2열)이 아니라 다른 column에 넣는 것. 구하는 미지수의 column을 바꿉니다.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 넓이와 부피</span><span class="chip lvl">★★★</span><span class="chip">약 10분</span></p>
     <p class="q"><b>E5.</b> det로 답하세요.</p>
-    <ol class="parts"><li>꼭짓점이 (1, 1), (4, 2), (2, 5)인 삼각형의 넓이.</li><li>모서리 vector가 (1, 0, 2), (0, 3, 1), (2, 1, 0)인 평행육면체의 부피.</li><li>(1, 1), (4, 2), (7, 3)은 한 직선 위에 있나요?</li></ol>
+    <ol class="parts"><li>꼭짓점이 (1, 1), (4, 2), (2, 5)인 삼각형의 넓이.</li><li>모서리 vector가 (1, 0, 2), (0, 3, 1), (2, 1, 0)인 parallelepiped의 부피.</li><li>(1, 1), (4, 2), (7, 3)은 한 직선 위에 있나요?</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li>(a) 한 꼭짓점에서 나머지로 가는 vector (3, 1), (1, 4): 평행사변형 <span class="m" data-tex="|3\cdot 4 - 1\cdot 1| = 11">|3\cdot 4 - 1\cdot 1| = 11</span>, 삼각형은 절반 <span class="m" data-tex="11/2 = 5.5">11/2 = 5.5</span>.</li>
       <li>(b) <span class="m" data-tex="\det\begin{bmatrix}1 &amp; 0 &amp; 2\\ 0 &amp; 3 &amp; 1\\ 2 &amp; 1 &amp; 0\end{bmatrix} = -13">\det\begin{bmatrix}1 &amp; 0 &amp; 2\\ 0 &amp; 3 &amp; 1\\ 2 &amp; 1 &amp; 0\end{bmatrix} = -13</span> → 부피 13.</li>
       <li>(c) 차이 vector (3, 1), (6, 2): <span class="m" data-tex="3\cdot 2 - 1\cdot 6 = 0">3\cdot 2 - 1\cdot 6 = 0</span> → 넓이 0, 한 직선 위.</li>
     </ol><p class="pitfall"><b>자주 하는 실수</b> (b)에서 −13을 부피로 쓰는 것. 부피는 |det|이고, 부호는 방향만 알려 줍니다.</p></details></div>
-  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 역행렬의 한 성분 (cofactor)</span><span class="chip lvl">★★</span><span class="chip">약 6분</span></p>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: inverse의 한 component (cofactor)</span><span class="chip lvl">★★</span><span class="chip">약 6분</span></p>
     <p class="q"><b>E6.</b> <span class="m" data-tex="A = \begin{bmatrix}1 &amp; 2 &amp; 0\\ 0 &amp; 1 &amp; 3\\ 2 &amp; 0 &amp; 1\end{bmatrix}">A = \begin{bmatrix}1 &amp; 2 &amp; 0\\ 0 &amp; 1 &amp; 3\\ 2 &amp; 0 &amp; 1\end{bmatrix}</span>에서 <span class="m" data-tex="(A^{-1})_{23}">(A^{-1})_{23}</span> (2행 3열)을 cofactor로 구하세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li><span class="m" data-tex="\det A = 1(1 - 0) - 2(0 - 6) + 0 = 13">\det A = 1(1 - 0) - 2(0 - 6) + 0 = 13</span>.</li>
-      <li><span class="m" data-tex="A^{-1} = \operatorname{adj} A/\det A">A^{-1} = \operatorname{adj} A/\det A</span>이고 adj는 전치라 <span class="m" data-tex="(A^{-1})_{23} = C_{32}/\det A">(A^{-1})_{23} = C_{32}/\det A</span>.</li>
+      <li><span class="m" data-tex="A^{-1} = \operatorname{adj} A/\det A">A^{-1} = \operatorname{adj} A/\det A</span>이고 adj는 transpose라 <span class="m" data-tex="(A^{-1})_{23} = C_{32}/\det A">(A^{-1})_{23} = C_{32}/\det A</span>.</li>
       <li><span class="m" data-tex="M_{32} = \det\begin{bmatrix}1 &amp; 0\\ 0 &amp; 3\end{bmatrix} = 3">M_{32} = \det\begin{bmatrix}1 &amp; 0\\ 0 &amp; 3\end{bmatrix} = 3</span>, <span class="m" data-tex="C_{32} = (-1)^{5}\cdot 3 = -3">C_{32} = (-1)^{5}\cdot 3 = -3</span> → <span class="m" data-tex="(A^{-1})_{23} = -3/13">(A^{-1})_{23} = -3/13</span>.</li>
-    </ol><p class="pitfall"><b>자주 하는 실수</b> 전치를 잊고 <span class="m" data-tex="C_{23}">C_{23}</span>을 쓰는 것. adjugate는 cofactor 행렬의 전치라 첨자가 바뀝니다.</p></details></div>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> transpose를 잊고 <span class="m" data-tex="C_{23}">C_{23}</span>을 쓰는 것. adjugate는 cofactor matrix의 transpose라 첨자가 바뀝니다.</p></details></div>
 </section>
 
 <!-- 11 -->
 <section id="sm">
   <h2 data-short="MATLAB 실습"><span class="no">11</span>MATLAB 실습</h2>
-  <p class="note">UMD MATH 240은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. 기대값은 같은 계산을 Python (tools/ch05_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없습니다).</p>
+  <p class="note">UMD MATH 240은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. expected value는 같은 계산을 Python (tools/ch05_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없습니다).</p>
   <div class="prob"><p class="q"><b>M1.</b> <b class="qt">det와 LU의 pivot</b> MATLAB의 lu는 partial pivoting (6절과 다른 pivot)을 쓰지만 det = det(P) × pivot의 곱은 그대로입니다.</p>
     <div class="codebox"><pre>A = [0 2 1; 1 1 1; 2 1 3];
 d = det(A)
 [L, U, P] = lu(A);     % P*A = L*U
 diag(U)'               % pivot / pivots
 det(P) * prod(diag(U)) % det(A)와 같음 / equals det(A)</pre></div>
-    <details><summary>기대값</summary><p class="mlout">d = -3.0000
+    <details><summary>expected value</summary><p class="mlout">d = -3.0000
 diag(U)' = 2.0000 2.0000 -0.7500
 ans = -3.0000   (det(P) = 1)</p></details></div>
   <div class="prob"><p class="q"><b>M2.</b> <b class="qt">cofactor expansion을 loop로</b> 1행으로 펼치는 합을 직접 만듭니다.</p>
@@ -448,7 +448,7 @@ for j = 1:3
     d = d + (-1)^(1+j) * A(1,j) * det(M);
 end
 d, det(A)</pre></div>
-    <details><summary>기대값</summary><p class="mlout">d = 5
+    <details><summary>expected value</summary><p class="mlout">d = 5
 ans = 5.0000</p></details></div>
   <div class="prob"><p class="q"><b>M3.</b> <b class="qt">Cramer's rule</b> 1장의 연립방정식을 Cramer's rule로 풀고 A\b와 비교합니다.</p>
     <div class="codebox"><pre>A = [1 1 1; 2 1 -1; 1 -1 2];  b = [6; 1; 5];
@@ -458,7 +458,7 @@ for k = 1:3
     x(k) = det(Ak) / det(A);
 end
 x', (A\b)'</pre></div>
-    <details><summary>기대값</summary><p class="mlout">x' = 1 2 3
+    <details><summary>expected value</summary><p class="mlout">x' = 1 2 3
 ans = 1 2 3</p></details></div>
 </section>
 
@@ -485,17 +485,17 @@ ans = 1 2 3</p></details></div>
     <tbody>
       <tr><td>det A, |A|</td><td>determinant</td><td>부호 있는 넓이·부피 배율</td></tr>
       <tr><td>방향</td><td>orientation</td><td>+ 반시계 (오른손), − 거울상</td></tr>
-      <tr><td>평행육면체</td><td>parallelepiped</td><td>세 vector의 기울어진 상자</td></tr>
+      <tr><td>parallelepiped</td><td>parallelepiped</td><td>세 vector의 기울어진 상자</td></tr>
       <tr><td>shear</td><td>shear</td><td>밑변 방향으로 밀기, 넓이 그대로</td></tr>
       <tr><td><span class="m" data-tex="M_{ij}">M_ij</span></td><td>minor</td><td>i행 j열을 지운 det</td></tr>
       <tr><td><span class="m" data-tex="C_{ij}">C_ij</span></td><td>cofactor</td><td>(−1)^{i+j} <span class="m" data-tex="M_{ij}">M_ij</span></td></tr>
-      <tr><td>adj A</td><td>adjugate</td><td>cofactor 행렬의 전치</td></tr>
-      <tr><td><span class="m" data-tex="A_i">A_i</span>(b)</td><td>—</td><td>i열을 b로 바꾼 행렬</td></tr>
+      <tr><td>adj A</td><td>adjugate</td><td>cofactor matrix의 transpose</td></tr>
+      <tr><td><span class="m" data-tex="A_i">A_i</span>(b)</td><td>—</td><td>i열을 b로 바꾼 matrix</td></tr>
       <tr><td>Cramer's rule</td><td>Cramer's rule</td><td><span class="m" data-tex="x_i">x_i</span> = det <span class="m" data-tex="A_i">A_i</span>(b)/det A</td></tr>
       <tr><td>singular</td><td>singular / invertible</td><td>det = 0 / det ≠ 0</td></tr>
     </tbody>
   </table></div>
-  <p class="note">다음 장: 6장 dot product와 projection. 이번에는 vector 둘의 '길이와 각'을 재는 곱으로 그림자 (projection)를 만들고, 3×3 det가 cross product의 성분이라는 연결도 봅니다.</p>
+  <p class="note">다음 장: 6장 dot product와 projection. 이번에는 vector 둘의 '길이와 각'을 재는 곱으로 그림자 (projection)를 만들고, 3×3 det가 cross product의 component라는 연결도 봅니다.</p>
 </section>
 </main>
 </div>

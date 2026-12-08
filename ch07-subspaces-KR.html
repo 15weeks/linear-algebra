@@ -15,8 +15,8 @@
 <header class="ch-head">
   <p class="kicker">MATH240 LINEAR ALGEBRA · 7장 · PART IV · WEEK 7</p>
   <h1>Rⁿ과 subspace</h1>
-  <p class="topic">Rⁿ (숫자 n개짜리 vector), linear combination과 span, b가 span 안에 있나 = Ax = b가 풀리나, subspace의 세 조건, 예와 아닌 예, column space와 null space, 다항식·행렬·함수의 vector space</p>
-  <p class="lead">이 장부터 vector space를 다룹니다. 출발점은 세 가지 그림입니다: 숫자 n개짜리 vector를 막대 그림으로 보는 것, vector 몇 개를 늘이고 더해서 닿는 곳 전체 (<b>span</b>)가 원점을 지나는 직선이나 평면이 된다는 것, 그리고 '그 안에서 더하고 늘여도 밖으로 나가지 않는' 집합 (<b>subspace</b>). 끝에서는 행렬마다 붙어 있는 두 subspace, 만들 수 있는 b 전체인 <b>column space</b>와 0이 되는 x 전체인 <b>null space</b>를 3D 그림 두 개로 나란히 봅니다. 1장의 'b를 만드는 column의 배수'가 여기서 'b가 column의 span 안에 있나'가 됩니다. 이 장의 색: 늘이는 vector <span class="m" data-tex="\mathbf v_1, \mathbf v_2, \mathbf v_3">\mathbf v_1, \mathbf v_2, \mathbf v_3</span> (또는 column <span class="m" data-tex="\mathbf a_1, \mathbf a_2, \mathbf a_3">\mathbf a_1, \mathbf a_2, \mathbf a_3</span>)는 <span class="c-miss"><span class="ck"></span>주황</span>, <span class="c-ok"><span class="ck"></span>초록</span>, <span class="c-sig"><span class="ck"></span>파랑</span>, 목표 b는 <span class="c-fa"><span class="ck"></span>빨강</span>, 만들어지는 집합 (span, subspace)과 그 위의 점은 <span class="c-vio"><span class="ck"></span>보라</span>입니다. 모든 vector에는 이름표가 붙어 있습니다. 그림에서 '검정'이라 부르는 선과 점은 어두운 화면에서는 흰색으로 보입니다.</p>
+  <p class="topic">Rⁿ (숫자 n개짜리 vector), linear combination과 span, b가 span 안에 있나 = Ax = b가 풀리나, subspace의 세 조건, 예와 아닌 예, column space와 null space, 다항식·matrix·함수의 vector space</p>
+  <p class="lead">이 장부터 vector space를 다룹니다. 출발점은 세 가지 그림입니다: 숫자 n개짜리 vector를 막대 그림으로 보는 것, vector 몇 개를 늘이고 더해서 닿는 곳 전체 (<b>span</b>)가 원점을 지나는 직선이나 평면이 된다는 것, 그리고 '그 안에서 더하고 늘여도 밖으로 나가지 않는' 집합 (<b>subspace</b>). 끝에서는 matrix마다 붙어 있는 두 subspace, 만들 수 있는 b 전체인 <b>column space</b>와 0이 되는 x 전체인 <b>null space</b>를 3D 그림 두 개로 나란히 봅니다. 1장의 'b를 만드는 column의 배수'가 여기서 'b가 column의 span 안에 있나'가 됩니다. 이 장의 색: 늘이는 vector <span class="m" data-tex="\mathbf v_1, \mathbf v_2, \mathbf v_3">\mathbf v_1, \mathbf v_2, \mathbf v_3</span> (또는 column <span class="m" data-tex="\mathbf a_1, \mathbf a_2, \mathbf a_3">\mathbf a_1, \mathbf a_2, \mathbf a_3</span>)는 <span class="c-miss"><span class="ck"></span>주황</span>, <span class="c-ok"><span class="ck"></span>초록</span>, <span class="c-sig"><span class="ck"></span>파랑</span>, 목표 b는 <span class="c-fa"><span class="ck"></span>빨강</span>, 만들어지는 집합 (span, subspace)과 그 위의 점은 <span class="c-vio"><span class="ck"></span>보라</span>입니다. 모든 vector에는 label이 붙어 있습니다. 그림에서 '검정'이라 부르는 선과 점은 어두운 화면에서는 흰색으로 보입니다.</p>
   <div class="stage mapstage">
     <svg viewBox="0 0 780 214" role="img" aria-label="7장 지도" style="font-family: var(--sans);">
       <defs><marker id="m7a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
@@ -44,27 +44,27 @@
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt><span class="m" data-tex="\mathbb R^n">\mathbb R^n</span></dt><dd>실수 n개의 목록 <span class="m" data-tex="(x_1, \dots, x_n)">(x_1, \dots, x_n)</span> 전체. <span class="m" data-tex="\mathbb R^2">\mathbb R^2</span>는 평면, <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span>은 공간.</dd>
     <dt>entry, component</dt><dd>목록의 i번째 수 <span class="m" data-tex="x_i">x_i</span>. 막대 그림에서는 막대 하나.</dd>
-    <dt><span class="m" data-tex="\mathbf 0">\mathbf 0</span></dt><dd>zero vector: 성분이 모두 0.</dd>
+    <dt><span class="m" data-tex="\mathbf 0">\mathbf 0</span></dt><dd>zero vector: component가 모두 0.</dd>
   </dl></div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
-      <li>주황 막대 (<span class="m" data-tex="\mathbf u">\mathbf u</span>)와 초록 막대 (<span class="m" data-tex="\mathbf v">\mathbf v</span>)의 끝을 끌어 성분을 바꾸세요. 막대 하나 = 성분 하나, 여기서는 <span class="m" data-tex="\mathbb R^5">\mathbb R^5</span>.</li>
-      <li>slider s, t로 보라 막대 <span class="m" data-tex="s\mathbf u + t\mathbf v">s\mathbf u + t\mathbf v</span>를 만드세요. 성분마다 따로 계산됩니다.</li>
-      <li>n이 5든 100이든 규칙은 같습니다: 성분마다.</li>
+      <li>주황 막대 (<span class="m" data-tex="\mathbf u">\mathbf u</span>)와 초록 막대 (<span class="m" data-tex="\mathbf v">\mathbf v</span>)의 끝을 끌어 component를 바꾸세요. 막대 하나 = component 하나, 여기서는 <span class="m" data-tex="\mathbb R^5">\mathbb R^5</span>.</li>
+      <li>slider s, t로 보라 막대 <span class="m" data-tex="s\mathbf u + t\mathbf v">s\mathbf u + t\mathbf v</span>를 만드세요. component마다 따로 계산됩니다.</li>
+      <li>n이 5든 100이든 규칙은 같습니다: component마다.</li>
     </ol></div>
     <div class="ctl">
       <label>s <input type="range" id="i1s" min="-2" max="2" step="0.5" value="1"><output id="o1s"></output></label>
       <label>t <input type="range" id="i1t" min="-2" max="2" step="0.5" value="1"><output id="o1t"></output></label>
     </div>
-    <canvas id="cv1" aria-label="R⁵ vector 두 개와 그 일차결합을 막대로 보여 주는 그림"></canvas>
+    <canvas id="cv1" aria-label="R⁵ vector 두 개와 그 linear combination을 막대로 보여 주는 그림"></canvas>
     <div class="read tex" id="r1" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\mathbb R^n = \{(x_1, \dots, x_n)\} \qquad s\,\Co{\mathbf u} + t\,\Cg{\mathbf v} = (s u_1 + t v_1,\ \dots,\ s u_n + t v_n) \qquad |\mathbf u| = \sqrt{u_1^2 + \cdots + u_n^2}"></div>
-  <p class="say">말로 하면: <span class="m" data-tex="\mathbb R^n">\mathbb R^n</span>의 vector는 숫자 n개의 목록입니다. 3차원까지는 화살표로, 그 이상은 막대 그림이나 표로 생각합니다. 연산은 성분마다라서, 2·3차원에서 익힌 규칙 (순서 바꾸기, 묶기, 분배, 0, <span class="m" data-tex="-\mathbf v">-\mathbf v</span>)이 그대로 성립합니다. 예: 5일 동안의 기온 편차, 사진 한 줄의 밝기 100개, 신경망의 입력.</p>
+  <p class="say">쉽게 말하면: <span class="m" data-tex="\mathbb R^n">\mathbb R^n</span>의 vector는 숫자 n개의 목록입니다. 3차원까지는 화살표로, 그 이상은 막대 그림이나 표로 생각합니다. 연산은 성분마다라서, 2·3차원에서 익힌 규칙 (순서 바꾸기, 묶기, 분배, 0, <span class="m" data-tex="-\mathbf v">-\mathbf v</span>)이 그대로 성립합니다. 예: 5일 동안의 기온 편차, 사진 한 줄의 밝기 100개, neural network의 입력.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <p><span class="m" data-tex="\mathbf u = (1, 2, 0, -1, 3)">\mathbf u = (1, 2, 0, -1, 3)</span>, <span class="m" data-tex="\mathbf v = (2, -1, 1, 0, 1)">\mathbf v = (2, -1, 1, 0, 1)</span>: <span class="m" data-tex="\mathbf u + \mathbf v = (3, 1, 1, -1, 4)">\mathbf u + \mathbf v = (3, 1, 1, -1, 4)</span>, <span class="m" data-tex="2\mathbf u - \mathbf v = (0, 5, -1, -2, 5)">2\mathbf u - \mathbf v = (0, 5, -1, -2, 5)</span>, <span class="m" data-tex="|\mathbf u| = \sqrt{15} \approx 3.873">|\mathbf u| = \sqrt{15} \approx 3.873</span>, <span class="m" data-tex="\mathbf u\cdot\mathbf v = 2 - 2 + 0 + 0 + 3 = 3">\mathbf u\cdot\mathbf v = 2 - 2 + 0 + 0 + 3 = 3</span>.</p></div>
   <p class="ref">더 읽기: <b>ULA §2.1</b> (Vectors and linear combinations), <b>MIT 18.06 Lecture 5</b> (Transposes, permutations, spaces Rⁿ).</p>
-  <p class="key"><b>기억할 한 줄.</b> <span class="m" data-tex="\mathbb R^n">\mathbb R^n</span> = 숫자 n개의 목록; 더하기·늘이기·길이는 모두 성분마다.</p>
+  <p class="key"><b>기억할 한 줄.</b> <span class="m" data-tex="\mathbb R^n">\mathbb R^n</span> = 숫자 n개의 목록; 더하기·늘이기·길이는 모두 component마다.</p>
 </section>
 
 <!-- 2 -->
@@ -72,8 +72,8 @@
   <h2 data-short="Span"><span class="no">2</span>Linear combination과 span</h2>
   <div class="ask"><p class="tag">질문</p><p>vector 몇 개를 늘이고 더해서 닿을 수 있는 곳 전체는 어떤 모양일까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
-    <dt>linear combination</dt><dd>일차결합 <span class="m" data-tex="c_1\mathbf v_1 + \cdots + c_p\mathbf v_p">c_1\mathbf v_1 + \cdots + c_p\mathbf v_p</span> (계수 <span class="m" data-tex="c_i">c_i</span>는 아무 실수).</dd>
-    <dt><span class="m" data-tex="\operatorname{Span}\{\mathbf v_1, \dots, \mathbf v_p\}">\operatorname{Span}\{\mathbf v_1, \dots, \mathbf v_p\}</span></dt><dd>가능한 모든 일차결합의 집합. 'v들이 만드는 공간'.</dd>
+    <dt>linear combination</dt><dd>linear combination <span class="m" data-tex="c_1\mathbf v_1 + \cdots + c_p\mathbf v_p">c_1\mathbf v_1 + \cdots + c_p\mathbf v_p</span> (coefficient <span class="m" data-tex="c_i">c_i</span>는 아무 실수).</dd>
+    <dt><span class="m" data-tex="\operatorname{Span}\{\mathbf v_1, \dots, \mathbf v_p\}">\operatorname{Span}\{\mathbf v_1, \dots, \mathbf v_p\}</span></dt><dd>가능한 모든 linear combination의 집합. 'v들이 만드는 공간'.</dd>
     <dt>Rⁿ을 span</dt><dd>span이 <span class="m" data-tex="\mathbb R^n">\mathbb R^n</span> 전체이면 'v들이 <span class="m" data-tex="\mathbb R^n">\mathbb R^n</span>을 span한다'.</dd>
   </dl></div>
   <div class="stage">
@@ -96,15 +96,15 @@
       <label><span class="m" data-tex="c_2">c_2</span> <input type="range" id="i2b" min="-2" max="2" step="0.25" value="1"><output id="o2b"></output></label>
       <label><span class="m" data-tex="c_3">c_3</span> <input type="range" id="i2c" min="-2" max="2" step="0.25" value="0.5"><output id="o2c"></output></label>
     </div>
-    <canvas id="cv2" aria-label="vector 1–3개의 span (직선, 평면, 공간)과 일차결합 점을 보여 주는 3D 그림"></canvas>
+    <canvas id="cv2" aria-label="vector 1–3개의 span (직선, 평면, 공간)과 linear combination 점을 보여 주는 3D 그림"></canvas>
     <div class="read tex" id="r2" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\operatorname{Span}\{\Co{\mathbf v_1}, \dots, \mathbf v_p\} = \{\,c_1\Co{\mathbf v_1} + c_2\Cg{\mathbf v_2} + \cdots + c_p\mathbf v_p \;:\; c_1, \dots, c_p \in \mathbb R\,\}"></div>
-  <p class="say">말로 하면: span은 늘 원점을 지납니다 (계수를 모두 0으로). 새로운 방향을 주는 vector만 span을 키웁니다 (8장의 일차독립). 그래서 <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span>에서 span의 모양은 넷뿐입니다: 점 {0}, 원점을 지나는 직선, 원점을 지나는 평면, 공간 전체.</p>
+  <p class="say">쉽게 말하면: span은 늘 원점을 지납니다 (coefficient를 모두 0으로). 새로운 방향을 주는 vector만 span을 키웁니다 (8장의 linear independence). 그래서 <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span>에서 span의 모양은 넷뿐입니다: 점 {0}, 원점을 지나는 직선, 원점을 지나는 평면, 공간 전체.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li><span class="m" data-tex="\operatorname{Span}\{(1, 0, 1)\}">\operatorname{Span}\{(1, 0, 1)\}</span> = 직선 <span class="m" data-tex="t\,(1, 0, 1)">t\,(1, 0, 1)</span>.</li>
-      <li><span class="m" data-tex="\operatorname{Span}\{(1, 0, 1), (0, 1, 1)\}">\operatorname{Span}\{(1, 0, 1), (0, 1, 1)\}</span> = 평면. 법선 <span class="m" data-tex="\mathbf v_1\times\mathbf v_2 = (-1, -1, 1)">\mathbf v_1\times\mathbf v_2 = (-1, -1, 1)</span> (6장) → <span class="m" data-tex="x + y - z = 0">x + y - z = 0</span>. 예: <span class="m" data-tex="2\mathbf v_1 + 3\mathbf v_2 = (2, 3, 5)">2\mathbf v_1 + 3\mathbf v_2 = (2, 3, 5)</span>, <span class="m" data-tex="2 + 3 - 5 = 0">2 + 3 - 5 = 0</span>.</li>
+      <li><span class="m" data-tex="\operatorname{Span}\{(1, 0, 1), (0, 1, 1)\}">\operatorname{Span}\{(1, 0, 1), (0, 1, 1)\}</span> = 평면. normal <span class="m" data-tex="\mathbf v_1\times\mathbf v_2 = (-1, -1, 1)">\mathbf v_1\times\mathbf v_2 = (-1, -1, 1)</span> (6장) → <span class="m" data-tex="x + y - z = 0">x + y - z = 0</span>. 예: <span class="m" data-tex="2\mathbf v_1 + 3\mathbf v_2 = (2, 3, 5)">2\mathbf v_1 + 3\mathbf v_2 = (2, 3, 5)</span>, <span class="m" data-tex="2 + 3 - 5 = 0">2 + 3 - 5 = 0</span>.</li>
       <li>셋째로 <span class="m" data-tex="\mathbf v_3 = (1, 1, 0)">\mathbf v_3 = (1, 1, 0)</span>을 더하면 <span class="m" data-tex="\det[\mathbf v_1\ \mathbf v_2\ \mathbf v_3] = -2 \ne 0">\det[\mathbf v_1\ \mathbf v_2\ \mathbf v_3] = -2 \ne 0</span> (5장)이라 span = <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span>. 셋째가 <span class="m" data-tex="\mathbf v_1 + \mathbf v_2 = (1, 1, 2)">\mathbf v_1 + \mathbf v_2 = (1, 1, 2)</span>면 평면 그대로.</li>
     </ol></div>
   <p class="ref">더 읽기: <b>ULA §2.3</b> (The span of a set of vectors), <b>MIT 18.06 Lecture 6</b> (Column space and nullspace).</p>
@@ -116,25 +116,25 @@
   <h2 data-short="b가 span 안에?"><span class="no">3</span>b가 span 안에 있나 = Ax = b가 풀리나</h2>
   <div class="ask"><p class="tag">질문</p><p>주어진 b가 <span class="m" data-tex="\mathbf v_1, \mathbf v_2">\mathbf v_1, \mathbf v_2</span>의 span 안에 있는지를 계산으로 어떻게 확인할까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
-    <dt>vector equation</dt><dd><span class="m" data-tex="x_1\mathbf v_1 + x_2\mathbf v_2 = \mathbf b">x_1\mathbf v_1 + x_2\mathbf v_2 = \mathbf b</span>: 계수 <span class="m" data-tex="x_1, x_2">x_1, x_2</span>가 미지수인 식.</dd>
-    <dt><span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span></dt><dd>같은 식을 행렬로: A의 column = <span class="m" data-tex="\mathbf v_1, \mathbf v_2">\mathbf v_1, \mathbf v_2</span> (2장).</dd>
+    <dt>vector equation</dt><dd><span class="m" data-tex="x_1\mathbf v_1 + x_2\mathbf v_2 = \mathbf b">x_1\mathbf v_1 + x_2\mathbf v_2 = \mathbf b</span>: coefficient <span class="m" data-tex="x_1, x_2">x_1, x_2</span>가 미지수인 식.</dd>
+    <dt><span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span></dt><dd>같은 식을 matrix로: A의 column = <span class="m" data-tex="\mathbf v_1, \mathbf v_2">\mathbf v_1, \mathbf v_2</span> (2장).</dd>
     <dt>consistent</dt><dd>해가 있음 (1장). echelon form에 <span class="m" data-tex="[0 \cdots 0 \mid c \ne 0]">[0 \cdots 0 \mid c \ne 0]</span> 행이 없음.</dd>
   </dl></div>
-  <div class="derive" aria-label="Span 판정 유도 띠: 그림, 식, 행렬">
+  <div class="derive" aria-label="Span 판정 유도 띠: 그림, 식, matrix">
     <div class="dstep"><span class="dn">1</span><canvas id="d3a" aria-label="평면 Span{v₁, v₂}와 점 b"></canvas>
       <p class="dt">그림: 보라 평면 <span class="m" data-tex="\operatorname{Span}\{\mathbf v_1, \mathbf v_2\}">\operatorname{Span}\{\mathbf v_1, \mathbf v_2\}</span>와 빨간 점 b. b가 평면 위에 있을까요?</p>
       <div class="dm" data-tex="\Cr{\mathbf b} \overset{?}{\in} \operatorname{Span}\{\Co{\mathbf v_1}, \Cg{\mathbf v_2}\}"></div></div>
     <div class="dstep"><span class="dn">2</span><canvas id="d3b" aria-label="x₁v₁ + x₂v₂를 이어 b에 닿는 그림"></canvas>
-      <p class="dt">식: 평면 위라면 <span class="m" data-tex="x_1\mathbf v_1 + x_2\mathbf v_2 = \mathbf b">x_1\mathbf v_1 + x_2\mathbf v_2 = \mathbf b</span>인 <span class="m" data-tex="x_1, x_2">x_1, x_2</span>가 있습니다. 성분마다 쓰면 식 셋.</p>
+      <p class="dt">식: 평면 위라면 <span class="m" data-tex="x_1\mathbf v_1 + x_2\mathbf v_2 = \mathbf b">x_1\mathbf v_1 + x_2\mathbf v_2 = \mathbf b</span>인 <span class="m" data-tex="x_1, x_2">x_1, x_2</span>가 있습니다. component마다 쓰면 식 셋.</p>
       <div class="dm" data-tex="x_1\Co{\begin{bmatrix}1\\0\\1\end{bmatrix}} + x_2\Cg{\begin{bmatrix}0\\1\\1\end{bmatrix}} = \Cr{\begin{bmatrix}b_1\\b_2\\b_3\end{bmatrix}}"></div></div>
     <div class="dstep last"><span class="dn">3</span><canvas id="d3c" aria-label="평면 위의 b와 평면 밖의 b"></canvas>
-      <p class="dt">행렬: <span class="m" data-tex="[\mathbf v_1\ \mathbf v_2 \mid \mathbf b]">[\mathbf v_1\ \mathbf v_2 \mid \mathbf b]</span>를 소거하면 마지막 행이 <span class="m" data-tex="b_3 - b_1 - b_2">b_3 - b_1 - b_2</span>. 0이면 span 안 (✓), 아니면 밖 (✗, 회색 틈).</p>
+      <p class="dt">matrix: <span class="m" data-tex="[\mathbf v_1\ \mathbf v_2 \mid \mathbf b]">[\mathbf v_1\ \mathbf v_2 \mid \mathbf b]</span>를 소거하면 마지막 행이 <span class="m" data-tex="b_3 - b_1 - b_2">b_3 - b_1 - b_2</span>. 0이면 span 안 (✓), 아니면 밖 (✗, 회색 틈).</p>
       <div class="dm" data-tex="\left[\begin{array}{rr|c} 1 & 0 & b_1 \\ 0 & 1 & b_2 \\ 0 & 0 & \Cv{b_3 - b_1 - b_2} \end{array}\right]"></div></div>
   </div>
   <p class="derive-cap">세 그림은 함께 돕니다. ①의 질문 (그림), ②의 vector equation (식), ③의 echelon form (행렬)은 같은 질문을 세 가지로 쓴 것입니다. ③의 두 점: <span class="m" data-tex="(2, 3, 5)">(2, 3, 5)</span>는 평면 위, <span class="m" data-tex="(2, 3, 4)">(2, 3, 4)</span>는 평면 밖.</p>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
-      <li>b의 성분을 바꾸어 보세요. b가 평면 위면 (<span class="m" data-tex="b_3 = b_1 + b_2">b_3 = b_1 + b_2</span>) 주황 <span class="m" data-tex="x_1\mathbf v_1">x_1\mathbf v_1</span>과 초록 <span class="m" data-tex="x_2\mathbf v_2">x_2\mathbf v_2</span>가 이어져 b에 닿습니다.</li>
+      <li>b의 component를 바꾸어 보세요. b가 평면 위면 (<span class="m" data-tex="b_3 = b_1 + b_2">b_3 = b_1 + b_2</span>) 주황 <span class="m" data-tex="x_1\mathbf v_1">x_1\mathbf v_1</span>과 초록 <span class="m" data-tex="x_2\mathbf v_2">x_2\mathbf v_2</span>가 이어져 b에 닿습니다.</li>
       <li>평면 밖이면 회색 점선이 평면까지의 틈입니다. 아래 칸의 마지막 수 <span class="m" data-tex="b_3 - b_1 - b_2">b_3 - b_1 - b_2</span>가 0이 아니고, 해가 없습니다.</li>
     </ol></div>
     <div class="ctl">
@@ -142,11 +142,11 @@
       <label><span class="m" data-tex="b_2">b_2</span> <input type="range" id="i3b" min="-2" max="3" step="0.5" value="3"><output id="o3b"></output></label>
       <label><span class="m" data-tex="b_3">b_3</span> <input type="range" id="i3c" min="-3" max="5" step="0.5" value="4"><output id="o3c"></output></label>
     </div>
-    <canvas id="cv3" aria-label="평면 Span{v₁, v₂}, b, 그리고 일차결합이나 틈을 보여 주는 3D 그림"></canvas>
+    <canvas id="cv3" aria-label="평면 Span{v₁, v₂}, b, 그리고 linear combination이나 틈을 보여 주는 3D 그림"></canvas>
     <div class="read tex" id="r3" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\Cr{\mathbf b}\in\operatorname{Span}\{\Co{\mathbf a_1}, \Cg{\mathbf a_2}, \dots, \mathbf a_n\} \iff x_1\Co{\mathbf a_1} + x_2\Cg{\mathbf a_2} + \cdots + x_n\mathbf a_n = \Cr{\mathbf b} \iff A\mathbf x = \Cr{\mathbf b}"></div>
-  <p class="say">말로 하면: 세 문장은 같은 질문입니다. b가 column의 span 안에 있나 / vector equation이 풀리나 / <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>가 풀리나. 답은 <span class="m" data-tex="[A \mid \mathbf b]">[A \mid \mathbf b]</span>의 echelon form이 줍니다: 거짓 행 <span class="m" data-tex="[0 \cdots 0 \mid c \ne 0]">[0 \cdots 0 \mid c \ne 0]</span>이 없으면 예. 그래서 A의 column이 <span class="m" data-tex="\mathbb R^m">\mathbb R^m</span> 전체를 span하는 것은 A의 모든 행에 pivot이 있는 것과 같습니다 (어떤 b에도 거짓 행이 생길 수 없음).</p>
+  <p class="say">쉽게 말하면: 세 문장은 같은 질문입니다. b가 column의 span 안에 있나 / vector equation이 풀리나 / <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>가 풀리나. 답은 <span class="m" data-tex="[A \mid \mathbf b]">[A \mid \mathbf b]</span>의 echelon form이 줍니다: 거짓 행 <span class="m" data-tex="[0 \cdots 0 \mid c \ne 0]">[0 \cdots 0 \mid c \ne 0]</span>이 없으면 예. 그래서 A의 column이 <span class="m" data-tex="\mathbb R^m">\mathbb R^m</span> 전체를 span하는 것은 A의 모든 행에 pivot이 있는 것과 같습니다 (어떤 b에도 거짓 행이 생길 수 없음).</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li><span class="m" data-tex="\mathbf b = (2, 3, 5)">\mathbf b = (2, 3, 5)</span>: RREF <span class="m" data-tex="[1\ 0 \mid 2;\ 0\ 1 \mid 3;\ 0\ 0 \mid 0]">[1\ 0 \mid 2;\ 0\ 1 \mid 3;\ 0\ 0 \mid 0]</span> → <span class="m" data-tex="\mathbf b = 2\mathbf v_1 + 3\mathbf v_2">\mathbf b = 2\mathbf v_1 + 3\mathbf v_2</span>, span 안.</li>
@@ -196,7 +196,7 @@
     <div class="read tex" id="r4" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="(1)\ \ \Cv{\mathbf 0}\in H \qquad (2)\ \ \Co{\mathbf u}, \Cg{\mathbf v}\in H \;\Rightarrow\; \Co{\mathbf u} + \Cg{\mathbf v}\in H \qquad (3)\ \ \Co{\mathbf u}\in H,\ c\in\mathbb R \;\Rightarrow\; c\,\Co{\mathbf u}\in H"></div>
-  <p class="say">말로 하면: subspace = 그 안에서 더하고 늘여도 밖으로 나가지 않는 집합, 곧 일차결합에 닫힌 집합입니다. (3)에서 c = 0이면 (1)이 따라 나오지만 (집합이 비어 있지 않다면), 확인은 0부터 하는 것이 빠릅니다. 모든 span은 subspace입니다: 일차결합끼리 더하거나 늘여도 또 일차결합이기 때문입니다.</p>
+  <p class="say">쉽게 말하면: subspace = 그 안에서 더하고 늘여도 밖으로 나가지 않는 집합, 즉 linear combination에 닫힌 집합입니다. (3)에서 c = 0이면 (1)이 따라 나오지만 (집합이 비어 있지 않다면), 확인은 0부터 하는 것이 빠릅니다. 모든 span은 subspace입니다: linear combination끼리 더하거나 늘여도 또 linear combination이기 때문입니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li>H: y = 2x. <span class="m" data-tex="\mathbf u = (1, 2)">\mathbf u = (1, 2)</span>, <span class="m" data-tex="\mathbf v = (-2, -4)">\mathbf v = (-2, -4)</span> → <span class="m" data-tex="\mathbf u + \mathbf v = (-1, -2)">\mathbf u + \mathbf v = (-1, -2)</span>, 역시 <span class="m" data-tex="y = 2x">y = 2x</span> 위. 늘여도 마찬가지 → subspace.</li>
@@ -217,7 +217,7 @@
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
       <li>집합 (보라)을 하나씩 눌러 보세요. ✓ 집합에서는 주황 u, 초록 v, 검은 u + v가 모두 집합 위에 있습니다.</li>
-      <li>✗ 집합에서는 빨간 ✗가 붙은 vector가 밖으로 나갑니다: 원점이 빠졌거나 (평면 = 3), 늘이면 나가거나 (포물면), 음수를 곱하면 나갑니다 (반공간).</li>
+      <li>✗ 집합에서는 빨간 ✗가 붙은 vector가 밖으로 나갑니다: 원점이 빠졌거나 (평면 = 3), 늘이면 나가거나 (paraboloid), 음수를 곱하면 나갑니다 (반공간).</li>
     </ol></div>
     <div class="ctl">
       <div class="seg" id="i5s"><span>집합</span>
@@ -232,7 +232,7 @@
     <div class="read tex" id="r5" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\{\mathbf 0\} \;\subset\; \underbrace{\operatorname{Span}\{\mathbf v\}}_{\text{line}} \;\subset\; \underbrace{\operatorname{Span}\{\mathbf v, \mathbf w\}}_{\text{plane}} \;\subset\; \mathbb R^3"></div>
-  <p class="say">말로 하면: <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span>의 subspace는 네 종류뿐입니다: {0}, 원점을 지나는 직선, 원점을 지나는 평면, <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span>. 식으로 주어진 집합이 '= 0인 일차식들'이면 subspace (곧 null space, 6절)이고, 상수항이 있거나 제곱·곱·부등식이 들어 있으면 대개 아닙니다. 아니라고 보일 때는 반례 하나면 충분합니다.</p>
+  <p class="say">쉽게 말하면: <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span>의 subspace는 네 종류뿐입니다: {0}, 원점을 지나는 직선, 원점을 지나는 평면, <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span>. 식으로 주어진 집합이 '= 0인 일차식들'이면 subspace (즉 null space, 6절)이고, 상수항이 있거나 제곱·곱·부등식이 들어 있으면 대개 아닙니다. 아니라고 보일 때는 반례 하나면 충분합니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li><span class="m" data-tex="x - 2y + z = 0">x - 2y + z = 0</span> ✓: <span class="m" data-tex="[1\ {-2}\ 1]">[1\ {-2}\ 1]</span>의 null space, 평면 <span class="m" data-tex="\operatorname{Span}\{(2, 1, 0), (-1, 0, 1)\}">\operatorname{Span}\{(2, 1, 0), (-1, 0, 1)\}</span>.</li>
@@ -247,9 +247,9 @@
 <!-- 6 -->
 <section id="s6">
   <h2 data-short="Col A, Nul A"><span class="no">6</span>Column space와 null space</h2>
-  <div class="ask"><p class="tag">질문</p><p>행렬 A 하나에는 subspace가 두 개 붙어 있습니다. 하나는 A가 만들 수 있는 b 전체, 다른 하나는 A가 0으로 보내는 x 전체. 어떻게 생겼을까요?</p></div>
+  <div class="ask"><p class="tag">질문</p><p>matrix A 하나에는 subspace가 두 개 붙어 있습니다. 하나는 A가 만들 수 있는 b 전체, 다른 하나는 A가 0으로 보내는 x 전체. 어떻게 생겼을까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
-    <dt>Col A</dt><dd>column space: <span class="m" data-tex="A\mathbf x">A\mathbf x</span>로 나올 수 있는 값 전체 = column의 span. m × n 행렬이면 <span class="m" data-tex="\mathbb R^m">\mathbb R^m</span> (출력 쪽) 안.</dd>
+    <dt>Col A</dt><dd>column space: <span class="m" data-tex="A\mathbf x">A\mathbf x</span>로 나올 수 있는 값 전체 = column의 span. m × n matrix이면 <span class="m" data-tex="\mathbb R^m">\mathbb R^m</span> (출력 쪽) 안.</dd>
     <dt>Nul A</dt><dd>null space: <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>의 해 전체. <span class="m" data-tex="\mathbb R^n">\mathbb R^n</span> (입력 쪽) 안.</dd>
   </dl></div>
   <div class="derive" aria-label="Column space와 null space 유도 띠: 입력과 출력, Nul A, Col A">
@@ -263,7 +263,7 @@
       <p class="dt">출력 쪽: column의 span. <span class="m" data-tex="\mathbf a_3 = \mathbf a_1 + \mathbf a_2">\mathbf a_3 = \mathbf a_1 + \mathbf a_2</span>라 셋이 한 평면에 있습니다: <span class="m" data-tex="x + y - z = 0">x + y - z = 0</span>.</p>
       <div class="dm" data-tex="\operatorname{Col}A = \operatorname{Span}\{\Co{\mathbf a_1}, \Cg{\mathbf a_2}, \Cb{\mathbf a_3}\} = \{x + y - z = 0\}"></div></div>
   </div>
-  <p class="derive-cap">②와 ③은 함께 돕니다. 같은 행렬 <span class="m" data-tex="A = [1\ 0\ 1;\ 0\ 1\ 1;\ 1\ 1\ 2]">A = [1\ 0\ 1;\ 0\ 1\ 1;\ 1\ 1\ 2]</span>이지만 ②는 입력 공간, ③은 출력 공간입니다. 둘 다 <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span>이라 같은 축으로 그렸지만 서로 다른 공간입니다.</p>
+  <p class="derive-cap">②와 ③은 함께 돕니다. 같은 matrix <span class="m" data-tex="A = [1\ 0\ 1;\ 0\ 1\ 1;\ 1\ 1\ 2]">A = [1\ 0\ 1;\ 0\ 1\ 1;\ 1\ 1\ 2]</span>이지만 ②는 입력 공간, ③은 출력 공간입니다. 둘 다 <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span>이라 같은 축으로 그렸지만 서로 다른 공간입니다.</p>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
       <li>slider로 입력 x (왼쪽, 검은 점)를 움직이면 출력 <span class="m" data-tex="A\mathbf x">A\mathbf x</span> (오른쪽, 빨간 점)가 따라 움직입니다. 출력은 늘 보라 평면 Col A 위입니다.</li>
@@ -284,7 +284,7 @@
     <div class="read tex" id="r6" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\operatorname{Col}A = \operatorname{Span}\{\Co{\mathbf a_1}, \Cg{\mathbf a_2}, \dots, \mathbf a_n\} \subseteq \mathbb R^m \qquad \operatorname{Nul}A = \{\,\mathbf x\in\mathbb R^n : A\mathbf x = \mathbf 0\,\}"></div>
-  <p class="say">말로 하면: Col A는 span이니 subspace입니다. Nul A도 subspace입니다: <span class="m" data-tex="A\mathbf u = \mathbf 0">A\mathbf u = \mathbf 0</span>, <span class="m" data-tex="A\mathbf v = \mathbf 0">A\mathbf v = \mathbf 0</span>이면 <span class="m" data-tex="A(\mathbf u + \mathbf v) = \mathbf 0">A(\mathbf u + \mathbf v) = \mathbf 0</span>, <span class="m" data-tex="A(c\mathbf u) = c\,A\mathbf u = \mathbf 0">A(c\mathbf u) = c\,A\mathbf u = \mathbf 0</span>. Col A는 '풀 수 있는 b' 전체 (출력 쪽 <span class="m" data-tex="\mathbb R^m">\mathbb R^m</span>), Nul A는 '사라지는 x' 전체 (입력 쪽 <span class="m" data-tex="\mathbb R^n">\mathbb R^n</span>)로, 서로 다른 공간에 삽니다. <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>가 풀리면 해 전체는 '해 하나 + Nul A' (4장)이고, 그림의 '+ null 방향'이 바로 그것입니다.</p>
+  <p class="say">쉽게 말하면: Col A는 span이니 subspace입니다. Nul A도 subspace입니다: <span class="m" data-tex="A\mathbf u = \mathbf 0">A\mathbf u = \mathbf 0</span>, <span class="m" data-tex="A\mathbf v = \mathbf 0">A\mathbf v = \mathbf 0</span>이면 <span class="m" data-tex="A(\mathbf u + \mathbf v) = \mathbf 0">A(\mathbf u + \mathbf v) = \mathbf 0</span>, <span class="m" data-tex="A(c\mathbf u) = c\,A\mathbf u = \mathbf 0">A(c\mathbf u) = c\,A\mathbf u = \mathbf 0</span>. Col A는 '풀 수 있는 b' 전체 (출력 쪽 <span class="m" data-tex="\mathbb R^m">\mathbb R^m</span>), Nul A는 '사라지는 x' 전체 (입력 쪽 <span class="m" data-tex="\mathbb R^n">\mathbb R^n</span>)로, 서로 다른 공간에 삽니다. <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>가 풀리면 해 전체는 '해 하나 + Nul A' (4장)이고, 그림의 '+ null 방향'이 바로 그것입니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li><span class="m" data-tex="A = [1\ 0\ 1;\ 0\ 1\ 1;\ 1\ 1\ 2]">A = [1\ 0\ 1;\ 0\ 1\ 1;\ 1\ 1\ 2]</span>: RREF <span class="m" data-tex="[1\ 0\ 1;\ 0\ 1\ 1;\ 0\ 0\ 0]">[1\ 0\ 1;\ 0\ 1\ 1;\ 0\ 0\ 0]</span> → <span class="m" data-tex="x_3">x_3</span> free, <span class="m" data-tex="x_1 = -x_3">x_1 = -x_3</span>, <span class="m" data-tex="x_2 = -x_3">x_2 = -x_3</span> → <span class="m" data-tex="\operatorname{Nul}A = \operatorname{Span}\{(-1, -1, 1)\}">\operatorname{Nul}A = \operatorname{Span}\{(-1, -1, 1)\}</span>.</li>
@@ -296,18 +296,18 @@
 
 <!-- 7 -->
 <section id="s7">
-  <h2 data-short="다항식도 vector"><span class="no">7</span>다항식, 행렬, 함수도 vector</h2>
+  <h2 data-short="다항식도 vector"><span class="no">7</span>다항식, matrix, 함수도 vector</h2>
   <div class="ask"><p class="tag">질문</p><p>더하고 늘일 수 있는 것은 모두 vector일까요? 다항식 <span class="m" data-tex="1 + 2t - t^2">1 + 2t - t^2</span>을 <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span>의 점처럼 다룰 수 있을까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt>vector space</dt><dd>더하기와 scalar 곱이 있고, <span class="m" data-tex="\mathbb R^n">\mathbb R^n</span>과 같은 8가지 규칙 (순서, 묶기, 0, <span class="m" data-tex="-\mathbf v">-\mathbf v</span>, 분배 …)이 성립하는 집합.</dd>
-    <dt><span class="m" data-tex="\mathbb P_2">\mathbb P_2</span></dt><dd>차수가 2 이하인 다항식 <span class="m" data-tex="a + bt + ct^2">a + bt + ct^2</span> 전체.</dd>
-    <dt>coefficient vector</dt><dd>계수를 모은 vector <span class="m" data-tex="(a, b, c)">(a, b, c)</span>. 다항식의 '좌표' (8장).</dd>
+    <dt><span class="m" data-tex="\mathbb P_2">\mathbb P_2</span></dt><dd>degree가 2 이하인 다항식 <span class="m" data-tex="a + bt + ct^2">a + bt + ct^2</span> 전체.</dd>
+    <dt>coefficient vector</dt><dd>coefficient를 모은 vector <span class="m" data-tex="(a, b, c)">(a, b, c)</span>. 다항식의 '좌표' (8장).</dd>
   </dl></div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
-      <li>slider a, b, c로 주황 다항식 p를 바꾸면 오른쪽 막대 (계수 vector)도 같이 바뀝니다.</li>
-      <li>보라 <span class="m" data-tex="p + q">p + q</span>의 계수는 계수 vector의 합입니다 (막대끼리 더하기).</li>
-      <li><span class="m" data-tex="p(1) = a + b + c = 0">p(1) = a + b + c = 0</span>이 되게 맞춰 보세요 (그래프가 t = 1에서 0을 지남). 이런 p 전체가 subspace, 계수 공간의 평면 <span class="m" data-tex="a + b + c = 0">a + b + c = 0</span>입니다.</li>
+      <li>slider a, b, c로 주황 다항식 p를 바꾸면 오른쪽 막대 (coefficient vector)도 같이 바뀝니다.</li>
+      <li>보라 <span class="m" data-tex="p + q">p + q</span>의 coefficient는 coefficient vector의 합입니다 (막대끼리 더하기).</li>
+      <li><span class="m" data-tex="p(1) = a + b + c = 0">p(1) = a + b + c = 0</span>이 되게 맞춰 보세요 (그래프가 t = 1에서 0을 지남). 이런 p 전체가 subspace, coefficient 공간의 평면 <span class="m" data-tex="a + b + c = 0">a + b + c = 0</span>입니다.</li>
     </ol></div>
     <div class="ctl">
       <label>a <input type="range" id="i7a" min="-3" max="3" step="0.5" value="1"><output id="o7a"></output></label>
@@ -316,19 +316,19 @@
     </div>
     <div class="row2">
       <canvas id="cv7a" aria-label="다항식 p, q, p + q의 그래프"></canvas>
-      <canvas id="cv7b" aria-label="세 다항식의 계수 vector 막대 그림"></canvas>
+      <canvas id="cv7b" aria-label="세 다항식의 coefficient vector 막대 그림"></canvas>
     </div>
     <div class="read tex" id="r7" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\mathbb P_2 = \{\,a + bt + ct^2\,\} \;\longleftrightarrow\; (a, b, c)\in\mathbb R^3 \qquad \{\,p\in\mathbb P_2 : p(1) = 0\,\} \;\longleftrightarrow\; \{\,a + b + c = 0\,\}"></div>
-  <p class="say">말로 하면: vector space는 '더하기와 scalar 곱이 있고 규칙이 <span class="m" data-tex="\mathbb R^n">\mathbb R^n</span>과 같은' 집합입니다. 다항식, 행렬, 연속함수가 모두 그렇습니다. 계수를 좌표로 쓰면 <span class="m" data-tex="\mathbb P_2">\mathbb P_2</span>는 <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span>과 똑같이 움직여서, <span class="m" data-tex="\mathbb R^n">\mathbb R^n</span>에서 익힌 span과 subspace가 그대로 쓰입니다. 예: <span class="m" data-tex="p(1) = 0">p(1) = 0</span>인 다항식 전체는 계수 공간의 평면이라 subspace, <span class="m" data-tex="p(0) = 1">p(0) = 1</span>인 다항식 전체는 0 다항식이 없어 subspace가 아닙니다.</p>
+  <p class="say">쉽게 말하면: vector space는 '더하기와 scalar 곱이 있고 규칙이 <span class="m" data-tex="\mathbb R^n">\mathbb R^n</span>과 같은' 집합입니다. 다항식, matrix, 연속함수가 모두 그렇습니다. coefficient를 좌표로 쓰면 <span class="m" data-tex="\mathbb P_2">\mathbb P_2</span>는 <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span>과 똑같이 움직여서, <span class="m" data-tex="\mathbb R^n">\mathbb R^n</span>에서 익힌 span과 subspace가 그대로 쓰입니다. 예: <span class="m" data-tex="p(1) = 0">p(1) = 0</span>인 다항식 전체는 coefficient 공간의 평면이라 subspace, <span class="m" data-tex="p(0) = 1">p(0) = 1</span>인 다항식 전체는 0 다항식이 없어 subspace가 아닙니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li><span class="m" data-tex="p = 1 + 2t - t^2">p = 1 + 2t - t^2</span>, <span class="m" data-tex="q = 3 - t + 2t^2">q = 3 - t + 2t^2</span>: <span class="m" data-tex="p + q = 4 + t + t^2">p + q = 4 + t + t^2</span> ↔ <span class="m" data-tex="(1, 2, -1) + (3, -1, 2) = (4, 1, 1)">(1, 2, -1) + (3, -1, 2) = (4, 1, 1)</span>. <span class="m" data-tex="3p - q = 7t - 5t^2">3p - q = 7t - 5t^2</span> ↔ <span class="m" data-tex="(0, 7, -5)">(0, 7, -5)</span>.</li>
-      <li><span class="m" data-tex="1 - t">1 - t</span>, <span class="m" data-tex="t - t^2">t - t^2</span>, <span class="m" data-tex="1 - t^2">1 - t^2</span>은 모두 <span class="m" data-tex="p(1) = 0">p(1) = 0</span> (계수의 합 0). 2 × 2 행렬은 <span class="m" data-tex="\mathbb R^4">\mathbb R^4</span>와 같고, 대칭 행렬 전체는 그 subspace.</li>
+      <li><span class="m" data-tex="1 - t">1 - t</span>, <span class="m" data-tex="t - t^2">t - t^2</span>, <span class="m" data-tex="1 - t^2">1 - t^2</span>은 모두 <span class="m" data-tex="p(1) = 0">p(1) = 0</span> (coefficient의 합 0). 2 × 2 matrix는 <span class="m" data-tex="\mathbb R^4">\mathbb R^4</span>와 같고, symmetric matrix 전체는 그 subspace.</li>
     </ol></div>
   <p class="ref">더 읽기: <b>MIT 18.06 Lecture 11</b> (Matrix spaces), <b>ULA §3.5</b>.</p>
-  <p class="key"><b>기억할 한 줄.</b> 더하고 늘일 수 있고 규칙이 같으면 vector. 다항식 = 계수 vector.</p>
+  <p class="key"><b>기억할 한 줄.</b> 더하고 늘일 수 있고 규칙이 같으면 vector. 다항식 = coefficient vector.</p>
 </section>
 
 <!-- 8 -->
@@ -336,10 +336,10 @@
   <h2 data-short="연습 문제"><span class="no">8</span>연습 문제</h2>
   <div class="prob"><p class="q"><b>P1.</b> <span class="m" data-tex="\mathbb R^4">\mathbb R^4</span>에서 <span class="m" data-tex="\mathbf u = (1, 0, -2, 4)">\mathbf u = (1, 0, -2, 4)</span>, <span class="m" data-tex="\mathbf v = (2, 1, 1, 3)">\mathbf v = (2, 1, 1, 3)</span>일 때 <span class="m" data-tex="3\mathbf u - 2\mathbf v">3\mathbf u - 2\mathbf v</span>와 <span class="m" data-tex="|\mathbf u|">|\mathbf u|</span>를 구하세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="3\mathbf u - 2\mathbf v = (3 - 4,\ 0 - 2,\ -6 - 2,\ 12 - 6) = (-1, -2, -8, 6)">3\mathbf u - 2\mathbf v = (3 - 4,\ 0 - 2,\ -6 - 2,\ 12 - 6) = (-1, -2, -8, 6)</span>.</li><li><span class="m" data-tex="|\mathbf u| = \sqrt{1 + 0 + 4 + 16} = \sqrt{21} \approx 4.583">|\mathbf u| = \sqrt{1 + 0 + 4 + 16} = \sqrt{21} \approx 4.583</span>.</li></ol></details></div>
-  <div class="prob"><p class="q"><b>P2.</b> <span class="m" data-tex="\mathbf b = (3, 1, 5)">\mathbf b = (3, 1, 5)</span>가 <span class="m" data-tex="\operatorname{Span}\{(1, 1, 2), (1, -1, 1)\}">\operatorname{Span}\{(1, 1, 2), (1, -1, 1)\}</span> 안에 있나요? 있다면 일차결합으로 쓰세요.</p>
-    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="c_1 + c_2 = 3">c_1 + c_2 = 3</span>, <span class="m" data-tex="c_1 - c_2 = 1">c_1 - c_2 = 1</span> → <span class="m" data-tex="c_1 = 2">c_1 = 2</span>, <span class="m" data-tex="c_2 = 1">c_2 = 1</span>.</li><li>셋째 성분 확인: <span class="m" data-tex="2\cdot2 + 1\cdot1 = 5">2\cdot2 + 1\cdot1 = 5</span> ✓. RREF <span class="m" data-tex="[1\ 0 \mid 2;\ 0\ 1 \mid 1;\ 0\ 0 \mid 0]">[1\ 0 \mid 2;\ 0\ 1 \mid 1;\ 0\ 0 \mid 0]</span>.</li><li><span class="m" data-tex="\mathbf b = 2\,(1, 1, 2) + 1\,(1, -1, 1)">\mathbf b = 2\,(1, 1, 2) + 1\,(1, -1, 1)</span>: span 안.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P2.</b> <span class="m" data-tex="\mathbf b = (3, 1, 5)">\mathbf b = (3, 1, 5)</span>가 <span class="m" data-tex="\operatorname{Span}\{(1, 1, 2), (1, -1, 1)\}">\operatorname{Span}\{(1, 1, 2), (1, -1, 1)\}</span> 안에 있나요? 있다면 linear combination으로 쓰세요.</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="c_1 + c_2 = 3">c_1 + c_2 = 3</span>, <span class="m" data-tex="c_1 - c_2 = 1">c_1 - c_2 = 1</span> → <span class="m" data-tex="c_1 = 2">c_1 = 2</span>, <span class="m" data-tex="c_2 = 1">c_2 = 1</span>.</li><li>셋째 component 확인: <span class="m" data-tex="2\cdot2 + 1\cdot1 = 5">2\cdot2 + 1\cdot1 = 5</span> ✓. RREF <span class="m" data-tex="[1\ 0 \mid 2;\ 0\ 1 \mid 1;\ 0\ 0 \mid 0]">[1\ 0 \mid 2;\ 0\ 1 \mid 1;\ 0\ 0 \mid 0]</span>.</li><li><span class="m" data-tex="\mathbf b = 2\,(1, 1, 2) + 1\,(1, -1, 1)">\mathbf b = 2\,(1, 1, 2) + 1\,(1, -1, 1)</span>: span 안.</li></ol></details></div>
   <div class="prob"><p class="q"><b>P3.</b> <span class="m" data-tex="\mathbf b = (1, 2, 3)">\mathbf b = (1, 2, 3)</span>가 <span class="m" data-tex="\operatorname{Span}\{(1, 0, 1), (2, 0, 2)\}">\operatorname{Span}\{(1, 0, 1), (2, 0, 2)\}</span> 안에 있나요? span은 어떤 모양인가요?</p>
-    <details><summary>풀이 보기</summary><ol class="stepsol"><li>두 vector 모두 둘째 성분이 0이라 어떤 일차결합도 둘째 성분이 0. b의 둘째 성분은 2 → 밖.</li><li><span class="m" data-tex="(2, 0, 2) = 2\,(1, 0, 1)">(2, 0, 2) = 2\,(1, 0, 1)</span>이라 span은 평면이 아니라 직선 <span class="m" data-tex="t\,(1, 0, 1)">t\,(1, 0, 1)</span>.</li></ol></details></div>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li>두 vector 모두 둘째 component가 0이라 어떤 linear combination도 둘째 component가 0. b의 둘째 component는 2 → 밖.</li><li><span class="m" data-tex="(2, 0, 2) = 2\,(1, 0, 1)">(2, 0, 2) = 2\,(1, 0, 1)</span>이라 span은 평면이 아니라 직선 <span class="m" data-tex="t\,(1, 0, 1)">t\,(1, 0, 1)</span>.</li></ol></details></div>
   <div class="prob"><p class="q"><b>P4.</b> <span class="m" data-tex="\mathbb R^2">\mathbb R^2</span>의 다음 집합 중 subspace는? (a) <span class="m" data-tex="y = 3x">y = 3x</span> (b) <span class="m" data-tex="y = 3x + 1">y = 3x + 1</span> (c) <span class="m" data-tex="x \ge 0">x \ge 0</span> (d) <span class="m" data-tex="x^2 = y^2">x^2 = y^2</span></p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li>(a) ✓ 원점을 지나는 직선 = <span class="m" data-tex="\operatorname{Span}\{(1, 3)\}">\operatorname{Span}\{(1, 3)\}</span>.</li><li>(b) ✗ 0이 없음. (c) ✗ <span class="m" data-tex="-1\cdot(1, 0) = (-1, 0)">-1\cdot(1, 0) = (-1, 0)</span>.</li><li>(d) ✗ 두 직선 <span class="m" data-tex="y = \pm x">y = \pm x</span>의 합집합: <span class="m" data-tex="(1, 1) + (1, -1) = (2, 0)">(1, 1) + (1, -1) = (2, 0)</span>, <span class="m" data-tex="4 \ne 0">4 \ne 0</span>.</li></ol></details></div>
   <div class="prob"><p class="q"><b>P5.</b> <span class="m" data-tex="H = \{(a - b,\ b,\ a + b) : a, b \in \mathbb R\}">H = \{(a - b,\ b,\ a + b) : a, b \in \mathbb R\}</span>가 subspace임을 span으로 써서 보이세요.</p>
@@ -358,27 +358,27 @@
     <li>A의 column이 <span class="m" data-tex="\mathbb R^m">\mathbb R^m</span>을 span하나? 아니면 span 밖의 b 하나 찾기.</li>
     <li>집합이 subspace인지 증명하거나 반례 들기.</li>
     <li>Nul A를 parametric form의 span으로, Col A를 pivot column으로.</li>
-    <li>다항식·행렬 공간의 subspace, 참/거짓.</li>
+    <li>다항식·matrix 공간의 subspace, 참/거짓.</li>
   </ul></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: span 안에 들게 하는 h</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
-    <p class="q"><b>E1.</b> <span class="m" data-tex="\mathbf v_1 = (1, 2, -1)">\mathbf v_1 = (1, 2, -1)</span>, <span class="m" data-tex="\mathbf v_2 = (0, 1, 3)">\mathbf v_2 = (0, 1, 3)</span>, <span class="m" data-tex="\mathbf b = (2, 5, h)">\mathbf b = (2, 5, h)</span>. b가 <span class="m" data-tex="\operatorname{Span}\{\mathbf v_1, \mathbf v_2\}">\operatorname{Span}\{\mathbf v_1, \mathbf v_2\}</span> 안에 있게 하는 h를 구하고, 그때 b를 일차결합으로 쓰세요.</p>
+    <p class="q"><b>E1.</b> <span class="m" data-tex="\mathbf v_1 = (1, 2, -1)">\mathbf v_1 = (1, 2, -1)</span>, <span class="m" data-tex="\mathbf v_2 = (0, 1, 3)">\mathbf v_2 = (0, 1, 3)</span>, <span class="m" data-tex="\mathbf b = (2, 5, h)">\mathbf b = (2, 5, h)</span>. b가 <span class="m" data-tex="\operatorname{Span}\{\mathbf v_1, \mathbf v_2\}">\operatorname{Span}\{\mathbf v_1, \mathbf v_2\}</span> 안에 있게 하는 h를 구하고, 그때 b를 linear combination으로 쓰세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li><span class="m" data-tex="[\mathbf v_1\ \mathbf v_2 \mid \mathbf b] = [1\ 0 \mid 2;\ 2\ 1 \mid 5;\ {-1}\ 3 \mid h]">[\mathbf v_1\ \mathbf v_2 \mid \mathbf b] = [1\ 0 \mid 2;\ 2\ 1 \mid 5;\ {-1}\ 3 \mid h]</span>.</li>
       <li><span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span> → <span class="m" data-tex="(0, 1 \mid 1)">(0, 1 \mid 1)</span>; <span class="m" data-tex="R_3 + R_1">R_3 + R_1</span> → <span class="m" data-tex="(0, 3 \mid h + 2)">(0, 3 \mid h + 2)</span>; <span class="m" data-tex="R_3 - 3R_2">R_3 - 3R_2</span> → <span class="m" data-tex="(0, 0 \mid h - 1)">(0, 0 \mid h - 1)</span>.</li>
       <li><span class="m" data-tex="h - 1 = 0">h - 1 = 0</span> → <span class="m" data-tex="h = 1">h = 1</span>. 그때 <span class="m" data-tex="c_1 = 2">c_1 = 2</span>, <span class="m" data-tex="c_2 = 1">c_2 = 1</span>: <span class="m" data-tex="\mathbf b = 2\mathbf v_1 + \mathbf v_2 = (2, 5, 1)">\mathbf b = 2\mathbf v_1 + \mathbf v_2 = (2, 5, 1)</span>.</li>
-    </ol><p class="pitfall"><b>자주 하는 실수</b> <span class="m" data-tex="R_3 + R_1">R_3 + R_1</span>에서 오른쪽 h에도 2를 더하는 것을 잊는 것. 행 연산은 막대 오른쪽까지 한 줄 전체에 합니다.</p></details></div>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> <span class="m" data-tex="R_3 + R_1">R_3 + R_1</span>에서 오른쪽 h에도 2를 더하는 것을 잊는 것. row operation은 막대 오른쪽까지 한 줄 전체에 합니다.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: column이 Rᵐ을 span하나</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
     <p class="q"><b>E2.</b> <span class="m" data-tex="A = [1\ 2\ 0;\ 0\ 1\ 1;\ 1\ 3\ 1]">A = [1\ 2\ 0;\ 0\ 1\ 1;\ 1\ 3\ 1]</span>의 column이 <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span>을 span하나요? 아니라면 Col A를 식으로 쓰고 Col A 밖의 b 하나를 드세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li><span class="m" data-tex="[A \mid \mathbf b]">[A \mid \mathbf b]</span>: <span class="m" data-tex="R_3 - R_1">R_3 - R_1</span> → <span class="m" data-tex="(0, 1, 1 \mid b_3 - b_1)">(0, 1, 1 \mid b_3 - b_1)</span>; <span class="m" data-tex="R_3 - R_2">R_3 - R_2</span> → <span class="m" data-tex="(0, 0, 0 \mid b_3 - b_1 - b_2)">(0, 0, 0 \mid b_3 - b_1 - b_2)</span>.</li>
-      <li>셋째 행에 pivot이 없음 → span하지 않음. Col A = <span class="m" data-tex="\{b_3 - b_1 - b_2 = 0\}">\{b_3 - b_1 - b_2 = 0\}</span>, 곧 평면 <span class="m" data-tex="x + y - z = 0">x + y - z = 0</span>.</li>
+      <li>셋째 행에 pivot이 없음 → span하지 않음. Col A = <span class="m" data-tex="\{b_3 - b_1 - b_2 = 0\}">\{b_3 - b_1 - b_2 = 0\}</span>, 즉 평면 <span class="m" data-tex="x + y - z = 0">x + y - z = 0</span>.</li>
       <li>예: <span class="m" data-tex="\mathbf b = (0, 0, 1)">\mathbf b = (0, 0, 1)</span>은 <span class="m" data-tex="1 - 0 - 0 = 1 \ne 0">1 - 0 - 0 = 1 \ne 0</span>이라 Col A 밖 (그 RREF의 마지막 행 <span class="m" data-tex="[0\ 0\ 0 \mid 1]">[0\ 0\ 0 \mid 1]</span>).</li>
     </ol><p class="pitfall"><b>자주 하는 실수</b> column이 3개라서 <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span>을 span한다고 답하는 것. 개수가 아니라 pivot이 모든 행에 있는지가 기준입니다.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: subspace 증명과 반례</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
     <p class="q"><b>E3.</b> 다음이 <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span>의 subspace인지 판정하세요.</p>
     <ol class="parts"><li><span class="m" data-tex="H = \{(x, y, z) : x + y + z = 0\}">H = \{(x, y, z) : x + y + z = 0\}</span></li><li><span class="m" data-tex="K = \{(x, y, z) : x + y + z = 1\}">K = \{(x, y, z) : x + y + z = 1\}</span></li><li><span class="m" data-tex="L = \{(x, y, z) : x = y^2\}">L = \{(x, y, z) : x = y^2\}</span></li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
-      <li>(a) ✓: <span class="m" data-tex="\mathbf 0">\mathbf 0</span>은 <span class="m" data-tex="0 + 0 + 0 = 0">0 + 0 + 0 = 0</span>; <span class="m" data-tex="\mathbf u, \mathbf v\in H">\mathbf u, \mathbf v\in H</span>이면 성분 합이 <span class="m" data-tex="0 + 0 = 0">0 + 0 = 0</span>; <span class="m" data-tex="c\mathbf u">c\mathbf u</span>의 합은 <span class="m" data-tex="c\cdot0 = 0">c\cdot0 = 0</span>. (또는 <span class="m" data-tex="H = \operatorname{Nul}[1\ 1\ 1]">H = \operatorname{Nul}[1\ 1\ 1]</span>.)</li>
+      <li>(a) ✓: <span class="m" data-tex="\mathbf 0">\mathbf 0</span>은 <span class="m" data-tex="0 + 0 + 0 = 0">0 + 0 + 0 = 0</span>; <span class="m" data-tex="\mathbf u, \mathbf v\in H">\mathbf u, \mathbf v\in H</span>이면 component 합이 <span class="m" data-tex="0 + 0 = 0">0 + 0 = 0</span>; <span class="m" data-tex="c\mathbf u">c\mathbf u</span>의 합은 <span class="m" data-tex="c\cdot0 = 0">c\cdot0 = 0</span>. (또는 <span class="m" data-tex="H = \operatorname{Nul}[1\ 1\ 1]">H = \operatorname{Nul}[1\ 1\ 1]</span>.)</li>
       <li>(b) ✗: <span class="m" data-tex="\mathbf 0">\mathbf 0</span>의 합은 0 ≠ 1.</li>
       <li>(c) ✗: <span class="m" data-tex="(1, 1, 0)\in L">(1, 1, 0)\in L</span> (<span class="m" data-tex="1 = 1^2">1 = 1^2</span>)이지만 <span class="m" data-tex="2\,(1, 1, 0) = (2, 2, 0)">2\,(1, 1, 0) = (2, 2, 0)</span>은 <span class="m" data-tex="2 \ne 4">2 \ne 4</span>라 밖.</li>
     </ol><p class="pitfall"><b>자주 하는 실수</b> (c)에서 0이 들어 있으니 subspace라고 결론 내는 것. 0은 필요조건일 뿐, 덧셈과 scalar 곱도 확인해야 합니다.</p></details></div>
@@ -392,19 +392,19 @@
       <li>(c) <span class="m" data-tex="A\,(1, 1, 1, 1) = (1 - 2 + 1 + 0,\ 2 - 4 + 3 + 1) = (0, 2) \ne \mathbf 0">A\,(1, 1, 1, 1) = (1 - 2 + 1 + 0,\ 2 - 4 + 3 + 1) = (0, 2) \ne \mathbf 0</span> → 아님.</li>
     </ol><p class="pitfall"><b>자주 하는 실수</b> Nul A의 vector를 <span class="m" data-tex="\mathbb R^2">\mathbb R^2</span> (행 수)에서 찾는 것. 입력 x는 column 수만큼, 여기서는 <span class="m" data-tex="\mathbb R^4">\mathbb R^4</span>의 vector입니다.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 다항식 공간의 subspace</span><span class="chip lvl">★★</span><span class="chip">약 6분</span></p>
-    <p class="q"><b>E5.</b> <span class="m" data-tex="W = \{p\in\mathbb P_2 : p(1) = p(2)\}">W = \{p\in\mathbb P_2 : p(1) = p(2)\}</span>가 subspace임을 보이고, W를 계수 공간의 식과 span으로 쓰세요.</p>
+    <p class="q"><b>E5.</b> <span class="m" data-tex="W = \{p\in\mathbb P_2 : p(1) = p(2)\}">W = \{p\in\mathbb P_2 : p(1) = p(2)\}</span>가 subspace임을 보이고, W를 coefficient 공간의 식과 span으로 쓰세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li><span class="m" data-tex="p = a + bt + ct^2">p = a + bt + ct^2</span>: <span class="m" data-tex="p(1) = a + b + c">p(1) = a + b + c</span>, <span class="m" data-tex="p(2) = a + 2b + 4c">p(2) = a + 2b + 4c</span>. 같으려면 <span class="m" data-tex="b + 3c = 0">b + 3c = 0</span>.</li>
-      <li>= 0인 일차식 → 계수 공간의 평면 (null space) → subspace.</li>
+      <li>= 0인 일차식 → coefficient 공간의 평면 (null space) → subspace.</li>
       <li>a, c가 free, <span class="m" data-tex="b = -3c">b = -3c</span>: <span class="m" data-tex="p = a + c\,(t^2 - 3t)">p = a + c\,(t^2 - 3t)</span> → <span class="m" data-tex="W = \operatorname{Span}\{1,\ t^2 - 3t\}">W = \operatorname{Span}\{1,\ t^2 - 3t\}</span>. 확인: <span class="m" data-tex="t^2 - 3t + 5">t^2 - 3t + 5</span>는 <span class="m" data-tex="p(1) = 3 = p(2)">p(1) = 3 = p(2)</span>.</li>
-    </ol><p class="pitfall"><b>자주 하는 실수</b> 'p(1) = p(2)'를 특정 다항식 하나의 조건으로 보고 숫자를 대입하려는 것. 계수 a, b, c에 대한 식으로 바꾸면 Rⁿ 문제가 됩니다.</p></details></div>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> 'p(1) = p(2)'를 특정 다항식 하나의 조건으로 보고 숫자를 대입하려는 것. coefficient a, b, c에 대한 식으로 바꾸면 Rⁿ 문제가 됩니다.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 참/거짓과 이유</span><span class="chip lvl">★★</span><span class="chip">약 6분</span></p>
     <p class="q"><b>E6.</b> 참이면 이유를, 거짓이면 반례를 드세요.</p>
     <ol class="parts"><li><span class="m" data-tex="\operatorname{Span}\{\mathbf v_1, \mathbf v_2\}">\operatorname{Span}\{\mathbf v_1, \mathbf v_2\}</span>에는 늘 <span class="m" data-tex="\mathbf v_1 + \mathbf v_2">\mathbf v_1 + \mathbf v_2</span>와 <span class="m" data-tex="\mathbf 0">\mathbf 0</span>이 들어 있다.</li><li><span class="m" data-tex="\mathbb R^3">\mathbb R^3</span>의 직선은 모두 subspace다.</li><li><span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>가 풀리면 b는 Col A 안에 있다.</li><li><span class="m" data-tex="\mathbf b \ne \mathbf 0">\mathbf b \ne \mathbf 0</span>일 때 <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>의 해 집합은 subspace다.</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
-      <li>(a) 참: 계수 (1, 1)과 (0, 0)의 일차결합.</li>
+      <li>(a) 참: coefficient (1, 1)와 (0, 0)의 linear combination.</li>
       <li>(b) 거짓: 원점을 지나지 않는 직선, 예: <span class="m" data-tex="(1, 0, 0) + t\,(0, 1, 0)">(1, 0, 0) + t\,(0, 1, 0)</span>.</li>
-      <li>(c) 참: <span class="m" data-tex="\mathbf b = A\mathbf x = x_1\mathbf a_1 + \cdots + x_n\mathbf a_n">\mathbf b = A\mathbf x = x_1\mathbf a_1 + \cdots + x_n\mathbf a_n</span>, column의 일차결합.</li>
+      <li>(c) 참: <span class="m" data-tex="\mathbf b = A\mathbf x = x_1\mathbf a_1 + \cdots + x_n\mathbf a_n">\mathbf b = A\mathbf x = x_1\mathbf a_1 + \cdots + x_n\mathbf a_n</span>, column의 linear combination.</li>
       <li>(d) 거짓: <span class="m" data-tex="A\mathbf 0 = \mathbf 0 \ne \mathbf b">A\mathbf 0 = \mathbf 0 \ne \mathbf b</span>라 0이 해가 아님 (해 집합은 Nul A를 옮긴 것, 4장).</li>
     </ol><p class="pitfall"><b>자주 하는 실수</b> (d)를 '해들을 더해도 해'로 착각하는 것. <span class="m" data-tex="A\mathbf u = A\mathbf v = \mathbf b">A\mathbf u = A\mathbf v = \mathbf b</span>면 <span class="m" data-tex="A(\mathbf u + \mathbf v) = 2\mathbf b \ne \mathbf b">A(\mathbf u + \mathbf v) = 2\mathbf b \ne \mathbf b</span>입니다.</p></details></div>
 </section>
@@ -412,16 +412,16 @@
 <!-- 10 -->
 <section id="sm">
   <h2 data-short="MATLAB 실습"><span class="no">10</span>MATLAB 실습</h2>
-  <p class="note">UMD MATH 240은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. 기대값은 같은 계산을 Python (tools/ch07_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
-  <div class="prob"><p class="q"><b>M1.</b> <b class="qt">R⁵의 vector 연산</b> 성분마다 계산되는 것을 확인하고 막대로 그립니다.</p>
+  <p class="note">UMD MATH 240은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. expected value는 같은 계산을 Python (tools/ch07_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
+  <div class="prob"><p class="q"><b>M1.</b> <b class="qt">R⁵의 vector 연산</b> component마다 계산되는 것을 확인하고 막대로 그립니다.</p>
     <div class="codebox"><pre>u = [1 2 0 -1 3];  v = [2 -1 1 0 1];
 s = u + v
 w = 2*u - v
 nu = norm(u)
 uv = dot(u, v)
-bar([u; v; w]')                      % 성분마다 막대 셋 / three bars per entry
+bar([u; v; w]')                      % component마다 막대 셋 / three bars per entry
 legend('u', 'v', '2u - v'); grid on</pre></div>
-    <details><summary>기대값</summary><p class="mlout">s = 3 1 1 -1 4
+    <details><summary>expected value</summary><p class="mlout">s = 3 1 1 -1 4
 w = 0 5 -1 -2 5
 nu = 3.8730
 uv = 3</p></details></div>
@@ -430,7 +430,7 @@ uv = 3</p></details></div>
 b1 = [2; 3; 5];  b2 = [2; 3; 4];
 [rank(A) rank([A b1]) rank([A b2])]  % 2 2 → 안, 3 → 밖 / 2 2 → inside, 3 → outside
 rref([A b2])                         % 마지막 행 0 0 1 / last row 0 0 1</pre></div>
-    <details><summary>기대값</summary><p class="mlout">ans = 2 2 3
+    <details><summary>expected value</summary><p class="mlout">ans = 2 2 3
 ans = 1 0 0
       0 1 0
       0 0 1</p><p>b1은 span 안 (<span class="m" data-tex="2\mathbf v_1 + 3\mathbf v_2">2\mathbf v_1 + 3\mathbf v_2</span>), b2는 밖.</p></details></div>
@@ -441,7 +441,7 @@ r = rank(A)                          % Col A는 평면 / Col A is a plane
 y = A * [1; 2; 0]
 [1 1 -1] * y                         % 평면 x + y - z = 0 위 / on the plane x + y - z = 0
 A * ([1; 2; 0] + 3*N)                % null 방향을 더해도 같음 / adding null directions changes nothing</pre></div>
-    <details><summary>기대값</summary><p class="mlout">N = -1 -1 1
+    <details><summary>expected value</summary><p class="mlout">N = -1 -1 1
 r = 2
 y = 1 2 3
 ans = 0
@@ -455,13 +455,13 @@ ans = 1 2 3</p></details></div>
     <caption>한눈에</caption>
     <thead><tr><th class="num">§</th><th>기억할 것</th></tr></thead>
     <tbody>
-      <tr><td class="num">1</td><td><span class="m" data-tex="\mathbb R^n">\mathbb R^n</span> = 숫자 n개의 목록; 연산은 성분마다 (막대 그림).</td></tr>
-      <tr><td class="num">2</td><td>span = 일차결합 전체 = 원점을 지나는 직선·평면·…; 새 방향만 span을 키운다.</td></tr>
+      <tr><td class="num">1</td><td><span class="m" data-tex="\mathbb R^n">\mathbb R^n</span> = 숫자 n개의 목록; 연산은 component마다 (막대 그림).</td></tr>
+      <tr><td class="num">2</td><td>span = linear combination 전체 = 원점을 지나는 직선·평면·…; 새 방향만 span을 키운다.</td></tr>
       <tr><td class="num">3</td><td>b ∈ Span{column} ⇔ <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>가 풀림 ⇔ 거짓 행 없음; 모든 행에 pivot ⇔ column이 <span class="m" data-tex="\mathbb R^m">\mathbb R^m</span>을 span.</td></tr>
       <tr><td class="num">4</td><td>subspace = 0 포함 + 덧셈·scalar 곱에 닫힘; span은 늘 subspace.</td></tr>
       <tr><td class="num">5</td><td><span class="m" data-tex="\mathbb R^3">\mathbb R^3</span>의 subspace: {0}, 원점 지나는 직선·평면, <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span>; 아님은 반례 하나로.</td></tr>
       <tr><td class="num">6</td><td>Col A = column의 span (<span class="m" data-tex="\mathbb R^m">\mathbb R^m</span> 안), Nul A = <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>의 해 (<span class="m" data-tex="\mathbb R^n">\mathbb R^n</span> 안).</td></tr>
-      <tr><td class="num">7</td><td>다항식·행렬·함수도 vector space; 다항식 = 계수 vector.</td></tr>
+      <tr><td class="num">7</td><td>다항식·matrix·함수도 vector space; 다항식 = coefficient vector.</td></tr>
     </tbody>
   </table></div>
   <div class="tbl"><table>
@@ -480,7 +480,7 @@ ans = 1 2 3</p></details></div>
       <tr><td>V</td><td>vector space</td><td>더하기·scalar 곱과 8가지 규칙</td></tr>
     </tbody>
   </table></div>
-  <p class="note">다음 장: 8장 일차독립, basis, dimension. span을 만드는 데 '꼭 필요한 만큼'의 vector는 몇 개인지, 그리고 그 개수 (dimension)가 왜 늘 같은지 봅니다.</p>
+  <p class="note">다음 장: 8장 linear independence, basis, dimension. span을 만드는 데 '꼭 필요한 만큼'의 vector는 몇 개인지, 그리고 그 개수 (dimension)가 왜 늘 같은지 봅니다.</p>
 </section>
 </main>
 </div>

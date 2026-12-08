@@ -117,7 +117,7 @@ function boxPieces(P, c, a, b, cc, d, mode) {
   upd();
 })();
 
-/* ---------- §3 3×3: 평행육면체 / the parallelepiped ---------- */
+/* ---------- §3 3×3: parallelepiped / the parallelepiped ---------- */
 function ppiped(S, c, a, b, e, o = {}) {
   const d = Mx.det([[a[0], b[0], e[0]], [a[1], b[1], e[1]], [a[2], b[2], e[2]]]), col = o.color || sgnCol(c, d);
   const O = [0, 0, 0], ab = V3.add(a, b), ae = V3.add(a, e), be = V3.add(b, e), abe = V3.add(ab, e);
@@ -154,7 +154,7 @@ function cubeEdges(S, c) {
   upd();
 })();
 
-/* ---------- §4 행 연산과 det (행 두 개의 평행사변형) / row operations and det (the parallelogram of two rows) ---------- */
+/* ---------- §4 row operation과 det (행 두 개의 평행사변형) / row operations and det (the parallelogram of two rows) ---------- */
 const R1 = [3, 1], R2 = [1, 2];
 (function () {
   const opt = { xr: [-1, 7.6], yr: [-1, 4.6], hint: null };
@@ -204,7 +204,7 @@ const R1 = [3, 1], R2 = [1, 2];
   upd();
 })();
 
-/* ---------- §5 소거와 det: 행 셋의 평행육면체 / elimination and det: the parallelepiped of the rows ---------- */
+/* ---------- §5 elimination과 det: 행 셋의 parallelepiped / elimination and det: the parallelepiped of the rows ---------- */
 (function () {
   const A5 = [[0, 2, 1], [1, 1, 1], [2, 1, 3]], steps = rowSteps(A5);
   let k = 0;
@@ -221,13 +221,13 @@ const R1 = [3, 1], R2 = [1, 2];
     k = kk; const st = steps[k], op = st.op;
     swaps = steps.slice(1, k + 1).filter(s => s.op && s.op.t === "swap").length;
     const oEl = document.getElementById("o5");
-    if (!op) oEl.textContent = tr("처음 행렬", "the starting matrix"); else if (op.t === "mark") oEl.textContent = tr("위 삼각 모양 완성", "triangular shape reached"); else setTex(oEl, opTex(op));
+    if (!op) oEl.textContent = tr("처음 matrix", "the starting matrix"); else if (op.t === "mark") oEl.textContent = tr("위 삼각 모양 완성", "triangular shape reached"); else setTex(oEl, opTex(op));
     setTex("m5", texMat(st.M, { piv: st.piv, hl: op && op.i !== undefined ? op.i : undefined }), true);
     const dCur = Q.of(Math.round(Mx.det(st.M.map(r => r.map(Number))) * 1e6) / 1e6);
     const parts = [{ tex: "\\det(\\text{current}) = " + dCur.tex() + " = (-1)^{" + swaps + "}\\det A" }, "   "];
     if (!op) parts.push(tr("첫 pivot 자리가 0이라 행을 바꿔야 합니다.", "The first pivot position holds 0, so a row swap is needed."));
     else if (op.t === "swap") parts.push(tr("swap: 부피는 그대로, 부호만 바뀜.", "Swap: same volume, only the sign changes."));
-    else if (op.t === "add") parts.push(tr("replacement: 평행육면체가 기울기만 하고 det는 그대로.", "Replacement: the parallelepiped only tilts; det is unchanged."));
+    else if (op.t === "add") parts.push(tr("replacement: parallelepiped가 기울기만 하고 det는 그대로.", "Replacement: the parallelepiped only tilts; det is unchanged."));
     else parts.push(tr("삼각 모양: det(현재) = pivot의 곱 1 · 2 · 3/2 = 3, swap 1번이라 det A = −3.", "Triangular: det(current) = the product of the pivots 1 · 2 · 3/2 = 3; one swap, so det A = −3."));
     readMix("r5", parts);
     f.repaint();

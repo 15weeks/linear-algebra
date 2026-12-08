@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>MATH240 10장 · 직교와 Gram–Schmidt</title>
+<title>MATH240 10장 · orthogonality와 Gram–Schmidt</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/katex/katex.min.css">
@@ -14,22 +14,22 @@
 <main>
 <header class="ch-head">
   <p class="kicker">MATH240 LINEAR ALGEBRA · 10장 · PART IV · WEEK 10</p>
-  <h1>직교와 Gram–Schmidt</h1>
-  <p class="topic">Rⁿ의 길이와 각 (Cauchy–Schwarz), 직교 집합과 orthonormal basis (좌표 = dot product), subspace 위로 projection, orthogonal complement, Gram–Schmidt, QR 분해, orthogonal matrix</p>
-  <p class="lead">6장에서는 dot product로 두 vector의 각과 그림자를 쟀습니다. 이 장은 그것을 Rⁿ 전체로 넓힙니다. 핵심은 하나입니다: basis vector들이 서로 직교하면 좌표 하나하나가 dot product 하나로 끝나고, subspace 위의 그림자 (projection)도 basis 방향의 그림자를 더하기만 하면 됩니다. 그래서 기울어진 basis를 직교 basis로 바꾸는 Gram–Schmidt가 중요하고, 그 계산을 기록한 것이 QR 분해입니다. 끝으로 길이와 각을 그대로 두는 행렬 (회전과 반사)을 봅니다. 이 장의 색: 첫째 basis vector는 <span class="c-miss"><span class="ck"></span>주황</span>, 둘째는 <span class="c-ok"><span class="ck"></span>초록</span>, 셋째는 <span class="c-sig"><span class="ck"></span>파랑</span>, 그림자를 드리우는 vector b는 <span class="c-fa"><span class="ck"></span>빨강</span>, 그림자·오차·새로 만든 직교 vector는 <span class="c-vio"><span class="ck"></span>보라</span>입니다. 그림에서 '검정'이라 부르는 선과 점은 어두운 화면에서는 흰색으로 보입니다.</p>
+  <h1>Orthogonality와 Gram–Schmidt</h1>
+  <p class="topic">Rⁿ의 길이와 각 (Cauchy–Schwarz), orthogonal 집합과 orthonormal basis (좌표 = dot product), subspace 위로 projection, orthogonal complement, Gram–Schmidt, QR 분해, orthogonal matrix</p>
+  <p class="lead">6장에서는 dot product로 두 vector의 각과 그림자를 쟀습니다. 이 장은 그것을 Rⁿ 전체로 넓힙니다. 핵심은 하나입니다: basis vector들이 서로 직교하면 좌표 하나하나가 dot product 하나로 끝나고, subspace 위의 그림자 (projection)도 basis 방향의 그림자를 더하기만 하면 됩니다. 그래서 기울어진 basis를 orthogonal basis로 바꾸는 Gram–Schmidt가 중요하고, 그 계산을 기록한 것이 QR 분해입니다. 끝으로 길이와 각을 그대로 두는 matrix (회전과 반사)를 봅니다. 이 장의 색: 첫째 basis vector는 <span class="c-miss"><span class="ck"></span>주황</span>, 둘째는 <span class="c-ok"><span class="ck"></span>초록</span>, 셋째는 <span class="c-sig"><span class="ck"></span>파랑</span>, 그림자를 드리우는 vector b는 <span class="c-fa"><span class="ck"></span>빨강</span>, 그림자·오차·새로 만든 orthogonal vector는 <span class="c-vio"><span class="ck"></span>보라</span>입니다. 그림에서 '검정'이라 부르는 선과 점은 어두운 화면에서는 흰색으로 보입니다.</p>
   <div class="stage mapstage">
     <svg viewBox="0 0 780 214" role="img" aria-label="10장 지도" style="font-family: var(--sans);">
       <defs><marker id="m10a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
       <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">10장 지도 (상자를 누르면 그 절로 갑니다)</text>
       <text x="16" y="44" font-size="11.5" font-weight="700" fill="var(--sig)">길이, 각, 그림자</text>
       <a href="#s1"><rect x="16" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">|u·v| ≤ |u| |v|</text><text x="101" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">① Cauchy–Schwarz</text></a>
-      <a href="#s2"><rect x="206" y="52" width="170" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="291" y="76" font-size="11" text-anchor="middle" fill="var(--ink)">c = b·u / u·u</text><text x="291" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② 직교 basis</text></a>
+      <a href="#s2"><rect x="206" y="52" width="170" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="291" y="76" font-size="11" text-anchor="middle" fill="var(--ink)">c = b·u / u·u</text><text x="291" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② orthogonal basis</text></a>
       <a href="#s3"><rect x="396" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">p = <tspan font-style="italic">p</tspan><tspan dy="3.3" font-size="7.92">1</tspan><tspan dy="-3.3"> + </tspan><tspan font-style="italic">p</tspan><tspan dy="3.3" font-size="7.92">2</tspan><tspan dy="-3.3"></tspan></text><text x="481" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">③ Projection</text></a>
-      <text x="16" y="136" font-size="11.5" font-weight="700" fill="var(--fa)">직교로 만들기</text>
+      <text x="16" y="136" font-size="11.5" font-weight="700" fill="var(--fa)">orthogonality로 만들기</text>
       <a href="#s4"><rect x="16" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">b = p + e</text><text x="101" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ W⊥</text></a>
       <a href="#s5"><rect x="206" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">v − 그림자</text><text x="291" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ Gram–Schmidt</text></a>
       <a href="#s6"><rect x="396" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">R = QᵀA</text><text x="481" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑥ A = QR</text></a>
-      <text x="594" y="88" font-size="11.5" font-weight="700" fill="var(--ok)">길이를 지키는 행렬</text>
+      <text x="594" y="88" font-size="11.5" font-weight="700" fill="var(--ok)">길이를 지키는 matrix</text>
       <a href="#s7"><rect x="594" y="96" width="170" height="62" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="679" y="120" font-size="11" text-anchor="middle" fill="var(--ink)">QᵀQ = I</text><text x="679" y="144" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑦ Orthogonal matrix</text></a>
       <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M186 81H204" marker-end="url(#m10a)"/><path d="M376 81H394" marker-end="url(#m10a)"/><path d="M186 173H204" marker-end="url(#m10a)"/><path d="M376 173H394" marker-end="url(#m10a)"/><path d="M566 173H580V127H592" marker-end="url(#m10a)"/><path d="M481 110V122H176V142" stroke-dasharray="3 3" marker-end="url(#m10a)"/></g>
       <text x="300" y="134" font-size="10.5" fill="var(--muted)">오차 e는 W⊥에</text>
@@ -43,7 +43,7 @@
   <div class="ask"><p class="tag">질문</p><p>R⁴나 R¹⁰⁰의 vector 사이에도 '각'이 있을까요? 길이와 각을 dot product 하나로 재려면 무엇이 보장되어야 할까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt>|v|</dt><dd>길이 (norm): <span class="m" data-tex="|\mathbf v| = \sqrt{\mathbf v\cdot\mathbf v} = \sqrt{v_1^2 + \cdots + v_n^2}">|\mathbf v| = \sqrt{\mathbf v\cdot\mathbf v} = \sqrt{v_1^2 + \cdots + v_n^2}</span>.</dd>
-    <dt>orthogonal</dt><dd>직교: <span class="m" data-tex="\mathbf u\cdot\mathbf v = 0">\mathbf u\cdot\mathbf v = 0</span>. 0 vector는 모든 vector와 직교합니다.</dd>
+    <dt>orthogonal</dt><dd>orthogonality: <span class="m" data-tex="\mathbf u\cdot\mathbf v = 0">\mathbf u\cdot\mathbf v = 0</span>. 0 vector는 모든 vector와 직교합니다.</dd>
     <dt>Cauchy–Schwarz</dt><dd>부등식 <span class="m" data-tex="|\mathbf u\cdot\mathbf v| \le |\mathbf u|\,|\mathbf v|">|\mathbf u\cdot\mathbf v| \le |\mathbf u|\,|\mathbf v|</span>. 등호는 두 vector가 평행할 때만.</dd>
     <dt>삼각 부등식</dt><dd><span class="m" data-tex="|\mathbf u + \mathbf v| \le |\mathbf u| + |\mathbf v|">|\mathbf u + \mathbf v| \le |\mathbf u| + |\mathbf v|</span>: 돌아가는 길은 곧은 길보다 짧지 않다.</dd>
   </dl></div>
@@ -69,7 +69,7 @@
     <div class="read tex" id="r1" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="|\mathbf u\cdot\mathbf v| \le |\Co{\mathbf u}|\,|\Cg{\mathbf v}| \qquad \cos\theta = \frac{\mathbf u\cdot\mathbf v}{|\mathbf u|\,|\mathbf v|} \in [-1, 1] \qquad |\mathbf u + \mathbf v| \le |\mathbf u| + |\mathbf v|"></div>
-  <p class="say">말로 하면: 그림자는 빗변보다 길 수 없으므로 <span class="m" data-tex="|\mathbf u\cdot\mathbf v| \le |\mathbf u|\,|\mathbf v|">|\mathbf u\cdot\mathbf v| \le |\mathbf u|\,|\mathbf v|</span>이고, 그래서 <span class="m" data-tex="\cos\theta = \mathbf u\cdot\mathbf v/(|\mathbf u|\,|\mathbf v|)">\cos\theta = \mathbf u\cdot\mathbf v/(|\mathbf u|\,|\mathbf v|)</span>는 늘 −1과 1 사이에 있어 Rⁿ에서도 각이 잘 정의됩니다. 삼각 부등식도 여기서 나옵니다: <span class="m" data-tex="|\mathbf u + \mathbf v|^2 = |\mathbf u|^2 + 2\,\mathbf u\cdot\mathbf v + |\mathbf v|^2 \le (|\mathbf u| + |\mathbf v|)^2">|\mathbf u + \mathbf v|^2 = |\mathbf u|^2 + 2\,\mathbf u\cdot\mathbf v + |\mathbf v|^2 \le (|\mathbf u| + |\mathbf v|)^2</span>.</p>
+  <p class="say">쉽게 말하면: 그림자는 빗변보다 길 수 없으므로 <span class="m" data-tex="|\mathbf u\cdot\mathbf v| \le |\mathbf u|\,|\mathbf v|">|\mathbf u\cdot\mathbf v| \le |\mathbf u|\,|\mathbf v|</span>이고, 그래서 <span class="m" data-tex="\cos\theta = \mathbf u\cdot\mathbf v/(|\mathbf u|\,|\mathbf v|)">\cos\theta = \mathbf u\cdot\mathbf v/(|\mathbf u|\,|\mathbf v|)</span>는 늘 −1과 1 사이에 있어 Rⁿ에서도 각이 잘 정의됩니다. 삼각 부등식도 여기서 나옵니다: <span class="m" data-tex="|\mathbf u + \mathbf v|^2 = |\mathbf u|^2 + 2\,\mathbf u\cdot\mathbf v + |\mathbf v|^2 \le (|\mathbf u| + |\mathbf v|)^2">|\mathbf u + \mathbf v|^2 = |\mathbf u|^2 + 2\,\mathbf u\cdot\mathbf v + |\mathbf v|^2 \le (|\mathbf u| + |\mathbf v|)^2</span>.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li><span class="m" data-tex="\mathbf u = (3, 1)">\mathbf u = (3, 1)</span>, <span class="m" data-tex="\mathbf v = (1, 2)">\mathbf v = (1, 2)</span>: <span class="m" data-tex="\mathbf u\cdot\mathbf v = 5">\mathbf u\cdot\mathbf v = 5</span>, <span class="m" data-tex="|\mathbf u| = \sqrt{10} \approx 3.162">|\mathbf u| = \sqrt{10} \approx 3.162</span>, <span class="m" data-tex="|\mathbf v| = \sqrt5 \approx 2.236">|\mathbf v| = \sqrt5 \approx 2.236</span>, <span class="m" data-tex="|\mathbf u|\,|\mathbf v| = \sqrt{50} \approx 7.071 \ge 5">|\mathbf u|\,|\mathbf v| = \sqrt{50} \approx 7.071 \ge 5</span>. <span class="m" data-tex="\cos\theta = 5/\sqrt{50} \approx 0.7071">\cos\theta = 5/\sqrt{50} \approx 0.7071</span>이라 <span class="m" data-tex="\theta = 45°">\theta = 45°</span>. 그림자 길이는 <span class="m" data-tex="5/\sqrt{10} \approx 1.581">5/\sqrt{10} \approx 1.581</span>.</li>
@@ -81,22 +81,22 @@
 
 <!-- 2 -->
 <section id="s2">
-  <h2 data-short="직교 basis"><span class="no">2</span>직교 basis: 좌표가 dot product 하나</h2>
+  <h2 data-short="Orthogonal basis"><span class="no">2</span>Orthogonal basis: 좌표가 dot product 하나</h2>
   <div class="ask"><p class="tag">질문</p><p>basis로 좌표를 구하려면 보통 연립방정식을 풀어야 합니다 (8장). basis vector들이 서로 직교하면 무엇이 쉬워질까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt>orthogonal set</dt><dd>모든 쌍이 직교하는 vector들: <span class="m" data-tex="\mathbf u_i\cdot\mathbf u_j = 0">\mathbf u_i\cdot\mathbf u_j = 0</span> (<span class="m" data-tex="i \ne j">i \ne j</span>).</dd>
-    <dt>orthonormal</dt><dd>직교이면서 길이가 모두 1. 보통 <span class="m" data-tex="\mathbf q_1, \mathbf q_2, \ldots">\mathbf q_1, \mathbf q_2, \ldots</span>로 씁니다.</dd>
+    <dt>orthonormal</dt><dd>orthogonality이면서 길이가 모두 1. 보통 <span class="m" data-tex="\mathbf q_1, \mathbf q_2, \ldots">\mathbf q_1, \mathbf q_2, \ldots</span>로 씁니다.</dd>
     <dt><span class="m" data-tex="c_1">c₁</span>, <span class="m" data-tex="c_2">c₂</span></dt><dd>좌표: <span class="m" data-tex="\mathbf b = c_1\mathbf u_1 + c_2\mathbf u_2">\mathbf b = c_1\mathbf u_1 + c_2\mathbf u_2</span>의 배수.</dd>
   </dl></div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
-      <li>빨간 b의 끝을 끌어 보세요. 직교 basis에서는 b가 두 직선 위에 드리운 그림자 (주황, 초록)를 더하면 정확히 b입니다: 좌표가 dot product 하나씩.</li>
+      <li>빨간 b의 끝을 끌어 보세요. orthogonal basis에서는 b가 두 직선 위에 드리운 그림자 (주황, 초록)를 더하면 정확히 b입니다: 좌표가 dot product 하나씩.</li>
       <li>주황 <span class="m" data-tex="\mathbf u_1">\mathbf u_1</span>의 끝을 끌면 basis 전체가 돕니다 (<span class="m" data-tex="\mathbf u_2">\mathbf u_2</span>는 늘 수직).</li>
       <li>'기울어진 basis'를 누르고 초록 vector도 끌어 보세요. 그림자의 합 (검은 점)이 b에서 벗어납니다. 진짜 좌표는 연립방정식으로 구해야 합니다 (회색 평행사변형).</li>
     </ol></div>
     <div class="ctl">
       <div class="seg" id="i2s"><span>basis</span>
-        <button type="button" data-v="orth" aria-pressed="true">직교 basis</button>
+        <button type="button" data-v="orth" aria-pressed="true">orthogonal basis</button>
         <button type="button" data-v="slant" aria-pressed="false">기울어진 basis</button>
       </div>
     </div>
@@ -104,38 +104,38 @@
     <div class="read tex" id="r2" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\Cr{\mathbf b} = c_1\Co{\mathbf u_1} + c_2\Cg{\mathbf u_2} + \cdots + c_n\mathbf u_n,\qquad c_i = \frac{\Cr{\mathbf b}\cdot\mathbf u_i}{\mathbf u_i\cdot\mathbf u_i} \quad (\mathbf u_i\cdot\mathbf u_j = 0 \text{ for } i \ne j)"></div>
-  <p class="say">말로 하면: <span class="m" data-tex="\mathbf b = c_1\mathbf u_1 + c_2\mathbf u_2 + \cdots">\mathbf b = c_1\mathbf u_1 + c_2\mathbf u_2 + \cdots</span>의 양쪽에 <span class="m" data-tex="\mathbf u_i">\mathbf u_i</span>를 dot product하면, 직교라서 다른 항이 모두 0이 되고 <span class="m" data-tex="c_i(\mathbf u_i\cdot\mathbf u_i)">c_i(\mathbf u_i\cdot\mathbf u_i)</span>만 남습니다. 그래서 <span class="m" data-tex="c_i = \mathbf b\cdot\mathbf u_i/\mathbf u_i\cdot\mathbf u_i">c_i = \mathbf b\cdot\mathbf u_i/\mathbf u_i\cdot\mathbf u_i</span>: 연립방정식이 필요 없습니다. 같은 계산으로, 0이 아닌 직교 vector들은 늘 일차독립입니다 (0을 만드는 조합은 <span class="m" data-tex="c = 0">c = 0</span>뿐). orthonormal이면 분모가 1이라 <span class="m" data-tex="c_i = \mathbf b\cdot\mathbf q_i">c_i = \mathbf b\cdot\mathbf q_i</span>.</p>
+  <p class="say">쉽게 말하면: <span class="m" data-tex="\mathbf b = c_1\mathbf u_1 + c_2\mathbf u_2 + \cdots">\mathbf b = c_1\mathbf u_1 + c_2\mathbf u_2 + \cdots</span>의 양쪽에 <span class="m" data-tex="\mathbf u_i">\mathbf u_i</span>를 dot product하면, orthogonality라서 다른 항이 모두 0이 되고 <span class="m" data-tex="c_i(\mathbf u_i\cdot\mathbf u_i)">c_i(\mathbf u_i\cdot\mathbf u_i)</span>만 남습니다. 그래서 <span class="m" data-tex="c_i = \mathbf b\cdot\mathbf u_i/\mathbf u_i\cdot\mathbf u_i">c_i = \mathbf b\cdot\mathbf u_i/\mathbf u_i\cdot\mathbf u_i</span>: 연립방정식이 필요 없습니다. 같은 계산으로, 0이 아닌 orthogonal vector들은 늘 linearly independent입니다 (0을 만드는 조합은 <span class="m" data-tex="c = 0">c = 0</span>뿐). orthonormal이면 분모가 1이라 <span class="m" data-tex="c_i = \mathbf b\cdot\mathbf q_i">c_i = \mathbf b\cdot\mathbf q_i</span>.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li><span class="m" data-tex="\mathbf u_1 = (2, 1)">\mathbf u_1 = (2, 1)</span>, <span class="m" data-tex="\mathbf u_2 = (-1, 2)">\mathbf u_2 = (-1, 2)</span> (<span class="m" data-tex="\mathbf u_1\cdot\mathbf u_2 = 0">\mathbf u_1\cdot\mathbf u_2 = 0</span>), <span class="m" data-tex="\mathbf b = (3, 4)">\mathbf b = (3, 4)</span>: <span class="m" data-tex="c_1 = 10/5 = 2">c_1 = 10/5 = 2</span>, <span class="m" data-tex="c_2 = 5/5 = 1">c_2 = 5/5 = 1</span>. 확인: <span class="m" data-tex="2(2, 1) + (-1, 2) = (3, 4)">2(2, 1) + (-1, 2) = (3, 4)</span>.</li>
-      <li>R³: <span class="m" data-tex="(1, 1, 1)">(1, 1, 1)</span>, <span class="m" data-tex="(1, -1, 0)">(1, -1, 0)</span>, <span class="m" data-tex="(1, 1, -2)">(1, 1, -2)</span>는 서로 직교. <span class="m" data-tex="\mathbf x = (3, 1, 2)">\mathbf x = (3, 1, 2)</span>의 좌표는 <span class="m" data-tex="(6/3,\ 2/2,\ 0/6) = (2, 1, 0)">(6/3,\ 2/2,\ 0/6) = (2, 1, 0)</span>.</li>
+      <li>R³: <span class="m" data-tex="(1, 1, 1)">(1, 1, 1)</span>, <span class="m" data-tex="(1, -1, 0)">(1, -1, 0)</span>, <span class="m" data-tex="(1, 1, -2)">(1, 1, -2)</span>는 서로 orthogonality. <span class="m" data-tex="\mathbf x = (3, 1, 2)">\mathbf x = (3, 1, 2)</span>의 좌표는 <span class="m" data-tex="(6/3,\ 2/2,\ 0/6) = (2, 1, 0)">(6/3,\ 2/2,\ 0/6) = (2, 1, 0)</span>.</li>
       <li>기울어진 basis <span class="m" data-tex="(2, 1)">(2, 1)</span>, <span class="m" data-tex="(1, 2)">(1, 2)</span>에서는 그림자의 합이 <span class="m" data-tex="(31/5, 32/5) \ne (3, 4)">(31/5, 32/5) \ne (3, 4)</span>. 진짜 좌표는 연립방정식으로 <span class="m" data-tex="(2/3, 5/3)">(2/3, 5/3)</span>.</li>
     </ol></div>
   <p class="ref">더 읽기: <b>ULA §6.3</b> (Orthogonal bases and projections), <b>MIT 18.06 Lecture 17</b>.</p>
-  <p class="key"><b>기억할 한 줄.</b> 직교 basis에서는 <span class="m" data-tex="c_i = \mathbf b\cdot\mathbf u_i/\mathbf u_i\cdot\mathbf u_i">c_i = \mathbf b\cdot\mathbf u_i/\mathbf u_i\cdot\mathbf u_i</span>: 연립방정식 대신 dot product.</p>
+  <p class="key"><b>기억할 한 줄.</b> orthogonal basis에서는 <span class="m" data-tex="c_i = \mathbf b\cdot\mathbf u_i/\mathbf u_i\cdot\mathbf u_i">c_i = \mathbf b\cdot\mathbf u_i/\mathbf u_i\cdot\mathbf u_i</span>: 연립방정식 대신 dot product.</p>
 </section>
 
 <!-- 3 -->
 <section id="s3">
   <h2 data-short="Projection"><span class="no">3</span>Subspace 위로 projection</h2>
-  <div class="ask"><p class="tag">질문</p><p>평면 W 위에서 b와 가장 가까운 점은 어디일까요? W의 직교 basis를 알면 어떻게 계산할까요?</p></div>
+  <div class="ask"><p class="tag">질문</p><p>평면 W 위에서 b와 가장 가까운 점은 어디일까요? W의 orthogonal basis를 알면 어떻게 계산할까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt><span class="m" data-tex="\mathbf p = \operatorname{proj}_W\mathbf b">\mathbf p = \operatorname{proj}_W\mathbf b</span></dt><dd>b의 W 위 projection (그림자): W에서 b와 가장 가까운 점.</dd>
     <dt>e = b − p</dt><dd>오차 (error). W와 직교하고, 그 길이 <span class="m" data-tex="|\mathbf e|">|\mathbf e|</span>가 b에서 W까지의 거리.</dd>
     <dt><span class="m" data-tex="p_1">p₁</span>, <span class="m" data-tex="p_2">p₂</span></dt><dd>b가 <span class="m" data-tex="\mathbf u_1">\mathbf u_1</span>, <span class="m" data-tex="\mathbf u_2">\mathbf u_2</span> 직선 위에 각각 드리운 그림자.</dd>
   </dl></div>
   <div class="derive" aria-label="평면 위 projection 유도 띠: b와 평면, 직선마다 그림자, 그림자의 합과 수직 오차">
-    <div class="dstep"><span class="dn">1</span><canvas id="d3a" aria-label="평면 W와 직교 basis, 평면 밖의 b"></canvas>
-      <p class="dt">W는 직교 basis <span class="m" data-tex="\mathbf u_1 \perp \mathbf u_2">\mathbf u_1 \perp \mathbf u_2</span>가 펼치는 평면. b는 W 밖에 있습니다.</p>
+    <div class="dstep"><span class="dn">1</span><canvas id="d3a" aria-label="평면 W와 orthogonal basis, 평면 밖의 b"></canvas>
+      <p class="dt">W는 orthogonal basis <span class="m" data-tex="\mathbf u_1 \perp \mathbf u_2">\mathbf u_1 \perp \mathbf u_2</span>가 펼치는 평면. b는 W 밖에 있습니다.</p>
       <div class="dm" data-tex="W = \operatorname{span}\{\Co{\mathbf u_1}, \Cg{\mathbf u_2}\},\quad \Co{\mathbf u_1}\cdot\Cg{\mathbf u_2} = 0"></div></div>
     <div class="dstep"><span class="dn">2</span><canvas id="d3b" aria-label="두 basis 직선 위의 그림자"></canvas>
       <p class="dt">b를 각 basis 직선 위로 비춥니다 (6장의 projection 두 번).</p>
       <div class="dm" data-tex="\Co{\mathbf p_1} = \tfrac{\mathbf b\cdot\mathbf u_1}{\mathbf u_1\cdot\mathbf u_1}\mathbf u_1,\ \ \Cg{\mathbf p_2} = \tfrac{\mathbf b\cdot\mathbf u_2}{\mathbf u_2\cdot\mathbf u_2}\mathbf u_2"></div></div>
     <div class="dstep last"><span class="dn">3</span><canvas id="d3c" aria-label="그림자의 합 p와 평면에 수직인 오차 e"></canvas>
-      <p class="dt">두 그림자를 더하면 p. 남은 <span class="m" data-tex="\mathbf e = \mathbf b - \mathbf p">\mathbf e = \mathbf b - \mathbf p</span>는 <span class="m" data-tex="\mathbf u_1">\mathbf u_1</span>, <span class="m" data-tex="\mathbf u_2">\mathbf u_2</span> 둘 다와 직교, 그래서 W 전체와 직교합니다.</p>
+      <p class="dt">두 그림자를 더하면 p. 남은 <span class="m" data-tex="\mathbf e = \mathbf b - \mathbf p">\mathbf e = \mathbf b - \mathbf p</span>는 <span class="m" data-tex="\mathbf u_1">\mathbf u_1</span>, <span class="m" data-tex="\mathbf u_2">\mathbf u_2</span> 둘 다와 orthogonality, 그래서 W 전체와 직교합니다.</p>
       <div class="dm" data-tex="\Cv{\mathbf p} = \Co{\mathbf p_1} + \Cg{\mathbf p_2},\quad \Cv{\mathbf e} = \Cr{\mathbf b} - \Cv{\mathbf p} \perp W"></div></div>
   </div>
-  <p class="derive-cap">세 그림은 함께 돕니다. ③에서 e가 평면에 수직인 것을 여러 각도에서 확인하세요. <span class="m" data-tex="\mathbf u_1">\mathbf u_1</span>, <span class="m" data-tex="\mathbf u_2">\mathbf u_2</span>가 직교가 아니면 ②의 그림자를 더해도 p가 되지 않습니다 (2절의 기울어진 basis).</p>
+  <p class="derive-cap">세 그림은 함께 돕니다. ③에서 e가 평면에 수직인 것을 여러 각도에서 확인하세요. <span class="m" data-tex="\mathbf u_1">\mathbf u_1</span>, <span class="m" data-tex="\mathbf u_2">\mathbf u_2</span>가 orthogonality가 아니면 ②의 그림자를 더해도 p가 되지 않습니다 (2절의 기울어진 basis).</p>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
       <li>slider로 빨간 b를 움직이세요. 보라 p는 b의 평면 위 그림자, 보라 점선 e는 평면에 수직입니다.</li>
@@ -151,11 +151,11 @@
     <div class="read tex" id="r3" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\Cv{\mathbf p} = \frac{\Cr{\mathbf b}\cdot\Co{\mathbf u_1}}{\Co{\mathbf u_1}\cdot\Co{\mathbf u_1}}\Co{\mathbf u_1} + \frac{\Cr{\mathbf b}\cdot\Cg{\mathbf u_2}}{\Cg{\mathbf u_2}\cdot\Cg{\mathbf u_2}}\Cg{\mathbf u_2} + \cdots,\qquad \Cv{\mathbf e} = \Cr{\mathbf b} - \Cv{\mathbf p} \perp W,\qquad \operatorname{dist}(\mathbf b, W) = |\Cv{\mathbf e}|"></div>
-  <p class="say">말로 하면: W의 직교 basis가 있으면, b를 basis 직선마다 비춘 그림자를 더한 것이 W 위의 그림자 p입니다. 남는 e는 W 전체와 직교하므로 p가 W에서 b와 가장 가까운 점입니다. 피타고라스: W의 다른 점 w까지는 <span class="m" data-tex="|\mathbf b - \mathbf w|^2 = |\mathbf e|^2 + |\mathbf p - \mathbf w|^2 \ge |\mathbf e|^2">|\mathbf b - \mathbf w|^2 = |\mathbf e|^2 + |\mathbf p - \mathbf w|^2 \ge |\mathbf e|^2</span>. 직교 basis가 아니면 먼저 Gram–Schmidt (5절)로 바꿉니다.</p>
+  <p class="say">쉽게 말하면: W의 orthogonal basis가 있으면, b를 basis 직선마다 비춘 그림자를 더한 것이 W 위의 그림자 p입니다. 남는 e는 W 전체와 직교하므로 p가 W에서 b와 가장 가까운 점입니다. 피타고라스: W의 다른 점 w까지는 <span class="m" data-tex="|\mathbf b - \mathbf w|^2 = |\mathbf e|^2 + |\mathbf p - \mathbf w|^2 \ge |\mathbf e|^2">|\mathbf b - \mathbf w|^2 = |\mathbf e|^2 + |\mathbf p - \mathbf w|^2 \ge |\mathbf e|^2</span>. orthogonal basis가 아니면 먼저 Gram–Schmidt (5절)로 바꿉니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <p><span class="m" data-tex="\mathbf u_1 = (1, 1, 0)">\mathbf u_1 = (1, 1, 0)</span>, <span class="m" data-tex="\mathbf u_2 = (1, -1, 1)">\mathbf u_2 = (1, -1, 1)</span> (<span class="m" data-tex="\mathbf u_1\cdot\mathbf u_2 = 0">\mathbf u_1\cdot\mathbf u_2 = 0</span>), <span class="m" data-tex="\mathbf b = (3, 1, 4)">\mathbf b = (3, 1, 4)</span>: <span class="m" data-tex="\mathbf p_1 = (4/2)\mathbf u_1 = (2, 2, 0)">\mathbf p_1 = (4/2)\mathbf u_1 = (2, 2, 0)</span>, <span class="m" data-tex="\mathbf p_2 = (6/3)\mathbf u_2 = (2, -2, 2)">\mathbf p_2 = (6/3)\mathbf u_2 = (2, -2, 2)</span>, <span class="m" data-tex="\mathbf p = (4, 0, 2)">\mathbf p = (4, 0, 2)</span>, <span class="m" data-tex="\mathbf e = (-1, 1, 2)">\mathbf e = (-1, 1, 2)</span>. 확인 <span class="m" data-tex="\mathbf e\cdot\mathbf u_1 = 0">\mathbf e\cdot\mathbf u_1 = 0</span>, <span class="m" data-tex="\mathbf e\cdot\mathbf u_2 = 0">\mathbf e\cdot\mathbf u_2 = 0</span>. b에서 W까지 거리 <span class="m" data-tex="|\mathbf e| = \sqrt6 \approx 2.449">|\mathbf e| = \sqrt6 \approx 2.449</span>.</p></div>
   <p class="ref">더 읽기: <b>ULA §6.3</b> (orthogonal projections), <b>MIT 18.06 Lecture 15</b> (Projections onto subspaces).</p>
-  <p class="key"><b>기억할 한 줄.</b> 직교 basis이면 p = basis 직선마다의 그림자의 합; <span class="m" data-tex="\mathbf e = \mathbf b - \mathbf p \perp W">\mathbf e = \mathbf b - \mathbf p \perp W</span>이고 <span class="m" data-tex="|\mathbf e|">|\mathbf e|</span>가 거리.</p>
+  <p class="key"><b>기억할 한 줄.</b> orthogonal basis이면 p = basis 직선마다의 그림자의 합; <span class="m" data-tex="\mathbf e = \mathbf b - \mathbf p \perp W">\mathbf e = \mathbf b - \mathbf p \perp W</span>이고 <span class="m" data-tex="|\mathbf e|">|\mathbf e|</span>가 거리.</p>
 </section>
 
 <!-- 4 -->
@@ -169,7 +169,7 @@
   </dl></div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
-      <li>'W = 평면': W⊥는 평면에 수직인 직선 (보라)입니다. 빨간 b가 W 성분 p (검정)와 W⊥ 성분 e (보라)로 나뉩니다.</li>
+      <li>'W = 평면': W⊥는 평면에 수직인 직선 (보라)입니다. 빨간 b가 W component p (검정)와 W⊥ component e (보라)로 나뉩니다.</li>
       <li>'W = 직선': 이번에는 W⊥가 평면입니다. 빈 곳을 끌어 돌려 보며 수직을 확인하세요.</li>
       <li>두 경우 모두 <span class="m" data-tex="\dim W + \dim W^{\perp} = 3">\dim W + \dim W^{\perp} = 3</span>입니다.</li>
     </ol></div>
@@ -183,23 +183,23 @@
     <div class="read tex" id="r4" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="W^{\perp} = \{\mathbf x : \mathbf x\cdot\mathbf w = 0 \ \text{for every}\ \mathbf w \in W\} = \operatorname{Nul}\begin{bmatrix} \Co{\mathbf u_1^{T}} \\ \Cg{\mathbf u_2^{T}} \end{bmatrix},\qquad \dim W + \dim W^{\perp} = n,\qquad \Cr{\mathbf b} = \mathbf p + \Cv{\mathbf e}"></div>
-  <p class="say">말로 하면: x가 W의 basis vector 모두와 직교하면 그 조합 모두와, 즉 W 전체와 직교합니다. 그래서 W⊥ = 'basis vector를 행으로 쌓은 행렬'의 null space이고, 행렬 A에서는 row space와 null space가 서로의 orthogonal complement입니다 (9장의 큰 그림). 모든 b는 단 한 가지 방법으로 <span class="m" data-tex="\mathbf b = \mathbf p + \mathbf e">\mathbf b = \mathbf p + \mathbf e</span> (<span class="m" data-tex="\mathbf p \in W">\mathbf p \in W</span>, <span class="m" data-tex="\mathbf e \in W^{\perp}">\mathbf e \in W^{\perp}</span>)로 나뉘고, 그 p가 3절의 projection입니다.</p>
+  <p class="say">쉽게 말하면: x가 W의 basis vector 모두와 직교하면 그 조합 모두와, 즉 W 전체와 직교합니다. 그래서 W⊥ = 'basis vector를 행으로 쌓은 matrix'의 null space이고, matrix A에서는 row space와 null space가 서로의 orthogonal complement입니다 (9장의 큰 그림). 모든 b는 단 한 가지 방법으로 <span class="m" data-tex="\mathbf b = \mathbf p + \mathbf e">\mathbf b = \mathbf p + \mathbf e</span> (<span class="m" data-tex="\mathbf p \in W">\mathbf p \in W</span>, <span class="m" data-tex="\mathbf e \in W^{\perp}">\mathbf e \in W^{\perp}</span>)로 나뉘고, 그 p가 3절의 projection입니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li><span class="m" data-tex="W = \operatorname{span}\{(1, 1, 0), (1, -1, 1)\}">W = \operatorname{span}\{(1, 1, 0), (1, -1, 1)\}</span>: <span class="m" data-tex="W^{\perp} = \operatorname{Nul}[1\ 1\ 0;\ 1\ {-1}\ 1] = \operatorname{span}\{(1, -1, -2)\}">W^{\perp} = \operatorname{Nul}[1\ 1\ 0;\ 1\ {-1}\ 1] = \operatorname{span}\{(1, -1, -2)\}</span> (두 vector의 cross product와 같은 방향). 3절의 <span class="m" data-tex="\mathbf e = (-1, 1, 2) = -(1, -1, -2)">\mathbf e = (-1, 1, 2) = -(1, -1, -2)</span>는 바로 W⊥ 위에 있습니다.</li>
       <li><span class="m" data-tex="W = \operatorname{span}\{(1, 2, 2)\}">W = \operatorname{span}\{(1, 2, 2)\}</span>: W⊥는 평면 <span class="m" data-tex="x + 2y + 2z = 0">x + 2y + 2z = 0</span> (basis <span class="m" data-tex="(-2, 1, 0)">(-2, 1, 0)</span>, <span class="m" data-tex="(-2, 0, 1)">(-2, 0, 1)</span>). <span class="m" data-tex="\mathbf b = (3, 1, 4)">\mathbf b = (3, 1, 4)</span>는 <span class="m" data-tex="\mathbf p = \tfrac{13}{9}(1, 2, 2) \approx (1.444, 2.889, 2.889)">\mathbf p = \tfrac{13}{9}(1, 2, 2) \approx (1.444, 2.889, 2.889)</span>와 <span class="m" data-tex="\mathbf e = (14/9, -17/9, 10/9)">\mathbf e = (14/9, -17/9, 10/9)</span>로 나뉩니다.</li>
     </ol></div>
   <p class="ref">더 읽기: <b>ULA §6.2</b> (Orthogonal complements and the matrix transpose), <b>MIT 18.06 Lecture 14</b>.</p>
-  <p class="key"><b>기억할 한 줄.</b> W⊥ = basis를 행으로 쌓은 행렬의 null space; <span class="m" data-tex="\dim W + \dim W^{\perp} = n">\dim W + \dim W^{\perp} = n</span>; <span class="m" data-tex="\mathbf b = \mathbf p + \mathbf e">\mathbf b = \mathbf p + \mathbf e</span>로 나누는 방법은 하나.</p>
+  <p class="key"><b>기억할 한 줄.</b> W⊥ = basis를 행으로 쌓은 matrix의 null space; <span class="m" data-tex="\dim W + \dim W^{\perp} = n">\dim W + \dim W^{\perp} = n</span>; <span class="m" data-tex="\mathbf b = \mathbf p + \mathbf e">\mathbf b = \mathbf p + \mathbf e</span>로 나누는 방법은 하나.</p>
 </section>
 
 <!-- 5 -->
 <section id="s5">
   <h2 data-short="Gram–Schmidt"><span class="no">5</span>Gram–Schmidt: 기울어진 basis를 곧게</h2>
-  <div class="ask"><p class="tag">질문</p><p>기울어진 basis <span class="m" data-tex="\mathbf v_1, \mathbf v_2, \mathbf v_3">\mathbf v_1, \mathbf v_2, \mathbf v_3</span>를 같은 공간의 직교 basis로 바꾸려면 어떻게 할까요?</p></div>
+  <div class="ask"><p class="tag">질문</p><p>기울어진 basis <span class="m" data-tex="\mathbf v_1, \mathbf v_2, \mathbf v_3">\mathbf v_1, \mathbf v_2, \mathbf v_3</span>를 같은 공간의 orthogonal basis로 바꾸려면 어떻게 할까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
-    <dt><span class="m" data-tex="v_1">v₁</span>, <span class="m" data-tex="v_2">v₂</span>, <span class="m" data-tex="v_3">v₃</span></dt><dd>처음 basis (서로 직교가 아님).</dd>
-    <dt><span class="m" data-tex="u_1">u₁</span>, <span class="m" data-tex="u_2">u₂</span>, <span class="m" data-tex="u_3">u₃</span></dt><dd>Gram–Schmidt가 만드는 직교 basis. 매 단계 <span class="m" data-tex="\operatorname{span}\{\mathbf u_1, \ldots, \mathbf u_k\} = \operatorname{span}\{\mathbf v_1, \ldots, \mathbf v_k\}">\operatorname{span}\{\mathbf u_1, \ldots, \mathbf u_k\} = \operatorname{span}\{\mathbf v_1, \ldots, \mathbf v_k\}</span>.</dd>
+    <dt><span class="m" data-tex="v_1">v₁</span>, <span class="m" data-tex="v_2">v₂</span>, <span class="m" data-tex="v_3">v₃</span></dt><dd>처음 basis (서로 orthogonality가 아님).</dd>
+    <dt><span class="m" data-tex="u_1">u₁</span>, <span class="m" data-tex="u_2">u₂</span>, <span class="m" data-tex="u_3">u₃</span></dt><dd>Gram–Schmidt가 만드는 orthogonal basis. 매 단계 <span class="m" data-tex="\operatorname{span}\{\mathbf u_1, \ldots, \mathbf u_k\} = \operatorname{span}\{\mathbf v_1, \ldots, \mathbf v_k\}">\operatorname{span}\{\mathbf u_1, \ldots, \mathbf u_k\} = \operatorname{span}\{\mathbf v_1, \ldots, \mathbf v_k\}</span>.</dd>
     <dt>q = u / |u|</dt><dd>길이로 나누어 만든 orthonormal vector.</dd>
   </dl></div>
   <div class="derive" aria-label="Gram–Schmidt 유도 띠: u₁ = v₁, v₂에서 그림자 빼기, v₃에서 평면 위 그림자 빼기">
@@ -213,7 +213,7 @@
       <p class="dt"><span class="m" data-tex="\mathbf v_3">\mathbf v_3</span>에서 <span class="m" data-tex="\mathbf u_1">\mathbf u_1</span>, <span class="m" data-tex="\mathbf u_2">\mathbf u_2</span>가 펼치는 평면 위의 그림자를 빼면, 남는 <span class="m" data-tex="\mathbf u_3">\mathbf u_3</span>는 그 평면과 수직.</p>
       <div class="dm" data-tex="\Cv{\mathbf u_3} = \Cb{\mathbf v_3} - \tfrac{\mathbf v_3\cdot\mathbf u_1}{\mathbf u_1\cdot\mathbf u_1}\mathbf u_1 - \tfrac{\mathbf v_3\cdot\mathbf u_2}{\mathbf u_2\cdot\mathbf u_2}\mathbf u_2"></div></div>
   </div>
-  <p class="derive-cap">세 그림은 함께 돕니다. 단계마다 하는 일은 같습니다: 새 vector − (이미 만든 직교 방향들 위의 그림자). 빼는 것이 앞의 vector들의 조합이라 span은 바뀌지 않습니다.</p>
+  <p class="derive-cap">세 그림은 함께 돕니다. 단계마다 하는 일은 같습니다: 새 vector − (이미 만든 orthogonal 방향들 위의 그림자). 빼는 것이 앞의 vector들의 조합이라 span은 바뀌지 않습니다.</p>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
       <li>'다음'으로 한 단계씩 진행하세요. 새로 생긴 보라 vector가 앞의 것들과 직각인지 직각 표시를 보세요.</li>
@@ -230,7 +230,7 @@
     <div class="read tex" id="r5" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\Cv{\mathbf u_k} = \mathbf v_k - \sum_{i \lt k} \frac{\mathbf v_k\cdot\mathbf u_i}{\mathbf u_i\cdot\mathbf u_i}\,\mathbf u_i,\qquad \mathbf q_k = \frac{\Cv{\mathbf u_k}}{|\Cv{\mathbf u_k}|}"></div>
-  <p class="say">말로 하면: 새 vector에서 '이미 만든 직교 방향들 위의 그림자'를 빼면, 남는 것은 그 방향들 모두와 직교합니다. 이것을 하나씩 반복하는 것이 Gram–Schmidt입니다. 계산 중에 u를 상수배해서 분수를 없애도 됩니다 (방향만 중요). 어떤 단계에서 <span class="m" data-tex="\mathbf u = \mathbf 0">\mathbf u = \mathbf 0</span>이 나오면 그 v가 앞의 vector들에 종속이라는 뜻입니다.</p>
+  <p class="say">쉽게 말하면: 새 vector에서 '이미 만든 orthogonal 방향들 위의 그림자'를 빼면, 남는 것은 그 방향들 모두와 직교합니다. 이것을 하나씩 반복하는 것이 Gram–Schmidt입니다. 계산 중에 u를 상수배해서 분수를 없애도 됩니다 (방향만 중요). 어떤 단계에서 <span class="m" data-tex="\mathbf u = \mathbf 0">\mathbf u = \mathbf 0</span>이 나오면 그 v가 앞의 vector들에 종속이라는 뜻입니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li><span class="m" data-tex="\mathbf v_1 = (1, 1, 0)">\mathbf v_1 = (1, 1, 0)</span>, <span class="m" data-tex="\mathbf v_2 = (1, 0, 1)">\mathbf v_2 = (1, 0, 1)</span>, <span class="m" data-tex="\mathbf v_3 = (0, 1, 1)">\mathbf v_3 = (0, 1, 1)</span>. <span class="m" data-tex="\mathbf u_1 = (1, 1, 0)">\mathbf u_1 = (1, 1, 0)</span>.</li>
@@ -247,9 +247,9 @@
   <h2 data-short="QR"><span class="no">6</span>QR 분해</h2>
   <div class="ask"><p class="tag">질문</p><p>Gram–Schmidt에서 쓴 dot product들을 버리지 않고 모으면 무엇이 될까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
-    <dt>Q</dt><dd>column이 orthonormal인 행렬 (<span class="m" data-tex="\mathbf q_1, \mathbf q_2, \ldots">\mathbf q_1, \mathbf q_2, \ldots</span>). <span class="m" data-tex="Q^{T}Q = I">Q^{T}Q = I</span>.</dd>
-    <dt>R</dt><dd>위삼각 행렬 (대각선 아래가 0). <span class="m" data-tex="r_{ij} = \mathbf q_i\cdot\mathbf a_j">r_{ij} = \mathbf q_i\cdot\mathbf a_j</span>.</dd>
-    <dt>A = QR</dt><dd>A의 column이 일차독립이면 늘 가능 (Gram–Schmidt).</dd>
+    <dt>Q</dt><dd>column이 orthonormal인 matrix (<span class="m" data-tex="\mathbf q_1, \mathbf q_2, \ldots">\mathbf q_1, \mathbf q_2, \ldots</span>). <span class="m" data-tex="Q^{T}Q = I">Q^{T}Q = I</span>.</dd>
+    <dt>R</dt><dd>위삼각 matrix (대각선 아래가 0). <span class="m" data-tex="r_{ij} = \mathbf q_i\cdot\mathbf a_j">r_{ij} = \mathbf q_i\cdot\mathbf a_j</span>.</dd>
+    <dt>A = QR</dt><dd>A의 column이 linearly independent이면 늘 가능 (Gram–Schmidt).</dd>
   </dl></div>
   <div class="derive" aria-label="QR 유도 띠: a₁ = r₁₁q₁, a₂ = 그림자 + 높이, q 격자에서 읽는 R">
     <div class="dstep"><span class="dn">1</span><canvas id="d6a" aria-label="a₁과 같은 방향의 단위 vector q₁"></canvas>
@@ -259,7 +259,7 @@
       <p class="dt"><span class="m" data-tex="\mathbf a_2">\mathbf a_2</span> = <span class="m" data-tex="\mathbf q_1">\mathbf q_1</span> 위 그림자 (<span class="m" data-tex="r_{12} = \mathbf q_1\cdot\mathbf a_2 = 2">r_{12} = \mathbf q_1\cdot\mathbf a_2 = 2</span>) + 수직 높이 (<span class="m" data-tex="r_{22} = 1">r_{22} = 1</span>) × <span class="m" data-tex="\mathbf q_2">\mathbf q_2</span>.</p>
       <div class="dm" data-tex="\Cg{\mathbf a_2} = \Cv{2}\,\mathbf q_1 + \Cv{1}\,\mathbf q_2"></div></div>
     <div class="dstep last"><span class="dn">3</span><canvas id="d6c" aria-label="q₁, q₂ 격자에서 a₁, a₂의 좌표"></canvas>
-      <p class="dt">R의 column = q 격자 (보라)에서 읽은 <span class="m" data-tex="\mathbf a_1">\mathbf a_1</span>, <span class="m" data-tex="\mathbf a_2">\mathbf a_2</span>의 좌표. <span class="m" data-tex="\mathbf a_1">\mathbf a_1</span>에는 <span class="m" data-tex="\mathbf q_2">\mathbf q_2</span> 성분이 없어 왼쪽 아래가 0.</p>
+      <p class="dt">R의 column = q 격자 (보라)에서 읽은 <span class="m" data-tex="\mathbf a_1">\mathbf a_1</span>, <span class="m" data-tex="\mathbf a_2">\mathbf a_2</span>의 좌표. <span class="m" data-tex="\mathbf a_1">\mathbf a_1</span>에는 <span class="m" data-tex="\mathbf q_2">\mathbf q_2</span> component가 없어 왼쪽 아래가 0.</p>
       <div class="dm" data-tex="A = Q\begin{bmatrix} \Cv{5} & \Cv{2} \\ 0 & \Cv{1} \end{bmatrix}"></div></div>
   </div>
   <p class="derive-cap">같은 일을 n개의 column에 하면, <span class="m" data-tex="\mathbf a_j">\mathbf a_j</span>는 <span class="m" data-tex="\mathbf q_1, \ldots, \mathbf q_j">\mathbf q_1, \ldots, \mathbf q_j</span>만으로 쓰여 R은 늘 위삼각이 됩니다.</p>
@@ -273,7 +273,7 @@
     <div class="read tex" id="r6" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\begin{bmatrix} \Co{\mathbf a_1} & \Cg{\mathbf a_2} & \Cb{\mathbf a_3} \end{bmatrix} = \begin{bmatrix} \mathbf q_1 & \mathbf q_2 & \mathbf q_3 \end{bmatrix} \begin{bmatrix} \mathbf q_1\cdot\Co{\mathbf a_1} & \mathbf q_1\cdot\Cg{\mathbf a_2} & \mathbf q_1\cdot\Cb{\mathbf a_3} \\ 0 & \mathbf q_2\cdot\Cg{\mathbf a_2} & \mathbf q_2\cdot\Cb{\mathbf a_3} \\ 0 & 0 & \mathbf q_3\cdot\Cb{\mathbf a_3} \end{bmatrix} = QR,\qquad R = Q^{T}A"></div>
-  <p class="say">말로 하면: Gram–Schmidt에서 <span class="m" data-tex="\mathbf a_j">\mathbf a_j</span>는 <span class="m" data-tex="\mathbf q_1, \ldots, \mathbf q_j">\mathbf q_1, \ldots, \mathbf q_j</span>만으로 쓰입니다. 그 계수 (2절의 좌표 = dot product)가 R의 j번째 column이고, 그래서 R은 위삼각입니다. Q의 column이 orthonormal이라 <span class="m" data-tex="Q^{T}Q = I">Q^{T}Q = I</span>이고 <span class="m" data-tex="R = Q^{T}A">R = Q^{T}A</span>. QR은 least squares를 수치적으로 안정하게 푸는 표준 방법입니다 (11장).</p>
+  <p class="say">쉽게 말하면: Gram–Schmidt에서 <span class="m" data-tex="\mathbf a_j">\mathbf a_j</span>는 <span class="m" data-tex="\mathbf q_1, \ldots, \mathbf q_j">\mathbf q_1, \ldots, \mathbf q_j</span>만으로 쓰입니다. 그 coefficient (2절의 좌표 = dot product)가 R의 j번째 column이고, 그래서 R은 위삼각입니다. Q의 column이 orthonormal이라 <span class="m" data-tex="Q^{T}Q = I">Q^{T}Q = I</span>이고 <span class="m" data-tex="R = Q^{T}A">R = Q^{T}A</span>. QR은 least squares를 수치적으로 안정하게 푸는 표준 방법입니다 (11장).</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li>2D: <span class="m" data-tex="\mathbf a_1 = (3, 4)">\mathbf a_1 = (3, 4)</span>, <span class="m" data-tex="\mathbf a_2 = (2, 1)">\mathbf a_2 = (2, 1)</span>. <span class="m" data-tex="\mathbf q_1 = (0.6, 0.8)">\mathbf q_1 = (0.6, 0.8)</span>, <span class="m" data-tex="r_{11} = 5">r_{11} = 5</span>; <span class="m" data-tex="r_{12} = \mathbf q_1\cdot\mathbf a_2 = 2">r_{12} = \mathbf q_1\cdot\mathbf a_2 = 2</span>; <span class="m" data-tex="\mathbf a_2 - 2\mathbf q_1 = (0.8, -0.6)">\mathbf a_2 - 2\mathbf q_1 = (0.8, -0.6)</span>이라 <span class="m" data-tex="r_{22} = 1">r_{22} = 1</span>, <span class="m" data-tex="\mathbf q_2 = (0.8, -0.6)">\mathbf q_2 = (0.8, -0.6)</span>. <span class="m" data-tex="Q = [0.6\ 0.8;\ 0.8\ {-0.6}]">Q = [0.6\ 0.8;\ 0.8\ {-0.6}]</span>, <span class="m" data-tex="R = [5\ 2;\ 0\ 1]">R = [5\ 2;\ 0\ 1]</span>, <span class="m" data-tex="QR = A">QR = A</span>.</li>
@@ -286,20 +286,20 @@
 <!-- 7 -->
 <section id="s7">
   <h2 data-short="Orthogonal matrix"><span class="no">7</span>Orthogonal matrix: 길이와 각을 지킨다</h2>
-  <div class="ask"><p class="tag">질문</p><p>어떤 행렬이 모든 길이와 각을 그대로 둘까요? 그런 행렬의 역행렬은 무엇일까요?</p></div>
+  <div class="ask"><p class="tag">질문</p><p>어떤 matrix가 모든 길이와 각을 그대로 둘까요? 그런 matrix의 inverse는 무엇일까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
-    <dt>orthogonal matrix</dt><dd>column이 orthonormal인 정사각 행렬: <span class="m" data-tex="Q^{T}Q = I">Q^{T}Q = I</span>, <span class="m" data-tex="Q^{-1} = Q^{T}">Q^{-1} = Q^{T}</span>.</dd>
+    <dt>orthogonal matrix</dt><dd>column이 orthonormal인 정사각 matrix: <span class="m" data-tex="Q^{T}Q = I">Q^{T}Q = I</span>, <span class="m" data-tex="Q^{-1} = Q^{T}">Q^{-1} = Q^{T}</span>.</dd>
     <dt>rotation, reflection</dt><dd>2×2 orthogonal matrix는 회전 (det = 1) 아니면 반사 (det = −1).</dd>
-    <dt>shear</dt><dd>비교용: <span class="m" data-tex="[1\ k;\ 0\ 1]">[1\ k;\ 0\ 1]</span>처럼 한쪽으로 미는 변환. orthogonal이 아닙니다.</dd>
+    <dt>shear</dt><dd>비교용: <span class="m" data-tex="[1\ k;\ 0\ 1]">[1\ k;\ 0\ 1]</span>처럼 한쪽으로 미는 transformation. orthogonal이 아닙니다.</dd>
   </dl></div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
       <li>'회전': θ를 바꾸면 주황 x와 초록 y가 함께 돕니다 (점선 = 처음 위치). 길이와 둘 사이의 각이 그대로이고 단위원은 단위원으로 갑니다.</li>
       <li>'반사': 보라 점선에 대한 거울상. 길이와 각은 그대로지만 det = −1 (돌아가는 방향이 뒤집힘).</li>
-      <li>'shear (비교)': orthogonal이 아닌 행렬. 단위원이 타원이 되고 길이와 각이 바뀝니다.</li>
+      <li>'shear (비교)': orthogonal이 아닌 matrix. 단위원이 타원이 되고 길이와 각이 바뀝니다.</li>
     </ol></div>
     <div class="ctl">
-      <div class="seg" id="i7s"><span>행렬</span>
+      <div class="seg" id="i7s"><span>matrix</span>
         <button type="button" data-v="rot" aria-pressed="true">회전</button>
         <button type="button" data-v="ref" aria-pressed="false">반사</button>
         <button type="button" data-v="shear" aria-pressed="false">shear (비교)</button>
@@ -310,7 +310,7 @@
     <div class="read tex" id="r7" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="Q^{T}Q = I \;\Longrightarrow\; |Q\mathbf x|^2 = (Q\mathbf x)^{T}(Q\mathbf x) = \mathbf x^{T}Q^{T}Q\,\mathbf x = |\mathbf x|^2,\qquad (Q\mathbf x)\cdot(Q\mathbf y) = \mathbf x\cdot\mathbf y,\qquad Q^{-1} = Q^{T}"></div>
-  <p class="say">말로 하면: <span class="m" data-tex="Q^{T}Q = I">Q^{T}Q = I</span>는 'column이 orthonormal'이라는 말이고, 그러면 Q는 모든 dot product를 그대로 둡니다. dot product가 그대로이면 길이 (<span class="m" data-tex="\sqrt{\mathbf x\cdot\mathbf x}">\sqrt{\mathbf x\cdot\mathbf x}</span>)도 각 (cos θ)도 그대로입니다. 2×2에서는 회전과 반사뿐이고, 역행렬은 계산할 필요 없이 전치 <span class="m" data-tex="Q^{-1} = Q^{T}">Q^{-1} = Q^{T}</span>입니다. 그래서 수치 계산에서 Q는 오차를 키우지 않는 안전한 행렬입니다.</p>
+  <p class="say">쉽게 말하면: <span class="m" data-tex="Q^{T}Q = I">Q^{T}Q = I</span>는 'column이 orthonormal'이라는 말이고, 그러면 Q는 모든 dot product를 그대로 둡니다. dot product가 그대로이면 길이 (<span class="m" data-tex="\sqrt{\mathbf x\cdot\mathbf x}">\sqrt{\mathbf x\cdot\mathbf x}</span>)도 각 (cos θ)도 그대로입니다. 2×2에서는 회전과 반사뿐이고, inverse는 계산할 필요 없이 transpose <span class="m" data-tex="Q^{-1} = Q^{T}">Q^{-1} = Q^{T}</span>입니다. 그래서 수치 계산에서 Q는 오차를 키우지 않는 안전한 matrix입니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li><span class="m" data-tex="Q = [3/5\ \ {-4/5};\ 4/5\ \ 3/5]">Q = [3/5\ \ {-4/5};\ 4/5\ \ 3/5]</span> (약 53.13° 회전): <span class="m" data-tex="Q^{T}Q = I">Q^{T}Q = I</span>. <span class="m" data-tex="\mathbf x = (3, 4)">\mathbf x = (3, 4)</span>이면 <span class="m" data-tex="Q\mathbf x = (-7/5, 24/5)">Q\mathbf x = (-7/5, 24/5)</span>, <span class="m" data-tex="|Q\mathbf x| = 5 = |\mathbf x|">|Q\mathbf x| = 5 = |\mathbf x|</span>.</li>
@@ -325,17 +325,17 @@
   <h2 data-short="연습 문제"><span class="no">8</span>연습 문제</h2>
   <div class="prob"><p class="q"><b>P1.</b> R⁴의 <span class="m" data-tex="\mathbf a = (1, 2, 2, 0)">\mathbf a = (1, 2, 2, 0)</span>와 <span class="m" data-tex="\mathbf b = (2, 0, 1, 2)">\mathbf b = (2, 0, 1, 2)</span> 사이의 각을 구하고, Cauchy–Schwarz가 성립하는지 확인하세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="\mathbf a\cdot\mathbf b = 2 + 0 + 2 + 0 = 4">\mathbf a\cdot\mathbf b = 2 + 0 + 2 + 0 = 4</span>, <span class="m" data-tex="|\mathbf a| = 3">|\mathbf a| = 3</span>, <span class="m" data-tex="|\mathbf b| = 3">|\mathbf b| = 3</span>.</li><li><span class="m" data-tex="4 \le 9">4 \le 9</span>: 성립. <span class="m" data-tex="\cos\theta = 4/9">\cos\theta = 4/9</span> → <span class="m" data-tex="\theta \approx 63.61°">\theta \approx 63.61°</span>.</li></ol></details></div>
-  <div class="prob"><p class="q"><b>P2.</b> <span class="m" data-tex="\mathbf u_1 = (1, 1, 1)">\mathbf u_1 = (1, 1, 1)</span>, <span class="m" data-tex="\mathbf u_2 = (1, -1, 0)">\mathbf u_2 = (1, -1, 0)</span>, <span class="m" data-tex="\mathbf u_3 = (1, 1, -2)">\mathbf u_3 = (1, 1, -2)</span>가 직교 basis임을 확인하고, <span class="m" data-tex="\mathbf x = (4, 2, 0)">\mathbf x = (4, 2, 0)</span>의 좌표를 dot product로 구하세요.</p>
-    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="\mathbf u_1\cdot\mathbf u_2 = 0">\mathbf u_1\cdot\mathbf u_2 = 0</span>, <span class="m" data-tex="\mathbf u_1\cdot\mathbf u_3 = 0">\mathbf u_1\cdot\mathbf u_3 = 0</span>, <span class="m" data-tex="\mathbf u_2\cdot\mathbf u_3 = 0">\mathbf u_2\cdot\mathbf u_3 = 0</span>. 0 아닌 직교 vector 셋이라 R³의 basis.</li><li><span class="m" data-tex="c_1 = 6/3 = 2">c_1 = 6/3 = 2</span>, <span class="m" data-tex="c_2 = 2/2 = 1">c_2 = 2/2 = 1</span>, <span class="m" data-tex="c_3 = 6/6 = 1">c_3 = 6/6 = 1</span>.</li><li>확인: <span class="m" data-tex="2(1, 1, 1) + (1, -1, 0) + (1, 1, -2) = (4, 2, 0)">2(1, 1, 1) + (1, -1, 0) + (1, 1, -2) = (4, 2, 0)</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P2.</b> <span class="m" data-tex="\mathbf u_1 = (1, 1, 1)">\mathbf u_1 = (1, 1, 1)</span>, <span class="m" data-tex="\mathbf u_2 = (1, -1, 0)">\mathbf u_2 = (1, -1, 0)</span>, <span class="m" data-tex="\mathbf u_3 = (1, 1, -2)">\mathbf u_3 = (1, 1, -2)</span>가 orthogonal basis임을 확인하고, <span class="m" data-tex="\mathbf x = (4, 2, 0)">\mathbf x = (4, 2, 0)</span>의 좌표를 dot product로 구하세요.</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="\mathbf u_1\cdot\mathbf u_2 = 0">\mathbf u_1\cdot\mathbf u_2 = 0</span>, <span class="m" data-tex="\mathbf u_1\cdot\mathbf u_3 = 0">\mathbf u_1\cdot\mathbf u_3 = 0</span>, <span class="m" data-tex="\mathbf u_2\cdot\mathbf u_3 = 0">\mathbf u_2\cdot\mathbf u_3 = 0</span>. 0 아닌 orthogonal vector 셋이라 R³의 basis.</li><li><span class="m" data-tex="c_1 = 6/3 = 2">c_1 = 6/3 = 2</span>, <span class="m" data-tex="c_2 = 2/2 = 1">c_2 = 2/2 = 1</span>, <span class="m" data-tex="c_3 = 6/6 = 1">c_3 = 6/6 = 1</span>.</li><li>확인: <span class="m" data-tex="2(1, 1, 1) + (1, -1, 0) + (1, 1, -2) = (4, 2, 0)">2(1, 1, 1) + (1, -1, 0) + (1, 1, -2) = (4, 2, 0)</span>.</li></ol></details></div>
   <div class="prob"><p class="q"><b>P3.</b> <span class="m" data-tex="\mathbf b = (1, 2, 3)">\mathbf b = (1, 2, 3)</span>를 <span class="m" data-tex="\mathbf a = (1, 1, 1)">\mathbf a = (1, 1, 1)</span> 방향 직선 위로 비춘 projection과 직선까지의 거리를 구하세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="\mathbf p = (6/3)\mathbf a = (2, 2, 2)">\mathbf p = (6/3)\mathbf a = (2, 2, 2)</span>.</li><li><span class="m" data-tex="\mathbf e = (-1, 0, 1)">\mathbf e = (-1, 0, 1)</span>, <span class="m" data-tex="\mathbf e\cdot\mathbf a = 0">\mathbf e\cdot\mathbf a = 0</span>. 거리 <span class="m" data-tex="|\mathbf e| = \sqrt2 \approx 1.414">|\mathbf e| = \sqrt2 \approx 1.414</span>.</li></ol></details></div>
   <div class="prob"><p class="q"><b>P4.</b> <span class="m" data-tex="W = \operatorname{span}\{(1, 0, 1), (1, 1, -1)\}">W = \operatorname{span}\{(1, 0, 1), (1, 1, -1)\}</span>일 때 <span class="m" data-tex="\mathbf b = (2, 3, 4)">\mathbf b = (2, 3, 4)</span>의 W 위 projection과 W까지의 거리를 구하세요.</p>
-    <details><summary>풀이 보기</summary><ol class="stepsol"><li>두 vector는 직교 (<span class="m" data-tex="1 + 0 - 1 = 0">1 + 0 - 1 = 0</span>)라 3절 공식을 바로 씁니다.</li><li><span class="m" data-tex="\mathbf p = \tfrac62(1, 0, 1) + \tfrac13(1, 1, -1) = (10/3, 1/3, 8/3)">\mathbf p = \tfrac62(1, 0, 1) + \tfrac13(1, 1, -1) = (10/3, 1/3, 8/3)</span>.</li><li><span class="m" data-tex="\mathbf e = (-4/3, 8/3, 4/3)">\mathbf e = (-4/3, 8/3, 4/3)</span>; 두 basis vector와의 dot product 0. 거리 <span class="m" data-tex="|\mathbf e| = \tfrac43\sqrt6 \approx 3.266">|\mathbf e| = \tfrac43\sqrt6 \approx 3.266</span>.</li></ol></details></div>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li>두 vector는 orthogonality (<span class="m" data-tex="1 + 0 - 1 = 0">1 + 0 - 1 = 0</span>)라 3절 공식을 바로 씁니다.</li><li><span class="m" data-tex="\mathbf p = \tfrac62(1, 0, 1) + \tfrac13(1, 1, -1) = (10/3, 1/3, 8/3)">\mathbf p = \tfrac62(1, 0, 1) + \tfrac13(1, 1, -1) = (10/3, 1/3, 8/3)</span>.</li><li><span class="m" data-tex="\mathbf e = (-4/3, 8/3, 4/3)">\mathbf e = (-4/3, 8/3, 4/3)</span>; 두 basis vector와의 dot product 0. 거리 <span class="m" data-tex="|\mathbf e| = \tfrac43\sqrt6 \approx 3.266">|\mathbf e| = \tfrac43\sqrt6 \approx 3.266</span>.</li></ol></details></div>
   <div class="prob"><p class="q"><b>P5.</b> <span class="m" data-tex="W = \operatorname{span}\{(1, 2, -1)\}">W = \operatorname{span}\{(1, 2, -1)\}</span>의 orthogonal complement W⊥의 basis와 dimension을 구하세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li>W⊥ = 평면 <span class="m" data-tex="x + 2y - z = 0">x + 2y - z = 0</span> = <span class="m" data-tex="\operatorname{Nul}[1\ 2\ {-1}]">\operatorname{Nul}[1\ 2\ {-1}]</span>.</li><li>y, z가 free: basis <span class="m" data-tex="(-2, 1, 0)">(-2, 1, 0)</span>, <span class="m" data-tex="(1, 0, 1)">(1, 0, 1)</span>. dimension 2 (<span class="m" data-tex="1 + 2 = 3">1 + 2 = 3</span>).</li></ol></details></div>
   <div class="prob"><p class="q"><b>P6.</b> <span class="m" data-tex="\mathbf v_1 = (1, 2, 2)">\mathbf v_1 = (1, 2, 2)</span>, <span class="m" data-tex="\mathbf v_2 = (3, 3, 0)">\mathbf v_2 = (3, 3, 0)</span>에 Gram–Schmidt를 써서 orthonormal basis를 만드세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="\mathbf u_1 = (1, 2, 2)">\mathbf u_1 = (1, 2, 2)</span>, <span class="m" data-tex="\mathbf u_1\cdot\mathbf u_1 = 9">\mathbf u_1\cdot\mathbf u_1 = 9</span>, <span class="m" data-tex="\mathbf v_2\cdot\mathbf u_1 = 9">\mathbf v_2\cdot\mathbf u_1 = 9</span>.</li><li><span class="m" data-tex="\mathbf u_2 = \mathbf v_2 - \mathbf u_1 = (2, 1, -2)">\mathbf u_2 = \mathbf v_2 - \mathbf u_1 = (2, 1, -2)</span>.</li><li>둘 다 길이 3: <span class="m" data-tex="\mathbf q_1 = \tfrac13(1, 2, 2)">\mathbf q_1 = \tfrac13(1, 2, 2)</span>, <span class="m" data-tex="\mathbf q_2 = \tfrac13(2, 1, -2)">\mathbf q_2 = \tfrac13(2, 1, -2)</span>.</li></ol></details></div>
-  <div class="prob"><p class="q"><b>P7.</b> <span class="m" data-tex="Q = \tfrac13[1\ 2\ 2;\ 2\ 1\ {-2};\ 2\ {-2}\ 1]">Q = \tfrac13[1\ 2\ 2;\ 2\ 1\ {-2};\ 2\ {-2}\ 1]</span>가 orthogonal matrix임을 보이고, <span class="m" data-tex="Q\mathbf x = (3, 0, 0)">Q\mathbf x = (3, 0, 0)</span>을 역행렬 계산 없이 푸세요.</p>
+  <div class="prob"><p class="q"><b>P7.</b> <span class="m" data-tex="Q = \tfrac13[1\ 2\ 2;\ 2\ 1\ {-2};\ 2\ {-2}\ 1]">Q = \tfrac13[1\ 2\ 2;\ 2\ 1\ {-2};\ 2\ {-2}\ 1]</span>가 orthogonal matrix임을 보이고, <span class="m" data-tex="Q\mathbf x = (3, 0, 0)">Q\mathbf x = (3, 0, 0)</span>을 inverse 계산 없이 푸세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li>column끼리의 dot product: <span class="m" data-tex="(2 + 2 - 4)/9 = 0">(2 + 2 - 4)/9 = 0</span>, <span class="m" data-tex="(2 - 4 + 2)/9 = 0">(2 - 4 + 2)/9 = 0</span>, <span class="m" data-tex="(4 - 2 - 2)/9 = 0">(4 - 2 - 2)/9 = 0</span>; 길이는 모두 <span class="m" data-tex="\sqrt9/3 = 1">\sqrt9/3 = 1</span>. 그래서 <span class="m" data-tex="Q^{T}Q = I">Q^{T}Q = I</span>.</li><li><span class="m" data-tex="\mathbf x = Q^{T}(3, 0, 0) = (1, 2, 2)">\mathbf x = Q^{T}(3, 0, 0) = (1, 2, 2)</span>. 확인: <span class="m" data-tex="Q\mathbf x = \tfrac13(9, 0, 0) = (3, 0, 0)">Q\mathbf x = \tfrac13(9, 0, 0) = (3, 0, 0)</span>.</li></ol></details></div>
 </section>
 
@@ -344,35 +344,35 @@
   <h2 data-short="시험 대비"><span class="no">9</span>시험 대비 문제</h2>
   <div class="tip"><p class="tag">이 장에서 시험에 잘 나오는 것</p><ul class="plain">
     <li>3개 정도의 vector에 Gram–Schmidt를 써서 orthogonal / orthonormal basis 만들기, 그리고 QR의 R 구하기.</li>
-    <li>subspace 위 projection과 거리 (직교 basis가 아니면 먼저 Gram–Schmidt).</li>
+    <li>subspace 위 projection과 거리 (orthogonal basis가 아니면 먼저 Gram–Schmidt).</li>
     <li>W⊥의 basis를 null space로 구하고 <span class="m" data-tex="\dim W + \dim W^{\perp} = n">\dim W + \dim W^{\perp} = n</span> 확인.</li>
-    <li>orthogonal matrix의 성질 (빈칸 채우기, det, 역행렬 = 전치).</li>
+    <li>orthogonal matrix의 성질 (빈칸 채우기, det, inverse = transpose).</li>
     <li>길이·dot product만 주고 각, <span class="m" data-tex="|\mathbf u \pm \mathbf v|">|\mathbf u \pm \mathbf v|</span> 구하기; 참/거짓.</li>
   </ul></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: Gram–Schmidt + QR</span><span class="chip lvl">★★</span><span class="chip">약 12분</span></p>
     <p class="q"><b>E1.</b> R⁴의 <span class="m" data-tex="\mathbf v_1 = (1, 1, 1, 1)">\mathbf v_1 = (1, 1, 1, 1)</span>, <span class="m" data-tex="\mathbf v_2 = (1, 1, 0, 0)">\mathbf v_2 = (1, 1, 0, 0)</span>, <span class="m" data-tex="\mathbf v_3 = (1, 0, 0, 0)">\mathbf v_3 = (1, 0, 0, 0)</span>에 대해</p>
-    <ol class="parts"><li>Gram–Schmidt로 직교 basis를 만드세요.</li><li>orthonormal basis <span class="m" data-tex="\mathbf q_1, \mathbf q_2, \mathbf q_3">\mathbf q_1, \mathbf q_2, \mathbf q_3</span>를 쓰세요.</li><li><span class="m" data-tex="A = [\mathbf v_1\ \mathbf v_2\ \mathbf v_3] = QR">A = [\mathbf v_1\ \mathbf v_2\ \mathbf v_3] = QR</span>의 R을 구하세요.</li></ol>
+    <ol class="parts"><li>Gram–Schmidt로 orthogonal basis를 만드세요.</li><li>orthonormal basis <span class="m" data-tex="\mathbf q_1, \mathbf q_2, \mathbf q_3">\mathbf q_1, \mathbf q_2, \mathbf q_3</span>를 쓰세요.</li><li><span class="m" data-tex="A = [\mathbf v_1\ \mathbf v_2\ \mathbf v_3] = QR">A = [\mathbf v_1\ \mathbf v_2\ \mathbf v_3] = QR</span>의 R을 구하세요.</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li><span class="m" data-tex="\mathbf u_1 = (1, 1, 1, 1)">\mathbf u_1 = (1, 1, 1, 1)</span>. <span class="m" data-tex="\mathbf v_2\cdot\mathbf u_1 = 2">\mathbf v_2\cdot\mathbf u_1 = 2</span>, <span class="m" data-tex="\mathbf u_1\cdot\mathbf u_1 = 4">\mathbf u_1\cdot\mathbf u_1 = 4</span> → <span class="m" data-tex="\mathbf u_2 = \mathbf v_2 - \tfrac12\mathbf u_1 = (\tfrac12, \tfrac12, -\tfrac12, -\tfrac12)">\mathbf u_2 = \mathbf v_2 - \tfrac12\mathbf u_1 = (\tfrac12, \tfrac12, -\tfrac12, -\tfrac12)</span>.</li>
       <li><span class="m" data-tex="\mathbf v_3\cdot\mathbf u_1 = 1">\mathbf v_3\cdot\mathbf u_1 = 1</span>, <span class="m" data-tex="\mathbf v_3\cdot\mathbf u_2 = \tfrac12">\mathbf v_3\cdot\mathbf u_2 = \tfrac12</span>, <span class="m" data-tex="\mathbf u_2\cdot\mathbf u_2 = 1">\mathbf u_2\cdot\mathbf u_2 = 1</span> → <span class="m" data-tex="\mathbf u_3 = \mathbf v_3 - \tfrac14\mathbf u_1 - \tfrac12\mathbf u_2 = (\tfrac12, -\tfrac12, 0, 0)">\mathbf u_3 = \mathbf v_3 - \tfrac14\mathbf u_1 - \tfrac12\mathbf u_2 = (\tfrac12, -\tfrac12, 0, 0)</span>.</li>
       <li>(b) <span class="m" data-tex="\mathbf q_1 = \tfrac12(1, 1, 1, 1)">\mathbf q_1 = \tfrac12(1, 1, 1, 1)</span>, <span class="m" data-tex="\mathbf q_2 = \tfrac12(1, 1, -1, -1)">\mathbf q_2 = \tfrac12(1, 1, -1, -1)</span>, <span class="m" data-tex="\mathbf q_3 = \tfrac{1}{\sqrt2}(1, -1, 0, 0)">\mathbf q_3 = \tfrac{1}{\sqrt2}(1, -1, 0, 0)</span>.</li>
       <li>(c) <span class="m" data-tex="r_{ij} = \mathbf q_i\cdot\mathbf v_j">r_{ij} = \mathbf q_i\cdot\mathbf v_j</span>: <span class="m" data-tex="R = [2\ \ 1\ \ \tfrac12;\ 0\ \ 1\ \ \tfrac12;\ 0\ \ 0\ \ \tfrac{1}{\sqrt2}]">R = [2\ \ 1\ \ \tfrac12;\ 0\ \ 1\ \ \tfrac12;\ 0\ \ 0\ \ \tfrac{1}{\sqrt2}]</span>.</li>
-    </ol><p class="pitfall"><b>자주 하는 실수</b> <span class="m" data-tex="\mathbf u_3">\mathbf u_3</span>를 만들 때 <span class="m" data-tex="\mathbf v_2">\mathbf v_2</span> 위의 그림자를 빼는 것. 빼는 것은 이미 만든 직교 vector <span class="m" data-tex="\mathbf u_1">\mathbf u_1</span>, <span class="m" data-tex="\mathbf u_2">\mathbf u_2</span> 위의 그림자입니다.</p></details></div>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> <span class="m" data-tex="\mathbf u_3">\mathbf u_3</span>를 만들 때 <span class="m" data-tex="\mathbf v_2">\mathbf v_2</span> 위의 그림자를 빼는 것. 빼는 것은 이미 만든 orthogonal vector <span class="m" data-tex="\mathbf u_1">\mathbf u_1</span>, <span class="m" data-tex="\mathbf u_2">\mathbf u_2</span> 위의 그림자입니다.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 평면까지 거리와 가장 가까운 점</span><span class="chip lvl">★★</span><span class="chip">약 10분</span></p>
     <p class="q"><b>E2.</b> <span class="m" data-tex="W = \operatorname{span}\{(1, 1, 0), (1, 2, 1)\}">W = \operatorname{span}\{(1, 1, 0), (1, 2, 1)\}</span>, <span class="m" data-tex="\mathbf b = (2, 0, 3)">\mathbf b = (2, 0, 3)</span>.</p>
-    <ol class="parts"><li>W의 직교 basis를 만드세요.</li><li>W에서 b와 가장 가까운 점을 구하세요.</li><li>b에서 W까지의 거리를 구하고, 법선으로 다시 확인하세요.</li></ol>
+    <ol class="parts"><li>W의 orthogonal basis를 만드세요.</li><li>W에서 b와 가장 가까운 점을 구하세요.</li><li>b에서 W까지의 거리를 구하고, normal로 다시 확인하세요.</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li>(a) <span class="m" data-tex="\mathbf u_1 = (1, 1, 0)">\mathbf u_1 = (1, 1, 0)</span>; <span class="m" data-tex="(1, 2, 1) - \tfrac32(1, 1, 0) = (-\tfrac12, \tfrac12, 1)">(1, 2, 1) - \tfrac32(1, 1, 0) = (-\tfrac12, \tfrac12, 1)</span>, 2배해서 <span class="m" data-tex="\mathbf u_2 = (-1, 1, 2)">\mathbf u_2 = (-1, 1, 2)</span>.</li>
       <li>(b) <span class="m" data-tex="\mathbf p = \tfrac22\mathbf u_1 + \tfrac46\mathbf u_2 = (1, 1, 0) + \tfrac23(-1, 1, 2) = (\tfrac13, \tfrac53, \tfrac43)">\mathbf p = \tfrac22\mathbf u_1 + \tfrac46\mathbf u_2 = (1, 1, 0) + \tfrac23(-1, 1, 2) = (\tfrac13, \tfrac53, \tfrac43)</span>.</li>
-      <li>(c) <span class="m" data-tex="\mathbf e = (\tfrac53, -\tfrac53, \tfrac53)">\mathbf e = (\tfrac53, -\tfrac53, \tfrac53)</span>, <span class="m" data-tex="|\mathbf e| = \tfrac53\sqrt3 \approx 2.887">|\mathbf e| = \tfrac53\sqrt3 \approx 2.887</span>. 법선 <span class="m" data-tex="\mathbf n = (1, 1, 0)\times(1, 2, 1) = (1, -1, 1)">\mathbf n = (1, 1, 0)\times(1, 2, 1) = (1, -1, 1)</span>: <span class="m" data-tex="|\mathbf b\cdot\mathbf n|/|\mathbf n| = 5/\sqrt3 \approx 2.887">|\mathbf b\cdot\mathbf n|/|\mathbf n| = 5/\sqrt3 \approx 2.887</span>. 같습니다.</li>
-    </ol><p class="pitfall"><b>자주 하는 실수</b> 직교가 아닌 <span class="m" data-tex="(1, 1, 0)">(1, 1, 0)</span>, <span class="m" data-tex="(1, 2, 1)">(1, 2, 1)</span> 위의 그림자를 그냥 더하는 것. 먼저 직교 basis로 바꿔야 합니다.</p></details></div>
+      <li>(c) <span class="m" data-tex="\mathbf e = (\tfrac53, -\tfrac53, \tfrac53)">\mathbf e = (\tfrac53, -\tfrac53, \tfrac53)</span>, <span class="m" data-tex="|\mathbf e| = \tfrac53\sqrt3 \approx 2.887">|\mathbf e| = \tfrac53\sqrt3 \approx 2.887</span>. normal <span class="m" data-tex="\mathbf n = (1, 1, 0)\times(1, 2, 1) = (1, -1, 1)">\mathbf n = (1, 1, 0)\times(1, 2, 1) = (1, -1, 1)</span>: <span class="m" data-tex="|\mathbf b\cdot\mathbf n|/|\mathbf n| = 5/\sqrt3 \approx 2.887">|\mathbf b\cdot\mathbf n|/|\mathbf n| = 5/\sqrt3 \approx 2.887</span>. 같습니다.</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> orthogonality가 아닌 <span class="m" data-tex="(1, 1, 0)">(1, 1, 0)</span>, <span class="m" data-tex="(1, 2, 1)">(1, 2, 1)</span> 위의 그림자를 그냥 더하는 것. 먼저 orthogonal basis로 바꿔야 합니다.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: W⊥의 basis</span><span class="chip lvl">★★</span><span class="chip">약 7분</span></p>
     <p class="q"><b>E3.</b> R⁴에서 <span class="m" data-tex="W = \operatorname{span}\{(1, 2, 0, 1), (0, 1, 1, -1)\}">W = \operatorname{span}\{(1, 2, 0, 1), (0, 1, 1, -1)\}</span>의 W⊥에 대한 basis를 구하고 <span class="m" data-tex="\dim W + \dim W^{\perp} = 4">\dim W + \dim W^{\perp} = 4</span>를 확인하세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li>W⊥ = <span class="m" data-tex="\operatorname{Nul}[1\ 2\ 0\ 1;\ 0\ 1\ 1\ {-1}]">\operatorname{Nul}[1\ 2\ 0\ 1;\ 0\ 1\ 1\ {-1}]</span>. <span class="m" data-tex="R_1 - 2R_2">R_1 - 2R_2</span> → RREF <span class="m" data-tex="[1\ 0\ {-2}\ 3;\ 0\ 1\ 1\ {-1}]">[1\ 0\ {-2}\ 3;\ 0\ 1\ 1\ {-1}]</span>.</li>
       <li><span class="m" data-tex="x_3 = s">x_3 = s</span>, <span class="m" data-tex="x_4 = t">x_4 = t</span>: <span class="m" data-tex="x_1 = 2s - 3t">x_1 = 2s - 3t</span>, <span class="m" data-tex="x_2 = -s + t">x_2 = -s + t</span> → basis <span class="m" data-tex="(2, -1, 1, 0)">(2, -1, 1, 0)</span>, <span class="m" data-tex="(-3, 1, 0, 1)">(-3, 1, 0, 1)</span>.</li>
       <li>확인: 두 vector 모두 W의 basis와 dot product 0. dimension <span class="m" data-tex="2 + 2 = 4">2 + 2 = 4</span>.</li>
-    </ol><p class="pitfall"><b>자주 하는 실수</b> W의 basis를 column으로 놓고 null space를 구하는 것. W⊥는 basis를 '행'으로 쌓은 행렬의 null space입니다.</p></details></div>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> W의 basis를 column으로 놓고 null space를 구하는 것. W⊥는 basis를 '행'으로 쌓은 matrix의 null space입니다.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: orthogonal matrix 빈칸</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
     <p class="q"><b>E4.</b> <span class="m" data-tex="Q = \begin{bmatrix} 3/5 &amp; x \\ 4/5 &amp; y \end{bmatrix}">Q = \begin{bmatrix} 3/5 &amp; x \\ 4/5 &amp; y \end{bmatrix}</span>.</p>
     <ol class="parts"><li>Q가 orthogonal이 되는 (x, y)를 모두 구하세요.</li><li>각 경우 det와 회전/반사를 말하세요.</li><li><span class="m" data-tex="\mathbf v = (1, 2)">\mathbf v = (1, 2)</span>에 대해 <span class="m" data-tex="|Q\mathbf v| = |\mathbf v|">|Q\mathbf v| = |\mathbf v|</span>를 확인하세요.</li><li><span class="m" data-tex="Q^{-1}">Q^{-1}</span>을 쓰세요.</li></ol>
@@ -390,7 +390,7 @@
     </ol><p class="pitfall"><b>자주 하는 실수</b> <span class="m" data-tex="|\mathbf u + \mathbf v| = |\mathbf u| + |\mathbf v| = 7">|\mathbf u + \mathbf v| = |\mathbf u| + |\mathbf v| = 7</span>로 쓰는 것. 같은 방향일 때만 맞습니다.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 참/거짓과 이유</span><span class="chip lvl">★★</span><span class="chip">약 6분</span></p>
     <p class="q"><b>E6.</b> 참이면 이유를, 거짓이면 반례를 드세요.</p>
-    <ol class="parts"><li>0이 아닌 vector들의 직교 집합은 늘 일차독립이다.</li><li>Q가 orthonormal column을 가진 3×2 행렬이면 <span class="m" data-tex="QQ^{T} = I">QQ^{T} = I</span>이다.</li><li>종속인 vector들에 Gram–Schmidt를 쓰면 어느 단계에서 0 vector가 나온다.</li><li><span class="m" data-tex="\operatorname{proj}_W\mathbf b">\operatorname{proj}_W\mathbf b</span>는 W의 어느 직교 basis를 쓰느냐에 따라 달라진다.</li></ol>
+    <ol class="parts"><li>0이 아닌 vector들의 orthogonal 집합은 늘 linearly independent이다.</li><li>Q가 orthonormal column을 가진 3×2 matrix이면 <span class="m" data-tex="QQ^{T} = I">QQ^{T} = I</span>이다.</li><li>종속인 vector들에 Gram–Schmidt를 쓰면 어느 단계에서 0 vector가 나온다.</li><li><span class="m" data-tex="\operatorname{proj}_W\mathbf b">\operatorname{proj}_W\mathbf b</span>는 W의 어느 orthogonal basis를 쓰느냐에 따라 달라진다.</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li>(a) 참. <span class="m" data-tex="\sum c_i\mathbf u_i = \mathbf 0">\sum c_i\mathbf u_i = \mathbf 0</span>에 <span class="m" data-tex="\mathbf u_j">\mathbf u_j</span>를 dot product하면 <span class="m" data-tex="c_j(\mathbf u_j\cdot\mathbf u_j) = 0">c_j(\mathbf u_j\cdot\mathbf u_j) = 0</span> → <span class="m" data-tex="c_j = 0">c_j = 0</span>.</li>
       <li>(b) 거짓. <span class="m" data-tex="Q^{T}Q = I">Q^{T}Q = I</span> (2×2)이지만 <span class="m" data-tex="QQ^{T}">QQ^{T}</span> (3×3)는 Col Q 위로의 projection이고 rank 2라 I가 아닙니다. 예: <span class="m" data-tex="Q = [1\ 0;\ 0\ 1;\ 0\ 0]">Q = [1\ 0;\ 0\ 1;\ 0\ 0]</span>.</li>
@@ -402,8 +402,8 @@
 <!-- 10 -->
 <section id="sm">
   <h2 data-short="MATLAB 실습"><span class="no">10</span>MATLAB 실습</h2>
-  <p class="note">UMD MATH 240은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. 기대값은 같은 계산을 Python (tools/ch10_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
-  <div class="prob"><p class="q"><b>M1.</b> <b class="qt">Gram–Schmidt를 loop로</b> 5절의 세 vector에 고전 Gram–Schmidt를 쓰고 <span class="m" data-tex="Q^{T}Q = I">Q^{T}Q = I</span>를 확인합니다.</p>
+  <p class="note">UMD MATH 240은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. expected value는 같은 계산을 Python (tools/ch10_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
+  <div class="prob"><p class="q"><b>M1.</b> <b class="qt">Gram–Schmidt를 loop로</b> 5절의 세 vector에 classical Gram–Schmidt를 쓰고 <span class="m" data-tex="Q^{T}Q = I">Q^{T}Q = I</span>를 확인합니다.</p>
     <div class="codebox"><pre>V = [1 1 0; 1 0 1; 0 1 1]';     % column = v1, v2, v3 / columns v1, v2, v3
 Q = zeros(3);
 for j = 1:3
@@ -415,7 +415,7 @@ for j = 1:3
 end
 Q
 check = Q' * Q                   % I가 되어야 함 / should be I</pre></div>
-    <details><summary>기대값</summary><p class="mlout">Q = 0.7071  0.4082 -0.5774
+    <details><summary>expected value</summary><p class="mlout">Q = 0.7071  0.4082 -0.5774
     0.7071 -0.4082  0.5774
          0  0.8165  0.5774
 check = 1 0 0; 0 1 0; 0 0 1  (반올림 오차 정도)</p></details></div>
@@ -423,17 +423,17 @@ check = 1 0 0; 0 1 0; 0 0 1  (반올림 오차 정도)</p></details></div>
     <div class="codebox"><pre>A = [1 1 0; 1 0 1; 0 1 1]';
 [Q, R] = qr(A, 0)                % economy-size QR / economy-size QR
 err = norm(Q*R - A)              % 0에 가까움 / close to 0</pre></div>
-    <details><summary>기대값</summary><p class="mlout">R = -1.4142 -0.7071 -0.7071
+    <details><summary>expected value</summary><p class="mlout">R = -1.4142 -0.7071 -0.7071
          0  1.2247  0.4082
          0       0  1.1547
 err ≈ 1e-16</p><p>MATLAB (Householder 방식)은 R의 첫 행과 Q의 첫 column의 부호를 −로 낼 수 있습니다 (위 값은 같은 LAPACK 계열인 numpy의 결과). 부호를 함께 바꾸면 6절의 R과 같습니다.</p></details></div>
-  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">projection 행렬</b> 3절의 평면 W 위로의 projection을 orthonormal basis로 만듭니다.</p>
+  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">projection matrix</b> 3절의 평면 W 위로의 projection을 orthonormal basis로 만듭니다.</p>
     <div class="codebox"><pre>q1 = [1 1 0]' / sqrt(2);  q2 = [1 -1 1]' / sqrt(3);
 Q2 = [q1 q2];
 P = Q2 * Q2'                     % W 위로의 projection / projection onto W
 p = P * [3; 1; 4]                % 3절의 p / the p of section 3
 idem = norm(P*P - P)             % P² = P (11장) / P² = P (chapter 11)</pre></div>
-    <details><summary>기대값</summary><p class="mlout">P = 0.8333  0.1667  0.3333
+    <details><summary>expected value</summary><p class="mlout">P = 0.8333  0.1667  0.3333
     0.1667  0.8333 -0.3333
     0.3333 -0.3333  0.3333
 p = 4 0 2
@@ -448,8 +448,8 @@ idem ≈ 2e-16</p></details></div>
     <thead><tr><th class="num">§</th><th>기억할 것</th></tr></thead>
     <tbody>
       <tr><td class="num">1</td><td><span class="m" data-tex="|\mathbf u\cdot\mathbf v| \le |\mathbf u|\,|\mathbf v|">|\mathbf u\cdot\mathbf v| \le |\mathbf u|\,|\mathbf v|</span> (그림자 ≤ 빗변); Rⁿ에서도 <span class="m" data-tex="\cos\theta = \mathbf u\cdot\mathbf v/(|\mathbf u|\,|\mathbf v|)">\cos\theta = \mathbf u\cdot\mathbf v/(|\mathbf u|\,|\mathbf v|)</span>.</td></tr>
-      <tr><td class="num">2</td><td>직교 basis의 좌표 <span class="m" data-tex="c_i = \mathbf b\cdot\mathbf u_i/\mathbf u_i\cdot\mathbf u_i">c_i = \mathbf b\cdot\mathbf u_i/\mathbf u_i\cdot\mathbf u_i</span>; 직교 집합은 독립.</td></tr>
-      <tr><td class="num">3</td><td><span class="m" data-tex="\mathbf p">\mathbf p</span> = 직교 basis 직선마다의 그림자 합; <span class="m" data-tex="\mathbf e = \mathbf b - \mathbf p \perp W">\mathbf e = \mathbf b - \mathbf p \perp W</span>, <span class="m" data-tex="|\mathbf e|">|\mathbf e|</span> = 거리.</td></tr>
+      <tr><td class="num">2</td><td>orthogonal basis의 좌표 <span class="m" data-tex="c_i = \mathbf b\cdot\mathbf u_i/\mathbf u_i\cdot\mathbf u_i">c_i = \mathbf b\cdot\mathbf u_i/\mathbf u_i\cdot\mathbf u_i</span>; orthogonal 집합은 독립.</td></tr>
+      <tr><td class="num">3</td><td><span class="m" data-tex="\mathbf p">\mathbf p</span> = orthogonal basis 직선마다의 그림자 합; <span class="m" data-tex="\mathbf e = \mathbf b - \mathbf p \perp W">\mathbf e = \mathbf b - \mathbf p \perp W</span>, <span class="m" data-tex="|\mathbf e|">|\mathbf e|</span> = 거리.</td></tr>
       <tr><td class="num">4</td><td>W⊥ = Nul (basis를 행으로); <span class="m" data-tex="\dim W + \dim W^{\perp} = n">\dim W + \dim W^{\perp} = n</span>; <span class="m" data-tex="\mathbf b = \mathbf p + \mathbf e">\mathbf b = \mathbf p + \mathbf e</span>는 하나뿐.</td></tr>
       <tr><td class="num">5</td><td>Gram–Schmidt: <span class="m" data-tex="\mathbf u_k = \mathbf v_k -">\mathbf u_k = \mathbf v_k -</span> 앞의 u들 위 그림자; 길이로 나누면 q.</td></tr>
       <tr><td class="num">6</td><td><span class="m" data-tex="A = QR">A = QR</span>, <span class="m" data-tex="R = Q^{T}A">R = Q^{T}A</span> 위삼각.</td></tr>
@@ -463,7 +463,7 @@ idem ≈ 2e-16</p></details></div>
       <tr><td>|v|</td><td>norm, length</td><td><span class="m" data-tex="\sqrt{\mathbf v\cdot\mathbf v}">\sqrt{\mathbf v\cdot\mathbf v}</span></td></tr>
       <tr><td>u ⟂ v</td><td>orthogonal</td><td><span class="m" data-tex="\mathbf u\cdot\mathbf v = 0">\mathbf u\cdot\mathbf v = 0</span></td></tr>
       <tr><td>|u·v| ≤ |u||v|</td><td>Cauchy–Schwarz inequality</td><td>그림자 ≤ 빗변</td></tr>
-      <tr><td><span class="m" data-tex="q_1">q₁</span>, <span class="m" data-tex="q_2">q₂</span>, …</td><td>orthonormal set</td><td>직교 + 길이 1</td></tr>
+      <tr><td><span class="m" data-tex="q_1">q₁</span>, <span class="m" data-tex="q_2">q₂</span>, …</td><td>orthonormal set</td><td>orthogonality + 길이 1</td></tr>
       <tr><td><span class="m" data-tex="\operatorname{proj}_W\mathbf b">\operatorname{proj}_W\mathbf b</span></td><td>orthogonal projection</td><td>W에서 b와 가장 가까운 점</td></tr>
       <tr><td>e = b − p</td><td>error, residual</td><td>W와 직교하는 나머지</td></tr>
       <tr><td>W⊥</td><td>orthogonal complement</td><td>W와 직교하는 vector 전체</td></tr>

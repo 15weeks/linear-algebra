@@ -1,4 +1,4 @@
-/* MATH240 Linear Algebra 공통 script: 왼쪽 메뉴, 수식, 사진 확대, canvas 도구 (MATH241-Web c3.js에서 가져옴). 평면 그림·행렬 계산은 la2d.js, 3D 그림은 la3d.js
+/* MATH240 Linear Algebra 공통 script: 왼쪽 메뉴, 수식, 사진 확대, canvas 도구 (MATH241-Web c3.js에서 가져옴). 평면 그림·matrix 계산은 la2d.js, 3D 그림은 la3d.js
    MATH240 Linear Algebra shared script: left menu, formulas, photo zoom, canvas helpers (adapted from MATH241-Web c3.js). Plane figures and matrix helpers live in la2d.js, 3D figures in la3d.js */
 "use strict";
 
@@ -29,7 +29,7 @@ function buildSide() {
   const cur = +(document.body.dataset.chapter || 0);
   const base = document.body.dataset.base || "index";
   const side = document.createElement("nav"); side.id = "side"; side.setAttribute("aria-label", tr("장과 절 목록", "Chapters and sections"));
-  let h = `<a class="site" href="${pageFile("index")}">MATH240 Linear Algebra<small>${tr("선형대수를 그림으로", "Linear algebra, drawn")}</small></a>`;
+  let h = `<a class="site" href="${pageFile("index")}">MATH240 Linear Algebra<small>${tr("linear algebra를 그림으로", "Linear algebra, drawn")}</small></a>`;
   h += `<a class="lang" href="${pageFile(base, LANG === "en" ? "ko" : "en")}" hreflang="${LANG === "en" ? "ko" : "en"}">${tr("English", "한국어")}</a>`;
   h += `<h4>${tr("장 (CHAPTERS)", "CHAPTERS")}</h4><ol>`;
   LA_PLAN.forEach(c => {

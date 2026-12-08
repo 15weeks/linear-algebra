@@ -15,7 +15,7 @@ const ptS = p => "(" + p.map(v => fx(v, 2)).join(", ") + ")";
 const vT = v => "(" + v.map(x => numTex(x, 2)).join(",\\ ") + ")";
 const setOut = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = fx(v, 2); };
 const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
-const V1 = [1, 0, 1], V2v = [0, 1, 1], V3v = [1, 1, 0], NRM = [1, 1, -1];  // span 평면 x + y − z = 0의 법선 / normal of the span plane x + y − z = 0
+const V1 = [1, 0, 1], V2v = [0, 1, 1], V3v = [1, 1, 0], NRM = [1, 1, -1];  // span 평면 x + y − z = 0의 normal / normal of the span plane x + y − z = 0
 
 function axes3(S, R = 3, o = {}) { S.axes({ x: [-R * 0.35, R], y: [-R * 0.35, R], z: [-R * 0.35, R], ticks: 1, labels: o.labels === false ? false : (t => t > 0 && t % 2 === 0) }); }
 function onPlane(p) { return Math.abs(V3.dot(NRM, p)) < 1e-9; }
@@ -32,7 +32,7 @@ const okMark = (c, ok) => ({ s: ok ? "✓" : "✗", col: ok ? c.ok : c.fa });
   const w = () => u.map((x, i) => s * x + t * v[i]);
   const f = fig("cv1", HB, (ctx, W, H, c) => {
     const box = { l: 44, t: 26, w: W - 60, h: H - 58 };
-    const { X, Y } = axes(ctx, c, box, [0.4, 5.6], [-6.5, 6.5], { xt: [[1, "1"], [2, "2"], [3, "3"], [4, "4"], [5, "5"]], yt: [-6, -3, 0, 3, 6], xlabel: tr("성분 번호 i", "entry i") });
+    const { X, Y } = axes(ctx, c, box, [0.4, 5.6], [-6.5, 6.5], { xt: [[1, "1"], [2, "2"], [3, "3"], [4, "4"], [5, "5"]], yt: [-6, -3, 0, 3, 6], xlabel: tr("component 번호 i", "entry i") });
     line(ctx, [[X(0.4), Y(0)], [X(5.6), Y(0)]], c.muted, 1.2);
     lay = { X, Y, box };
     const bw = (X(1.2) - X(1)), wv = w();
@@ -379,7 +379,7 @@ const okMark = (c, ok) => ({ s: ok ? "✓" : "✗", col: ok ? c.ok : c.fa });
   upd();
 })();
 
-/* ---------- §7 다항식 = 계수 vector / polynomials = coefficient vectors ---------- */
+/* ---------- §7 다항식 = coefficient vector / polynomials = coefficient vectors ---------- */
 (function () {
   const q = [3, -1, 2];
   let p = [1, 2, -1];
@@ -407,14 +407,14 @@ const okMark = (c, ok) => ({ s: ok ? "✓" : "✗", col: ok ? c.ok : c.fa });
       ctx.save(); ctx.fillStyle = col; ctx.globalAlpha = 0.85; ctx.fillRect(X(i + 1 + off) - bw / 2, Math.min(y0, y1), bw, Math.abs(y1 - y0)); ctx.restore();
       txt(ctx, fx(val, 1), X(i + 1 + off), val >= 0 ? y1 - 5 : y1 + 13, { color: c.ink, size: 10.5, align: "center", mono: true, halo: c.bg });
     }));
-    txt(ctx, tr("계수 vector", "coefficient vectors"), box.l + box.w, box.t - 8, { color: c.ink, size: 12, align: "right", w: "600" });
+    txt(ctx, tr("coefficient vector", "coefficient vectors"), box.l + box.w, box.t - 8, { color: c.ink, size: 12, align: "right", w: "600" });
   });
   const pT = k => { let s = ""; [[k[0], ""], [k[1], "t"], [k[2], "t^2"]].forEach(([a, v]) => { if (Math.abs(a) < 1e-9) return; const m = Math.abs(a); s += (s ? (a < 0 ? " - " : " + ") : (a < 0 ? "-" : "")) + (m === 1 && v ? "" : numTex(m)) + v; }); return s || "0"; };
   function upd() {
     const s = pq(), p1 = ev(p, 1);
     readMix("r7", [{ tex: "\\Co{p} = " + pT(p) + "\\ \\leftrightarrow\\ " + vT(p) + ",\\qquad \\Cg{q} = " + pT(q) + "\\ \\leftrightarrow\\ " + vT(q) }, { br: true },
       { tex: "\\Cv{p + q} = " + pT(s) + "\\ \\leftrightarrow\\ " + vT(s) }, { br: true },
-      { tex: "p(1) = a + b + c = " + numTex(p1) }, Math.abs(p1) < 1e-9 ? tr("  → p는 subspace {p(1) = 0} 안 (계수 공간의 평면 a + b + c = 0).", "  → p lies in the subspace {p(1) = 0} (the plane a + b + c = 0 in coefficient space).") : ""]);
+      { tex: "p(1) = a + b + c = " + numTex(p1) }, Math.abs(p1) < 1e-9 ? tr("  → p는 subspace {p(1) = 0} 안 (coefficient 공간의 평면 a + b + c = 0).", "  → p lies in the subspace {p(1) = 0} (the plane a + b + c = 0 in coefficient space).") : ""]);
   }
   const rep = () => { paint(ga); paint(gb); upd(); };
   bindRange("i7a", "o7a", x => fx(x, 1), x => { p[0] = x; rep(); });

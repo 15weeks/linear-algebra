@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>MATH240 12장 · 선형변환</title>
+<title>MATH240 12장 · linear transformation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/katex/katex.min.css">
@@ -14,32 +14,32 @@
 <main>
 <header class="ch-head">
   <p class="kicker">MATH240 LINEAR ALGEBRA · 12장 · PART V · WEEK 12</p>
-  <h1>선형변환</h1>
-  <p class="topic">선형변환의 정의 (덧셈과 scalar 곱을 지킴), 표준 행렬 (column = T(<span class="m" data-tex="e_1">e₁</span>), T(<span class="m" data-tex="e_2">e₂</span>)), 회전·반사·늘이기·shear·projection, kernel과 range, one-to-one과 onto, 합성과 역변환, 다른 basis에서의 행렬</p>
-  <p class="lead">2장에서는 행렬을 '평면을 옮기는 것'으로 보았습니다. 이 장은 거꾸로 갑니다: 먼저 '옮기는 규칙' T를 생각하고, 어떤 규칙이 선형인지, 그리고 왜 모든 선형변환이 행렬 하나로 적히는지 유도합니다. 핵심 그림은 격자입니다: 선형변환은 원점을 그대로 두고, 격자선을 곧고 평행하고 같은 간격인 선으로 보냅니다. 그래서 기본 vector 두 개 <span class="m" data-tex="\mathbf e_1">\mathbf e_1</span>, <span class="m" data-tex="\mathbf e_2">\mathbf e_2</span>가 어디로 가는지만 알면 평면 전체가 정해집니다. 이 장의 색: <span class="m" data-tex="T(\mathbf e_1)">T(\mathbf e_1)</span>과 첫째 column은 <span class="c-miss"><span class="ck"></span>주황</span>, <span class="m" data-tex="T(\mathbf e_2)">T(\mathbf e_2)</span>와 둘째 column은 <span class="c-ok"><span class="ck"></span>초록</span>, 3D의 셋째는 <span class="c-sig"><span class="ck"></span>파랑</span>, 입력 x는 검정, 출력 T(x)와 range는 <span class="c-fa"><span class="ck"></span>빨강</span>, kernel처럼 특별한 방향은 <span class="c-vio"><span class="ck"></span>보라</span>입니다. 옮긴 격자는 옅은 파랑 선입니다. 그림에서 '검정'이라 부르는 선과 점은 어두운 화면에서는 흰색으로 보입니다.</p>
+  <h1>Linear transformation</h1>
+  <p class="topic">linear transformation의 정의 (덧셈과 scalar 곱을 지킴), 표준 matrix (column = T(<span class="m" data-tex="e_1">e₁</span>), T(<span class="m" data-tex="e_2">e₂</span>)), 회전·반사·늘이기·shear·projection, kernel과 range, one-to-one과 onto, 합성과 역변환, 다른 basis에서의 matrix</p>
+  <p class="lead">2장에서는 matrix를 '평면을 옮기는 것'으로 보았습니다. 이 장은 거꾸로 갑니다: 먼저 '옮기는 규칙' T를 생각하고, 어떤 규칙이 선형인지, 그리고 왜 모든 linear transformation이 matrix 하나로 적히는지 유도합니다. 핵심 그림은 격자입니다: linear transformation은 원점을 그대로 두고, 격자선을 곧고 평행하고 같은 간격인 선으로 보냅니다. 그래서 기본 vector 두 개 <span class="m" data-tex="\mathbf e_1">\mathbf e_1</span>, <span class="m" data-tex="\mathbf e_2">\mathbf e_2</span>가 어디로 가는지만 알면 평면 전체가 정해집니다. 이 장의 색: <span class="m" data-tex="T(\mathbf e_1)">T(\mathbf e_1)</span>과 첫째 column은 <span class="c-miss"><span class="ck"></span>주황</span>, <span class="m" data-tex="T(\mathbf e_2)">T(\mathbf e_2)</span>와 둘째 column은 <span class="c-ok"><span class="ck"></span>초록</span>, 3D의 셋째는 <span class="c-sig"><span class="ck"></span>파랑</span>, 입력 x는 검정, 출력 T(x)와 range는 <span class="c-fa"><span class="ck"></span>빨강</span>, kernel처럼 특별한 방향은 <span class="c-vio"><span class="ck"></span>보라</span>입니다. 옮긴 격자는 옅은 파랑 선입니다. 그림에서 '검정'이라 부르는 선과 점은 어두운 화면에서는 흰색으로 보입니다.</p>
   <div class="stage mapstage">
     <svg viewBox="0 0 780 214" role="img" aria-label="12장 지도" style="font-family: var(--sans);">
       <defs><marker id="m12a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
       <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">12장 지도 (상자를 누르면 그 절로 갑니다)</text>
-      <text x="16" y="44" font-size="11.5" font-weight="700" fill="var(--sig)">정의와 행렬</text>
+      <text x="16" y="44" font-size="11.5" font-weight="700" fill="var(--sig)">정의와 matrix</text>
       <a href="#s1"><rect x="16" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">격자 시험</text><text x="101" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">① 선형이란</text></a>
-      <a href="#s2"><rect x="206" y="52" width="170" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="291" y="76" font-size="11" text-anchor="middle" fill="var(--ink)">A = [ T(<tspan font-style="italic">e</tspan><tspan dy="3.3" font-size="7.92">1</tspan><tspan dy="-3.3">)  T(</tspan><tspan font-style="italic">e</tspan><tspan dy="3.3" font-size="7.92">2</tspan><tspan dy="-3.3">) ]</tspan></text><text x="291" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② 표준 행렬</text></a>
-      <a href="#s3"><rect x="396" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">회전 · 반사 · shear</text><text x="481" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">③ 변환 모음</text></a>
+      <a href="#s2"><rect x="206" y="52" width="170" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="291" y="76" font-size="11" text-anchor="middle" fill="var(--ink)">A = [ T(<tspan font-style="italic">e</tspan><tspan dy="3.3" font-size="7.92">1</tspan><tspan dy="-3.3">)  T(</tspan><tspan font-style="italic">e</tspan><tspan dy="3.3" font-size="7.92">2</tspan><tspan dy="-3.3">) ]</tspan></text><text x="291" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② 표준 matrix</text></a>
+      <a href="#s3"><rect x="396" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">회전 · 반사 · shear</text><text x="481" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">③ transformation 모음</text></a>
       <text x="16" y="136" font-size="11.5" font-weight="700" fill="var(--fa)">사라지는 것과 닿는 곳</text>
       <a href="#s4"><rect x="16" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">Ax = 0, { Ax }</text><text x="101" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ kernel, range</text></a>
       <a href="#s5"><rect x="206" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">pivot 세기</text><text x="291" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ One-to-one, onto</text></a>
       <a href="#s6"><rect x="396" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">S∘T = BA</text><text x="481" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑥ 합성과 역</text></a>
-      <text x="594" y="44" font-size="11.5" font-weight="700" fill="var(--ok)">좌표계 바꾸기</text>
+      <text x="594" y="44" font-size="11.5" font-weight="700" fill="var(--ok)">coordinate system 바꾸기</text>
       <a href="#s7"><rect x="594" y="96" width="170" height="62" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="679" y="120" font-size="11" text-anchor="middle" fill="var(--ink)">B⁻¹ A B</text><text x="679" y="144" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑦ 다른 basis</text></a>
       <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M186 81H204" marker-end="url(#m12a)"/><path d="M376 81H394" marker-end="url(#m12a)"/><path d="M186 173H204" marker-end="url(#m12a)"/><path d="M376 173H394" marker-end="url(#m12a)"/><path d="M566 81H580V112H592" marker-end="url(#m12a)"/><path d="M566 173H580V142H592" marker-end="url(#m12a)"/><path d="M291 110V122H101V142" stroke-dasharray="3 3" marker-end="url(#m12a)"/></g>
-      <text x="150" y="134" font-size="10.5" fill="var(--muted)">행렬로 읽기</text>
+      <text x="150" y="134" font-size="10.5" fill="var(--muted)">matrix로 읽기</text>
     </svg>
   </div>
 </header>
 
 <!-- 1 -->
 <section id="s1">
-  <h2 data-short="선형이란"><span class="no">1</span>선형변환이란</h2>
+  <h2 data-short="선형이란"><span class="no">1</span>Linear transformation이란</h2>
   <div class="ask"><p class="tag">질문</p><p>평면의 점마다 새 점을 정하는 규칙 T가 있습니다. 어떤 규칙을 '선형'이라 부를까요? 그림만 보고 알아볼 수 있을까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt>T: ℝⁿ → ℝᵐ</dt><dd>transformation (mapping): n개짜리 입력 vector마다 m개짜리 출력 vector 하나. T(x)를 x의 image라 부릅니다.</dd>
@@ -48,12 +48,12 @@
   </dl></div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
-      <li>변환을 고르세요. 회색 격자 = 원래 평면, 옅은 파랑 선 = 옮긴 격자. 선형이면 옮긴 격자선이 곧고, 평행하고, 같은 간격입니다.</li>
+      <li>transformation을 고르세요. 회색 격자 = 원래 평면, 옅은 파랑 선 = 옮긴 격자. 선형이면 옮긴 격자선이 곧고, 평행하고, 같은 간격입니다.</li>
       <li>점 u (주황), v (초록)를 끌어 보세요. 빨간 점 T(u + v)가 검은 고리 T(u) + T(v) 안에 들어가면 덧셈을 지킨 것입니다.</li>
       <li>'이동'은 원점이 움직이고 (T(0) ≠ 0), '휨'은 격자선이 휩니다: 둘 다 선형이 아닙니다.</li>
     </ol></div>
     <div class="ctl">
-      <div class="seg" id="i1s"><span>변환</span>
+      <div class="seg" id="i1s"><span>transformation</span>
         <button type="button" data-v="shear" aria-pressed="true">shear</button>
         <button type="button" data-v="rot" aria-pressed="false">회전 30°</button>
         <button type="button" data-v="shift" aria-pressed="false">이동</button>
@@ -64,10 +64,10 @@
     <div class="read tex" id="r1" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="T(\Co{\mathbf u} + \Cg{\mathbf v}) = T(\Co{\mathbf u}) + T(\Cg{\mathbf v}), \qquad T(c\,\mathbf u) = c\,T(\mathbf u) \qquad\Longrightarrow\qquad T(\mathbf 0) = \mathbf 0"></div>
-  <p class="say">말로 하면: 두 조건을 합치면 <span class="m" data-tex="T(c\mathbf u + d\mathbf v) = cT(\mathbf u) + dT(\mathbf v)">T(c\mathbf u + d\mathbf v) = cT(\mathbf u) + dT(\mathbf v)</span>, 즉 '섞고 나서 옮기나, 옮기고 나서 섞나 같다'. c = 0을 넣으면 원점은 원점으로 갑니다. 그래서 직선은 직선 (또는 점)으로, 평행하고 같은 간격인 격자선은 평행하고 같은 간격인 선으로 갑니다. 그림 시험: 원점이 움직이거나 격자선이 휘면 선형이 아닙니다.</p>
+  <p class="say">쉽게 말하면: 두 조건을 합치면 <span class="m" data-tex="T(c\mathbf u + d\mathbf v) = cT(\mathbf u) + dT(\mathbf v)">T(c\mathbf u + d\mathbf v) = cT(\mathbf u) + dT(\mathbf v)</span>, 즉 '섞고 나서 옮기나, 옮기고 나서 섞나 같다'. c = 0을 넣으면 원점은 원점으로 갑니다. 그래서 직선은 직선 (또는 점)으로, 평행하고 같은 간격인 격자선은 평행하고 같은 간격인 선으로 갑니다. 그림 시험: 원점이 움직이거나 격자선이 휘면 선형이 아닙니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
-      <li><span class="m" data-tex="T(x, y) = (2x - y,\ x + 3y)">T(x, y) = (2x - y,\ x + 3y)</span>: 출력의 성분마다 입력의 일차식이고 상수항이 없으니 선형입니다 (행렬 <span class="m" data-tex="[2\ {-1};\ 1\ 3]">[2\ {-1};\ 1\ 3]</span>).</li>
+      <li><span class="m" data-tex="T(x, y) = (2x - y,\ x + 3y)">T(x, y) = (2x - y,\ x + 3y)</span>: 출력의 component마다 입력의 일차식이고 상수항이 없으니 선형입니다 (matrix <span class="m" data-tex="[2\ {-1};\ 1\ 3]">[2\ {-1};\ 1\ 3]</span>).</li>
       <li><span class="m" data-tex="T(x, y) = (x + 1,\ y + \tfrac12)">T(x, y) = (x + 1,\ y + \tfrac12)</span>: <span class="m" data-tex="T(\mathbf 0) = (1, \tfrac12) \ne \mathbf 0">T(\mathbf 0) = (1, \tfrac12) \ne \mathbf 0</span>이라 선형이 아닙니다 (평행이동).</li>
       <li><span class="m" data-tex="T(x, y) = (xy,\ y)">T(x, y) = (xy,\ y)</span>: <span class="m" data-tex="T(2\cdot(1, 1)) = T(2, 2) = (4, 2)">T(2\cdot(1, 1)) = T(2, 2) = (4, 2)</span>인데 <span class="m" data-tex="2T(1, 1) = (2, 2)">2T(1, 1) = (2, 2)</span>. scalar 곱을 지키지 않습니다.</li>
       <li>휨 <span class="m" data-tex="T(x, y) = (x,\ y + x^2/4)">T(x, y) = (x,\ y + x^2/4)</span>, <span class="m" data-tex="\mathbf u = (2, 0)">\mathbf u = (2, 0)</span>, <span class="m" data-tex="\mathbf v = (1, \tfrac32)">\mathbf v = (1, \tfrac32)</span>: <span class="m" data-tex="T(\mathbf u + \mathbf v) = (3, \tfrac{15}{4})">T(\mathbf u + \mathbf v) = (3, \tfrac{15}{4})</span>, <span class="m" data-tex="T(\mathbf u) + T(\mathbf v) = (2, 1) + (1, \tfrac74) = (3, \tfrac{11}{4})">T(\mathbf u) + T(\mathbf v) = (2, 1) + (1, \tfrac74) = (3, \tfrac{11}{4})</span>. 다르니 선형이 아닙니다.</li>
@@ -78,13 +78,13 @@
 
 <!-- 2 -->
 <section id="s2">
-  <h2 data-short="표준 행렬"><span class="no">2</span><span class="ht">표준 행렬: column은 T(<span class="m" data-tex="e_1">e₁</span>), T(<span class="m" data-tex="e_2">e₂</span>)</span></h2>
-  <div class="ask"><p class="tag">질문</p><p>선형변환 T로 아무 점이나 옮기려면 무엇을 알면 될까요? 두 vector <span class="m" data-tex="T(\mathbf e_1)">T(\mathbf e_1)</span>, <span class="m" data-tex="T(\mathbf e_2)">T(\mathbf e_2)</span>면 충분합니다. 왜일까요?</p></div>
+  <h2 data-short="표준 matrix"><span class="no">2</span><span class="ht">표준 matrix: column은 T(<span class="m" data-tex="e_1">e₁</span>), T(<span class="m" data-tex="e_2">e₂</span>)</span></h2>
+  <div class="ask"><p class="tag">질문</p><p>linear transformation T로 아무 점이나 옮기려면 무엇을 알면 될까요? 두 vector <span class="m" data-tex="T(\mathbf e_1)">T(\mathbf e_1)</span>, <span class="m" data-tex="T(\mathbf e_2)">T(\mathbf e_2)</span>면 충분합니다. 왜일까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt><span class="m" data-tex="e_1">e₁</span>, <span class="m" data-tex="e_2">e₂</span></dt><dd>standard basis: <span class="m" data-tex="\mathbf e_1 = (1, 0)">\mathbf e_1 = (1, 0)</span>, <span class="m" data-tex="\mathbf e_2 = (0, 1)">\mathbf e_2 = (0, 1)</span>. 격자 한 칸의 두 변.</dd>
-    <dt>standard matrix</dt><dd><span class="m" data-tex="A = [\,T(\mathbf e_1)\ \ T(\mathbf e_2)\,]">A = [\,T(\mathbf e_1)\ \ T(\mathbf e_2)\,]</span>: column이 기본 vector의 행선지인 행렬. 그러면 <span class="m" data-tex="T(\mathbf x) = A\mathbf x">T(\mathbf x) = A\mathbf x</span>.</dd>
+    <dt>standard matrix</dt><dd><span class="m" data-tex="A = [\,T(\mathbf e_1)\ \ T(\mathbf e_2)\,]">A = [\,T(\mathbf e_1)\ \ T(\mathbf e_2)\,]</span>: column이 기본 vector의 행선지인 matrix. 그러면 <span class="m" data-tex="T(\mathbf x) = A\mathbf x">T(\mathbf x) = A\mathbf x</span>.</dd>
   </dl></div>
-  <div class="derive" aria-label="표준 행렬 유도 띠: 입력의 걸음, 옮긴 걸음, 행렬">
+  <div class="derive" aria-label="표준 matrix 유도 띠: 입력의 걸음, 옮긴 걸음, matrix">
     <div class="dstep"><span class="dn">1</span><canvas id="d2a" aria-label="입력 x를 e₁ 두 걸음과 e₂ 한 걸음으로"></canvas>
       <p class="dt">입력: <span class="m" data-tex="\mathbf x = (2, 1)">\mathbf x = (2, 1)</span>은 <span class="m" data-tex="\mathbf e_1">\mathbf e_1</span> 방향으로 2걸음, <span class="m" data-tex="\mathbf e_2">\mathbf e_2</span> 방향으로 1걸음.</p>
       <div class="dm" data-tex="\mathbf x = 2\,\Co{\mathbf e_1} + 1\,\Cg{\mathbf e_2}"></div></div>
@@ -92,13 +92,13 @@
       <p class="dt">선형이니 걸음 수는 그대로, 걸음만 바뀝니다: <span class="m" data-tex="T(\mathbf e_1) = (2, 1)">T(\mathbf e_1) = (2, 1)</span>로 2걸음, <span class="m" data-tex="T(\mathbf e_2) = (-1, 2)">T(\mathbf e_2) = (-1, 2)</span>로 1걸음.</p>
       <div class="dm" data-tex="T(\mathbf x) = 2\,\Co{T(\mathbf e_1)} + 1\,\Cg{T(\mathbf e_2)} = \Cr{(3,\ 4)}"></div></div>
     <div class="dstep last"><span class="dn">3</span><canvas id="d2c" aria-label="두 column이 만드는 평행사변형과 T(x)"></canvas>
-      <p class="dt">두 걸음을 column으로 세우면 행렬. 걸음 수 (2, 1)을 곱하면 끝.</p>
+      <p class="dt">두 걸음을 column으로 세우면 matrix. 걸음 수 (2, 1)을 곱하면 끝.</p>
       <div class="dm" data-tex="\begin{bmatrix}\Co{2} & \Cg{-1}\\ \Co{1} & \Cg{2}\end{bmatrix}\begin{bmatrix}2\\ 1\end{bmatrix} = \Cr{\begin{bmatrix}3\\ 4\end{bmatrix}}"></div></div>
   </div>
-  <p class="derive-cap">①의 회색 격자가 ②에서는 기울어진 파랑 격자가 됩니다. 점 x를 '각 방향으로 몇 칸'으로 읽으면, 옮긴 뒤에도 옮긴 격자에서 같은 칸 수에 있습니다. 그 한 칸의 두 변이 행렬의 column입니다.</p>
+  <p class="derive-cap">①의 회색 격자가 ②에서는 기울어진 파랑 격자가 됩니다. 점 x를 '각 방향으로 몇 칸'으로 읽으면, 옮긴 뒤에도 옮긴 격자에서 같은 칸 수에 있습니다. 그 한 칸의 두 변이 matrix의 column입니다.</p>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
-      <li>주황 <span class="m" data-tex="T(\mathbf e_1)">T(\mathbf e_1)</span>, 초록 <span class="m" data-tex="T(\mathbf e_2)">T(\mathbf e_2)</span>의 끝을 끌어 보세요. 평면 전체 (파랑 격자)가 따라 움직이고 아래 칸의 행렬이 바뀝니다.</li>
+      <li>주황 <span class="m" data-tex="T(\mathbf e_1)">T(\mathbf e_1)</span>, 초록 <span class="m" data-tex="T(\mathbf e_2)">T(\mathbf e_2)</span>의 끝을 끌어 보세요. 평면 전체 (파랑 격자)가 따라 움직이고 아래 칸의 matrix가 바뀝니다.</li>
       <li>slider <span class="m" data-tex="x_1">x₁</span>, <span class="m" data-tex="x_2">x₂</span>로 입력 x (검은 점선)를 고르면, 빨간 T(x)가 <span class="m" data-tex="x_1 T(\mathbf e_1) + x_2 T(\mathbf e_2)">x_1 T(\mathbf e_1) + x_2 T(\mathbf e_2)</span>의 걸음으로 그려집니다.</li>
       <li>두 끝을 원점을 지나는 한 직선 위에 놓아 보세요. 평면이 직선으로 납작해집니다 (4절 kernel).</li>
     </ol></div>
@@ -110,12 +110,12 @@
     <div class="read tex" id="r2" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="T(\mathbf x) = x_1\,\Co{T(\mathbf e_1)} + x_2\,\Cg{T(\mathbf e_2)} = \underbrace{\begin{bmatrix} \Co{T(\mathbf e_1)} & \Cg{T(\mathbf e_2)} \end{bmatrix}}_{A}\begin{bmatrix} x_1\\ x_2 \end{bmatrix} = A\mathbf x"></div>
-  <p class="say">말로 하면: 선형변환 하나 = 행렬 하나. 행렬의 j번째 column은 <span class="m" data-tex="T(\mathbf e_j)">T(\mathbf e_j)</span>, 'j번째 기본 vector가 가는 곳'입니다. 3차원이면 column 셋 <span class="m" data-tex="T(\mathbf e_1)">T(\mathbf e_1)</span>, <span class="m" data-tex="T(\mathbf e_2)">T(\mathbf e_2)</span>, <span class="m" data-tex="T(\mathbf e_3)">T(\mathbf e_3)</span>. 거꾸로 모든 행렬 A는 선형변환 <span class="m" data-tex="T(\mathbf x) = A\mathbf x">T(\mathbf x) = A\mathbf x</span>를 하나 정합니다 (2장). 그래서 '선형변환'과 '행렬'은 같은 것을 두 말로 한 것입니다.</p>
+  <p class="say">쉽게 말하면: linear transformation 하나 = matrix 하나. matrix의 j번째 column은 <span class="m" data-tex="T(\mathbf e_j)">T(\mathbf e_j)</span>, 'j번째 기본 vector가 가는 곳'입니다. 3차원이면 column 셋 <span class="m" data-tex="T(\mathbf e_1)">T(\mathbf e_1)</span>, <span class="m" data-tex="T(\mathbf e_2)">T(\mathbf e_2)</span>, <span class="m" data-tex="T(\mathbf e_3)">T(\mathbf e_3)</span>. 거꾸로 모든 matrix A는 linear transformation <span class="m" data-tex="T(\mathbf x) = A\mathbf x">T(\mathbf x) = A\mathbf x</span>를 하나 정합니다 (2장). 그래서 'linear transformation'과 'matrix'은 같은 것을 두 말로 한 것입니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li>90° 회전: <span class="m" data-tex="T(\mathbf e_1) = (0, 1)">T(\mathbf e_1) = (0, 1)</span>, <span class="m" data-tex="T(\mathbf e_2) = (-1, 0)">T(\mathbf e_2) = (-1, 0)</span>이므로 <span class="m" data-tex="A = [0\ {-1};\ 1\ 0]">A = [0\ {-1};\ 1\ 0]</span>.</li>
       <li>x축 위로의 projection: <span class="m" data-tex="T(\mathbf e_1) = (1, 0)">T(\mathbf e_1) = (1, 0)</span>, <span class="m" data-tex="T(\mathbf e_2) = (0, 0)">T(\mathbf e_2) = (0, 0)</span>이므로 <span class="m" data-tex="A = [1\ 0;\ 0\ 0]">A = [1\ 0;\ 0\ 0]</span>.</li>
-      <li><span class="m" data-tex="T(\mathbf e_1) = (2, 1)">T(\mathbf e_1) = (2, 1)</span>, <span class="m" data-tex="T(\mathbf e_2) = (-1, 2)">T(\mathbf e_2) = (-1, 2)</span>이면 <span class="m" data-tex="T(2, 1) = 2(2, 1) + 1(-1, 2) = (3, 4)">T(2, 1) = 2(2, 1) + 1(-1, 2) = (3, 4)</span>. 행렬로도 <span class="m" data-tex="A(2, 1) = (4 - 1,\ 2 + 2) = (3, 4)">A(2, 1) = (4 - 1,\ 2 + 2) = (3, 4)</span>.</li>
+      <li><span class="m" data-tex="T(\mathbf e_1) = (2, 1)">T(\mathbf e_1) = (2, 1)</span>, <span class="m" data-tex="T(\mathbf e_2) = (-1, 2)">T(\mathbf e_2) = (-1, 2)</span>이면 <span class="m" data-tex="T(2, 1) = 2(2, 1) + 1(-1, 2) = (3, 4)">T(2, 1) = 2(2, 1) + 1(-1, 2) = (3, 4)</span>. matrix로도 <span class="m" data-tex="A(2, 1) = (4 - 1,\ 2 + 2) = (3, 4)">A(2, 1) = (4 - 1,\ 2 + 2) = (3, 4)</span>.</li>
     </ol></div>
   <p class="ref">더 읽기: <b>ULA §2.5</b>, <b>MIT 18.06 Lecture 30</b>.</p>
   <p class="key"><b>기억할 한 줄.</b> A의 column = 기본 vector의 행선지. 그것만 알면 T 전체를 압니다.</p>
@@ -123,15 +123,15 @@
 
 <!-- 3 -->
 <section id="s3">
-  <h2 data-short="변환 모음"><span class="no">3</span>기하 변환 모음</h2>
-  <div class="ask"><p class="tag">질문</p><p>돌리기, 거울에 비추기 (반사), 한쪽으로 늘이기, 옆으로 밀기 (shear), 그림자 내리기 (projection)는 각각 어떤 행렬일까요?</p></div>
+  <h2 data-short="Transformation 모음"><span class="no">3</span>기하 transformation 모음</h2>
+  <div class="ask"><p class="tag">질문</p><p>돌리기, 거울에 비추기 (반사), 한쪽으로 늘이기, 옆으로 밀기 (shear), 그림자 내리기 (projection)는 각각 어떤 matrix일까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt>R_θ</dt><dd>rotation: 원점을 중심으로 θ만큼 반시계 방향으로 돌리기.</dd>
     <dt>reflection, projection</dt><dd>각 φ인 직선에 대한 반사 (거울상)와 그 직선 위로의 그림자 (수직으로 내림).</dd>
     <dt>shear, stretch</dt><dd>shear: 높이에 비례해 옆으로 밀기 <span class="m" data-tex="(x, y) \to (x + ky, y)">(x, y) \to (x + ky, y)</span>. stretch: x 방향만 k배.</dd>
     <dt>det</dt><dd>넓이가 몇 배가 되나 (부호 = 방향이 뒤집혔나). 5장에서 자세히.</dd>
   </dl></div>
-  <div class="derive" aria-label="회전 행렬 유도 띠: e₁의 행선지, e₂의 행선지, 행렬">
+  <div class="derive" aria-label="회전 matrix 유도 띠: e₁의 행선지, e₂의 행선지, matrix">
     <div class="dstep"><span class="dn">1</span><canvas id="d3a" aria-label="e₁을 θ만큼 돌린 점"></canvas>
       <p class="dt"><span class="m" data-tex="\mathbf e_1">\mathbf e_1</span>을 θ만큼 돌리면 단위원 위의 점 <span class="m" data-tex="(\cos\theta, \sin\theta)">(\cos\theta, \sin\theta)</span>.</p>
       <div class="dm" data-tex="R_\theta\mathbf e_1 = \Co{(\cos\theta,\ \sin\theta)}"></div></div>
@@ -139,18 +139,18 @@
       <p class="dt"><span class="m" data-tex="\mathbf e_2">\mathbf e_2</span>는 <span class="m" data-tex="\mathbf e_1">\mathbf e_1</span>보다 90° 앞서 있으니 각 θ + 90°의 점 <span class="m" data-tex="(-\sin\theta, \cos\theta)">(-\sin\theta, \cos\theta)</span>.</p>
       <div class="dm" data-tex="R_\theta\mathbf e_2 = \Cg{(-\sin\theta,\ \cos\theta)}"></div></div>
     <div class="dstep last"><span class="dn">3</span><canvas id="d3c" aria-label="돌린 단위 정사각형과 두 column"></canvas>
-      <p class="dt">두 행선지를 column으로 세우면 회전 행렬. 그림은 θ = 30°: (0.866, 0.5)와 (−0.5, 0.866).</p>
+      <p class="dt">두 행선지를 column으로 세우면 회전 matrix. 그림은 θ = 30°: (0.866, 0.5)와 (−0.5, 0.866).</p>
       <div class="dm" data-tex="R_\theta = \begin{bmatrix} \Co{\cos\theta} & \Cg{-\sin\theta} \\ \Co{\sin\theta} & \Cg{\cos\theta} \end{bmatrix}"></div></div>
   </div>
   <p class="derive-cap">②의 핵심: 각 θ + 90°에서 <span class="m" data-tex="\cos(\theta + 90°) = -\sin\theta">\cos(\theta + 90°) = -\sin\theta</span>, <span class="m" data-tex="\sin(\theta + 90°) = \cos\theta">\sin(\theta + 90°) = \cos\theta</span>. 그래서 둘째 column은 첫째 column을 90° 돌린 것입니다.</p>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
-      <li>변환을 고르고 slider를 움직이세요. 점선 집 = 원래 모양, 칠한 집 = 옮긴 모양. 보라 문은 왼쪽 아래에 있어 뒤집혔는지 보입니다.</li>
+      <li>transformation을 고르고 slider를 움직이세요. 점선 집 = 원래 모양, 칠한 집 = 옮긴 모양. 보라 문은 왼쪽 아래에 있어 뒤집혔는지 보입니다.</li>
       <li>반사와 projection의 보라 점선은 기준 직선 (각 φ). 반사는 직선 위의 점을 그대로 두고, projection은 집 전체를 직선 위로 납작하게 만듭니다.</li>
       <li>아래 칸의 det를 보세요: 회전·shear는 1, 반사는 −1, projection은 0.</li>
     </ol></div>
     <div class="ctl">
-      <div class="seg" id="i3s"><span>변환</span>
+      <div class="seg" id="i3s"><span>transformation</span>
         <button type="button" data-v="rot" aria-pressed="true">회전</button>
         <button type="button" data-v="ref" aria-pressed="false">반사</button>
         <button type="button" data-v="str" aria-pressed="false">늘이기</button>
@@ -164,10 +164,10 @@
     <div class="read tex" id="r3" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\underbrace{\begin{bmatrix}\cos\theta & -\sin\theta\\ \sin\theta & \cos\theta\end{bmatrix}}_{\text{rotation}}\ \ \underbrace{\begin{bmatrix}\cos 2\varphi & \sin 2\varphi\\ \sin 2\varphi & -\cos 2\varphi\end{bmatrix}}_{\text{reflection}}\ \ \underbrace{\begin{bmatrix}k & 0\\ 0 & 1\end{bmatrix}}_{\text{stretch}}\ \ \underbrace{\begin{bmatrix}1 & k\\ 0 & 1\end{bmatrix}}_{\text{shear}}\ \ \underbrace{\begin{bmatrix}\cos^2\varphi & \cos\varphi\sin\varphi\\ \cos\varphi\sin\varphi & \sin^2\varphi\end{bmatrix}}_{\text{projection}}"></div>
-  <p class="say">말로 하면: 다섯 행렬 모두 column을 읽으면 그림이 보입니다. 반사는 거울 직선 위의 vector는 그대로 두고 직선에 수직인 vector는 뒤집습니다 (그래서 두 번 하면 제자리: <span class="m" data-tex="F^2 = I">F^2 = I</span>). projection은 직선 위의 vector는 그대로, 수직인 vector는 0으로 보냅니다 (두 번 해도 같음: <span class="m" data-tex="P^2 = P">P^2 = P</span>, 넓이를 없애니 det = 0). 회전과 shear는 넓이를 지키고 (det = 1), 반사는 넓이는 지키되 방향을 뒤집습니다 (det = −1).</p>
+  <p class="say">쉽게 말하면: 다섯 matrix 모두 column을 읽으면 그림이 보입니다. 반사는 거울 직선 위의 vector는 그대로 두고 직선에 수직인 vector는 뒤집습니다 (그래서 두 번 하면 제자리: <span class="m" data-tex="F^2 = I">F^2 = I</span>). projection은 직선 위의 vector는 그대로, 수직인 vector는 0으로 보냅니다 (두 번 해도 같음: <span class="m" data-tex="P^2 = P">P^2 = P</span>, 넓이를 없애니 det = 0). 회전과 shear는 넓이를 지키고 (det = 1), 반사는 넓이는 지키되 방향을 뒤집습니다 (det = −1).</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
-      <li>점 (3, 1)을 옮기면: 90° 회전 → (−1, 3), 직선 y = x에 대한 반사 (<span class="m" data-tex="\varphi = 45°">\varphi = 45°</span>, 행렬 <span class="m" data-tex="[0\ 1;\ 1\ 0]">[0\ 1;\ 1\ 0]</span>) → (1, 3), x축 위로 projection → (3, 0), shear k = 1 → (4, 1).</li>
+      <li>점 (3, 1)을 옮기면: 90° 회전 → (−1, 3), 직선 y = x에 대한 반사 (<span class="m" data-tex="\varphi = 45°">\varphi = 45°</span>, matrix <span class="m" data-tex="[0\ 1;\ 1\ 0]">[0\ 1;\ 1\ 0]</span>) → (1, 3), x축 위로 projection → (3, 0), shear k = 1 → (4, 1).</li>
       <li>직선 y = x (<span class="m" data-tex="\varphi = 45°">\varphi = 45°</span>) 위로의 projection: <span class="m" data-tex="\cos^2 45° = \sin^2 45° = \cos 45°\sin 45° = \tfrac12">\cos^2 45° = \sin^2 45° = \cos 45°\sin 45° = \tfrac12</span>이라 <span class="m" data-tex="P = [\tfrac12\ \tfrac12;\ \tfrac12\ \tfrac12]">P = [\tfrac12\ \tfrac12;\ \tfrac12\ \tfrac12]</span>. <span class="m" data-tex="P(3, 1) = (2, 2)">P(3, 1) = (2, 2)</span>.</li>
     </ol></div>
   <p class="ref">더 읽기: <b>ULA §2.6</b> (The geometry of matrix transformations), <b>MIT 18.06 Lecture 30</b>.</p>
@@ -179,8 +179,8 @@
   <h2 data-short="kernel, range"><span class="no">4</span>Kernel과 range</h2>
   <div class="ask"><p class="tag">질문</p><p>T가 0으로 보내 버리는 입력은 무엇이고, T가 닿을 수 있는 출력은 어디까지일까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
-    <dt>ker T</dt><dd>kernel: <span class="m" data-tex="T(\mathbf x) = \mathbf 0">T(\mathbf x) = \mathbf 0</span>인 입력 x 전체. 행렬로는 null space <span class="m" data-tex="\operatorname{Nul} A">\operatorname{Nul} A</span> (4장).</dd>
-    <dt>range T</dt><dd>range: 출력 T(x) 전체. 행렬로는 column space <span class="m" data-tex="\operatorname{Col} A">\operatorname{Col} A</span> (7장).</dd>
+    <dt>ker T</dt><dd>kernel: <span class="m" data-tex="T(\mathbf x) = \mathbf 0">T(\mathbf x) = \mathbf 0</span>인 입력 x 전체. matrix로는 null space <span class="m" data-tex="\operatorname{Nul} A">\operatorname{Nul} A</span> (4장).</dd>
+    <dt>range T</dt><dd>range: 출력 T(x) 전체. matrix로는 column space <span class="m" data-tex="\operatorname{Col} A">\operatorname{Col} A</span> (7장).</dd>
     <dt>x + ker T</dt><dd>x를 kernel 방향으로 옮긴 점 전체. 모두 같은 출력 T(x)로 갑니다.</dd>
   </dl></div>
   <div class="stage">
@@ -193,13 +193,13 @@
       <label>a <input type="range" id="i4a" min="0" max="2" step="0.1" value="0"><output id="o4a"></output></label>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px">
-      <div><p class="note" style="margin:0 0 4px">입력 (정의역 ℝ²)</p><canvas id="cv4a" aria-label="입력 평면: kernel 직선과 끌 수 있는 점 x"></canvas></div>
-      <div><p class="note" style="margin:0 0 4px">출력 (공역 ℝ²)</p><canvas id="cv4b" aria-label="출력 평면: range 직선과 T(x)"></canvas></div>
+      <div><p class="note" style="margin:0 0 4px">입력 (domain ℝ²)</p><canvas id="cv4a" aria-label="입력 평면: kernel 직선과 끌 수 있는 점 x"></canvas></div>
+      <div><p class="note" style="margin:0 0 4px">출력 (codomain ℝ²)</p><canvas id="cv4b" aria-label="출력 평면: range 직선과 T(x)"></canvas></div>
     </div>
     <div class="read tex" id="r4" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\Cv{\ker T} = \{\mathbf x : A\mathbf x = \mathbf 0\} = \operatorname{Nul} A, \qquad \Cr{\operatorname{range} T} = \{A\mathbf x : \mathbf x \in \R^n\} = \operatorname{Col} A"></div>
-  <p class="say">말로 하면: kernel은 '사라지는 입력', range는 '닿는 출력'입니다. kernel은 입력 공간의 subspace, range는 출력 공간의 subspace입니다 (7장). <span class="m" data-tex="A = [1\ 2;\ 2\ 4]">A = [1\ 2;\ 2\ 4]</span>에서는 둘째 column이 첫째의 2배라 출력이 모두 (1, 2) 방향 직선 위에 있고, (−2, 1) 방향의 입력은 0이 됩니다. 두 입력이 같은 출력을 내면 그 차이는 kernel 안에 있습니다: <span class="m" data-tex="T(\mathbf x) = T(\mathbf y) \iff \mathbf x - \mathbf y \in \ker T">T(\mathbf x) = T(\mathbf y) \iff \mathbf x - \mathbf y \in \ker T</span>.</p>
+  <p class="say">쉽게 말하면: kernel은 '사라지는 입력', range는 '닿는 출력'입니다. kernel은 입력 공간의 subspace, range는 출력 공간의 subspace입니다 (7장). <span class="m" data-tex="A = [1\ 2;\ 2\ 4]">A = [1\ 2;\ 2\ 4]</span>에서는 둘째 column이 첫째의 2배라 출력이 모두 (1, 2) 방향 직선 위에 있고, (−2, 1) 방향의 입력은 0이 됩니다. 두 입력이 같은 출력을 내면 그 차이는 kernel 안에 있습니다: <span class="m" data-tex="T(\mathbf x) = T(\mathbf y) \iff \mathbf x - \mathbf y \in \ker T">T(\mathbf x) = T(\mathbf y) \iff \mathbf x - \mathbf y \in \ker T</span>.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li><span class="m" data-tex="A = [1\ 2;\ 2\ 4]">A = [1\ 2;\ 2\ 4]</span>: <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>은 <span class="m" data-tex="x + 2y = 0">x + 2y = 0</span> 하나뿐이라 <span class="m" data-tex="\ker T = \{t(-2, 1)\}">\ker T = \{t(-2, 1)\}</span>. range는 column의 배수 <span class="m" data-tex="\{s(1, 2)\}">\{s(1, 2)\}</span>.</li>
@@ -213,11 +213,11 @@
 <!-- 5 -->
 <section id="s5">
   <h2 data-short="One-to-one, onto"><span class="no">5</span>One-to-one과 onto</h2>
-  <div class="ask"><p class="tag">질문</p><p>서로 다른 입력은 늘 다른 출력으로 갈까요? 그리고 출력 공간의 모든 점에 닿을까요? 행렬만 보고 판단하려면?</p></div>
+  <div class="ask"><p class="tag">질문</p><p>서로 다른 입력은 늘 다른 출력으로 갈까요? 그리고 출력 공간의 모든 점에 닿을까요? matrix만 보고 판단하려면?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt>one-to-one</dt><dd><span class="m" data-tex="T(\mathbf x) = T(\mathbf y)">T(\mathbf x) = T(\mathbf y)</span>이면 <span class="m" data-tex="\mathbf x = \mathbf y">\mathbf x = \mathbf y</span>. 출력 하나에 입력이 많아야 하나.</dd>
     <dt>onto</dt><dd>출력 공간 ℝᵐ의 모든 b에 <span class="m" data-tex="T(\mathbf x) = \mathbf b">T(\mathbf x) = \mathbf b</span>인 x가 있음.</dd>
-    <dt>m × n</dt><dd>행렬의 모양: 행 m개 (출력 성분), column n개 (입력 성분).</dd>
+    <dt>m × n</dt><dd>matrix의 모양: 행 m개 (출력 component), column n개 (입력 component).</dd>
   </dl></div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
@@ -231,11 +231,11 @@
         <button type="button" data-v="prj" aria-pressed="false">ℝ³ → ℝ²</button>
       </div>
     </div>
-    <canvas id="cv5" aria-label="ℝ²에서 ℝ³로, ℝ³에서 ℝ²로 가는 변환의 3D 그림"></canvas>
+    <canvas id="cv5" aria-label="ℝ²에서 ℝ³로, ℝ³에서 ℝ²로 가는 transformation의 3D 그림"></canvas>
     <div class="read tex" id="r5" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\text{one-to-one} \iff \ker T = \{\mathbf 0\} \iff \text{a pivot in every column} \qquad \text{onto} \iff \operatorname{range} T = \R^m \iff \text{a pivot in every row}"></div>
-  <p class="say">말로 하면: one-to-one은 'kernel이 0뿐', 즉 <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>에 free variable이 없다는 뜻이라 모든 column에 pivot이 있어야 합니다. onto는 '모든 b에 대해 <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>가 풀린다'는 뜻이라 echelon form에 <span class="m" data-tex="[\,0 \cdots 0 \mid c\,]">[\,0 \cdots 0 \mid c\,]</span> 행이 생길 수 없어야 하고, 그러려면 모든 행에 pivot이 있어야 합니다. pivot은 행마다, column마다 많아야 하나라서: column이 더 많은 (<span class="m" data-tex="n &gt; m">n &gt; m</span>) 행렬은 one-to-one일 수 없고, 행이 더 많은 (<span class="m" data-tex="m &gt; n">m &gt; n</span>) 행렬은 onto일 수 없습니다. 정사각 행렬은 둘 다이거나 둘 다 아닙니다.</p>
+  <p class="say">쉽게 말하면: one-to-one은 'kernel이 0뿐', 즉 <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>에 free variable이 없다는 뜻이라 모든 column에 pivot이 있어야 합니다. onto는 '모든 b에 대해 <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>가 풀린다'는 뜻이라 echelon form에 <span class="m" data-tex="[\,0 \cdots 0 \mid c\,]">[\,0 \cdots 0 \mid c\,]</span> 행이 생길 수 없어야 하고, 그러려면 모든 행에 pivot이 있어야 합니다. pivot은 행마다, column마다 많아야 하나라서: column이 더 많은 (<span class="m" data-tex="n &gt; m">n &gt; m</span>) matrix는 one-to-one일 수 없고, 행이 더 많은 (<span class="m" data-tex="m &gt; n">m &gt; n</span>) matrix는 onto일 수 없습니다. 정사각 matrix는 둘 다이거나 둘 다 아닙니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li><span class="m" data-tex="A = [1\ 0;\ 0\ 1;\ 1\ 1]">A = [1\ 0;\ 0\ 1;\ 1\ 1]</span> (3 × 2): rank 2 = column 수 → one-to-one. 행 3개에 pivot은 2개뿐 → onto 아님. 실제로 <span class="m" data-tex="\mathbf b = (-1, -1, 1)">\mathbf b = (-1, -1, 1)</span>은 평면 <span class="m" data-tex="z = x + y">z = x + y</span> 위에 없어 (<span class="m" data-tex="-1 + (-1) = -2 \ne 1">-1 + (-1) = -2 \ne 1</span>) 닿지 못합니다.</li>
@@ -248,17 +248,17 @@
 <!-- 6 -->
 <section id="s6">
   <h2 data-short="합성과 역"><span class="no">6</span>합성과 역변환</h2>
-  <div class="ask"><p class="tag">질문</p><p>90° 돌리고 나서 옆으로 미는 것과, 밀고 나서 돌리는 것은 같을까요? 두 변환을 이어 한 것의 행렬은 무엇일까요?</p></div>
+  <div class="ask"><p class="tag">질문</p><p>90° 돌리고 나서 옆으로 미는 것과, 밀고 나서 돌리는 것은 같을까요? 두 transformation을 이어 한 것의 matrix는 무엇일까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt>S ∘ T</dt><dd>composition: 먼저 T, 그다음 S. <span class="m" data-tex="(S \circ T)(\mathbf x) = S(T(\mathbf x))">(S \circ T)(\mathbf x) = S(T(\mathbf x))</span>.</dd>
     <dt>R, H</dt><dd>여기서 R = 90° 회전 <span class="m" data-tex="[0\ {-1};\ 1\ 0]">[0\ {-1};\ 1\ 0]</span>, H = shear <span class="m" data-tex="[1\ 1;\ 0\ 1]">[1\ 1;\ 0\ 1]</span>.</dd>
-    <dt>T⁻¹</dt><dd>inverse: T를 되돌리는 변환. 행렬은 <span class="m" data-tex="A^{-1}">A^{-1}</span> (3장).</dd>
+    <dt>T⁻¹</dt><dd>inverse: T를 되돌리는 transformation. matrix는 <span class="m" data-tex="A^{-1}">A^{-1}</span> (3장).</dd>
   </dl></div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
       <li>'회전 → shear'를 고르고 ▶를 누르세요. F 모양이 먼저 90° 돌고, 그다음 옆으로 밀립니다. slider로 한 단계씩 볼 수도 있습니다.</li>
       <li>'shear → 회전'과 비교하세요. 끝 모양이 다릅니다 (회색 점선 = 다른 순서의 끝 모양).</li>
-      <li>아래 칸: 합성의 행렬은 나중에 한 변환이 왼쪽입니다 (HR과 RH).</li>
+      <li>아래 칸: 합성의 matrix는 나중에 한 transformation이 왼쪽입니다 (HR과 RH).</li>
     </ol></div>
     <div class="ctl">
       <div class="seg" id="i6s"><span>순서</span>
@@ -268,28 +268,28 @@
       <label>진행 <input type="range" id="i6t" min="0" max="2" step="0.02" value="2"><output id="o6t"></output></label>
       <button type="button" id="b6p">▶</button>
     </div>
-    <canvas id="cv6" aria-label="F 모양이 두 변환을 차례로 겪는 그림"></canvas>
+    <canvas id="cv6" aria-label="F 모양이 두 transformation을 차례로 겪는 그림"></canvas>
     <div class="read tex" id="r6" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="(S \circ T)(\mathbf x) = S\big(T(\mathbf x)\big) = B\,(A\mathbf x) = (BA)\,\mathbf x, \qquad (BA)^{-1} = A^{-1}B^{-1}"></div>
-  <p class="say">말로 하면: 합성은 행렬 곱이고, 곱은 오른쪽에서 왼쪽으로 읽습니다: 먼저 하는 변환이 x 바로 옆 (오른쪽). 순서를 바꾸면 보통 다른 변환이 됩니다 (2장, <span class="m" data-tex="AB \ne BA">AB \ne BA</span>). 되돌리기는 거꾸로입니다: 나중에 한 것을 먼저 풀어야 하니 <span class="m" data-tex="(BA)^{-1} = A^{-1}B^{-1}">(BA)^{-1} = A^{-1}B^{-1}</span> (양말을 신고 신발을 신었으면, 신발부터 벗습니다).</p>
+  <p class="say">쉽게 말하면: 합성은 matrix 곱이고, 곱은 오른쪽에서 왼쪽으로 읽습니다: 먼저 하는 transformation이 x 바로 옆 (오른쪽). 순서를 바꾸면 보통 다른 transformation이 됩니다 (2장, <span class="m" data-tex="AB \ne BA">AB \ne BA</span>). 되돌리기는 거꾸로입니다: 나중에 한 것을 먼저 풀어야 하니 <span class="m" data-tex="(BA)^{-1} = A^{-1}B^{-1}">(BA)^{-1} = A^{-1}B^{-1}</span> (양말을 신고 신발을 신었으면, 신발부터 벗습니다).</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li>회전 → shear: <span class="m" data-tex="HR = [1\ {-1};\ 1\ 0]">HR = [1\ {-1};\ 1\ 0]</span>. shear → 회전: <span class="m" data-tex="RH = [0\ {-1};\ 1\ 1]">RH = [0\ {-1};\ 1\ 1]</span>. 다릅니다: <span class="m" data-tex="HR(1, 0) = (1, 1)">HR(1, 0) = (1, 1)</span>, <span class="m" data-tex="RH(1, 0) = (0, 1)">RH(1, 0) = (0, 1)</span>.</li>
       <li>되돌리기: <span class="m" data-tex="R^{-1} = [0\ 1;\ {-1}\ 0]">R^{-1} = [0\ 1;\ {-1}\ 0]</span> (−90° 회전), <span class="m" data-tex="H^{-1} = [1\ {-1};\ 0\ 1]">H^{-1} = [1\ {-1};\ 0\ 1]</span> (반대로 밀기). <span class="m" data-tex="(HR)^{-1} = R^{-1}H^{-1} = [0\ 1;\ {-1}\ 1]">(HR)^{-1} = R^{-1}H^{-1} = [0\ 1;\ {-1}\ 1]</span>.</li>
     </ol></div>
   <p class="ref">더 읽기: <b>ULA §2.5</b> (composing matrix transformations), <b>MIT 18.06 Lecture 30</b>.</p>
-  <p class="key"><b>기억할 한 줄.</b> S∘T의 행렬 = BA (먼저 한 T가 오른쪽). 되돌리기는 순서를 뒤집어 <span class="m" data-tex="A^{-1}B^{-1}">A^{-1}B^{-1}</span>.</p>
+  <p class="key"><b>기억할 한 줄.</b> S∘T의 matrix = BA (먼저 한 T가 오른쪽). 되돌리기는 순서를 뒤집어 <span class="m" data-tex="A^{-1}B^{-1}">A^{-1}B^{-1}</span>.</p>
 </section>
 
 <!-- 7 -->
 <section id="s7">
-  <h2 data-short="다른 basis"><span class="no">7</span>다른 basis에서 본 같은 변환</h2>
-  <div class="ask"><p class="tag">질문</p><p>같은 변환도 좌표를 다른 basis로 읽으면 행렬이 달라집니다. 어떤 basis에서 가장 단순하게 보일까요?</p></div>
+  <h2 data-short="다른 basis"><span class="no">7</span>다른 basis에서 본 같은 transformation</h2>
+  <div class="ask"><p class="tag">질문</p><p>같은 transformation도 좌표를 다른 basis로 읽으면 matrix가 달라집니다. 어떤 basis에서 가장 단순하게 보일까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
-    <dt>B = {<span class="m" data-tex="b_1">b₁</span>, <span class="m" data-tex="b_2">b₂</span>}</dt><dd>새 basis. <span class="m" data-tex="B = [\,\mathbf b_1\ \ \mathbf b_2\,]">B = [\,\mathbf b_1\ \ \mathbf b_2\,]</span>는 그 vector를 column으로 세운 행렬 (8장).</dd>
+    <dt>B = {<span class="m" data-tex="b_1">b₁</span>, <span class="m" data-tex="b_2">b₂</span>}</dt><dd>새 basis. <span class="m" data-tex="B = [\,\mathbf b_1\ \ \mathbf b_2\,]">B = [\,\mathbf b_1\ \ \mathbf b_2\,]</span>는 그 vector를 column으로 세운 matrix (8장).</dd>
     <dt><span class="m" data-tex="[\mathbf x]_B">[\mathbf x]_B</span></dt><dd>B 좌표: <span class="m" data-tex="\mathbf x = c_1\mathbf b_1 + c_2\mathbf b_2">\mathbf x = c_1\mathbf b_1 + c_2\mathbf b_2</span>일 때 <span class="m" data-tex="[\mathbf x]_B = (c_1, c_2)">[\mathbf x]_B = (c_1, c_2)</span>. 그러면 <span class="m" data-tex="\mathbf x = B[\mathbf x]_B">\mathbf x = B[\mathbf x]_B</span>.</dd>
-    <dt><span class="m" data-tex="[T]_B">[T]_B</span></dt><dd>B 좌표로 적은 T의 행렬: <span class="m" data-tex="[T(\mathbf x)]_B = [T]_B\,[\mathbf x]_B">[T(\mathbf x)]_B = [T]_B\,[\mathbf x]_B</span>.</dd>
+    <dt><span class="m" data-tex="[T]_B">[T]_B</span></dt><dd>B 좌표로 적은 T의 matrix: <span class="m" data-tex="[T(\mathbf x)]_B = [T]_B\,[\mathbf x]_B">[T(\mathbf x)]_B = [T]_B\,[\mathbf x]_B</span>.</dd>
   </dl></div>
   <div class="derive" aria-label="basis 바꾸기 유도 띠: B 좌표에서 보통 좌표로, A 적용, 다시 B 좌표로">
     <div class="dstep"><span class="dn">1</span><canvas id="d7a" aria-label="B 격자에서 x 찾기"></canvas>
@@ -299,14 +299,14 @@
       <p class="dt">보통 좌표에서 A를 적용: <span class="m" data-tex="A\mathbf x = (\tfrac52, \tfrac72)">A\mathbf x = (\tfrac52, \tfrac72)</span>.</p>
       <div class="dm" data-tex="T(\mathbf x) = A\mathbf x = AB\,[\mathbf x]_B"></div></div>
     <div class="dstep last"><span class="dn">3</span><canvas id="d7c" aria-label="T(x)를 다시 B 격자로 읽기"></canvas>
-      <p class="dt">다시 B 좌표로: <span class="m" data-tex="B^{-1}">B^{-1}</span>을 곱하면 <span class="m" data-tex="(3, \tfrac12)">(3, \tfrac12)</span>. 세 단계를 합친 행렬이 <span class="m" data-tex="[T]_B">[T]_B</span>.</p>
+      <p class="dt">다시 B 좌표로: <span class="m" data-tex="B^{-1}">B^{-1}</span>을 곱하면 <span class="m" data-tex="(3, \tfrac12)">(3, \tfrac12)</span>. 세 단계를 합친 matrix가 <span class="m" data-tex="[T]_B">[T]_B</span>.</p>
       <div class="dm" data-tex="[T(\mathbf x)]_B = \Cv{B^{-1}AB}\,[\mathbf x]_B"></div></div>
   </div>
   <p class="derive-cap"><span class="m" data-tex="A = [2\ 1;\ 1\ 2]">A = [2\ 1;\ 1\ 2]</span>, <span class="m" data-tex="\mathbf b_1 = (1, 1)">\mathbf b_1 = (1, 1)</span>, <span class="m" data-tex="\mathbf b_2 = (-1, 1)">\mathbf b_2 = (-1, 1)</span>이면 <span class="m" data-tex="B^{-1}AB = [3\ 0;\ 0\ 1]">B^{-1}AB = [3\ 0;\ 0\ 1]</span>: <span class="m" data-tex="\mathbf b_1">\mathbf b_1</span> 방향으로 3배, <span class="m" data-tex="\mathbf b_2">\mathbf b_2</span> 방향은 그대로. B 좌표 (1, ½)가 (3, ½)이 된 것이 바로 그것입니다. 같은 A가 이 basis에서는 '축마다 늘이기'만 합니다. 이런 방향을 찾는 것이 13장의 eigenvector입니다.</p>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
       <li>'B 격자'를 고르면 <span class="m" data-tex="\mathbf b_1">\mathbf b_1</span>, <span class="m" data-tex="\mathbf b_2">\mathbf b_2</span>로 만든 기울어진 격자가 나옵니다. x와 T(x)의 B 좌표를 칸 수로 읽어 보세요.</li>
-      <li><span class="m" data-tex="\mathbf b_1">\mathbf b_1</span> (주황), <span class="m" data-tex="\mathbf b_2">\mathbf b_2</span> (초록)의 끝을 끌어 보세요. A는 그대로인데 아래 칸의 <span class="m" data-tex="[T]_B">[T]_B</span>가 바뀝니다. <span class="m" data-tex="\mathbf b_1 = (1, 1)">\mathbf b_1 = (1, 1)</span>, <span class="m" data-tex="\mathbf b_2 = (-1, 1)">\mathbf b_2 = (-1, 1)</span>이면 대각행렬이 됩니다.</li>
+      <li><span class="m" data-tex="\mathbf b_1">\mathbf b_1</span> (주황), <span class="m" data-tex="\mathbf b_2">\mathbf b_2</span> (초록)의 끝을 끌어 보세요. A는 그대로인데 아래 칸의 <span class="m" data-tex="[T]_B">[T]_B</span>가 바뀝니다. <span class="m" data-tex="\mathbf b_1 = (1, 1)">\mathbf b_1 = (1, 1)</span>, <span class="m" data-tex="\mathbf b_2 = (-1, 1)">\mathbf b_2 = (-1, 1)</span>이면 diagonal matrix가 됩니다.</li>
       <li>검은 점 x도 끌 수 있습니다. 빨간 T(x)가 따라 움직입니다.</li>
     </ol></div>
     <div class="ctl">
@@ -319,23 +319,23 @@
     <div class="read tex" id="r7" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="[T]_B = B^{-1}AB, \qquad B = \begin{bmatrix}\Co{\mathbf b_1} & \Cg{\mathbf b_2}\end{bmatrix}, \qquad \begin{bmatrix}1 & -1\\ 1 & 1\end{bmatrix}^{-1}\begin{bmatrix}2 & 1\\ 1 & 2\end{bmatrix}\begin{bmatrix}1 & -1\\ 1 & 1\end{bmatrix} = \Cv{\begin{bmatrix}3 & 0\\ 0 & 1\end{bmatrix}}"></div>
-  <p class="say">말로 하면: 행렬은 '변환 + 좌표계'의 기록입니다. 같은 변환을 다른 basis로 기록하면 <span class="m" data-tex="B^{-1}AB">B^{-1}AB</span>: B 좌표를 보통 좌표로 바꾸고 (B), 변환하고 (A), 다시 B 좌표로 (B⁻¹). A와 <span class="m" data-tex="B^{-1}AB">B^{-1}AB</span>를 닮은 행렬 (similar)이라 부르고 (14장), det, trace, eigenvalue가 같습니다. 좋은 basis를 고르면 행렬이 대각이 되어 변환이 '축마다 늘이기'로 보입니다.</p>
+  <p class="say">쉽게 말하면: matrix는 'transformation + coordinate system'의 기록입니다. 같은 transformation을 다른 basis로 기록하면 <span class="m" data-tex="B^{-1}AB">B^{-1}AB</span>: B 좌표를 보통 좌표로 바꾸고 (B), 변환하고 (A), 다시 B 좌표로 (B⁻¹). A와 <span class="m" data-tex="B^{-1}AB">B^{-1}AB</span>를 닮은 matrix (similar)라 부르고 (14장), det, trace, eigenvalue가 같습니다. 좋은 basis를 고르면 matrix가 대각이 되어 transformation이 '축마다 늘이기'로 보입니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <p><span class="m" data-tex="B^{-1} = \tfrac12[1\ 1;\ {-1}\ 1]">B^{-1} = \tfrac12[1\ 1;\ {-1}\ 1]</span>, <span class="m" data-tex="AB = [3\ {-1};\ 3\ 1]">AB = [3\ {-1};\ 3\ 1]</span>, <span class="m" data-tex="B^{-1}AB = \tfrac12[6\ 0;\ 0\ 2] = [3\ 0;\ 0\ 1]">B^{-1}AB = \tfrac12[6\ 0;\ 0\ 2] = [3\ 0;\ 0\ 1]</span>. 확인: <span class="m" data-tex="A\mathbf b_1 = (3, 3) = 3\mathbf b_1">A\mathbf b_1 = (3, 3) = 3\mathbf b_1</span>, <span class="m" data-tex="A\mathbf b_2 = (-1, 1) = \mathbf b_2">A\mathbf b_2 = (-1, 1) = \mathbf b_2</span>. <span class="m" data-tex="[\mathbf x]_B = (1, \tfrac12)">[\mathbf x]_B = (1, \tfrac12)</span> → <span class="m" data-tex="\mathbf x = (\tfrac12, \tfrac32)">\mathbf x = (\tfrac12, \tfrac32)</span> → <span class="m" data-tex="A\mathbf x = (\tfrac52, \tfrac72)">A\mathbf x = (\tfrac52, \tfrac72)</span> → <span class="m" data-tex="[A\mathbf x]_B = (3, \tfrac12)">[A\mathbf x]_B = (3, \tfrac12)</span>.</p></div>
   <p class="ref">더 읽기: <b>ULA §3.2</b> (Bases and coordinate systems), <b>MIT 18.06 Lecture 31</b> (Change of basis; image compression).</p>
-  <p class="key"><b>기억할 한 줄.</b> 같은 T, 다른 basis → <span class="m" data-tex="[T]_B = B^{-1}AB">[T]_B = B^{-1}AB</span>. 알맞은 basis에서는 대각행렬.</p>
+  <p class="key"><b>기억할 한 줄.</b> 같은 T, 다른 basis → <span class="m" data-tex="[T]_B = B^{-1}AB">[T]_B = B^{-1}AB</span>. 알맞은 basis에서는 diagonal matrix.</p>
 </section>
 
 <!-- 8 -->
 <section id="s8">
   <h2 data-short="연습 문제"><span class="no">8</span>연습 문제</h2>
   <div class="prob"><p class="q"><b>P1.</b> <span class="m" data-tex="T(x, y) = (x + y,\ 2y - 1)">T(x, y) = (x + y,\ 2y - 1)</span>은 선형인가요?</p>
-    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="T(0, 0) = (0, -1) \ne \mathbf 0">T(0, 0) = (0, -1) \ne \mathbf 0</span>.</li><li>선형변환은 원점을 원점으로 보내야 하니 선형이 아닙니다 (상수항 −1 때문).</li></ol></details></div>
-  <div class="prob"><p class="q"><b>P2.</b> 선형변환 T가 <span class="m" data-tex="\mathbf e_1">\mathbf e_1</span>을 (3, 1)로, <span class="m" data-tex="\mathbf e_2">\mathbf e_2</span>를 (−2, 4)로 보냅니다. 표준 행렬과 <span class="m" data-tex="T(2, -1)">T(2, -1)</span>을 구하세요.</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="T(0, 0) = (0, -1) \ne \mathbf 0">T(0, 0) = (0, -1) \ne \mathbf 0</span>.</li><li>linear transformation은 원점을 원점으로 보내야 하니 선형이 아닙니다 (상수항 −1 때문).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P2.</b> linear transformation T가 <span class="m" data-tex="\mathbf e_1">\mathbf e_1</span>을 (3, 1)로, <span class="m" data-tex="\mathbf e_2">\mathbf e_2</span>를 (−2, 4)로 보냅니다. 표준 matrix와 <span class="m" data-tex="T(2, -1)">T(2, -1)</span>을 구하세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="A = [3\ {-2};\ 1\ 4]">A = [3\ {-2};\ 1\ 4]</span> (column = 행선지).</li><li><span class="m" data-tex="T(2, -1) = 2(3, 1) - 1(-2, 4) = (8, -2)">T(2, -1) = 2(3, 1) - 1(-2, 4) = (8, -2)</span>.</li></ol></details></div>
-  <div class="prob"><p class="q"><b>P3.</b> 60° 회전의 행렬을 쓰고 점 (2, 0)의 image를 구하세요.</p>
+  <div class="prob"><p class="q"><b>P3.</b> 60° 회전의 matrix를 쓰고 점 (2, 0)의 image를 구하세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="R_{60°} = [\tfrac12\ {-\tfrac{\sqrt3}{2}};\ \tfrac{\sqrt3}{2}\ \tfrac12] \approx [0.5\ {-0.866};\ 0.866\ 0.5]">R_{60°} = [\tfrac12\ {-\tfrac{\sqrt3}{2}};\ \tfrac{\sqrt3}{2}\ \tfrac12] \approx [0.5\ {-0.866};\ 0.866\ 0.5]</span>.</li><li><span class="m" data-tex="R(2, 0) = 2 \cdot">R(2, 0) = 2 \cdot</span> (첫째 column) <span class="m" data-tex="= (1, \sqrt3) \approx (1, 1.732)">= (1, \sqrt3) \approx (1, 1.732)</span>.</li></ol></details></div>
-  <div class="prob"><p class="q"><b>P4.</b> 먼저 직선 y = x에 대해 반사하고, 그다음 x축 위로 projection하는 변환의 행렬과 공식을 구하세요.</p>
+  <div class="prob"><p class="q"><b>P4.</b> 먼저 직선 y = x에 대해 반사하고, 그다음 x축 위로 projection하는 transformation의 matrix와 공식을 구하세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li>반사 <span class="m" data-tex="F = [0\ 1;\ 1\ 0]">F = [0\ 1;\ 1\ 0]</span>, projection <span class="m" data-tex="P = [1\ 0;\ 0\ 0]">P = [1\ 0;\ 0\ 0]</span>.</li><li>먼저 F이므로 <span class="m" data-tex="PF = [0\ 1;\ 0\ 0]">PF = [0\ 1;\ 0\ 0]</span>: <span class="m" data-tex="T(x, y) = (y, 0)">T(x, y) = (y, 0)</span>.</li></ol></details></div>
   <div class="prob"><p class="q"><b>P5.</b> <span class="m" data-tex="A = [1\ {-1}\ 2;\ {-2}\ 2\ {-4}]">A = [1\ {-1}\ 2;\ {-2}\ 2\ {-4}]</span>인 <span class="m" data-tex="T: \R^3 \to \R^2">T: \R^3 \to \R^2</span>의 kernel과 range를 구하고, one-to-one인지 onto인지 말하세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="R_2 + 2R_1">R_2 + 2R_1</span> → 0행. pivot 하나 (rank 1).</li><li>kernel: <span class="m" data-tex="x - y + 2z = 0">x - y + 2z = 0</span>, 평면 <span class="m" data-tex="\{s(1, 1, 0) + t(-2, 0, 1)\}">\{s(1, 1, 0) + t(-2, 0, 1)\}</span>. range: <span class="m" data-tex="(1, -2)">(1, -2)</span> 방향 직선.</li><li>one-to-one 아님 (kernel ≠ 0), onto 아님 (range가 직선).</li></ol></details></div>
@@ -350,22 +350,22 @@
   <h2 data-short="시험 대비"><span class="no">9</span>시험 대비 문제</h2>
   <div class="tip"><p class="tag">이 장에서 시험에 잘 나오는 것</p><ul class="plain">
     <li>주어진 규칙이 선형인지 판정하기 (T(0) = 0, 덧셈, scalar 곱 중 하나가 깨지는 예 찾기).</li>
-    <li>T(<span class="m" data-tex="e_1">e₁</span>), T(<span class="m" data-tex="e_2">e₂</span>) 또는 다른 두 vector의 image에서 표준 행렬 만들기.</li>
-    <li>회전·반사·projection·shear의 행렬과 그 합성 (순서!).</li>
+    <li>T(<span class="m" data-tex="e_1">e₁</span>), T(<span class="m" data-tex="e_2">e₂</span>) 또는 다른 두 vector의 image에서 표준 matrix 만들기.</li>
+    <li>회전·반사·projection·shear의 matrix와 그 합성 (순서!).</li>
     <li>kernel과 range 구하기, one-to-one·onto 판정 (pivot 세기).</li>
-    <li>다른 basis에서의 행렬 <span class="m" data-tex="B^{-1}AB">B^{-1}AB</span>.</li>
+    <li>다른 basis에서의 matrix <span class="m" data-tex="B^{-1}AB">B^{-1}AB</span>.</li>
   </ul></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 선형인가 판정</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
-    <p class="q"><b>E1.</b> 다음 중 선형변환은? 이유나 반례를 쓰세요.</p>
+    <p class="q"><b>E1.</b> 다음 중 linear transformation은? 이유나 반례를 쓰세요.</p>
     <ol class="parts"><li><span class="m" data-tex="T(x, y) = (3x - y,\ x)">T(x, y) = (3x - y,\ x)</span></li><li><span class="m" data-tex="T(x, y) = (x^2,\ y)">T(x, y) = (x^2,\ y)</span></li><li><span class="m" data-tex="T(x, y, z) = (x + z,\ 0)">T(x, y, z) = (x + z,\ 0)</span></li><li><span class="m" data-tex="T(x, y) = (x + 2,\ y)">T(x, y) = (x + 2,\ y)</span></li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
-      <li>(a) 선형: 행렬 <span class="m" data-tex="[3\ {-1};\ 1\ 0]">[3\ {-1};\ 1\ 0]</span>로 쓸 수 있습니다 (확인: <span class="m" data-tex="T(2(1, 1)) = (4, 2) = 2T(1, 1)">T(2(1, 1)) = (4, 2) = 2T(1, 1)</span>).</li>
+      <li>(a) 선형: matrix <span class="m" data-tex="[3\ {-1};\ 1\ 0]">[3\ {-1};\ 1\ 0]</span>로 쓸 수 있습니다 (확인: <span class="m" data-tex="T(2(1, 1)) = (4, 2) = 2T(1, 1)">T(2(1, 1)) = (4, 2) = 2T(1, 1)</span>).</li>
       <li>(b) 선형 아님: <span class="m" data-tex="T(2(1, 1)) = (4, 2)">T(2(1, 1)) = (4, 2)</span>인데 <span class="m" data-tex="2T(1, 1) = (2, 2)">2T(1, 1) = (2, 2)</span>.</li>
-      <li>(c) 선형: 행렬 <span class="m" data-tex="[1\ 0\ 1;\ 0\ 0\ 0]">[1\ 0\ 1;\ 0\ 0\ 0]</span>. 출력이 0인 성분이 있어도 괜찮습니다.</li>
+      <li>(c) 선형: matrix <span class="m" data-tex="[1\ 0\ 1;\ 0\ 0\ 0]">[1\ 0\ 1;\ 0\ 0\ 0]</span>. 출력이 0인 component가 있어도 괜찮습니다.</li>
       <li>(d) 선형 아님: <span class="m" data-tex="T(\mathbf 0) = (2, 0) \ne \mathbf 0">T(\mathbf 0) = (2, 0) \ne \mathbf 0</span>.</li>
-    </ol><p class="pitfall"><b>자주 하는 실수</b> (c)처럼 0 성분이 있으면 선형이 아니라고 하는 것. 상수가 0이 아닌 수일 때만 (d) 문제가 됩니다.</p></details></div>
-  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 두 image에서 표준 행렬</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
-    <p class="q"><b>E2.</b> 선형변환 T가 <span class="m" data-tex="T(1, 1) = (3, 1)">T(1, 1) = (3, 1)</span>, <span class="m" data-tex="T(1, -1) = (1, 5)">T(1, -1) = (1, 5)</span>를 만족합니다. T의 표준 행렬을 구하세요.</p>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> (c)처럼 0 component가 있으면 선형이 아니라고 하는 것. 상수가 0이 아닌 수일 때만 (d) 문제가 됩니다.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 두 image에서 표준 matrix</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
+    <p class="q"><b>E2.</b> linear transformation T가 <span class="m" data-tex="T(1, 1) = (3, 1)">T(1, 1) = (3, 1)</span>, <span class="m" data-tex="T(1, -1) = (1, 5)">T(1, -1) = (1, 5)</span>를 만족합니다. T의 표준 matrix를 구하세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li><span class="m" data-tex="\mathbf e_1 = \tfrac12[(1, 1) + (1, -1)]">\mathbf e_1 = \tfrac12[(1, 1) + (1, -1)]</span>, <span class="m" data-tex="\mathbf e_2 = \tfrac12[(1, 1) - (1, -1)]">\mathbf e_2 = \tfrac12[(1, 1) - (1, -1)]</span>.</li>
       <li>선형이니 <span class="m" data-tex="T(\mathbf e_1) = \tfrac12[(3, 1) + (1, 5)] = (2, 3)">T(\mathbf e_1) = \tfrac12[(3, 1) + (1, 5)] = (2, 3)</span>, <span class="m" data-tex="T(\mathbf e_2) = \tfrac12[(3, 1) - (1, 5)] = (1, -2)">T(\mathbf e_2) = \tfrac12[(3, 1) - (1, 5)] = (1, -2)</span>.</li>
@@ -380,15 +380,15 @@
       <li>(b) pivot column인 원래 A의 column 1, 3: <span class="m" data-tex="\{(1, 2, 3),\ (-1, 1, 0)\}">\{(1, 2, 3),\ (-1, 1, 0)\}</span>.</li>
       <li>(c) <span class="m" data-tex="(1, 2, 3) + (-1, 1, 0) = (0, 3, 3)">(1, 2, 3) + (-1, 1, 0) = (0, 3, 3)</span>이니 있습니다 (x = (1, 0, 1)).</li>
       <li>(d) rank 2 &lt; 3: one-to-one도 onto도 아닙니다.</li>
-    </ol><p class="pitfall"><b>자주 하는 실수</b> range의 basis로 RREF의 column을 쓰는 것. 행 연산은 column space를 바꾸므로 원래 A의 pivot column을 써야 합니다.</p></details></div>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> range의 basis로 RREF의 column을 쓰는 것. row operation은 column space를 바꾸므로 원래 A의 pivot column을 써야 합니다.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 합성의 순서</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
-    <p class="q"><b>E4.</b> T = 90° 회전, S = x축에 대한 반사입니다. <span class="m" data-tex="S \circ T">S \circ T</span>와 <span class="m" data-tex="T \circ S">T \circ S</span>의 행렬을 구하고 각각이 어떤 변환인지 말하세요.</p>
+    <p class="q"><b>E4.</b> T = 90° 회전, S = x축에 대한 반사입니다. <span class="m" data-tex="S \circ T">S \circ T</span>와 <span class="m" data-tex="T \circ S">T \circ S</span>의 matrix를 구하고 각각이 어떤 transformation인지 말하세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li><span class="m" data-tex="R = [0\ {-1};\ 1\ 0]">R = [0\ {-1};\ 1\ 0]</span>, <span class="m" data-tex="F = [1\ 0;\ 0\ {-1}]">F = [1\ 0;\ 0\ {-1}]</span>.</li>
       <li><span class="m" data-tex="S \circ T">S \circ T</span>: 먼저 R → <span class="m" data-tex="FR = [0\ {-1};\ {-1}\ 0]">FR = [0\ {-1};\ {-1}\ 0]</span>: 직선 y = −x에 대한 반사.</li>
       <li><span class="m" data-tex="T \circ S">T \circ S</span>: 먼저 F → <span class="m" data-tex="RF = [0\ 1;\ 1\ 0]">RF = [0\ 1;\ 1\ 0]</span>: 직선 y = x에 대한 반사. 둘은 다릅니다.</li>
-    </ol><p class="pitfall"><b>자주 하는 실수</b> <span class="m" data-tex="S \circ T">S \circ T</span>를 RF로 쓰는 것 (읽는 순서대로 곱하기). 먼저 하는 변환 T = R의 행렬이 오른쪽이라 FR입니다.</p></details></div>
-  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 다른 basis의 행렬</span><span class="chip lvl">★★★</span><span class="chip">약 12분</span></p>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> <span class="m" data-tex="S \circ T">S \circ T</span>를 RF로 쓰는 것 (읽는 순서대로 곱하기). 먼저 하는 transformation T = R의 matrix가 오른쪽이라 FR입니다.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 다른 basis의 matrix</span><span class="chip lvl">★★★</span><span class="chip">약 12분</span></p>
     <p class="q"><b>E5.</b> <span class="m" data-tex="A = [1\ 2;\ 2\ 1]">A = [1\ 2;\ 2\ 1]</span>, <span class="m" data-tex="B = \{(1, 1), (1, -1)\}">B = \{(1, 1), (1, -1)\}</span>.</p>
     <ol class="parts"><li><span class="m" data-tex="[T]_B = B^{-1}AB">[T]_B = B^{-1}AB</span>를 구하세요.</li><li>T가 하는 일을 B 방향으로 설명하세요.</li><li><span class="m" data-tex="[\mathbf x]_B = (2, 1)">[\mathbf x]_B = (2, 1)</span>이면 <span class="m" data-tex="[T(\mathbf x)]_B">[T(\mathbf x)]_B</span>와 <span class="m" data-tex="T(\mathbf x)">T(\mathbf x)</span>는?</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
@@ -398,27 +398,27 @@
     </ol><p class="pitfall"><b>자주 하는 실수</b> <span class="m" data-tex="BAB^{-1}">BAB^{-1}</span>로 순서를 바꾸는 것. B 좌표를 먼저 보통 좌표로 (B), 그다음 A, 마지막에 B⁻¹: 오른쪽부터 <span class="m" data-tex="B^{-1}AB">B^{-1}AB</span>.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 참/거짓과 이유</span><span class="chip lvl">★★</span><span class="chip">약 6분</span></p>
     <p class="q"><b>E6.</b> 참이면 이유를, 거짓이면 반례를 드세요.</p>
-    <ol class="parts"><li>선형변환 ℝ² → ℝ²은 모든 직선을 직선으로 보낸다.</li><li>ℝ³ → ℝ³인 선형변환이 one-to-one이면 onto이다.</li><li>ℝ² → ℝ³인 선형변환은 onto일 수 있다.</li><li>모든 선형변환은 <span class="m" data-tex="T(\mathbf 0) = \mathbf 0">T(\mathbf 0) = \mathbf 0</span>.</li></ol>
+    <ol class="parts"><li>linear transformation ℝ² → ℝ²은 모든 직선을 직선으로 보낸다.</li><li>ℝ³ → ℝ³인 linear transformation이 one-to-one이면 onto이다.</li><li>ℝ² → ℝ³인 linear transformation은 onto일 수 있다.</li><li>모든 linear transformation은 <span class="m" data-tex="T(\mathbf 0) = \mathbf 0">T(\mathbf 0) = \mathbf 0</span>.</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li>(a) 거짓: <span class="m" data-tex="A = [1\ 1;\ 1\ 1]">A = [1\ 1;\ 1\ 1]</span>은 직선 y = −x 전체를 점 0으로 보냅니다 (<span class="m" data-tex="A(1, -1) = \mathbf 0">A(1, -1) = \mathbf 0</span>). 직선은 직선이나 점으로 갑니다.</li>
-      <li>(b) 참: 정사각 행렬에서 모든 column에 pivot이면 모든 행에도 pivot.</li>
-      <li>(c) 거짓: 3 × 2 행렬은 pivot이 많아야 2개라 세 행을 다 채울 수 없습니다.</li>
+      <li>(b) 참: 정사각 matrix에서 모든 column에 pivot이면 모든 행에도 pivot.</li>
+      <li>(c) 거짓: 3 × 2 matrix는 pivot이 많아야 2개라 세 행을 다 채울 수 없습니다.</li>
       <li>(d) 참: <span class="m" data-tex="T(\mathbf 0) = T(0 \cdot \mathbf 0) = 0 \cdot T(\mathbf 0) = \mathbf 0">T(\mathbf 0) = T(0 \cdot \mathbf 0) = 0 \cdot T(\mathbf 0) = \mathbf 0</span>.</li>
-    </ol><p class="pitfall"><b>자주 하는 실수</b> (b)를 정사각이 아닌 경우에도 쓰는 것. 'one-to-one ⇔ onto'는 정사각 행렬에서만 성립합니다.</p></details></div>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> (b)를 정사각이 아닌 경우에도 쓰는 것. 'one-to-one ⇔ onto'는 정사각 matrix에서만 성립합니다.</p></details></div>
 </section>
 
 <!-- 10 -->
 <section id="sm">
   <h2 data-short="MATLAB 실습"><span class="no">10</span>MATLAB 실습</h2>
-  <p class="note">UMD MATH 240은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. 기대값은 같은 계산을 Python (tools/ch12_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
-  <div class="prob"><p class="q"><b>M1.</b> <b class="qt">집 모양 옮기기</b> 꼭짓점을 column으로 모은 행렬에 변환 행렬을 곱합니다.</p>
+  <p class="note">UMD MATH 240은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. expected value는 같은 계산을 Python (tools/ch12_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
+  <div class="prob"><p class="q"><b>M1.</b> <b class="qt">집 모양 옮기기</b> 꼭짓점을 column으로 모은 matrix에 transformation matrix를 곱합니다.</p>
     <div class="codebox"><pre>H = [0 1 1 0.5 0 0;      % x 좌표 / x coordinates
      0 0 1 1.5 1 0];     % y 좌표 / y coordinates
 A = [1 0.5; 0 1];        % shear
 AH = A * H
 plot(H(1,:), H(2,:), 'k--', AH(1,:), AH(2,:), 'r', 'LineWidth', 2)
 axis equal; grid on</pre></div>
-    <details><summary>기대값</summary><p class="mlout">AH = 0  1  1.5  1.25  0.5  0
+    <details><summary>expected value</summary><p class="mlout">AH = 0  1  1.5  1.25  0.5  0
      0  0  1    1.5   1    0</p><p>지붕 꼭대기 (0.5, 1.5)는 (1.25, 1.5)로: 높이에 비례해 오른쪽으로 밀립니다.</p></details></div>
   <div class="prob"><p class="q"><b>M2.</b> <b class="qt">합성의 순서</b> 90° 회전 R과 shear H를 두 순서로 곱합니다.</p>
     <div class="codebox"><pre>R = [0 -1; 1 0];  H = [1 1; 0 1];
@@ -426,20 +426,20 @@ HR = H * R          % 회전 다음 shear / rotate, then shear
 RH = R * H          % shear 다음 회전 / shear, then rotate
 same = isequal(HR, RH)
 inv(HR) - inv(R) * inv(H)   % (HR)^-1 = R^-1 H^-1</pre></div>
-    <details><summary>기대값</summary><p class="mlout">HR = 1 -1
+    <details><summary>expected value</summary><p class="mlout">HR = 1 -1
      1  0
 RH = 0 -1
      1  1
 same = 0 (false)
 ans = 0 0; 0 0</p></details></div>
-  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">kernel과 range</b> E3의 행렬로 kernel, rank, b가 range에 있는지 확인합니다.</p>
+  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">kernel과 range</b> E3의 matrix로 kernel, rank, b가 range에 있는지 확인합니다.</p>
     <div class="codebox"><pre>A = [1 2 -1; 2 4 1; 3 6 0];
 K = null(A, 'r')                % kernel basis (유리수 꼴) / kernel basis, rational form
 r = rank(A)
 b = [0; 3; 3];
 inRange = rank([A b]) == rank(A) % 같으면 b가 range에 있음 / equal ⇒ b in range
 x = A(:, [1 3]) \ b             % pivot column으로 풀기 / solve with the pivot columns</pre></div>
-    <details><summary>기대값</summary><p class="mlout">K = -2  1  0  (column)
+    <details><summary>expected value</summary><p class="mlout">K = -2  1  0  (column)
 r = 2
 inRange = 1 (true)
 x = 1  1   (b = column 1 + column 3)</p></details></div>
@@ -453,7 +453,7 @@ x = 1  1   (b = column 1 + column 3)</p></details></div>
     <thead><tr><th class="num">§</th><th>기억할 것</th></tr></thead>
     <tbody>
       <tr><td class="num">1</td><td>선형 = 덧셈과 scalar 곱을 지킴; 원점 고정, 격자선은 곧고 평행하고 같은 간격.</td></tr>
-      <tr><td class="num">2</td><td>표준 행렬 <span class="m" data-tex="A = [\,T(\mathbf e_1)\ \ T(\mathbf e_2)\,]">A = [\,T(\mathbf e_1)\ \ T(\mathbf e_2)\,]</span>, <span class="m" data-tex="T(\mathbf x) = A\mathbf x">T(\mathbf x) = A\mathbf x</span>.</td></tr>
+      <tr><td class="num">2</td><td>표준 matrix <span class="m" data-tex="A = [\,T(\mathbf e_1)\ \ T(\mathbf e_2)\,]">A = [\,T(\mathbf e_1)\ \ T(\mathbf e_2)\,]</span>, <span class="m" data-tex="T(\mathbf x) = A\mathbf x">T(\mathbf x) = A\mathbf x</span>.</td></tr>
       <tr><td class="num">3</td><td>회전 (det 1), 반사 (det −1, <span class="m" data-tex="F^2 = I">F^2 = I</span>), shear (det 1), 늘이기 (det k), projection (det 0, <span class="m" data-tex="P^2 = P">P^2 = P</span>).</td></tr>
       <tr><td class="num">4</td><td><span class="m" data-tex="\ker T = \operatorname{Nul} A">\ker T = \operatorname{Nul} A</span>, <span class="m" data-tex="\operatorname{range} T = \operatorname{Col} A">\operatorname{range} T = \operatorname{Col} A</span>; 같은 출력 ⇔ 차이가 kernel에.</td></tr>
       <tr><td class="num">5</td><td>one-to-one ⇔ column마다 pivot; onto ⇔ 행마다 pivot; 정사각이면 둘이 같다.</td></tr>
@@ -474,9 +474,9 @@ x = 1  1   (b = column 1 + column 3)</p></details></div>
       <tr><td>ker T</td><td>kernel</td><td>0으로 가는 입력 전체 (Nul A)</td></tr>
       <tr><td>range T</td><td>range, image</td><td>닿는 출력 전체 (Col A)</td></tr>
       <tr><td>1-1, onto</td><td>one-to-one (injective), onto (surjective)</td><td>출력마다 입력 하나 이하; 모든 출력에 닿음</td></tr>
-      <tr><td>S ∘ T</td><td>composition</td><td>T 다음 S, 행렬 BA</td></tr>
-      <tr><td><span class="m" data-tex="[\mathbf x]_B">[\mathbf x]_B</span>, <span class="m" data-tex="[T]_B">[T]_B</span></td><td>coordinate vector, matrix relative to B</td><td>B 좌표, B 좌표로 적은 행렬</td></tr>
-      <tr><td>B⁻¹AB</td><td>similar matrix</td><td>같은 변환을 다른 basis로</td></tr>
+      <tr><td>S ∘ T</td><td>composition</td><td>T 다음 S, matrix BA</td></tr>
+      <tr><td><span class="m" data-tex="[\mathbf x]_B">[\mathbf x]_B</span>, <span class="m" data-tex="[T]_B">[T]_B</span></td><td>coordinate vector, matrix relative to B</td><td>B 좌표, B 좌표로 적은 matrix</td></tr>
+      <tr><td>B⁻¹AB</td><td>similar matrix</td><td>같은 transformation을 다른 basis로</td></tr>
     </tbody>
   </table></div>
   <p class="note">다음 장: 13장 eigenvalue와 eigenvector. 7절에서 본 '늘이기만 하는 방향'을 찾는 방법, <span class="m" data-tex="A\mathbf v = \lambda\mathbf v">A\mathbf v = \lambda\mathbf v</span>와 <span class="m" data-tex="\det(A - \lambda I) = 0">\det(A - \lambda I) = 0</span>을 그림에서 유도합니다.</p>

@@ -4,7 +4,7 @@
 (function () {
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const byN = Object.fromEntries(LA_PLAN.map(c => [c.n, c]));
-  // 글자 폭 어림 (한글은 넓다) / rough text width (Korean is wide)
+  // 글자 폭 estimate (한글은 넓다) / rough text width (Korean is wide)
   const wid = (s, fs) => [...s].reduce((a, ch) => a + (/[가-힣]/.test(ch) ? fs * 0.98 : /[A-Z]/.test(ch) ? fs * 0.66 : fs * 0.54), 0);
   function wrap(s, max, fs) {
     if (wid(s, fs) <= max) return [s];

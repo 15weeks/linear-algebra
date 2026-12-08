@@ -14,8 +14,8 @@
 <main>
 <header class="ch-head">
   <p class="kicker">MATH240 LINEAR ALGEBRA · 차례</p>
-  <h1>선형대수를 그림으로</h1>
-  <p class="lead">미국 대학의 선형대수 입문 과목을 15장짜리 책으로 만든 공부 page입니다. 다루는 주제는 University of Maryland의 MATH 240 (Introduction to Linear Algebra) 강의 소개 page에 있는 주제 목록 일곱 묶음 (연립일차방정식 · determinant · 2·3차원 vector · vector space · 선형변환 · eigenvalue와 eigenvector · 응용)을 15주로 나눈 것입니다. 원칙은 두 가지입니다: <b>그림이 먼저</b> (점과 vector는 끌고, 3D 그림은 돌리고, 소거는 한 단계씩 넘겨 봅니다), 그리고 <b>식은 개념에서 유도</b> (번호 붙은 단계 그림과 같은 색으로 칠한 식). 장마다 질문 → 그림 → 유도 → 말로 하면 → 계산 예제 → 연습 문제 → 시험 대비 문제 → MATLAB 실습 순서입니다.</p>
+  <h1>Linear algebra를 그림으로</h1>
+  <p class="lead">미국 대학의 linear algebra 입문 과목을 15장짜리 책으로 만든 공부 page입니다. 다루는 주제는 University of Maryland의 MATH 240 (Introduction to Linear Algebra) 강의 소개 page에 있는 주제 목록 일곱 묶음 (연립일차방정식 · determinant · 2·3차원 vector · vector space · linear transformation · eigenvalue와 eigenvector · 응용)을 15주로 나눈 것입니다. 원칙은 두 가지입니다: <b>그림이 먼저</b> (점과 vector는 끌고, 3D 그림은 돌리고, elimination은 한 단계씩 넘겨 봅니다), 그리고 <b>식은 개념에서 유도</b> (번호 붙은 단계 그림과 같은 색으로 칠한 식). 장마다 질문 → 그림 → 유도 → 쉽게 말하면 → 계산 예제 → 연습 문제 → 시험 대비 문제 → MATLAB 실습 순서입니다.</p>
   <div class="stage mapstage" id="homeMap"></div>
 </header>
 
@@ -55,13 +55,13 @@
   <h2 data-short="한 절을 읽는 법"><span class="no">§</span>한 절을 읽는 법</h2>
   <div class="cmp">
     <div><h4>① 질문</h4><p>이 절이 답하는 물음 하나.</p></div>
-    <div><h4>② 그림</h4><p>점과 vector는 끌고, 3D 그림은 돌리고, 소거는 단추로 한 단계씩. '해 볼 것' 목록을 따라가세요.</p></div>
+    <div><h4>② 그림</h4><p>점과 vector는 끌고, 3D 그림은 돌리고, elimination은 button으로 한 단계씩. '해 볼 것' 목록을 따라가세요.</p></div>
     <div><h4>③ 유도 띠</h4><p>식이 나오는 길을 ①②③ 단계 그림으로. 단계마다의 식 조각이 큰 식에서 같은 색입니다.</p></div>
-    <div><h4>④ 말로 하면</h4><p>식을 문장으로 다시 읽습니다.</p></div>
+    <div><h4>④ 쉽게 말하면</h4><p>식을 문장으로 다시 읽습니다.</p></div>
     <div><h4>⑤ 계산 예제</h4><p>숫자를 넣은 계산. 모든 숫자는 <code>tools/chNN_numbers.py</code> (Python)로 다시 계산했습니다.</p></div>
     <div><h4>⑥ 기억할 한 줄</h4><p>절의 결론. 장 끝의 정리에 다시 모읍니다.</p></div>
   </div>
-  <p class="note">색 약속 (모든 장): 첫째 식·column·미지수는 주황, 둘째는 초록, 셋째는 파랑, 오른쪽 b는 빨강, 해나 특별한 vector는 보라, 결과는 검정 (어두운 화면에서는 흰색). 행렬 안의 파란 테두리는 pivot, 칠한 행은 방금 바뀐 행입니다.</p>
+  <p class="note">색 약속 (모든 장): 첫째 식·column·미지수는 주황, 둘째는 초록, 셋째는 파랑, 오른쪽 b는 빨강, 해나 특별한 vector는 보라, 결과는 검정 (어두운 화면에서는 흰색). matrix 안의 파란 테두리는 pivot, 칠한 행은 방금 바뀐 행입니다.</p>
 </section>
 
 <section id="howto">
@@ -71,13 +71,13 @@
     <tbody>
       <tr><td>점·vector 옮기기</td><td>둥근 테두리가 있는 점을 끕니다 (손가락도 됨).</td></tr>
       <tr><td>3D 그림 돌리기</td><td>빈 곳을 마우스로 끌기 (손가락은 옆으로), 두 번 누르면 처음 각도. 그림을 누른 뒤 화살표 key도 됩니다.</td></tr>
-      <tr><td>소거 한 단계씩</td><td>'다음 ▶', '◀ 이전', '⏮ 처음' 단추. 행렬, 식, 3D 그림이 함께 바뀝니다.</td></tr>
-      <tr><td>언어 바꾸기</td><td>왼쪽 메뉴 맨 위의 English / 한국어 단추.</td></tr>
+      <tr><td>elimination 한 단계씩</td><td>'다음 ▶', '◀ 이전', '⏮ 처음' button. matrix, 식, 3D 그림이 함께 바뀝니다.</td></tr>
+      <tr><td>언어 바꾸기</td><td>왼쪽 메뉴 맨 위의 English / 한국어 button.</td></tr>
       <tr><td>연습 문제 풀이</td><td>문제 아래 '풀이 보기'를 누릅니다. 먼저 풀어 보고 여세요.</td></tr>
-      <tr><td>MATLAB 실습</td><td>code 상자의 '복사' 단추로 MATLAB에 붙여 넣습니다. 기대값은 code 아래에 있습니다 (Python으로 같은 계산을 해서 확인).</td></tr>
+      <tr><td>MATLAB 실습</td><td>code 상자의 '복사' button으로 MATLAB에 붙여 넣습니다. expected value는 code 아래에 있습니다 (Python으로 같은 계산을 해서 확인).</td></tr>
     </tbody>
   </table></div>
-  <p class="note">그림은 모두 새로 그렸습니다. 교과서나 web의 그림은 복사하지 않았습니다. vector는 굵은 글자 (<b>a</b>), 행렬은 대문자 (A), 행 연산은 <span class="m" data-tex="R_2 \to R_2 - 2R_1">R_2 \to R_2 - 2R_1</span>처럼 씁니다.</p>
+  <p class="note">그림은 모두 새로 그렸습니다. 교과서나 web의 그림은 복사하지 않았습니다. vector는 굵은 글자 (<b>a</b>), matrix는 대문자 (A), row operation은 <span class="m" data-tex="R_2 \to R_2 - 2R_1">R_2 \to R_2 - 2R_1</span>처럼 씁니다.</p>
 </section>
 </main>
 </div>

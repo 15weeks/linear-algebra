@@ -1,7 +1,7 @@
 /* 6장 Dot product와 projection: 그림 code (la.js, la3d.js, la2d.js 다음에 읽는다)
    Chapter 6, Dot Products and Projections: figure code (loaded after la.js, la3d.js and la2d.js)
-   색 약속 / colour code: 1–2절 성분 x, y, z = 주황 (c.miss), 초록 (c.ok), 파랑 (c.sig);
-   3절부터 a = 주황 (c.miss), b = 빨강 (c.fa), 그림자 p = 보라 (c.vio), 오차 e = 초록 (c.ok), 법선 n = 파랑 (c.sig)
+   색 약속 / colour code: 1–2절 component x, y, z = 주황 (c.miss), 초록 (c.ok), 파랑 (c.sig);
+   3절부터 a = 주황 (c.miss), b = 빨강 (c.fa), 그림자 p = 보라 (c.vio), 오차 e = 초록 (c.ok), normal n = 파랑 (c.sig)
    from section 3: a = orange, b = red, shadow p = violet, error e = green, normal n = blue */
 "use strict";
 
@@ -162,7 +162,7 @@ function planeBasis(n) {
   upd();
 })();
 
-/* ---------- §4 각과 직교 / angles and orthogonality ---------- */
+/* ---------- §4 각과 orthogonality / angles and orthogonality ---------- */
 (function () {
   let A = [3, 1], B = [-1, 3];
   const th = () => Math.acos(clamp(V2.dot(A, B) / (V2.len(A) * V2.len(B)), -1, 1)) * DEG6;
@@ -261,7 +261,7 @@ function planeBasis(n) {
   upd();
 })();
 
-/* ---------- §6 법선과 평면 / normals and planes ---------- */
+/* ---------- §6 normal과 평면 / normals and planes ---------- */
 (function () {
   const P0 = [1, 2, 1];
   let n = [2, -1, 3], s = 1, t = 0.5;
@@ -277,9 +277,9 @@ function planeBasis(n) {
     S.point(X, { r: 5.5, fill: c.ink }); S.label(X, "X", { color: c.ink, size: 13, dx: 8, dy: -10 });
   }, { az: 35, el: 22, range: 2.7, center: [1, 1.8, 1.1] });
   function upd() {
-    if (V3.len(n) < 1e-9) { readMix("r6", [tr("n = 0이면 방향이 없어 평면이 정해지지 않습니다. 성분 하나를 0이 아니게 바꾸세요.", "With n = 0 there is no direction and no plane; make one component nonzero.")]); return; }
+    if (V3.len(n) < 1e-9) { readMix("r6", [tr("n = 0이면 방향이 없어 평면이 정해지지 않습니다. component 하나를 0이 아니게 바꾸세요.", "With n = 0 there is no direction and no plane; make one component nonzero.")]); return; }
     const [a, b] = planeBasis(n), X = V3.add(P0, V3.add(V3.mul(a, s), V3.mul(b, t))), dd = V3.dot(n, P0);
-    readMix("r6", [{ tex: eqLhs(n, ["x", "y", "z"]) + " = " + numTex(dd) }, "   ", tr("(계수 = n)", "(coefficients = n)"), { br: true },
+    readMix("r6", [{ tex: eqLhs(n, ["x", "y", "z"]) + " = " + numTex(dd) }, "   ", tr("(coefficient = n)", "(coefficients = n)"), { br: true },
       { tex: "\\Cb{\\mathbf n}\\cdot(X - P_0) = " + vT(n) + "\\cdot" + vT(V3.sub(X, P0).map(x => +x.toFixed(2))) + " = " + numTex(V3.dot(n, V3.sub(X, P0)), 3) }]);
   }
   bindRange("i6a", "o6a", x => fx(x, 0), x => { n[0] = x; f.repaint(); upd(); });

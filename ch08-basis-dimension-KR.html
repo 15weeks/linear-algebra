@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>MATH240 8장 · 일차독립, basis, dimension</title>
+<title>MATH240 8장 · linear independence, basis, dimension</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/katex/katex.min.css">
@@ -14,15 +14,15 @@
 <main>
 <header class="ch-head">
   <p class="kicker">MATH240 LINEAR ALGEBRA · 8장 · PART IV · WEEK 8</p>
-  <h1>일차독립, basis, dimension</h1>
+  <h1>Linear independence, basis, dimension</h1>
   <p class="topic">Linear independence (군더더기 vector가 없음), Ax = 0으로 판정, basis = span + 독립, basis로 읽는 좌표, dimension, Col A와 Nul A의 basis, 좌표 바꾸기</p>
-  <p class="lead">7장에서 vector 몇 개가 만드는 공간 (span)과 subspace를 봤습니다. 이 장의 질문은 '그 공간을 만드는 데 vector가 몇 개 꼭 필요한가'입니다. 군더더기가 하나도 없는 묶음이 <b>linearly independent</b>, 공간을 다 만들면서 군더더기도 없는 묶음이 <b>basis</b>, 그 개수가 <b>dimension</b>입니다. basis가 있으면 공간의 모든 점에 주소 (좌표)가 하나씩 붙습니다. 이 장의 색: 첫째 vector는 <span class="c-miss"><span class="ck"></span>주황</span>, 둘째는 <span class="c-ok"><span class="ck"></span>초록</span>, 셋째는 <span class="c-sig"><span class="ck"></span>파랑</span>, 목표 vector x는 <span class="c-fa"><span class="ck"></span>빨강</span>, 0을 만드는 조합 (종속 관계)과 부피는 <span class="c-vio"><span class="ck"></span>보라</span>입니다. 그림에서 '검정'이라 부르는 선과 점은 어두운 화면에서는 흰색으로 보입니다.</p>
+  <p class="lead">7장에서 vector 몇 개가 만드는 공간 (span)과 subspace를 봤습니다. 이 장의 질문은 '그 공간을 만드는 데 vector가 몇 개 꼭 필요한가'입니다. redundant가 하나도 없는 묶음이 <b>linearly independent</b>, 공간을 다 만들면서 redundant도 없는 묶음이 <b>basis</b>, 그 개수가 <b>dimension</b>입니다. basis가 있으면 공간의 모든 점에 주소 (좌표)가 하나씩 붙습니다. 이 장의 색: 첫째 vector는 <span class="c-miss"><span class="ck"></span>주황</span>, 둘째는 <span class="c-ok"><span class="ck"></span>초록</span>, 셋째는 <span class="c-sig"><span class="ck"></span>파랑</span>, 목표 vector x는 <span class="c-fa"><span class="ck"></span>빨강</span>, 0을 만드는 조합 (종속 관계)과 부피는 <span class="c-vio"><span class="ck"></span>보라</span>입니다. 그림에서 '검정'이라 부르는 선과 점은 어두운 화면에서는 흰색으로 보입니다.</p>
   <div class="stage mapstage">
     <svg viewBox="0 0 780 214" role="img" aria-label="8장 지도" style="font-family: var(--sans);">
       <defs><marker id="m8a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
       <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">8장 지도 (상자를 누르면 그 절로 갑니다)</text>
       <text x="16" y="44" font-size="11.5" font-weight="700" fill="var(--sig)">독립과 basis</text>
-      <a href="#s1"><rect x="16" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">군더더기 없음</text><text x="101" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">① 일차독립</text></a>
+      <a href="#s1"><rect x="16" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">redundant 없음</text><text x="101" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">① linear independence</text></a>
       <a href="#s2"><rect x="206" y="52" width="170" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="291" y="76" font-size="11" text-anchor="middle" fill="var(--ink)">Ac = 0 → c = 0 ?</text><text x="291" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② 판정</text></a>
       <a href="#s3"><rect x="396" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">span + 독립</text><text x="481" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">③ Basis</text></a>
       <text x="16" y="136" font-size="11.5" font-weight="700" fill="var(--fa)">주소와 크기</text>
@@ -39,27 +39,27 @@
 
 <!-- 1 -->
 <section id="s1">
-  <h2 data-short="일차독립"><span class="no">1</span>Linear independence: 군더더기가 없다</h2>
+  <h2 data-short="Linear independence"><span class="no">1</span>Linear independence: redundant가 없다</h2>
   <div class="ask"><p class="tag">질문</p><p>vector 셋 <span class="m" data-tex="\mathbf v_1, \mathbf v_2, \mathbf v_3">\mathbf v_1, \mathbf v_2, \mathbf v_3</span>가 있을 때, 셋째가 앞의 둘로 이미 만들어진다면 셋째는 쓸모가 있을까요? 그림으로는 언제 그렇게 될까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt>linearly independent</dt><dd><span class="m" data-tex="c_1\mathbf v_1 + \cdots + c_k\mathbf v_k = \mathbf 0">c_1\mathbf v_1 + \cdots + c_k\mathbf v_k = \mathbf 0</span>이 <span class="m" data-tex="c_1 = \cdots = c_k = 0">c_1 = \cdots = c_k = 0</span>일 때만 성립. 어느 vector도 나머지로 만들 수 없음.</dd>
-    <dt>linearly dependent</dt><dd>0이 아닌 <span class="m" data-tex="c">c</span>로 0을 만들 수 있음 (종속 관계, dependency relation). 그 관계에서 계수가 0이 아닌 vector 하나는 나머지로 만들어집니다.</dd>
+    <dt>linearly dependent</dt><dd>0이 아닌 <span class="m" data-tex="c">c</span>로 0을 만들 수 있음 (종속 관계, dependency relation). 그 관계에서 coefficient가 0이 아닌 vector 하나는 나머지로 만들어집니다.</dd>
     <dt>span</dt><dd>vector들의 모든 linear combination이 이루는 집합 (7장).</dd>
   </dl></div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
-      <li>회색 평면은 <span class="m" data-tex="\mathbf v_1, \mathbf v_2">\mathbf v_1, \mathbf v_2</span>의 span입니다. 파란 <span class="m" data-tex="\mathbf v_3 = (1, 2, h)">\mathbf v_3 = (1, 2, h)</span>의 h를 움직여 보세요. 보라 상자 (세 vector가 만드는 평행육면체)의 부피가 <span class="m" data-tex="|h - 3|">|h - 3|</span>입니다.</li>
+      <li>회색 평면은 <span class="m" data-tex="\mathbf v_1, \mathbf v_2">\mathbf v_1, \mathbf v_2</span>의 span입니다. 파란 <span class="m" data-tex="\mathbf v_3 = (1, 2, h)">\mathbf v_3 = (1, 2, h)</span>의 h를 움직여 보세요. 보라 상자 (세 vector가 만드는 parallelepiped)의 부피가 <span class="m" data-tex="|h - 3|">|h - 3|</span>입니다.</li>
       <li>h = 3이면 <span class="m" data-tex="\mathbf v_3">\mathbf v_3</span>가 평면 안으로 들어가고 상자가 납작해집니다: 종속, <span class="m" data-tex="\mathbf v_3 = \mathbf v_1 + 2\mathbf v_2">\mathbf v_3 = \mathbf v_1 + 2\mathbf v_2</span>.</li>
       <li>보라 점선은 <span class="m" data-tex="\mathbf v_3">\mathbf v_3</span>의 끝에서 평면까지의 높이 <span class="m" data-tex="h - 3">h - 3</span>입니다. 빈 곳을 끌어 돌려 보세요.</li>
     </ol></div>
     <div class="ctl">
       <label>h <input type="range" id="i1h" min="0" max="5" step="0.25" value="4.5"><output id="o1h"></output></label>
     </div>
-    <canvas id="cv1" aria-label="두 vector의 평면과 셋째 vector, 세 vector가 만드는 평행육면체의 3D 그림"></canvas>
+    <canvas id="cv1" aria-label="두 vector의 평면과 셋째 vector, 세 vector가 만드는 parallelepiped의 3D 그림"></canvas>
     <div class="read tex" id="r1" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="c_1\Co{\mathbf v_1} + c_2\Cg{\mathbf v_2} + c_3\Cb{\mathbf v_3} = \mathbf 0 \;\;\Longrightarrow\;\; c_1 = c_2 = c_3 = 0 \qquad (\text{independent})"></div>
-  <p class="say">말로 하면: 독립이란 '0을 만드는 방법이 모두 0배뿐'이라는 뜻입니다. 0이 아닌 계수로 0을 만들 수 있으면, 그 식을 풀어 한 vector를 나머지로 쓸 수 있습니다. 그 vector는 span을 넓히지 못하는 군더더기입니다. 3차원에서 세 vector가 독립이면 세 vector가 만드는 상자에 부피가 있고, 종속이면 상자가 평면이나 직선으로 납작해집니다.</p>
+  <p class="say">쉽게 말하면: 독립이란 '0을 만드는 방법이 모두 0배뿐'이라는 뜻입니다. 0이 아닌 coefficient로 0을 만들 수 있으면, 그 식을 풀어 한 vector를 나머지로 쓸 수 있습니다. 그 vector는 span을 넓히지 못하는 redundant입니다. 3차원에서 세 vector가 독립이면 세 vector가 만드는 상자에 부피가 있고, 종속이면 상자가 평면이나 직선으로 납작해집니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li><span class="m" data-tex="\mathbf v_1 = (1, 0, 1)">\mathbf v_1 = (1, 0, 1)</span>, <span class="m" data-tex="\mathbf v_2 = (0, 1, 1)">\mathbf v_2 = (0, 1, 1)</span>, <span class="m" data-tex="\mathbf v_3 = (1, 2, h)">\mathbf v_3 = (1, 2, h)</span>: <span class="m" data-tex="\det[\mathbf v_1\ \mathbf v_2\ \mathbf v_3] = h - 3">\det[\mathbf v_1\ \mathbf v_2\ \mathbf v_3] = h - 3</span> (5장). h = 3이면 0이라 종속이고, 실제로 <span class="m" data-tex="\mathbf v_1 + 2\mathbf v_2 = (1, 2, 3) = \mathbf v_3">\mathbf v_1 + 2\mathbf v_2 = (1, 2, 3) = \mathbf v_3</span>, 즉 <span class="m" data-tex="\mathbf v_1 + 2\mathbf v_2 - \mathbf v_3 = \mathbf 0">\mathbf v_1 + 2\mathbf v_2 - \mathbf v_3 = \mathbf 0</span>.</li>
@@ -75,25 +75,25 @@
   <h2 data-short="판정"><span class="no">2</span>판정: Ax = 0의 해가 0뿐인가</h2>
   <div class="ask"><p class="tag">질문</p><p>vector가 셋, 넷이면 그림으로 판단하기 어렵습니다. 독립인지 아닌지를 계산으로 정하는 방법은?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
-    <dt><span class="m" data-tex="A = [\mathbf v_1\ \cdots\ \mathbf v_k]">A = [\mathbf v_1\ \cdots\ \mathbf v_k]</span></dt><dd>vector들을 column으로 세운 행렬. <span class="m" data-tex="A\mathbf c = c_1\mathbf v_1 + \cdots + c_k\mathbf v_k">A\mathbf c = c_1\mathbf v_1 + \cdots + c_k\mathbf v_k</span> (2장).</dd>
+    <dt><span class="m" data-tex="A = [\mathbf v_1\ \cdots\ \mathbf v_k]">A = [\mathbf v_1\ \cdots\ \mathbf v_k]</span></dt><dd>vector들을 column으로 세운 matrix. <span class="m" data-tex="A\mathbf c = c_1\mathbf v_1 + \cdots + c_k\mathbf v_k">A\mathbf c = c_1\mathbf v_1 + \cdots + c_k\mathbf v_k</span> (2장).</dd>
     <dt>trivial solution</dt><dd><span class="m" data-tex="A\mathbf c = \mathbf 0">A\mathbf c = \mathbf 0</span>의 해 <span class="m" data-tex="\mathbf c = \mathbf 0">\mathbf c = \mathbf 0</span>. 늘 있습니다 (4장).</dd>
     <dt>pivot column</dt><dd>echelon form에서 pivot이 있는 column. 없는 column = free variable.</dd>
   </dl></div>
-  <div class="derive" aria-label="독립 판정 유도 띠: 0을 만드는 조합, 행렬 식, row reduction">
+  <div class="derive" aria-label="독립 판정 유도 띠: 0을 만드는 조합, matrix 식, row reduction">
     <div class="dstep"><span class="dn">1</span><canvas id="d2a" aria-label="평면의 vector 셋"></canvas>
       <p class="dt">질문을 식으로: 0이 아닌 <span class="m" data-tex="c">c</span>로 <span class="m" data-tex="c_1\mathbf v_1 + c_2\mathbf v_2 + c_3\mathbf v_3 = \mathbf 0">c_1\mathbf v_1 + c_2\mathbf v_2 + c_3\mathbf v_3 = \mathbf 0</span>이 될까? 그림으로는 '출발점으로 돌아오는 사슬'이 있나.</p>
       <div class="dm" data-tex="c_1\Co{\mathbf v_1} + c_2\Cg{\mathbf v_2} + c_3\Cb{\mathbf v_3} = \mathbf 0"></div></div>
     <div class="dstep"><span class="dn">2</span><canvas id="d2b" aria-label="vector를 column으로 세운 표"></canvas>
-      <p class="dt">vector를 column으로 세우면 미지수가 <span class="m" data-tex="c">c</span>인 동차 연립방정식 <span class="m" data-tex="A\mathbf c = \mathbf 0">A\mathbf c = \mathbf 0</span>.</p>
+      <p class="dt">vector를 column으로 세우면 미지수가 <span class="m" data-tex="c">c</span>인 homogeneous 연립방정식 <span class="m" data-tex="A\mathbf c = \mathbf 0">A\mathbf c = \mathbf 0</span>.</p>
       <div class="dm" data-tex="\begin{bmatrix}\Co{2} & \Cg{1} & \Cb{4}\\ \Co{1} & \Cg{3} & \Cb{7}\end{bmatrix}\begin{bmatrix}c_1\\ c_2\\ c_3\end{bmatrix} = \mathbf 0"></div></div>
     <div class="dstep last"><span class="dn">3</span><canvas id="d2c" aria-label="원점으로 돌아오는 사슬"></canvas>
-      <p class="dt">소거: column 3에 pivot이 없어 <span class="m" data-tex="c_3">c_3</span>가 free. <span class="m" data-tex="c_3 = 1">c_3 = 1</span>이면 <span class="m" data-tex="\mathbf c = (-1, -2, 1)">\mathbf c = (-1, -2, 1)</span>: 사슬이 닫히니 종속.</p>
+      <p class="dt">elimination: column 3에 pivot이 없어 <span class="m" data-tex="c_3">c_3</span>가 free. <span class="m" data-tex="c_3 = 1">c_3 = 1</span>이면 <span class="m" data-tex="\mathbf c = (-1, -2, 1)">\mathbf c = (-1, -2, 1)</span>: 사슬이 닫히니 종속.</p>
       <div class="dm" data-tex="\begin{gathered} \begin{bmatrix}1 & 0 & 1\\ 0 & 1 & 2\end{bmatrix} \\ \mathbf c = t\,\Cv{(-1,\ -2,\ 1)} \end{gathered}"></div></div>
   </div>
   <p class="derive-cap">①의 vector 셋 <span class="m" data-tex="(2, 1), (1, 3), (4, 7)">(2, 1), (1, 3), (4, 7)</span>로 <span class="m" data-tex="-\mathbf v_1 - 2\mathbf v_2 + \mathbf v_3">-\mathbf v_1 - 2\mathbf v_2 + \mathbf v_3</span>를 머리-꼬리로 이으면 ③처럼 원점으로 돌아옵니다. 모든 column에 pivot이 있었다면 해는 <span class="m" data-tex="\mathbf c = \mathbf 0">\mathbf c = \mathbf 0</span>뿐이고, 그런 사슬은 없습니다.</p>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
-      <li>예를 바꿔 보세요. 아래 칸에 vector를 column으로 세운 행렬과 그 RREF가 나옵니다. 파란 테두리 = pivot.</li>
+      <li>예를 바꿔 보세요. 아래 칸에 vector를 column으로 세운 matrix와 그 RREF가 나옵니다. 파란 테두리 = pivot.</li>
       <li>pivot이 없는 column이 있으면 보라 점선 사슬 (0을 만드는 조합)이 원점에서 출발해 원점으로 돌아옵니다.</li>
       <li>'R³에 넷'은 계산하기 전에도 답이 보입니다: pivot은 행 수 3개를 넘을 수 없으니까요.</li>
     </ol></div>
@@ -109,7 +109,7 @@
     <div class="read tex" id="r2" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\{\mathbf v_1, \dots, \mathbf v_k\}\ \text{independent} \iff A\mathbf c = \mathbf 0 \text{ has only } \mathbf c = \mathbf 0 \iff \text{a pivot in every column of } A"></div>
-  <p class="say">말로 하면: '0을 만드는 조합이 있나'는 동차 연립방정식 <span class="m" data-tex="A\mathbf c = \mathbf 0">A\mathbf c = \mathbf 0</span>에 0 아닌 해가 있느냐는 질문이고, 그것은 free variable이 있느냐로 정해집니다 (1장 7절). 그래서 vector를 column으로 세우고 소거해서 모든 column에 pivot이 있으면 독립, 하나라도 없으면 종속입니다. 특히 <span class="m" data-tex="\mathbb R^m">\mathbb R^m</span>의 vector가 m개보다 많으면 pivot이 모자라 늘 종속입니다.</p>
+  <p class="say">쉽게 말하면: '0을 만드는 조합이 있나'는 homogeneous 연립방정식 <span class="m" data-tex="A\mathbf c = \mathbf 0">A\mathbf c = \mathbf 0</span>에 0 아닌 해가 있느냐는 질문이고, 그것은 free variable이 있느냐로 정해집니다 (1장 7절). 그래서 vector를 column으로 세우고 소거해서 모든 column에 pivot이 있으면 독립, 하나라도 없으면 종속입니다. 특히 <span class="m" data-tex="\mathbb R^m">\mathbb R^m</span>의 vector가 m개보다 많으면 pivot이 모자라 늘 종속입니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li><span class="m" data-tex="(1, 0, 1), (0, 1, 1), (1, 1, 0)">(1, 0, 1), (0, 1, 1), (1, 1, 0)</span>: RREF가 <span class="m" data-tex="I">I</span> (pivot 셋)라 독립.</li>
@@ -117,16 +117,16 @@
       <li><span class="m" data-tex="\mathbf e_1, \mathbf e_2, \mathbf e_3, (1, 1, 1)">\mathbf e_1, \mathbf e_2, \mathbf e_3, (1, 1, 1)</span>: column 4가 free → <span class="m" data-tex="(1, 1, 1) = \mathbf e_1 + \mathbf e_2 + \mathbf e_3">(1, 1, 1) = \mathbf e_1 + \mathbf e_2 + \mathbf e_3</span>, 관계 <span class="m" data-tex="\mathbf c = (-1, -1, -1, 1)">\mathbf c = (-1, -1, -1, 1)</span>.</li>
     </ol></div>
   <p class="ref">더 읽기: <b>ULA §2.4</b> (Homogeneous equations), <b>MIT 18.06 Lecture 9</b>.</p>
-  <p class="key"><b>기억할 한 줄.</b> vector를 column으로 세워 소거: 모든 column에 pivot → 독립, free column → 종속 (그 free column이 관계를 준다).</p>
+  <p class="key"><b>기억할 한 줄.</b> vector를 column으로 세워 elimination: 모든 column에 pivot → 독립, free column → 종속 (그 free column이 관계를 준다).</p>
 </section>
 
 <!-- 3 -->
 <section id="s3">
   <h2 data-short="Basis"><span class="no">3</span>Basis: 꼭 필요한 만큼</h2>
-  <div class="ask"><p class="tag">질문</p><p>평면 <span class="m" data-tex="\mathbb R^2">\mathbb R^2</span>를 만들려면 vector가 몇 개 있어야 하고, 몇 개를 넘으면 군더더기가 생길까요?</p></div>
+  <div class="ask"><p class="tag">질문</p><p>평면 <span class="m" data-tex="\mathbb R^2">\mathbb R^2</span>를 만들려면 vector가 몇 개 있어야 하고, 몇 개를 넘으면 redundant가 생길까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt>basis</dt><dd>subspace H의 basis = (1) H를 span하고 (2) 독립인 vector 묶음.</dd>
-    <dt><span class="m" data-tex="e_1">e₁</span>, <span class="m" data-tex="e_2">e₂</span>, …</dt><dd>standard basis: 한 성분만 1인 vector들.</dd>
+    <dt><span class="m" data-tex="e_1">e₁</span>, <span class="m" data-tex="e_2">e₂</span>, …</dt><dd>standard basis: 한 component만 1인 vector들.</dd>
     <dt>격자</dt><dd>basis vector의 정수배를 더한 점들. basis가 기울면 격자도 기웁니다.</dd>
   </dl></div>
   <div class="stage">
@@ -145,7 +145,7 @@
     <div class="read tex" id="r3" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\text{basis of } H = \underbrace{\text{spans } H}_{\text{enough}} + \underbrace{\text{independent}}_{\text{nothing extra}}"></div>
-  <p class="say">말로 하면: span 조건은 '모자라지 않다', 독립 조건은 '남지 않다'입니다. 너무 적으면 공간을 다 못 덮고, 너무 많으면 하나는 나머지로 만들어지니 빼도 span이 그대로입니다. 그래서 basis는 'spanning set 중 가장 작은 것'이고 동시에 '독립인 묶음 중 가장 큰 것'입니다.</p>
+  <p class="say">쉽게 말하면: span 조건은 '모자라지 않다', 독립 조건은 '남지 않다'입니다. 너무 적으면 공간을 다 못 덮고, 너무 많으면 하나는 나머지로 만들어지니 빼도 span이 그대로입니다. 그래서 basis는 'spanning set 중 가장 작은 것'이고 동시에 '독립인 묶음 중 가장 큰 것'입니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li><span class="m" data-tex="(1, 2), (3, 4)">(1, 2), (3, 4)</span>: <span class="m" data-tex="\det = 1\cdot4 - 3\cdot2 = -2 \ne 0">\det = 1\cdot4 - 3\cdot2 = -2 \ne 0</span>이라 독립이고 <span class="m" data-tex="\mathbb R^2">\mathbb R^2</span>를 span: basis.</li>
@@ -162,9 +162,9 @@
   <div class="ask"><p class="tag">질문</p><p>기울어진 basis <span class="m" data-tex="\mathbf b_1, \mathbf b_2">\mathbf b_1, \mathbf b_2</span>로 점 x에 가려면 각각 몇 걸음씩 가야 할까요? 그 걸음 수는 하나로 정해질까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt>[x]_B</dt><dd>B-좌표: <span class="m" data-tex="\mathbf x = c_1\mathbf b_1 + c_2\mathbf b_2">\mathbf x = c_1\mathbf b_1 + c_2\mathbf b_2</span>인 <span class="m" data-tex="(c_1, c_2)">(c_1, c_2)</span>. basis B에서 읽은 x의 주소.</dd>
-    <dt>B = [<span class="m" data-tex="b_1">b₁</span> <span class="m" data-tex="b_2">b₂</span>]</dt><dd>basis vector를 column으로 세운 행렬. <span class="m" data-tex="B[\mathbf x]_B = \mathbf x">B[\mathbf x]_B = \mathbf x</span>.</dd>
+    <dt>B = [<span class="m" data-tex="b_1">b₁</span> <span class="m" data-tex="b_2">b₂</span>]</dt><dd>basis vector를 column으로 세운 matrix. <span class="m" data-tex="B[\mathbf x]_B = \mathbf x">B[\mathbf x]_B = \mathbf x</span>.</dd>
   </dl></div>
-  <div class="derive" aria-label="좌표 유도 띠: 기울어진 격자, 격자선 따라 걷기, 행렬 식">
+  <div class="derive" aria-label="좌표 유도 띠: 기울어진 격자, 격자선 따라 걷기, matrix 식">
     <div class="dstep"><span class="dn">1</span><canvas id="d4a" aria-label="기울어진 격자와 점 x"></canvas>
       <p class="dt">basis <span class="m" data-tex="\mathbf b_1 = (2, 1)">\mathbf b_1 = (2, 1)</span>, <span class="m" data-tex="\mathbf b_2 = (-1, 1)">\mathbf b_2 = (-1, 1)</span>가 만드는 기울어진 격자. 빨간 점 <span class="m" data-tex="\mathbf x = (4, 5)">\mathbf x = (4, 5)</span>의 주소는?</p>
       <div class="dm" data-tex="\Cr{\mathbf x} = c_1\Co{\mathbf b_1} + c_2\Cg{\mathbf b_2}"></div></div>
@@ -186,7 +186,7 @@
     <div class="read tex" id="r4" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\Cr{\mathbf x} = c_1\Co{\mathbf b_1} + c_2\Cg{\mathbf b_2} \iff B\,[\mathbf x]_B = \Cr{\mathbf x} \iff [\mathbf x]_B = B^{-1}\Cr{\mathbf x}"></div>
-  <p class="say">말로 하면: basis가 있으면 공간의 모든 점에 주소가 꼭 하나 붙습니다. 있다는 것은 span 덕분이고, 하나뿐이라는 것은 독립 덕분입니다 (주소가 둘이면 두 식을 빼서 0을 만드는 0 아닌 조합이 생김). 주소를 구하는 일은 연립방정식 <span class="m" data-tex="B\mathbf c = \mathbf x">B\mathbf c = \mathbf x</span> 하나입니다.</p>
+  <p class="say">쉽게 말하면: basis가 있으면 공간의 모든 점에 주소가 꼭 하나 붙습니다. 있다는 것은 span 덕분이고, 하나뿐이라는 것은 독립 덕분입니다 (주소가 둘이면 두 식을 빼서 0을 만드는 0 아닌 조합이 생김). 주소를 구하는 일은 연립방정식 <span class="m" data-tex="B\mathbf c = \mathbf x">B\mathbf c = \mathbf x</span> 하나입니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li><span class="m" data-tex="\mathbf b_1 = (2, 1)">\mathbf b_1 = (2, 1)</span>, <span class="m" data-tex="\mathbf b_2 = (-1, 1)">\mathbf b_2 = (-1, 1)</span>, <span class="m" data-tex="\mathbf x = (4, 5)">\mathbf x = (4, 5)</span>: <span class="m" data-tex="[\mathbf x]_B = (3, 2)">[\mathbf x]_B = (3, 2)</span>. 확인: <span class="m" data-tex="3(2, 1) + 2(-1, 1) = (6 - 2, 3 + 2) = (4, 5)">3(2, 1) + 2(-1, 1) = (6 - 2, 3 + 2) = (4, 5)</span>.</li>
@@ -225,7 +225,7 @@
     <div class="read tex" id="r5" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\dim\mathbb R^n = n,\qquad \dim(\text{plane through } \mathbf 0) = 2,\qquad \dim P_2 = 3,\qquad \dim\{\mathbf 0\} = 0"></div>
-  <p class="say">말로 하면: 핵심은 '독립인 vector는 basis 크기보다 많을 수 없다'는 한 문장입니다 (좌표로 쓰면 식보다 미지수가 많아지니까). 이것을 두 basis에 양쪽으로 쓰면 크기가 같아집니다. 그래서 dimension은 basis를 어떻게 고르든 같은, 공간 자체의 성질입니다. 덤: dim n인 공간에서는 독립인 vector n개가 저절로 basis이고, span하는 vector n개도 저절로 basis입니다.</p>
+  <p class="say">쉽게 말하면: 핵심은 '독립인 vector는 basis 크기보다 많을 수 없다'는 한 문장입니다 (좌표로 쓰면 식보다 미지수가 많아지니까). 이것을 두 basis에 양쪽으로 쓰면 크기가 같아집니다. 그래서 dimension은 basis를 어떻게 고르든 같은, 공간 자체의 성질입니다. 덤: dim n인 공간에서는 독립인 vector n개가 저절로 basis이고, span하는 vector n개도 저절로 basis입니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li><span class="m" data-tex="(2, 1), (1, 3), (-1, 2)">(2, 1), (1, 3), (-1, 2)</span>: RREF <span class="m" data-tex="[1\ 0\ {-1};\ 0\ 1\ 1]">[1\ 0\ {-1};\ 0\ 1\ 1]</span>, <span class="m" data-tex="\mathbf c = (1, -1, 1)">\mathbf c = (1, -1, 1)</span>: <span class="m" data-tex="\mathbf v_1 - \mathbf v_2 + \mathbf v_3 = \mathbf 0">\mathbf v_1 - \mathbf v_2 + \mathbf v_3 = \mathbf 0</span>.</li>
@@ -238,7 +238,7 @@
 <!-- 6 -->
 <section id="s6">
   <h2 data-short="Col A, Nul A의 basis"><span class="no">6</span>Col A와 Nul A의 basis</h2>
-  <div class="ask"><p class="tag">질문</p><p>행렬 하나에 붙은 두 subspace, column space와 null space의 basis는 소거 한 번으로 둘 다 구할 수 있을까요?</p></div>
+  <div class="ask"><p class="tag">질문</p><p>matrix 하나에 붙은 두 subspace, column space와 null space의 basis는 elimination 한 번으로 둘 다 구할 수 있을까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt>Col A</dt><dd>A의 column들의 span (7장). basis = A의 pivot column (RREF의 column이 아님).</dd>
     <dt>Nul A</dt><dd><span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>의 해 전체 (4장). basis = free variable마다 하나씩 나오는 special solution.</dd>
@@ -247,7 +247,7 @@
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
       <li>A의 column 넷이 모두 초록 평면 (Col A) 안에 있습니다. 실선 = pivot column <span class="m" data-tex="\mathbf a_1, \mathbf a_3">\mathbf a_1, \mathbf a_3</span>, 점선 = 그 조합 (<span class="m" data-tex="\mathbf a_2 = 2\mathbf a_1">\mathbf a_2 = 2\mathbf a_1</span>, <span class="m" data-tex="\mathbf a_4 = \mathbf a_1 + 2\mathbf a_3">\mathbf a_4 = \mathbf a_1 + 2\mathbf a_3</span>).</li>
-      <li>'RREF의 column'을 누르면 RREF의 column이 바닥 평면 z = 0을 만듭니다. Col A와 다른 평면: 행 연산은 column space를 바꿉니다.</li>
+      <li>'RREF의 column'을 누르면 RREF의 column이 바닥 평면 z = 0을 만듭니다. Col A와 다른 평면: row operation은 column space를 바꿉니다.</li>
       <li>그래도 column 사이의 관계 (어느 column이 어느 column의 몇 배인지)는 RREF에서도 그대로라 pivot의 위치를 거기서 읽습니다.</li>
     </ol></div>
     <div class="ctl">
@@ -260,10 +260,10 @@
     <div class="read tex" id="r6" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="A = \begin{bmatrix}\Co{1} & 2 & \Cb{0} & 1\\ \Co{2} & 4 & \Cb{1} & 4\\ \Co{3} & 6 & \Cb{1} & 5\end{bmatrix} \to \begin{bmatrix}\Pv{1} & 2 & 0 & 1\\ 0 & 0 & \Pv{1} & 2\\ 0 & 0 & 0 & 0\end{bmatrix},\quad \text{Nul } A = \text{span}\left\{\Cv{\begin{bmatrix}-2\\1\\0\\0\end{bmatrix}}, \Cv{\begin{bmatrix}-1\\0\\-2\\1\end{bmatrix}}\right\}"></div>
-  <p class="say">말로 하면: 행 연산은 행을 섞을 뿐이라 <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>의 해가 그대로이고, 그래서 column 사이의 관계도 그대로입니다. RREF에서 column 2 = 2 × column 1, column 4 = column 1 + 2 × column 3이면 A에서도 똑같습니다. 그래서 pivot의 '위치'는 RREF에서 읽고, basis로는 A의 그 column을 씁니다. Nul A의 basis는 parametric form (4장)의 vector들 그대로입니다.</p>
+  <p class="say">쉽게 말하면: row operation은 행을 섞을 뿐이라 <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>의 해가 그대로이고, 그래서 column 사이의 관계도 그대로입니다. RREF에서 column 2 = 2 × column 1, column 4 = column 1 + 2 × column 3이면 A에서도 똑같습니다. 그래서 pivot의 '위치'는 RREF에서 읽고, basis로는 A의 그 column을 씁니다. Nul A의 basis는 parametric form (4장)의 vector들 그대로입니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
-      <li>위의 A: pivot은 column 1, 3. Col A의 basis <span class="m" data-tex="\{(1, 2, 3), (0, 1, 1)\}">\{(1, 2, 3), (0, 1, 1)\}</span>, <span class="m" data-tex="\dim\text{Col } A = 2">\dim\text{Col } A = 2</span>. 평면의 법선은 <span class="m" data-tex="\mathbf a_1 \times \mathbf a_3 = (-1, -1, 1)">\mathbf a_1 \times \mathbf a_3 = (-1, -1, 1)</span>.</li>
+      <li>위의 A: pivot은 column 1, 3. Col A의 basis <span class="m" data-tex="\{(1, 2, 3), (0, 1, 1)\}">\{(1, 2, 3), (0, 1, 1)\}</span>, <span class="m" data-tex="\dim\text{Col } A = 2">\dim\text{Col } A = 2</span>. 평면의 normal은 <span class="m" data-tex="\mathbf a_1 \times \mathbf a_3 = (-1, -1, 1)">\mathbf a_1 \times \mathbf a_3 = (-1, -1, 1)</span>.</li>
       <li>free variable <span class="m" data-tex="x_2 = s">x_2 = s</span>, <span class="m" data-tex="x_4 = t">x_4 = t</span>: <span class="m" data-tex="x_1 = -2s - t">x_1 = -2s - t</span>, <span class="m" data-tex="x_3 = -2t">x_3 = -2t</span> → Nul A의 basis <span class="m" data-tex="(-2, 1, 0, 0)">(-2, 1, 0, 0)</span>, <span class="m" data-tex="(-1, 0, -2, 1)">(-1, 0, -2, 1)</span>, <span class="m" data-tex="\dim\text{Nul } A = 2">\dim\text{Nul } A = 2</span>. 두 dimension의 합 <span class="m" data-tex="2 + 2 = 4">2 + 2 = 4</span> = column 수 (9장의 rank–nullity).</li>
     </ol></div>
   <p class="ref">더 읽기: <b>ULA §3.5</b> (The column space of A, The null space of A), <b>MIT 18.06 Lectures 6–7</b>.</p>
@@ -273,16 +273,16 @@
 <!-- 7 -->
 <section id="s7">
   <h2 data-short="좌표 바꾸기"><span class="no">7</span>응용: 좌표 바꾸기</h2>
-  <div class="ask"><p class="tag">질문</p><p>같은 점을 두 사람이 서로 다른 basis로 읽는다면 (예: 로봇의 도구 좌표계와 작업대 좌표계), 한 주소를 다른 주소로 바꾸는 행렬은?</p></div>
+  <div class="ask"><p class="tag">질문</p><p>같은 점을 두 사람이 서로 다른 basis로 읽는다면 (예: 로봇의 도구 coordinate system과 작업대 coordinate system), 한 주소를 다른 주소로 바꾸는 matrix는?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt><span class="m" data-tex="P_{C\leftarrow B}">P_{C\leftarrow B}</span></dt><dd>change-of-coordinates matrix: <span class="m" data-tex="[\mathbf x]_C = P_{C\leftarrow B}[\mathbf x]_B">[\mathbf x]_C = P_{C\leftarrow B}[\mathbf x]_B</span>. 공식 <span class="m" data-tex="P_{C\leftarrow B} = C^{-1}B">P_{C\leftarrow B} = C^{-1}B</span>.</dd>
-    <dt>B, C</dt><dd>두 basis를 column으로 세운 행렬. 그림에서 B는 주황, C는 파랑.</dd>
+    <dt>B, C</dt><dd>두 basis를 column으로 세운 matrix. 그림에서 B는 주황, C는 파랑.</dd>
   </dl></div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
       <li>빨간 점 x를 끌어 보세요. 주황 격자 (basis B)와 파란 격자 (basis C)에서 같은 점의 주소가 따로 나옵니다.</li>
       <li>'B로 걷기'와 'C로 걷기'를 바꿔 보세요. 걷는 길은 달라도 도착점은 같습니다.</li>
-      <li>아래 칸의 <span class="m" data-tex="P_{C\leftarrow B}">P_{C\leftarrow B}</span>에 B-주소를 곱하면 C-주소가 됩니다. x가 어디 있든 같은 행렬입니다.</li>
+      <li>아래 칸의 <span class="m" data-tex="P_{C\leftarrow B}">P_{C\leftarrow B}</span>에 B-주소를 곱하면 C-주소가 됩니다. x가 어디 있든 같은 matrix입니다.</li>
     </ol></div>
     <div class="ctl">
       <div class="seg" id="i7s"><span>걷기</span>
@@ -294,18 +294,18 @@
     <div class="read tex" id="r7" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\Cr{\mathbf x} = B[\mathbf x]_B = C[\mathbf x]_C \;\Longrightarrow\; [\mathbf x]_C = \underbrace{C^{-1}B}_{P_{C\leftarrow B}}\,[\mathbf x]_B"></div>
-  <p class="say">말로 하면: 두 주소는 같은 점 x를 가리키니 <span class="m" data-tex="B[\mathbf x]_B = C[\mathbf x]_C">B[\mathbf x]_B = C[\mathbf x]_C</span>. 양쪽에 <span class="m" data-tex="C^{-1}">C^{-1}</span>를 곱하면 끝입니다. <span class="m" data-tex="P_{C\leftarrow B}">P_{C\leftarrow B}</span>의 column은 B의 basis vector를 C로 읽은 주소 (<span class="m" data-tex="[\mathbf b_1]_C">[\mathbf b_1]_C</span>, <span class="m" data-tex="[\mathbf b_2]_C">[\mathbf b_2]_C</span>)입니다.</p>
+  <p class="say">쉽게 말하면: 두 주소는 같은 점 x를 가리키니 <span class="m" data-tex="B[\mathbf x]_B = C[\mathbf x]_C">B[\mathbf x]_B = C[\mathbf x]_C</span>. 양쪽에 <span class="m" data-tex="C^{-1}">C^{-1}</span>를 곱하면 끝입니다. <span class="m" data-tex="P_{C\leftarrow B}">P_{C\leftarrow B}</span>의 column은 B의 basis vector를 C로 읽은 주소 (<span class="m" data-tex="[\mathbf b_1]_C">[\mathbf b_1]_C</span>, <span class="m" data-tex="[\mathbf b_2]_C">[\mathbf b_2]_C</span>)입니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <p><span class="m" data-tex="B = \{(1, 0), (1, 2)\}">B = \{(1, 0), (1, 2)\}</span>, <span class="m" data-tex="C = \{(1, 1), (-1, 1)\}">C = \{(1, 1), (-1, 1)\}</span>, <span class="m" data-tex="\mathbf x = (3, 4)">\mathbf x = (3, 4)</span>. <span class="m" data-tex="[\mathbf x]_B = (1, 2)">[\mathbf x]_B = (1, 2)</span>, <span class="m" data-tex="[\mathbf x]_C = (7/2, 1/2)">[\mathbf x]_C = (7/2, 1/2)</span>, <span class="m" data-tex="P_{C\leftarrow B} = C^{-1}B = [1/2\ \ 3/2;\ -1/2\ \ 1/2]">P_{C\leftarrow B} = C^{-1}B = [1/2\ \ 3/2;\ -1/2\ \ 1/2]</span>. 확인: <span class="m" data-tex="P(1, 2) = (1/2 + 3,\ -1/2 + 1) = (7/2, 1/2)">P(1, 2) = (1/2 + 3,\ -1/2 + 1) = (7/2, 1/2)</span>.</p></div>
-  <p class="ref">더 읽기: <b>ULA §3.2</b> (Coordinate systems), <b>MIT 18.06 Lecture 31</b> (Change of basis); 12장 (다른 basis에서 본 선형변환).</p>
-  <p class="key"><b>기억할 한 줄.</b> <span class="m" data-tex="[\mathbf x]_C = C^{-1}B\,[\mathbf x]_B">[\mathbf x]_C = C^{-1}B\,[\mathbf x]_B</span>: 점은 그대로, 주소만 바꾸는 행렬.</p>
+  <p class="ref">더 읽기: <b>ULA §3.2</b> (Coordinate systems), <b>MIT 18.06 Lecture 31</b> (Change of basis); 12장 (다른 basis에서 본 linear transformation).</p>
+  <p class="key"><b>기억할 한 줄.</b> <span class="m" data-tex="[\mathbf x]_C = C^{-1}B\,[\mathbf x]_B">[\mathbf x]_C = C^{-1}B\,[\mathbf x]_B</span>: 점은 그대로, 주소만 바꾸는 matrix.</p>
 </section>
 
 <!-- 8 -->
 <section id="s8">
   <h2 data-short="연습 문제"><span class="no">8</span>연습 문제</h2>
   <div class="prob"><p class="q"><b>P1.</b> <span class="m" data-tex="(1, 2, 3), (2, 5, 7), (1, 3, 5)">(1, 2, 3), (2, 5, 7), (1, 3, 5)</span>는 독립인가요?</p>
-    <details><summary>풀이 보기</summary><ol class="stepsol"><li>column으로 세워 소거: <span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span>, <span class="m" data-tex="R_3 - 3R_1">R_3 - 3R_1</span> → pivot 셋 (RREF = I).</li><li>그래서 독립. (det = 1 ≠ 0으로도 확인.)</li></ol></details></div>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li>column으로 세워 elimination: <span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span>, <span class="m" data-tex="R_3 - 3R_1">R_3 - 3R_1</span> → pivot 셋 (RREF = I).</li><li>그래서 독립. (det = 1 ≠ 0으로도 확인.)</li></ol></details></div>
   <div class="prob"><p class="q"><b>P2.</b> <span class="m" data-tex="(1, 1, 0), (0, 1, 1), (1, 2, 1)">(1, 1, 0), (0, 1, 1), (1, 2, 1)</span>의 종속 관계를 구하세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li>RREF <span class="m" data-tex="[1\ 0\ 1;\ 0\ 1\ 1;\ 0\ 0\ 0]">[1\ 0\ 1;\ 0\ 1\ 1;\ 0\ 0\ 0]</span>, <span class="m" data-tex="c_3">c_3</span> free → <span class="m" data-tex="\mathbf c = (-1, -1, 1)">\mathbf c = (-1, -1, 1)</span>.</li><li><span class="m" data-tex="-\mathbf v_1 - \mathbf v_2 + \mathbf v_3 = \mathbf 0">-\mathbf v_1 - \mathbf v_2 + \mathbf v_3 = \mathbf 0</span>, 즉 <span class="m" data-tex="\mathbf v_3 = \mathbf v_1 + \mathbf v_2">\mathbf v_3 = \mathbf v_1 + \mathbf v_2</span>.</li></ol></details></div>
   <div class="prob"><p class="q"><b>P3.</b> <span class="m" data-tex="(1, 0, 1), (0, 1, 1), (1, 2, h)">(1, 0, 1), (0, 1, 1), (1, 2, h)</span>가 종속이 되는 h는?</p>
@@ -317,7 +317,7 @@
   <div class="prob"><p class="q"><b>P6.</b> <span class="m" data-tex="A = [1\ 3\ 2;\ 2\ 6\ 5]">A = [1\ 3\ 2;\ 2\ 6\ 5]</span>의 Col A와 Nul A의 basis는?</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li>RREF <span class="m" data-tex="[1\ 3\ 0;\ 0\ 0\ 1]">[1\ 3\ 0;\ 0\ 0\ 1]</span>: pivot column 1, 3.</li><li>Col A의 basis <span class="m" data-tex="\{(1, 2), (2, 5)\}">\{(1, 2), (2, 5)\}</span> (A의 column 1, 3): 사실 Col A = <span class="m" data-tex="\mathbb R^2">\mathbb R^2</span>.</li><li><span class="m" data-tex="x_2 = t">x_2 = t</span>: <span class="m" data-tex="x_1 = -3t">x_1 = -3t</span>, <span class="m" data-tex="x_3 = 0">x_3 = 0</span> → Nul A의 basis <span class="m" data-tex="\{(-3, 1, 0)\}">\{(-3, 1, 0)\}</span>.</li></ol></details></div>
   <div class="prob"><p class="q"><b>P7.</b> <span class="m" data-tex="\{1 + t,\ 1 - t,\ t^2\}">\{1 + t,\ 1 - t,\ t^2\}</span>은 <span class="m" data-tex="P_2">P_2</span>의 basis인가요? 그렇다면 <span class="m" data-tex="3 + t + 2t^2">3 + t + 2t^2</span>의 좌표는?</p>
-    <details><summary>풀이 보기</summary><ol class="stepsol"><li>계수 vector <span class="m" data-tex="(1, 1, 0), (1, -1, 0), (0, 0, 1)">(1, 1, 0), (1, -1, 0), (0, 0, 1)</span>: det <span class="m" data-tex="= -2 \ne 0">= -2 \ne 0</span>이라 독립, dim <span class="m" data-tex="P_2">P_2</span> = 3이니 basis.</li><li><span class="m" data-tex="a(1 + t) + b(1 - t) + c\,t^2">a(1 + t) + b(1 - t) + c\,t^2</span>: <span class="m" data-tex="a + b = 3">a + b = 3</span>, <span class="m" data-tex="a - b = 1">a - b = 1</span>, <span class="m" data-tex="c = 2">c = 2</span> → 좌표 <span class="m" data-tex="(2, 1, 2)">(2, 1, 2)</span>.</li></ol></details></div>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li>coefficient vector <span class="m" data-tex="(1, 1, 0), (1, -1, 0), (0, 0, 1)">(1, 1, 0), (1, -1, 0), (0, 0, 1)</span>: det <span class="m" data-tex="= -2 \ne 0">= -2 \ne 0</span>이라 독립, dim <span class="m" data-tex="P_2">P_2</span> = 3이니 basis.</li><li><span class="m" data-tex="a(1 + t) + b(1 - t) + c\,t^2">a(1 + t) + b(1 - t) + c\,t^2</span>: <span class="m" data-tex="a + b = 3">a + b = 3</span>, <span class="m" data-tex="a - b = 1">a - b = 1</span>, <span class="m" data-tex="c = 2">c = 2</span> → 좌표 <span class="m" data-tex="(2, 1, 2)">(2, 1, 2)</span>.</li></ol></details></div>
 </section>
 
 <!-- 9 exam-style problems -->
@@ -326,7 +326,7 @@
   <div class="tip"><p class="tag">이 장에서 시험에 잘 나오는 것</p><ul class="plain">
     <li>vector 묶음의 독립 판정과 종속 관계 찾기, 문자 (k)가 있을 때 종속이 되는 값.</li>
     <li>Col A, Nul A (그리고 Row A)의 basis와 dimension.</li>
-    <li>basis에서의 좌표, 두 basis 사이의 change-of-coordinates 행렬.</li>
+    <li>basis에서의 좌표, 두 basis 사이의 change-of-coordinates matrix.</li>
     <li>조건으로 주어진 subspace의 basis와 dimension.</li>
     <li>참/거짓: 독립, span, basis, dimension의 관계.</li>
   </ul></div>
@@ -334,7 +334,7 @@
     <p class="q"><b>E1.</b> <span class="m" data-tex="\mathbf v_1 = (1, 1, 0)">\mathbf v_1 = (1, 1, 0)</span>, <span class="m" data-tex="\mathbf v_2 = (1, 0, 1)">\mathbf v_2 = (1, 0, 1)</span>, <span class="m" data-tex="\mathbf v_3 = (0, 1, k)">\mathbf v_3 = (0, 1, k)</span>에 대해</p>
     <ol class="parts"><li>종속이 되는 k를 구하세요.</li><li>그때의 종속 관계를 쓰세요.</li><li>그 밖의 k에서 세 vector는 <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span>의 basis인가요?</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
-      <li><span class="m" data-tex="\det[\mathbf v_1\ \mathbf v_2\ \mathbf v_3] = -k - 1">\det[\mathbf v_1\ \mathbf v_2\ \mathbf v_3] = -k - 1</span>. (또는 소거: 마지막 pivot 자리에 <span class="m" data-tex="k + 1">k + 1</span>.)</li>
+      <li><span class="m" data-tex="\det[\mathbf v_1\ \mathbf v_2\ \mathbf v_3] = -k - 1">\det[\mathbf v_1\ \mathbf v_2\ \mathbf v_3] = -k - 1</span>. (또는 elimination: 마지막 pivot 자리에 <span class="m" data-tex="k + 1">k + 1</span>.)</li>
       <li>(a) <span class="m" data-tex="k = -1">k = -1</span>.</li>
       <li>(b) <span class="m" data-tex="k = -1">k = -1</span>이면 <span class="m" data-tex="\mathbf c = (-1, 1, 1)">\mathbf c = (-1, 1, 1)</span>: <span class="m" data-tex="-\mathbf v_1 + \mathbf v_2 + \mathbf v_3 = \mathbf 0">-\mathbf v_1 + \mathbf v_2 + \mathbf v_3 = \mathbf 0</span>, 즉 <span class="m" data-tex="\mathbf v_3 = \mathbf v_1 - \mathbf v_2 = (0, 1, -1)">\mathbf v_3 = \mathbf v_1 - \mathbf v_2 = (0, 1, -1)</span>.</li>
       <li>(c) 예: <span class="m" data-tex="\mathbb R^3">\mathbb R^3</span>에서 독립인 vector 3개는 저절로 basis (dim 3).</li>
@@ -355,7 +355,7 @@
       <li><span class="m" data-tex="c_3 = 5">c_3 = 5</span>, <span class="m" data-tex="c_2 = -3">c_2 = -3</span>, <span class="m" data-tex="c_1 = 1">c_1 = 1</span> → <span class="m" data-tex="[\mathbf x]_B = (1, -3, 5)">[\mathbf x]_B = (1, -3, 5)</span>.</li>
       <li>확인: <span class="m" data-tex="(1, 0, 0) - 3(1, 1, 0) + 5(1, 1, 1) = (3, 2, 5)">(1, 0, 0) - 3(1, 1, 0) + 5(1, 1, 1) = (3, 2, 5)</span>.</li>
     </ol><p class="pitfall"><b>자주 하는 실수</b> basis vector를 행으로 써서 식을 세우는 것. basis vector는 B의 column입니다.</p></details></div>
-  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: change-of-coordinates 행렬</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: change-of-coordinates matrix</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
     <p class="q"><b>E4.</b> <span class="m" data-tex="B = \{(1, 1), (1, -1)\}">B = \{(1, 1), (1, -1)\}</span>, <span class="m" data-tex="C = \{(2, 0), (0, 1)\}">C = \{(2, 0), (0, 1)\}</span>.</p>
     <ol class="parts"><li><span class="m" data-tex="P_{C\leftarrow B}">P_{C\leftarrow B}</span>를 구하세요.</li><li><span class="m" data-tex="[\mathbf x]_B = (3, 1)">[\mathbf x]_B = (3, 1)</span>이면 x와 <span class="m" data-tex="[\mathbf x]_C">[\mathbf x]_C</span>는?</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
@@ -368,12 +368,12 @@
       <li>H는 <span class="m" data-tex="[1\ {-2}\ 1\ 0;\ 0\ 1\ 0\ {-1}]">[1\ {-2}\ 1\ 0;\ 0\ 1\ 0\ {-1}]</span>의 null space. RREF <span class="m" data-tex="[1\ 0\ 1\ {-2};\ 0\ 1\ 0\ {-1}]">[1\ 0\ 1\ {-2};\ 0\ 1\ 0\ {-1}]</span>, c와 d가 free.</li>
       <li><span class="m" data-tex="b = d">b = d</span>, <span class="m" data-tex="a = 2d - c">a = 2d - c</span> → <span class="m" data-tex="(a, b, c, d) = c(-1, 0, 1, 0) + d(2, 1, 0, 1)">(a, b, c, d) = c(-1, 0, 1, 0) + d(2, 1, 0, 1)</span>.</li>
       <li>basis <span class="m" data-tex="\{(-1, 0, 1, 0), (2, 1, 0, 1)\}">\{(-1, 0, 1, 0), (2, 1, 0, 1)\}</span>, dimension 2 (= 4 − 식 2개, 식이 독립이라).</li>
-    </ol><p class="pitfall"><b>자주 하는 실수</b> 조건식의 계수 <span class="m" data-tex="(1, -2, 1, 0)">(1, -2, 1, 0)</span>을 basis로 쓰는 것. 그 vector들은 H에 수직인 쪽 (9장의 row space)입니다.</p></details></div>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> 조건식의 coefficient <span class="m" data-tex="(1, -2, 1, 0)">(1, -2, 1, 0)</span>을 basis로 쓰는 것. 그 vector들은 H에 수직인 쪽 (9장의 row space)입니다.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 참/거짓과 이유</span><span class="chip lvl">★★</span><span class="chip">약 6분</span></p>
     <p class="q"><b>E6.</b> 참이면 이유를, 거짓이면 반례를 드세요.</p>
     <ol class="parts"><li><span class="m" data-tex="\mathbb R^3">\mathbb R^3</span>의 vector 4개는 늘 종속이다.</li><li><span class="m" data-tex="\{\mathbf v_1, \mathbf v_2, \mathbf v_3\}">\{\mathbf v_1, \mathbf v_2, \mathbf v_3\}</span>가 종속이면 <span class="m" data-tex="\mathbf v_3">\mathbf v_3</span>는 <span class="m" data-tex="\mathbf v_1, \mathbf v_2">\mathbf v_1, \mathbf v_2</span>의 조합이다.</li><li>RREF(A)의 pivot column은 Col A의 basis다.</li><li><span class="m" data-tex="\mathbb R^3">\mathbb R^3</span> 안의 평면 (원점을 지나는)의 basis는 vector가 꼭 2개다.</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
-      <li>(a) 참: 3×4 행렬은 pivot이 많아야 3개라 free column이 생깁니다.</li>
+      <li>(a) 참: 3×4 matrix는 pivot이 많아야 3개라 free column이 생깁니다.</li>
       <li>(b) 거짓: <span class="m" data-tex="\mathbf v_1 = (1, 0, 0)">\mathbf v_1 = (1, 0, 0)</span>, <span class="m" data-tex="\mathbf v_2 = (2, 0, 0)">\mathbf v_2 = (2, 0, 0)</span>, <span class="m" data-tex="\mathbf v_3 = (0, 1, 0)">\mathbf v_3 = (0, 1, 0)</span>은 종속 (<span class="m" data-tex="2\mathbf v_1 - \mathbf v_2 = \mathbf 0">2\mathbf v_1 - \mathbf v_2 = \mathbf 0</span>)이지만 <span class="m" data-tex="\mathbf v_3">\mathbf v_3</span>는 <span class="m" data-tex="\mathbf v_1, \mathbf v_2">\mathbf v_1, \mathbf v_2</span>로 못 만듭니다.</li>
       <li>(c) 거짓: basis는 A의 pivot column. 6절의 예에서 RREF의 column은 바닥 평면을, A의 column은 다른 평면을 span합니다.</li>
       <li>(d) 참: 평면의 dimension은 2이고 모든 basis의 크기가 같습니다.</li>
@@ -383,14 +383,14 @@
 <!-- 10 -->
 <section id="sm">
   <h2 data-short="MATLAB 실습"><span class="no">10</span>MATLAB 실습</h2>
-  <p class="note">UMD MATH 240은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. 기대값은 같은 계산을 Python (tools/ch08_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 실제 출력 모양은 직접 확인하세요).</p>
+  <p class="note">UMD MATH 240은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. expected value는 같은 계산을 Python (tools/ch08_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 실제 출력 모양은 직접 확인하세요).</p>
   <div class="prob"><p class="q"><b>M1.</b> <b class="qt">rank로 독립 판정</b> vector를 column으로 세우고 rank와 null space를 봅니다.</p>
     <div class="codebox"><pre>v1 = [1; 0; 1];  v2 = [0; 1; 1];  v3 = [1; 2; 3];
 V = [v1 v2 v3];
 r = rank(V)              % 3이면 독립 / 3 means independent
 c = null(V, 'r')         % 종속 관계 (유리수 basis) / dependency (rational basis)
 check = V*c              % 0이어야 함 / should be 0</pre></div>
-    <details><summary>기대값</summary><p class="mlout">r = 2
+    <details><summary>expected value</summary><p class="mlout">r = 2
 c = -1 -2 1
 check = 0 0 0</p></details></div>
   <div class="prob"><p class="q"><b>M2.</b> <b class="qt">basis에서의 좌표</b> 4절의 기울어진 basis에서 <span class="m" data-tex="\mathbf x = (4, 5)">\mathbf x = (4, 5)</span>의 주소를 구합니다.</p>
@@ -398,7 +398,7 @@ check = 0 0 0</p></details></div>
 x = [4; 5];
 c = B \ x                % [x]_B
 back = B*c               % 다시 x / x again</pre></div>
-    <details><summary>기대값</summary><p class="mlout">c = 3 2
+    <details><summary>expected value</summary><p class="mlout">c = 3 2
 back = 4 5</p></details></div>
   <div class="prob"><p class="q"><b>M3.</b> <b class="qt">Col A와 Nul A의 basis</b> rref의 둘째 출력이 pivot column 번호입니다.</p>
     <div class="codebox"><pre>A = [1 2 0 1; 2 4 1 4; 3 6 1 5];
@@ -406,7 +406,7 @@ back = 4 5</p></details></div>
 colbasis = A(:, p)       % A의 column에서 고른다 / taken from A, not R
 N = null(A, 'r')         % Nul A의 basis (special solution) / basis of Nul A
 check = A*N</pre></div>
-    <details><summary>기대값</summary><p class="mlout">p = 1 3
+    <details><summary>expected value</summary><p class="mlout">p = 1 3
 colbasis = [1 0; 2 1; 3 1]
 N = [-2 -1; 1 0; 0 -2; 0 1]
 check = 0 (3×2)</p></details></div>
@@ -420,7 +420,7 @@ check = 0 (3×2)</p></details></div>
     <thead><tr><th class="num">§</th><th>기억할 것</th></tr></thead>
     <tbody>
       <tr><td class="num">1</td><td>독립 = 0을 만드는 조합은 0배뿐; 3D에서는 상자에 부피가 있다.</td></tr>
-      <tr><td class="num">2</td><td>column으로 세워 소거: 모든 column에 pivot → 독립.</td></tr>
+      <tr><td class="num">2</td><td>column으로 세워 elimination: 모든 column에 pivot → 독립.</td></tr>
       <tr><td class="num">3</td><td>basis = span + 독립: 모자라지도 남지도 않는다.</td></tr>
       <tr><td class="num">4</td><td><span class="m" data-tex="[\mathbf x]_B">[\mathbf x]_B</span> = 격자 걸음 수 = <span class="m" data-tex="B\mathbf c = \mathbf x">B\mathbf c = \mathbf x</span>의 해 (하나뿐).</td></tr>
       <tr><td class="num">5</td><td>모든 basis의 크기가 같다 = dim; dim n이면 독립 n개 = basis.</td></tr>
@@ -436,16 +436,16 @@ check = 0 (3×2)</p></details></div>
       <tr><td>종속</td><td>linearly dependent</td><td>0 아닌 조합으로 0을 만든다</td></tr>
       <tr><td><span class="m" data-tex="c_1v_1">c₁v₁</span> + ⋯ = 0</td><td>dependency relation</td><td>0을 만드는 조합 (보라 사슬)</td></tr>
       <tr><td>basis</td><td>basis</td><td>span + 독립</td></tr>
-      <tr><td><span class="m" data-tex="e_1">e₁</span>, <span class="m" data-tex="e_2">e₂</span>, <span class="m" data-tex="e_3">e₃</span></td><td>standard basis</td><td>한 성분만 1</td></tr>
+      <tr><td><span class="m" data-tex="e_1">e₁</span>, <span class="m" data-tex="e_2">e₂</span>, <span class="m" data-tex="e_3">e₃</span></td><td>standard basis</td><td>한 component만 1</td></tr>
       <tr><td>[x]_B</td><td>coordinate vector</td><td>basis B로 읽은 주소</td></tr>
       <tr><td>dim V</td><td>dimension</td><td>basis의 vector 수</td></tr>
       <tr><td>Col A</td><td>column space</td><td>column들의 span</td></tr>
       <tr><td>Nul A</td><td>null space</td><td>Ax = 0의 해 전체</td></tr>
-      <tr><td>특수해</td><td>special solution</td><td>free variable 하나만 1인 해</td></tr>
+      <tr><td>particular solution</td><td>special solution</td><td>free variable 하나만 1인 해</td></tr>
       <tr><td><span class="m" data-tex="P_{C\leftarrow B}">P_{C\leftarrow B}</span></td><td>change-of-coordinates matrix</td><td>B-주소 → C-주소</td></tr>
     </tbody>
   </table></div>
-  <p class="note">다음 장: 9장 row space와 rank. 행렬의 행이 만드는 공간과, pivot 수 하나 (rank)가 네 subspace의 크기를 모두 정하는 '큰 그림'을 봅니다.</p>
+  <p class="note">다음 장: 9장 row space와 rank. matrix의 행이 만드는 공간과, pivot 수 하나 (rank)가 네 subspace의 크기를 모두 정하는 '큰 그림'을 봅니다.</p>
 </section>
 </main>
 </div>

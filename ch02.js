@@ -1,4 +1,4 @@
-/* 2장 행렬 연산: 그림 code (la.js, la3d.js, la2d.js 다음에 읽는다)
+/* 2장 matrix 연산: 그림 code (la.js, la3d.js, la2d.js 다음에 읽는다)
    Chapter 2, Matrix Operations: figure code (loaded after la.js, la3d.js and la2d.js)
    색 약속 / colour code: 1번째 column (과 x₁) = 주황 (c.miss), 2번째 = 초록 (c.ok), 3번째 = 파랑 (c.sig), b = 빨강 (c.fa), 옮겨진 모양·특별한 vector = 보라 (c.vio), 결과 = 검정 (c.ink) */
 "use strict";
@@ -17,7 +17,7 @@ const setPressed = (id, v) => document.querySelectorAll("#" + id + " button[data
 const FSHAPE = [[0, 0], [0, 2], [1, 2], [1, 1.6], [0.4, 1.6], [0.4, 1.2], [0.85, 1.2], [0.85, 0.8], [0.4, 0.8], [0.4, 0]];
 const FCORNER = [1, 2];
 const mapPts = (M, pts) => pts.map(p => Mx.mv(M, p));
-/* 행렬 → 계수에 색을 입힌 KaTeX (column 색) / matrix → KaTeX with coloured columns */
+/* matrix → coefficient에 색을 입힌 KaTeX (column 색) / matrix → KaTeX with coloured columns */
 const colTex = (M, cols) => texMat(M, { col: cols || ["\\Co", "\\Cg", "\\Cb"] });
 /* 표 하나 그리기 (canvas): 칸 위치를 돌려준다 / draw one table on a canvas; returns the cell boxes
    o: x, y, cw, ch, hlRow, hlCol, rowFill, colFill, cell ([i, j] 테두리 / outlined), colors (열마다 글자 색 / per-column text colour), dim, label */
@@ -122,7 +122,7 @@ function onBoxClick(f, getBoxes, pick) {
 /* ---------- §2 유도 띠 / derivation strip ---------- */
 (function () {
   const A = [[2, -1], [1, 1]];
-  // ① 행렬 × x, 행마다 / matrix times x, row by row
+  // ① matrix × x, 행마다 / matrix times x, row by row
   fig("d2a", HS, (ctx, w, h, c) => {
     const cw = Math.min(40, w / 7.5), ch = Math.min(38, h / 5.2), x0 = w / 2 - 2.6 * cw, y0 = h / 2 - ch;
     drawTable(ctx, c, A, { x: x0, y: y0, cw, ch, fs: 15 });
@@ -355,7 +355,7 @@ function onBoxClick(f, getBoxes, pick) {
   upd();
 })();
 
-/* ---------- §7 전치 animation / transpose animation ---------- */
+/* ---------- §7 transpose animation / transpose animation ---------- */
 (function () {
   const MATS = { gen: [[1, 2, 3], [4, 5, 6]], sym: [[2, 1, 0], [1, 3, 5], [0, 5, 4]], tri: [[1, 2, 3], [0, 4, 5], [0, 0, 6]], diag: [[2, 0, 0], [0, 5, 0], [0, 0, 3]] };
   let key = "gen", T = 0, raf = 0;
@@ -380,7 +380,7 @@ function onBoxClick(f, getBoxes, pick) {
   function upd() {
     const A = MATS[key], At = trans(A), same = JSON.stringify(A) === JSON.stringify(At);
     readMix("r7", [{ tex: "A = " + texMat(A) + ",\\qquad A^T = " + texMat(At) }, { br: true },
-      same ? tr("뒤집어도 그대로: symmetric.", "Unchanged by the flip: symmetric.") : key === "tri" ? tr("위쪽 삼각형 (upper triangular)의 전치는 아래쪽 삼각형 (lower triangular).", "The transpose of an upper triangular matrix is lower triangular.") : tr("2 × 3의 전치는 3 × 2: 행이 column이 됩니다.", "The transpose of a 2 × 3 matrix is 3 × 2: rows become columns.")]);
+      same ? tr("뒤집어도 그대로: symmetric.", "Unchanged by the flip: symmetric.") : key === "tri" ? tr("위쪽 삼각형 (upper triangular)의 transpose는 아래쪽 삼각형 (lower triangular).", "The transpose of an upper triangular matrix is lower triangular.") : tr("2 × 3의 transpose는 3 × 2: 행이 column이 됩니다.", "The transpose of a 2 × 3 matrix is 3 × 2: rows become columns.")]);
   }
   const setT = v => { T = v; setVal("i7t", v); setOut("o7t", v); paint(f); };
   bindSeg("i7s", v => { key = v; paint(f); upd(); });

@@ -1,6 +1,6 @@
-/* 10장 직교와 Gram–Schmidt: 그림 code (la.js, la3d.js, la2d.js 다음에 읽는다)
+/* 10장 orthogonality와 Gram–Schmidt: 그림 code (la.js, la3d.js, la2d.js 다음에 읽는다)
    Chapter 10, Orthogonality and Gram–Schmidt: figure code (loaded after la.js, la3d.js and la2d.js)
-   색 약속 / colour code: 1번째 basis vector = 주황 (c.miss), 2번째 = 초록 (c.ok), 3번째 = 파랑 (c.sig), b = 빨강 (c.fa), 그림자·오차·새 직교 vector = 보라 (c.vio) */
+   색 약속 / colour code: 1번째 basis vector = 주황 (c.miss), 2번째 = 초록 (c.ok), 3번째 = 파랑 (c.sig), b = 빨강 (c.fa), 그림자·오차·새 orthogonal vector = 보라 (c.vio) */
 "use strict";
 
 const H2 = w => Math.round(Math.min(460, Math.max(300, w * 0.6)));    // 평면 그림 높이 / plane-figure height
@@ -55,7 +55,7 @@ const vlab = (S, p, s, color, o = {}) => S.label(p, s, { color, bold: true, size
       { tex: "\\Co{\\mathbf u}\\cdot\\Cg{\\mathbf v} = " + numTex(d) + ",\\qquad |\\Co{\\mathbf u}|\\,|\\Cg{\\mathbf v}| = " + numTex(lu, 3) + "\\times" + numTex(lw, 3) + " = " + numTex(pr, 3) }, { br: true },
       { tex: "|\\mathbf u\\cdot\\mathbf v| = " + numTex(Math.abs(d), 3) + " \\le " + numTex(pr, 3) + ",\\qquad \\cos\\theta = " + numTex(cs, 4) + ",\\ \\ \\theta = " + numTex(ang, 2) + "^\\circ" }, { br: true }];
     if (Math.abs(Math.abs(d) - pr) < 1e-9) parts.push(tr("두 vector가 평행: 등호가 성립합니다.", "The vectors are parallel: equality holds."));
-    else if (Math.abs(d) < 1e-9) parts.push(tr("직교: 그림자가 0이고 dot product도 0.", "Orthogonal: the shadow and the dot product are both 0."));
+    else if (Math.abs(d) < 1e-9) parts.push(tr("orthogonality: 그림자가 0이고 dot product도 0.", "Orthogonal: the shadow and the dot product are both 0."));
     else parts.push(tr("그림자 길이 " + fx(Math.abs(d) / lu, 3) + " < |v| = " + fx(lw, 3) + ": 부등식이 성립합니다.", "Shadow length " + fx(Math.abs(d) / lu, 3) + " < |v| = " + fx(lw, 3) + ": the inequality holds."));
     readMix("r1", parts);
   }
@@ -96,7 +96,7 @@ const vlab = (S, p, s, color, o = {}) => S.label(p, s, { color, bold: true, size
   }, opt);
 })();
 
-/* ---------- §2 직교 basis의 좌표 / coordinates in an orthogonal basis ---------- */
+/* ---------- §2 orthogonal basis의 좌표 / coordinates in an orthogonal basis ---------- */
 (function () {
   let mode = "orth", U1 = [2, 1], U2s = [1, 2], B = [3, 4];
   const U2 = () => (mode === "orth" ? V2.perp(U1) : U2s);
@@ -135,7 +135,7 @@ const vlab = (S, p, s, color, o = {}) => S.label(p, s, { color, bold: true, size
     const parts = [{ tex: "c_1 = \\frac{\\Cr{\\mathbf b}\\cdot\\Co{\\mathbf u_1}}{\\Co{\\mathbf u_1}\\cdot\\Co{\\mathbf u_1}} = \\frac{" + d1.tex() + "}{" + n1.tex() + "} = " + c1.tex() + ",\\qquad c_2 = \\frac{\\Cr{\\mathbf b}\\cdot\\Cg{\\mathbf u_2}}{\\Cg{\\mathbf u_2}\\cdot\\Cg{\\mathbf u_2}} = \\frac{" + d2.tex() + "}{" + n2.tex() + "} = " + c2.tex() }, { br: true }];
     const sum = V2.add(V2.mul(u1, +c1), V2.mul(u2, +c2));
     const lin = (k1, k2) => k1.tex() + "\\,\\Co{\\mathbf u_1} " + (k2.n < 0 ? "- " + k2.neg().tex() : "+ " + k2.tex()) + "\\,\\Cg{\\mathbf u_2}";
-    if (mode === "orth") parts.push({ tex: lin(c1, c2) + " = " + qv(sum) + " = \\Cr{\\mathbf b}" }, tr("  직교라서 그림자를 더하면 바로 b.", "  Orthogonal, so the shadows add up to b."));
+    if (mode === "orth") parts.push({ tex: lin(c1, c2) + " = " + qv(sum) + " = \\Cr{\\mathbf b}" }, tr("  orthogonality라서 그림자를 더하면 바로 b.", "  Orthogonal, so the shadows add up to b."));
     else {
       const det = Q.of(V2.cross(u1, u2));
       parts.push(tr("그림자의 합 ", "Sum of the shadows "), { tex: qv(sum) }, tr(" ≠ b. ", " ≠ b. "));
@@ -282,7 +282,7 @@ function drawGS(S, c, k, o = {}) {
   const f = fig3("cv5", H3, (S, c) => drawGS(S, c, k), { az: -9, el: 12, range: 1.7, center: [0.2, 0.3, 0.5] });
   const OPS = [["처음 basis", "the starting basis"], ["u₁ = v₁", "u₁ = v₁"], ["u₂ = v₂ − 그림자", "u₂ = v₂ − shadow"], ["u₃ = v₃ − 그림자 둘", "u₃ = v₃ − two shadows"], ["q = u / |u|", "q = u / |u|"]];
   const SAY = [
-    [{ tex: "\\Co{\\mathbf v_1} = (1, 1, 0),\\ \\Cg{\\mathbf v_2} = (1, 0, 1),\\ \\Cb{\\mathbf v_3} = (0, 1, 1)" }, tr("  서로 직교가 아닙니다 (dot product가 모두 1).", "  Not orthogonal (every dot product is 1).")],
+    [{ tex: "\\Co{\\mathbf v_1} = (1, 1, 0),\\ \\Cg{\\mathbf v_2} = (1, 0, 1),\\ \\Cb{\\mathbf v_3} = (0, 1, 1)" }, tr("  서로 orthogonality가 아닙니다 (dot product가 모두 1).", "  Not orthogonal (every dot product is 1).")],
     [{ tex: "\\Cv{\\mathbf u_1} = \\mathbf v_1 = (1, 1, 0)" }, tr("  첫 vector는 그대로 둡니다.", "  The first vector is kept as it is.")],
     [{ tex: "\\Cv{\\mathbf u_2} = \\mathbf v_2 - \\tfrac{\\mathbf v_2\\cdot\\mathbf u_1}{\\mathbf u_1\\cdot\\mathbf u_1}\\mathbf u_1 = (1, 0, 1) - \\tfrac12(1, 1, 0) = (\\tfrac12, -\\tfrac12, 1)" }, tr("  u₁·u₂ = 0 (직각 표시).", "  u₁·u₂ = 0 (right-angle mark).")],
     [{ tex: "\\Cv{\\mathbf u_3} = \\mathbf v_3 - \\tfrac12\\mathbf u_1 - \\tfrac13\\mathbf u_2 = (-\\tfrac23, \\tfrac23, \\tfrac23)" }, tr("  u₁, u₂ 평면 (보라) 위의 그림자를 빼서 평면과 수직.", "  Subtracting the shadow on the u₁, u₂ plane (violet) leaves a vector perpendicular to it.")],

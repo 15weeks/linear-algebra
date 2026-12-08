@@ -16,7 +16,7 @@
   <p class="kicker">MATH240 LINEAR ALGEBRA · 13장 · PART VI · WEEK 13</p>
   <h1>Eigenvalue와 eigenvector</h1>
   <p class="topic">방향이 바뀌지 않는 vector, Av = λv에서 det(A − λI) = 0 유도, characteristic polynomial, eigenspace, 복소 eigenvalue (회전), trace = 합·det = 곱, 반복 <span class="m" data-tex="\mathbf x_{k+1} = A\mathbf x_k">\mathbf x_{k+1} = A\mathbf x_k</span>의 장기 행동</p>
-  <p class="lead">12장에서 행렬은 평면을 옮겼습니다. 대부분의 vector는 옮겨지면서 방향이 바뀝니다. 그런데 몇몇 특별한 방향에서는 A가 vector를 늘이거나 줄이기만 하고 방향을 그대로 둡니다. 그 방향이 eigenvector, 늘어나는 배수가 eigenvalue입니다. 이 장은 먼저 unit vector를 한 바퀴 돌리며 그런 방향을 눈으로 찾고, 그 조건 <span class="m" data-tex="A\mathbf v = \lambda\mathbf v">A\mathbf v = \lambda\mathbf v</span>가 왜 <span class="m" data-tex="\det(A - \lambda I) = 0">\det(A - \lambda I) = 0</span>이라는 다항식이 되는지 그림으로 유도합니다. 이 장의 색: 돌리는 unit vector v는 검정, Av는 <span class="c-fa"><span class="ck"></span>빨강</span>, Av가 v와 나란해진 순간과 eigenvector는 <span class="c-vio"><span class="ck"></span>보라</span>, 첫째 eigenvalue (큰 것)와 그 eigenspace는 <span class="c-miss"><span class="ck"></span>주황</span>, 둘째는 <span class="c-ok"><span class="ck"></span>초록</span>입니다. 행렬이 옮긴 격자는 옅은 파랑 선입니다. 그림에서 '검정'이라 부르는 선과 점은 어두운 화면에서는 흰색으로 보입니다.</p>
+  <p class="lead">12장에서 matrix는 평면을 옮겼습니다. 대부분의 vector는 옮겨지면서 방향이 바뀝니다. 그런데 몇몇 특별한 방향에서는 A가 vector를 늘이거나 줄이기만 하고 방향을 그대로 둡니다. 그 방향이 eigenvector, 늘어나는 배수가 eigenvalue입니다. 이 장은 먼저 unit vector를 한 바퀴 돌리며 그런 방향을 눈으로 찾고, 그 조건 <span class="m" data-tex="A\mathbf v = \lambda\mathbf v">A\mathbf v = \lambda\mathbf v</span>가 왜 <span class="m" data-tex="\det(A - \lambda I) = 0">\det(A - \lambda I) = 0</span>이라는 다항식이 되는지 그림으로 유도합니다. 이 장의 색: 돌리는 unit vector v는 검정, Av는 <span class="c-fa"><span class="ck"></span>빨강</span>, Av가 v와 나란해진 순간과 eigenvector는 <span class="c-vio"><span class="ck"></span>보라</span>, 첫째 eigenvalue (큰 것)와 그 eigenspace는 <span class="c-miss"><span class="ck"></span>주황</span>, 둘째는 <span class="c-ok"><span class="ck"></span>초록</span>입니다. matrix가 옮긴 격자는 옅은 파랑 선입니다. 그림에서 '검정'이라 부르는 선과 점은 어두운 화면에서는 흰색으로 보입니다.</p>
   <div class="stage mapstage">
     <svg viewBox="0 0 780 214" role="img" aria-label="13장 지도" style="font-family: var(--sans);">
       <defs><marker id="m13a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
@@ -49,11 +49,11 @@
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
       <li>▶를 누르거나 검은 v의 끝을 끌어 한 바퀴 돌리세요. 빨간 Av는 대개 v와 다른 방향을 가리킵니다. 옅은 파랑 곡선은 v가 한 바퀴 도는 동안 Av의 끝이 그리는 타원입니다.</li>
-      <li>두 화살표가 한 직선 위에 놓이는 순간 둘 다 보라로 바뀝니다: eigenvector. 'eigenvector로' 단추는 가장 가까운 그 방향으로 데려갑니다. A에서는 θ = 45°와 θ ≈ 116.57°.</li>
-      <li>다른 행렬도 고르세요. shear에는 그런 직선이 하나뿐, 회전에는 하나도 없고, 2I에서는 모든 방향이 eigenvector입니다.</li>
+      <li>두 화살표가 한 직선 위에 놓이는 순간 둘 다 보라로 바뀝니다: eigenvector. 'eigenvector로' button은 가장 가까운 그 방향으로 데려갑니다. A에서는 θ = 45°와 θ ≈ 116.57°.</li>
+      <li>다른 matrix도 고르세요. shear에는 그런 직선이 하나뿐, 회전에는 하나도 없고, 2I에서는 모든 방향이 eigenvector입니다.</li>
     </ol></div>
     <div class="ctl">
-      <div class="seg" id="i1s"><span>행렬</span>
+      <div class="seg" id="i1s"><span>matrix</span>
         <button type="button" data-v="A" aria-pressed="true">[4 1; 2 3]</button>
         <button type="button" data-v="sym" aria-pressed="false">[2 1; 1 2]</button>
         <button type="button" data-v="shear" aria-pressed="false">shear [1 1; 0 1]</button>
@@ -69,7 +69,7 @@
     <div class="read tex" id="r1" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="A\,\Cv{\mathbf v} = \lambda\,\Cv{\mathbf v}, \quad \Cv{\mathbf v} \ne \mathbf 0 \qquad\qquad \begin{bmatrix}4 & 1\\ 2 & 3\end{bmatrix}\Cv{\begin{bmatrix}1\\ 1\end{bmatrix}} = \begin{bmatrix}5\\ 5\end{bmatrix} = \Co{5}\Cv{\begin{bmatrix}1\\ 1\end{bmatrix}}, \quad \begin{bmatrix}4 & 1\\ 2 & 3\end{bmatrix}\Cv{\begin{bmatrix}1\\ -2\end{bmatrix}} = \begin{bmatrix}2\\ -4\end{bmatrix} = \Cg{2}\Cv{\begin{bmatrix}1\\ -2\end{bmatrix}}"></div>
-  <p class="say">말로 하면: eigenvector는 'A가 방향을 바꾸지 않는 vector'이고, eigenvalue는 그 방향에서의 배율입니다. 그 직선 위의 모든 vector (0 빼고)가 같은 λ의 eigenvector입니다: <span class="m" data-tex="A(c\mathbf v) = cA\mathbf v = \lambda(c\mathbf v)">A(c\mathbf v) = cA\mathbf v = \lambda(c\mathbf v)</span>. 그래서 '방향'이 중요하고 길이는 상관없습니다. A = [4 1; 2 3]은 (1, 1) 방향을 5배로, (1, −2) 방향을 2배로 늘이고, 다른 방향은 모두 돌립니다.</p>
+  <p class="say">쉽게 말하면: eigenvector는 'A가 방향을 바꾸지 않는 vector'이고, eigenvalue는 그 방향에서의 배율입니다. 그 직선 위의 모든 vector (0 빼고)가 같은 λ의 eigenvector입니다: <span class="m" data-tex="A(c\mathbf v) = cA\mathbf v = \lambda(c\mathbf v)">A(c\mathbf v) = cA\mathbf v = \lambda(c\mathbf v)</span>. 그래서 '방향'이 중요하고 길이는 상관없습니다. A = [4 1; 2 3]은 (1, 1) 방향을 5배로, (1, −2) 방향을 2배로 늘이고, 다른 방향은 모두 돌립니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li><span class="m" data-tex="A(1, 1) = (4 + 1,\ 2 + 3) = (5, 5) = 5(1, 1)">A(1, 1) = (4 + 1,\ 2 + 3) = (5, 5) = 5(1, 1)</span>: eigenvalue 5. <span class="m" data-tex="A(1, -2) = (4 - 2,\ 2 - 6) = (2, -4) = 2(1, -2)">A(1, -2) = (4 - 2,\ 2 - 6) = (2, -4) = 2(1, -2)</span>: eigenvalue 2.</li>
@@ -84,8 +84,8 @@
   <h2 data-short="det(A − λI) = 0"><span class="no">2</span>Av = λv에서 det(A − λI) = 0으로</h2>
   <div class="ask"><p class="tag">질문</p><p>v를 돌려 찾는 것은 2차원에서나 됩니다. λ를 계산으로 바로 찾을 수는 없을까요? <span class="m" data-tex="A\mathbf v = \lambda\mathbf v">A\mathbf v = \lambda\mathbf v</span>에는 v와 λ 두 미지수가 곱해져 있는데요.</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
-    <dt>I</dt><dd>단위행렬 (identity). <span class="m" data-tex="\lambda\mathbf v = \lambda I\mathbf v">\lambda\mathbf v = \lambda I\mathbf v</span>로 써서 행렬끼리 뺄 수 있게 합니다.</dd>
-    <dt>singular</dt><dd>역행렬이 없는 행렬: 0이 아닌 vector를 0으로 보내고, 평면을 직선으로 납작하게 하며, det = 0 (3장, 5장).</dd>
+    <dt>I</dt><dd>identity matrix (identity). <span class="m" data-tex="\lambda\mathbf v = \lambda I\mathbf v">\lambda\mathbf v = \lambda I\mathbf v</span>로 써서 matrix끼리 뺄 수 있게 합니다.</dd>
+    <dt>singular</dt><dd>inverse가 없는 matrix: 0이 아닌 vector를 0으로 보내고, 평면을 직선으로 납작하게 하며, det = 0 (3장, 5장).</dd>
     <dt>p(λ)</dt><dd>characteristic polynomial <span class="m" data-tex="\det(A - \lambda I)">\det(A - \lambda I)</span>. 근이 eigenvalue.</dd>
   </dl></div>
   <div class="derive" aria-label="eigenvalue 조건 유도 띠: Av = λv, (A − λI)v = 0, 넓이가 0, 다항식">
@@ -93,7 +93,7 @@
       <p class="dt">eigenvector v = (1, 1)에서 Av = 5v: 두 화살표가 한 직선 위.</p>
       <div class="dm" data-tex="A\Cv{\mathbf v} = \lambda\Cv{\mathbf v}"></div></div>
     <div class="dstep"><span class="dn">2</span><canvas id="d2b" aria-label="A − 5I가 v를 0으로 보내는 그림"></canvas>
-      <p class="dt">λv를 왼쪽으로 옮기면 <span class="m" data-tex="(A - \lambda I)\mathbf v = \mathbf 0">(A - \lambda I)\mathbf v = \mathbf 0</span>: 행렬 A − 5I가 v를 0으로 보냅니다.</p>
+      <p class="dt">λv를 왼쪽으로 옮기면 <span class="m" data-tex="(A - \lambda I)\mathbf v = \mathbf 0">(A - \lambda I)\mathbf v = \mathbf 0</span>: matrix A − 5I가 v를 0으로 보냅니다.</p>
       <div class="dm" data-tex="(A - \lambda I)\Cv{\mathbf v} = \mathbf 0"></div></div>
     <div class="dstep"><span class="dn">3</span><canvas id="d2c" aria-label="λ가 5에 다가가면 단위 정사각형의 image가 납작해짐"></canvas>
       <p class="dt">0 아닌 v가 0으로 가면 A − λI는 평면을 납작하게 합니다: 단위 정사각형의 image 넓이가 0.</p>
@@ -120,7 +120,7 @@
     <div class="read tex" id="r2" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="A\Cv{\mathbf v} = \lambda\Cv{\mathbf v},\ \Cv{\mathbf v} \ne \mathbf 0 \iff (A - \lambda I)\Cv{\mathbf v} = \mathbf 0 \text{ has a nonzero solution} \iff \det(A - \lambda I) = 0"></div>
-  <p class="say">말로 하면: <span class="m" data-tex="A\mathbf v = \lambda\mathbf v">A\mathbf v = \lambda\mathbf v</span>는 v와 λ가 곱해져 있어 바로 풀 수 없지만, '0이 아닌 v가 있느냐'만 물으면 λ만의 식이 됩니다. A − λI가 어떤 방향을 0으로 납작하게 만들 때만 그런 v가 있고, 납작하다는 것은 넓이 배율 det가 0이라는 뜻입니다. 2 × 2에서는 <span class="m" data-tex="\det(A - \lambda I) = (a - \lambda)(d - \lambda) - bc">\det(A - \lambda I) = (a - \lambda)(d - \lambda) - bc</span>, λ의 2차식입니다.</p>
+  <p class="say">쉽게 말하면: <span class="m" data-tex="A\mathbf v = \lambda\mathbf v">A\mathbf v = \lambda\mathbf v</span>는 v와 λ가 곱해져 있어 바로 풀 수 없지만, '0이 아닌 v가 있느냐'만 물으면 λ만의 식이 됩니다. A − λI가 어떤 방향을 0으로 납작하게 만들 때만 그런 v가 있고, 납작하다는 것은 넓이 배율 det가 0이라는 뜻입니다. 2 × 2에서는 <span class="m" data-tex="\det(A - \lambda I) = (a - \lambda)(d - \lambda) - bc">\det(A - \lambda I) = (a - \lambda)(d - \lambda) - bc</span>, λ의 2차식입니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li><span class="m" data-tex="A = [4\ 1;\ 2\ 3]">A = [4\ 1;\ 2\ 3]</span>: <span class="m" data-tex="\det(A - \lambda I) = (4 - \lambda)(3 - \lambda) - 2 = \lambda^2 - 7\lambda + 10 = (\lambda - 5)(\lambda - 2)">\det(A - \lambda I) = (4 - \lambda)(3 - \lambda) - 2 = \lambda^2 - 7\lambda + 10 = (\lambda - 5)(\lambda - 2)</span>.</li>
@@ -134,19 +134,19 @@
 <!-- 3 -->
 <section id="s3">
   <h2 data-short="λ 구하기"><span class="no">3</span>Characteristic polynomial 풀기</h2>
-  <div class="ask"><p class="tag">질문</p><p>n × n 행렬의 det(A − λI)는 어떤 다항식이고, 근은 몇 개일까요? 근이 없거나 겹칠 수도 있을까요?</p></div>
+  <div class="ask"><p class="tag">질문</p><p>n × n matrix의 det(A − λI)는 어떤 다항식이고, 근은 몇 개일까요? 근이 없거나 겹칠 수도 있을까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt>characteristic polynomial</dt><dd><span class="m" data-tex="p(\lambda) = \det(A - \lambda I)">p(\lambda) = \det(A - \lambda I)</span>: n × n이면 λ의 n차식.</dd>
     <dt>algebraic multiplicity</dt><dd>근이 몇 번 겹치는지 (예: <span class="m" data-tex="(\lambda - 1)^2">(\lambda - 1)^2</span>이면 2).</dd>
   </dl></div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
-      <li>행렬을 고르면 p(λ)의 그래프가 나옵니다. 보라 점 = 근 = eigenvalue.</li>
+      <li>matrix를 고르면 p(λ)의 그래프가 나옵니다. 보라 점 = 근 = eigenvalue.</li>
       <li>3 × 3은 3차식이라 근이 셋 (1, 2, 4). 회전은 그래프가 축에 닿지 않아 실수 근이 없고, shear는 축에 접해 근이 한 번 겹칩니다.</li>
       <li>λ slider로 점을 옮기며 p(λ)의 값을 읽어 보세요.</li>
     </ol></div>
     <div class="ctl">
-      <div class="seg" id="i3s"><span>행렬</span>
+      <div class="seg" id="i3s"><span>matrix</span>
         <button type="button" data-v="A" aria-pressed="true">A (2 × 2)</button>
         <button type="button" data-v="A3" aria-pressed="false"><span class="m" data-tex="A_3">A₃</span> (3 × 3)</button>
         <button type="button" data-v="rot" aria-pressed="false">회전 90°</button>
@@ -158,7 +158,7 @@
     <div class="read tex" id="r3" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="A_3 = \begin{bmatrix}2 & 1 & 0\\ 1 & 3 & 1\\ 0 & 1 & 2\end{bmatrix}: \ \det(A_3 - \lambda I) = (2 - \lambda)\big[(3 - \lambda)(2 - \lambda) - 1\big] - 1\cdot(2 - \lambda) = -\lambda^3 + 7\lambda^2 - 14\lambda + 8 = -(\lambda - 1)(\lambda - 2)(\lambda - 4)"></div>
-  <p class="say">말로 하면: 2 × 2이면 <span class="m" data-tex="p(\lambda) = \lambda^2 - (\operatorname{tr}A)\lambda + \det A">p(\lambda) = \lambda^2 - (\operatorname{tr}A)\lambda + \det A</span> (6절). 3 × 3은 cofactor expansion (5장)으로 3차식을 얻습니다. n차식의 근은 (복소수까지 세고, 겹친 것을 여러 번 세면) 정확히 n개입니다. 그래서 실수 eigenvalue가 없을 수도 있고 (회전, 5절), 겹칠 수도 있습니다 (shear). 삼각행렬은 대각선의 수가 바로 eigenvalue입니다: <span class="m" data-tex="A - \lambda I">A - \lambda I</span>도 삼각이라 det가 대각선의 곱이니까.</p>
+  <p class="say">쉽게 말하면: 2 × 2이면 <span class="m" data-tex="p(\lambda) = \lambda^2 - (\operatorname{tr}A)\lambda + \det A">p(\lambda) = \lambda^2 - (\operatorname{tr}A)\lambda + \det A</span> (6절). 3 × 3은 cofactor expansion (5장)으로 3차식을 얻습니다. n차식의 근은 (복소수까지 세고, 겹친 것을 여러 번 세면) 정확히 n개입니다. 그래서 실수 eigenvalue가 없을 수도 있고 (회전, 5절), 겹칠 수도 있습니다 (shear). 삼각행렬은 대각선의 수가 바로 eigenvalue입니다: <span class="m" data-tex="A - \lambda I">A - \lambda I</span>도 삼각이라 det가 대각선의 곱이니까.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li><span class="m" data-tex="A_3">A_3</span>의 eigenvector: λ = 1 → (1, −1, 1), λ = 2 → (1, 0, −1), λ = 4 → (1, 2, 1). 확인: <span class="m" data-tex="A_3(1, 2, 1) = (4, 8, 4) = 4(1, 2, 1)">A_3(1, 2, 1) = (4, 8, 4) = 4(1, 2, 1)</span>.</li>
@@ -190,7 +190,7 @@
     <div class="read tex" id="r4" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="E_\lambda = \operatorname{Nul}(A - \lambda I): \quad A - 2I = \begin{bmatrix}1 & 1 & 1\\ 1 & 1 & 1\\ 1 & 1 & 1\end{bmatrix} \Rightarrow \Cg{E_2} = \{x + y + z = 0\}, \qquad \Co{E_5} = \operatorname{span}\{(1, 1, 1)\}"></div>
-  <p class="say">말로 하면: eigenspace는 'λ배로 늘어나기만 하는 vector 전체'로, <span class="m" data-tex="A - \lambda I">A - \lambda I</span>의 null space입니다. 그래서 원점을 지나는 직선, 평면, …이 됩니다. 이 예에서 λ = 2는 다항식의 근으로 두 번 겹치고 (algebraic 2), eigenspace도 평면 (geometric 2)입니다. shear처럼 근은 두 번 겹치는데 eigenspace는 직선 하나뿐인 경우도 있습니다 (geometric 1 &lt; algebraic 2). 이 차이가 14장 대각화의 조건입니다.</p>
+  <p class="say">쉽게 말하면: eigenspace는 'λ배로 늘어나기만 하는 vector 전체'로, <span class="m" data-tex="A - \lambda I">A - \lambda I</span>의 null space입니다. 그래서 원점을 지나는 직선, 평면, …이 됩니다. 이 예에서 λ = 2는 다항식의 근으로 두 번 겹치고 (algebraic 2), eigenspace도 평면 (geometric 2)입니다. shear처럼 근은 두 번 겹치는데 eigenspace는 직선 하나뿐인 경우도 있습니다 (geometric 1 &lt; algebraic 2). 이 차이가 14장 diagonalization의 조건입니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li><span class="m" data-tex="\det(A - \lambda I) = -(\lambda - 5)(\lambda - 2)^2">\det(A - \lambda I) = -(\lambda - 5)(\lambda - 2)^2</span>.</li>
@@ -204,10 +204,10 @@
 <!-- 5 -->
 <section id="s5">
   <h2 data-short="복소 λ"><span class="no">5</span>복소 eigenvalue: 회전</h2>
-  <div class="ask"><p class="tag">질문</p><p>회전 행렬은 모든 vector를 돌리니 방향이 그대로인 vector가 없습니다. 그러면 eigenvalue는 어떻게 될까요?</p></div>
+  <div class="ask"><p class="tag">질문</p><p>회전 matrix는 모든 vector를 돌리니 방향이 그대로인 vector가 없습니다. 그러면 eigenvalue는 어떻게 될까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
-    <dt>a ± bi</dt><dd>복소수 (i² = −1). 실수 계수 다항식의 복소 근은 켤레 쌍으로 나옵니다.</dd>
-    <dt>r R_θ</dt><dd>θ만큼 돌리고 r배로 늘이는 행렬. eigenvalue <span class="m" data-tex="r(\cos\theta \pm i\sin\theta)">r(\cos\theta \pm i\sin\theta)</span>, 크기 <span class="m" data-tex="|\lambda| = r">|\lambda| = r</span>.</dd>
+    <dt>a ± bi</dt><dd>복소수 (i² = −1). 실수 coefficient 다항식의 복소 근은 conjugate 쌍으로 나옵니다.</dd>
+    <dt>r R_θ</dt><dd>θ만큼 돌리고 r배로 늘이는 matrix. eigenvalue <span class="m" data-tex="r(\cos\theta \pm i\sin\theta)">r(\cos\theta \pm i\sin\theta)</span>, 크기 <span class="m" data-tex="|\lambda| = r">|\lambda| = r</span>.</dd>
   </dl></div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
@@ -219,11 +219,11 @@
       <label>θ <input type="range" id="i5t" min="0" max="180" step="5" value="30"><output id="o5t"></output></label>
       <label>r <input type="range" id="i5r" min="0.8" max="1.2" step="0.01" value="1.1"><output id="o5r"></output></label>
     </div>
-    <canvas id="cv5" aria-label="회전과 늘이기를 합친 행렬의 반복 나선"></canvas>
+    <canvas id="cv5" aria-label="회전과 늘이기를 합친 matrix의 반복 나선"></canvas>
     <div class="read tex" id="r5" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="R_\theta = \begin{bmatrix}\cos\theta & -\sin\theta\\ \sin\theta & \cos\theta\end{bmatrix}: \ \det(R_\theta - \lambda I) = \lambda^2 - 2\cos\theta\,\lambda + 1 = 0 \Rightarrow \lambda = \cos\theta \pm i\sin\theta"></div>
-  <p class="say">말로 하면: 판별식 <span class="m" data-tex="4\cos^2\theta - 4 \le 0">4\cos^2\theta - 4 \le 0</span>이라 θ ≠ 0, 180°이면 실수 근이 없고 켤레 복소수 쌍이 나옵니다. 복소 eigenvalue는 '돌리기'를 뜻합니다: λ의 각 θ가 도는 각, 크기 |λ| = r이 한 번에 늘어나는 배율. 그래서 반복 <span class="m" data-tex="A^k\mathbf x_0">A^k\mathbf x_0</span>는 |λ| &gt; 1이면 바깥으로, &lt; 1이면 안으로 도는 나선입니다.</p>
+  <p class="say">쉽게 말하면: 판별식 <span class="m" data-tex="4\cos^2\theta - 4 \le 0">4\cos^2\theta - 4 \le 0</span>이라 θ ≠ 0, 180°이면 실수 근이 없고 complex conjugate 쌍이 나옵니다. 복소 eigenvalue는 '돌리기'를 뜻합니다: λ의 각 θ가 도는 각, 크기 |λ| = r이 한 번에 늘어나는 배율. 그래서 반복 <span class="m" data-tex="A^k\mathbf x_0">A^k\mathbf x_0</span>는 |λ| &gt; 1이면 바깥으로, &lt; 1이면 안으로 도는 나선입니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li>θ = 90°: <span class="m" data-tex="\lambda^2 + 1 = 0">\lambda^2 + 1 = 0</span> → λ = ±i.</li>
@@ -247,7 +247,7 @@
       <p class="dt">근이 <span class="m" data-tex="\lambda_1">λ₁</span> = 5, <span class="m" data-tex="\lambda_2">λ₂</span> = 2이면 p(λ)는 두 인수의 곱.</p>
       <div class="dm" data-tex="p(\lambda) = (\Co{\lambda_1} - \lambda)(\Cg{\lambda_2} - \lambda)"></div></div>
     <div class="dstep"><span class="dn">2</span><canvas id="d6b" aria-label="포물선의 대칭축은 두 근의 가운데"></canvas>
-      <p class="dt">펼치면 λ의 계수가 −(<span class="m" data-tex="\lambda_1">λ₁</span> + <span class="m" data-tex="\lambda_2">λ₂</span>). 대칭축은 두 근의 가운데 λ = 3.5.</p>
+      <p class="dt">펼치면 λ의 coefficient가 −(<span class="m" data-tex="\lambda_1">λ₁</span> + <span class="m" data-tex="\lambda_2">λ₂</span>). 대칭축은 두 근의 가운데 λ = 3.5.</p>
       <div class="dm" data-tex="= \lambda^2 - (\Co{\lambda_1} + \Cg{\lambda_2})\lambda + \Co{\lambda_1}\Cg{\lambda_2}"></div></div>
     <div class="dstep last"><span class="dn">3</span><canvas id="d6c" aria-label="λ = 0에서의 값이 det"></canvas>
       <p class="dt"><span class="m" data-tex="\lambda^2 - (\operatorname{tr}A)\lambda + \det A">\lambda^2 - (\operatorname{tr}A)\lambda + \det A</span>와 비교: 합 = trace, 곱 = det = p(0) = 10.</p>
@@ -258,13 +258,13 @@
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
       <li>점 (tr, det)을 끌어 보세요. 아래 칸이 <span class="m" data-tex="\lambda = \tfrac12(\operatorname{tr} \pm \sqrt{\operatorname{tr}^2 - 4\det})">\lambda = \tfrac12(\operatorname{tr} \pm \sqrt{\operatorname{tr}^2 - 4\det})</span>를 계산합니다.</li>
       <li>보라 포물선 <span class="m" data-tex="\det = \operatorname{tr}^2/4">\det = \operatorname{tr}^2/4</span> 위쪽은 복소 eigenvalue (회전), 아래쪽은 서로 다른 실수, 포물선 위는 겹친 근입니다. det &lt; 0이면 두 eigenvalue의 부호가 반대.</li>
-      <li>이 장의 행렬들이 어디 있는지 보세요: A (7, 10), [2 1; 1 2] (4, 3), shear (2, 1), 회전 (0, 1).</li>
+      <li>이 장의 matrix들이 어디 있는지 보세요: A (7, 10), [2 1; 1 2] (4, 3), shear (2, 1), 회전 (0, 1).</li>
     </ol></div>
     <canvas id="cv6" aria-label="trace–det 평면과 판별 포물선"></canvas>
     <div class="read tex" id="r6" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\Co{\lambda_1} + \Cg{\lambda_2} = \operatorname{tr}A = a + d, \qquad \Co{\lambda_1}\Cg{\lambda_2} = \det A = ad - bc, \qquad \lambda = \tfrac12\Big(\operatorname{tr}A \pm \sqrt{(\operatorname{tr}A)^2 - 4\det A}\Big)"></div>
-  <p class="say">말로 하면: 2 × 2 행렬의 eigenvalue는 숫자 두 개 (trace, det)만으로 정해집니다. 이것은 계산 확인에 아주 좋습니다: 구한 eigenvalue를 더하면 대각선의 합, 곱하면 det가 나와야 합니다. det = 0이면 eigenvalue 하나가 0 (singular), trace = 0이면 두 eigenvalue가 서로 반대수입니다.</p>
+  <p class="say">쉽게 말하면: 2 × 2 matrix의 eigenvalue는 숫자 두 개 (trace, det)만으로 정해집니다. 이것은 계산 확인에 아주 좋습니다: 구한 eigenvalue를 더하면 대각선의 합, 곱하면 det가 나와야 합니다. det = 0이면 eigenvalue 하나가 0 (singular), trace = 0이면 두 eigenvalue가 서로 반대수입니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li><span class="m" data-tex="A_3">A_3</span> (3절): tr = 2 + 3 + 2 = 7 = 1 + 2 + 4, det = 8 = 1 · 2 · 4.</li>
@@ -281,7 +281,7 @@
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt><span class="m" data-tex="x_k">x_k</span></dt><dd>k번째 해의 상태 vector (예: 두 가게의 손님 비율).</dd>
     <dt>dominant eigenvalue</dt><dd>크기 |λ|가 가장 큰 eigenvalue. 반복의 장기 방향을 정합니다.</dd>
-    <dt>Markov matrix</dt><dd>column마다 합이 1인 음 아닌 행렬. eigenvalue 1을 늘 가집니다.</dd>
+    <dt>Markov matrix</dt><dd>column마다 합이 1인 음 아닌 matrix. eigenvalue 1을 늘 가집니다.</dd>
   </dl></div>
   <div class="derive" aria-label="반복 유도 띠: eigenvector로 나누기, 각각 λ배, 큰 쪽만 남음">
     <div class="dstep"><span class="dn">1</span><canvas id="d7a" aria-label="x₀를 두 eigenvector 방향으로 나누기"></canvas>
@@ -298,11 +298,11 @@
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
       <li>검은 시작점 <span class="m" data-tex="\mathbf x_0">\mathbf x_0</span>를 끌어 보세요. 보라 점들 (<span class="m" data-tex="\mathbf x_1, \mathbf x_2, \dots">\mathbf x_1, \mathbf x_2, \dots</span>)이 어디서 시작하든 주황 eigen 직선 쪽으로 모입니다.</li>
-      <li>'Markov'는 손님 이동 행렬: 손님 합이 그대로라 점들이 직선 x + y = (처음 합) 위를 따라 (0.6, 0.4) 비율로 갑니다.</li>
+      <li>'Markov'는 손님 이동 matrix: 손님 합이 그대로라 점들이 직선 x + y = (처음 합) 위를 따라 (0.6, 0.4) 비율로 갑니다.</li>
       <li>'A/4'는 큰 eigenvalue가 1.25 &gt; 1: 점들이 eigen 직선을 따라 점점 멀리 갑니다 (방향은 여전히 그 직선).</li>
     </ol></div>
     <div class="ctl">
-      <div class="seg" id="i7s"><span>행렬</span>
+      <div class="seg" id="i7s"><span>matrix</span>
         <button type="button" data-v="M" aria-pressed="true">Markov [0.8 0.3; 0.2 0.7]</button>
         <button type="button" data-v="A5" aria-pressed="false">A/5</button>
         <button type="button" data-v="A4" aria-pressed="false">A/4</button>
@@ -312,7 +312,7 @@
     <div class="read tex" id="r7" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\mathbf x_k = A^k\mathbf x_0 = c_1\Co{\lambda_1^k}\,\Co{\mathbf v_1} + c_2\Cg{\lambda_2^k}\,\Cg{\mathbf v_2} \qquad \begin{bmatrix}0.8 & 0.3\\ 0.2 & 0.7\end{bmatrix}: \ \lambda = 1,\ 0.5, \quad \mathbf x_k \to \begin{bmatrix}0.6\\ 0.4\end{bmatrix}"></div>
-  <p class="say">말로 하면: <span class="m" data-tex="x_0">x₀</span>를 eigenvector로 나누면 행렬 곱 k번이 숫자 곱 <span class="m" data-tex="\lambda^k">\lambda^k</span> k번으로 바뀝니다. 그래서 장기 행동은 eigenvalue의 크기가 정합니다: |λ| &lt; 1인 방향은 사라지고, |λ| &gt; 1인 방향은 커지며, 가장 큰 |λ|의 eigenvector 방향이 남습니다. Markov 행렬은 eigenvalue 1을 가져서 '변하지 않는 비율' (steady state)이 그 eigenvector입니다. 15장의 power method가 이 원리로 가장 큰 eigenvalue를 찾습니다.</p>
+  <p class="say">쉽게 말하면: <span class="m" data-tex="x_0">x₀</span>를 eigenvector로 나누면 matrix 곱 k번이 숫자 곱 <span class="m" data-tex="\lambda^k">\lambda^k</span> k번으로 바뀝니다. 그래서 장기 행동은 eigenvalue의 크기가 정합니다: |λ| &lt; 1인 방향은 사라지고, |λ| &gt; 1인 방향은 커지며, 가장 큰 |λ|의 eigenvector 방향이 남습니다. Markov matrix는 eigenvalue 1을 가져서 '변하지 않는 비율' (steady state)이 그 eigenvector입니다. 15장의 power method가 이 원리로 가장 큰 eigenvalue를 찾습니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li>두 가게: 해마다 가게 1 손님의 80%는 남고 20%는 가게 2로, 가게 2 손님의 70%는 남고 30%는 가게 1로. <span class="m" data-tex="A = [0.8\ 0.3;\ 0.2\ 0.7]">A = [0.8\ 0.3;\ 0.2\ 0.7]</span>, <span class="m" data-tex="\mathbf x_0 = (1, 0)">\mathbf x_0 = (1, 0)</span>.</li>
@@ -338,7 +338,7 @@
     <details><summary>풀이 보기</summary><ol class="stepsol"><li>삼각행렬: 1, 3, 2.</li><li><span class="m" data-tex="A - 3I = [-2\ 0\ 0;\ 2\ 0\ 0;\ {-1}\ 4\ {-1}]">A - 3I = [-2\ 0\ 0;\ 2\ 0\ 0;\ {-1}\ 4\ {-1}]</span> → x = 0, 4y − z = 0 → (0, 1, 4).</li><li>확인: <span class="m" data-tex="A(0, 1, 4) = (0, 3, 12) = 3(0, 1, 4)">A(0, 1, 4) = (0, 3, 12) = 3(0, 1, 4)</span>.</li></ol></details></div>
   <div class="prob"><p class="q"><b>P6.</b> <span class="m" data-tex="A = [0\ {-2};\ 2\ 0]">A = [0\ {-2};\ 2\ 0]</span>의 eigenvalue를 구하고 그림으로 설명하세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="p(\lambda) = \lambda^2 + 4">p(\lambda) = \lambda^2 + 4</span> → λ = ±2i.</li><li><span class="m" data-tex="A = 2R_{90°}">A = 2R_{90°}</span>: 90° 돌리고 2배로 늘이기. 방향이 그대로인 vector가 없고, |λ| = 2가 늘이는 배율입니다.</li></ol></details></div>
-  <div class="prob"><p class="q"><b>P7.</b> 2 × 2 행렬의 trace가 6, det가 8입니다. eigenvalue는?</p>
+  <div class="prob"><p class="q"><b>P7.</b> 2 × 2 matrix의 trace가 6, det가 8입니다. eigenvalue는?</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="\lambda^2 - 6\lambda + 8 = 0">\lambda^2 - 6\lambda + 8 = 0</span> → <span class="m" data-tex="(\lambda - 2)(\lambda - 4) = 0">(\lambda - 2)(\lambda - 4) = 0</span> → λ = 2, 4.</li><li>확인: 2 + 4 = 6, 2 · 4 = 8.</li></ol></details></div>
 </section>
 
@@ -350,7 +350,7 @@
     <li>주어진 vector가 eigenvector인지, 주어진 수가 eigenvalue인지 확인 (Av를 계산, det(A − λI)를 계산).</li>
     <li>문자 k에 따라 실수 두 개 / 겹침 / 복소수가 되는 조건 (판별식).</li>
     <li>trace·det으로 eigenvalue 관계 쓰기, <span class="m" data-tex="A^2">A^2</span>, <span class="m" data-tex="A + cI">A + cI</span>의 eigenvalue.</li>
-    <li><span class="m" data-tex="\mathbf x_{k+1} = A\mathbf x_k">\mathbf x_{k+1} = A\mathbf x_k</span>의 장기 행동, Markov 행렬의 steady state.</li>
+    <li><span class="m" data-tex="\mathbf x_{k+1} = A\mathbf x_k">\mathbf x_{k+1} = A\mathbf x_k</span>의 장기 행동, Markov matrix의 steady state.</li>
   </ul></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 2 × 2 eigenvalue와 eigenspace</span><span class="chip lvl">★★</span><span class="chip">약 10분</span></p>
     <p class="q"><b>E1.</b> <span class="m" data-tex="A = [1\ 2;\ 3\ 2]">A = [1\ 2;\ 3\ 2]</span>의 eigenvalue와 각 eigenspace의 basis를 구하고, 결과를 확인하세요.</p>
@@ -374,58 +374,58 @@
       <li><span class="m" data-tex="p(\lambda) = (1 - \lambda)^2 - k">p(\lambda) = (1 - \lambda)^2 - k</span>, 판별식 <span class="m" data-tex="4k">4k</span>.</li>
       <li>(a) k &gt; 0: <span class="m" data-tex="\lambda = 1 \pm \sqrt k">\lambda = 1 \pm \sqrt k</span>. (b) k = 0: λ = 1 (두 번). (c) k &lt; 0: <span class="m" data-tex="\lambda = 1 \pm i\sqrt{-k}">\lambda = 1 \pm i\sqrt{-k}</span>.</li>
     </ol><p class="pitfall"><b>자주 하는 실수</b> (b)에서 k = 0이면 eigenvector가 둘이라고 하는 것. <span class="m" data-tex="[1\ 0;\ 1\ 1]">[1\ 0;\ 1\ 1]</span>의 eigenspace는 직선 하나 (shear)입니다.</p></details></div>
-  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: trace·det과 관련 행렬</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
-    <p class="q"><b>E4.</b> 2 × 2 행렬 A의 eigenvalue가 3과 −2입니다.</p>
-    <ol class="parts"><li>tr A와 det A는?</li><li>det(A − I)는?</li><li><span class="m" data-tex="A^2">A^2</span>와 <span class="m" data-tex="A + 2I">A + 2I</span>의 eigenvalue는? <span class="m" data-tex="A + 2I">A + 2I</span>는 역행렬이 있나요?</li></ol>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: trace·det과 관련 matrix</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
+    <p class="q"><b>E4.</b> 2 × 2 matrix A의 eigenvalue가 3과 −2입니다.</p>
+    <ol class="parts"><li>tr A와 det A는?</li><li>det(A − I)는?</li><li><span class="m" data-tex="A^2">A^2</span>와 <span class="m" data-tex="A + 2I">A + 2I</span>의 eigenvalue는? <span class="m" data-tex="A + 2I">A + 2I</span>는 inverse가 있나요?</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li>(a) tr = 3 + (−2) = 1, det = 3 · (−2) = −6.</li>
       <li>(b) <span class="m" data-tex="\det(A - I) = p(1) = (3 - 1)(-2 - 1) = -6">\det(A - I) = p(1) = (3 - 1)(-2 - 1) = -6</span>.</li>
-      <li>(c) <span class="m" data-tex="A^2\mathbf v = \lambda^2\mathbf v">A^2\mathbf v = \lambda^2\mathbf v</span> → 9, 4. <span class="m" data-tex="(A + 2I)\mathbf v = (\lambda + 2)\mathbf v">(A + 2I)\mathbf v = (\lambda + 2)\mathbf v</span> → 5, 0. eigenvalue 0이 있으니 singular: 역행렬 없음.</li>
+      <li>(c) <span class="m" data-tex="A^2\mathbf v = \lambda^2\mathbf v">A^2\mathbf v = \lambda^2\mathbf v</span> → 9, 4. <span class="m" data-tex="(A + 2I)\mathbf v = (\lambda + 2)\mathbf v">(A + 2I)\mathbf v = (\lambda + 2)\mathbf v</span> → 5, 0. eigenvalue 0이 있으니 singular: inverse 없음.</li>
     </ol><p class="pitfall"><b>자주 하는 실수</b> (b)를 det A − 1 = −7로 계산하는 것. det는 덧셈을 나누지 않습니다; <span class="m" data-tex="p(1) = (\lambda_1 - 1)(\lambda_2 - 1)">p(1) = (\lambda_1 - 1)(\lambda_2 - 1)</span>을 쓰세요.</p></details></div>
-  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: Markov 행렬의 장기 행동</span><span class="chip lvl">★★★</span><span class="chip">약 12분</span></p>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: Markov matrix의 장기 행동</span><span class="chip lvl">★★★</span><span class="chip">약 12분</span></p>
     <p class="q"><b>E5.</b> <span class="m" data-tex="A = [0.7\ 0.2;\ 0.3\ 0.8]">A = [0.7\ 0.2;\ 0.3\ 0.8]</span>, <span class="m" data-tex="\mathbf x_0 = (1, 0)">\mathbf x_0 = (1, 0)</span>.</p>
-    <ol class="parts"><li>eigenvalue와 eigenvector를 구하세요.</li><li><span class="m" data-tex="\mathbf x_0">\mathbf x_0</span>를 eigenvector로 나타내고 <span class="m" data-tex="\mathbf x_k">\mathbf x_k</span>의 공식을 쓰세요.</li><li><span class="m" data-tex="\mathbf x_3">\mathbf x_3</span>와 <span class="m" data-tex="k \to \infty">k \to \infty</span>의 극한은?</li></ol>
+    <ol class="parts"><li>eigenvalue와 eigenvector를 구하세요.</li><li><span class="m" data-tex="\mathbf x_0">\mathbf x_0</span>를 eigenvector로 나타내고 <span class="m" data-tex="\mathbf x_k">\mathbf x_k</span>의 공식을 쓰세요.</li><li><span class="m" data-tex="\mathbf x_3">\mathbf x_3</span>와 <span class="m" data-tex="k \to \infty">k \to \infty</span>의 limit은?</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li>(a) tr 1.5, det 0.5 → <span class="m" data-tex="\lambda^2 - 1.5\lambda + 0.5 = (\lambda - 1)(\lambda - 0.5)">\lambda^2 - 1.5\lambda + 0.5 = (\lambda - 1)(\lambda - 0.5)</span>. λ = 1: <span class="m" data-tex="[-0.3\ 0.2;\ 0.3\ {-0.2}]">[-0.3\ 0.2;\ 0.3\ {-0.2}]</span> → (2, 3); λ = 0.5: <span class="m" data-tex="[0.2\ 0.2;\ 0.3\ 0.3]">[0.2\ 0.2;\ 0.3\ 0.3]</span> → (1, −1).</li>
       <li>(b) <span class="m" data-tex="(1, 0) = (0.4, 0.6) + 0.6(1, -1)">(1, 0) = (0.4, 0.6) + 0.6(1, -1)</span> → <span class="m" data-tex="\mathbf x_k = (0.4, 0.6) + 0.6 \cdot 0.5^k (1, -1)">\mathbf x_k = (0.4, 0.6) + 0.6 \cdot 0.5^k (1, -1)</span>.</li>
-      <li>(c) <span class="m" data-tex="\mathbf x_3 = (0.4 + 0.075,\ 0.6 - 0.075) = (0.475, 0.525)">\mathbf x_3 = (0.4 + 0.075,\ 0.6 - 0.075) = (0.475, 0.525)</span> (직접 곱해도 같음). 극한 (0.4, 0.6).</li>
+      <li>(c) <span class="m" data-tex="\mathbf x_3 = (0.4 + 0.075,\ 0.6 - 0.075) = (0.475, 0.525)">\mathbf x_3 = (0.4 + 0.075,\ 0.6 - 0.075) = (0.475, 0.525)</span> (직접 곱해도 같음). limit (0.4, 0.6).</li>
     </ol><p class="pitfall"><b>자주 하는 실수</b> steady state를 eigenvector (2, 3) 그대로 답하는 것. 상태는 비율이라 합이 처음 합 (1)과 같게 (0.4, 0.6)으로 맞춰야 합니다.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 참/거짓과 이유</span><span class="chip lvl">★★</span><span class="chip">약 6분</span></p>
     <p class="q"><b>E6.</b> 참이면 이유를, 거짓이면 반례를 드세요.</p>
-    <ol class="parts"><li>실수 2 × 2 행렬은 늘 실수 eigenvalue를 가진다.</li><li>0이 eigenvalue ⇔ A는 singular.</li><li>서로 다른 eigenvalue의 eigenvector는 늘 수직이다.</li><li><span class="m" data-tex="A\mathbf v = \lambda\mathbf v">A\mathbf v = \lambda\mathbf v</span>이면 <span class="m" data-tex="A^2\mathbf v = \lambda^2\mathbf v">A^2\mathbf v = \lambda^2\mathbf v</span>.</li></ol>
+    <ol class="parts"><li>실수 2 × 2 matrix는 늘 실수 eigenvalue를 가진다.</li><li>0이 eigenvalue ⇔ A는 singular.</li><li>서로 다른 eigenvalue의 eigenvector는 늘 수직이다.</li><li><span class="m" data-tex="A\mathbf v = \lambda\mathbf v">A\mathbf v = \lambda\mathbf v</span>이면 <span class="m" data-tex="A^2\mathbf v = \lambda^2\mathbf v">A^2\mathbf v = \lambda^2\mathbf v</span>.</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li>(a) 거짓: 90° 회전은 λ = ±i.</li>
       <li>(b) 참: <span class="m" data-tex="\det(A - 0I) = \det A = 0">\det(A - 0I) = \det A = 0</span> ⇔ 0이 근.</li>
-      <li>(c) 거짓: <span class="m" data-tex="A = [4\ 1;\ 2\ 3]">A = [4\ 1;\ 2\ 3]</span>의 (1, 1)과 (1, −2)는 dot product가 −1 ≠ 0 (symmetric 행렬일 때만 참, 14장).</li>
+      <li>(c) 거짓: <span class="m" data-tex="A = [4\ 1;\ 2\ 3]">A = [4\ 1;\ 2\ 3]</span>의 (1, 1)과 (1, −2)는 dot product가 −1 ≠ 0 (symmetric matrix일 때만 참, 14장).</li>
       <li>(d) 참: <span class="m" data-tex="A^2\mathbf v = A(\lambda\mathbf v) = \lambda A\mathbf v = \lambda^2\mathbf v">A^2\mathbf v = A(\lambda\mathbf v) = \lambda A\mathbf v = \lambda^2\mathbf v</span>.</li>
-    </ol><p class="pitfall"><b>자주 하는 실수</b> (c)를 1절의 [2 1; 1 2] 같은 symmetric 예만 보고 참이라 하는 것. 비대칭 행렬에서는 eigenvector가 비스듬합니다.</p></details></div>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> (c)를 1절의 [2 1; 1 2] 같은 symmetric 예만 보고 참이라 하는 것. 비대칭 matrix에서는 eigenvector가 비스듬합니다.</p></details></div>
 </section>
 
 <!-- 10 -->
 <section id="sm">
   <h2 data-short="MATLAB 실습"><span class="no">10</span>MATLAB 실습</h2>
-  <p class="note">UMD MATH 240은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. 기대값은 같은 계산을 Python (tools/ch13_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없습니다). eig가 돌려주는 eigenvector는 길이 1로 맞춘 것이고 부호나 순서는 다를 수 있습니다.</p>
+  <p class="note">UMD MATH 240은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. expected value는 같은 계산을 Python (tools/ch13_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없습니다). eig가 돌려주는 eigenvector는 길이 1로 맞춘 것이고 부호나 순서는 다를 수 있습니다.</p>
   <div class="prob"><p class="q"><b>M1.</b> <b class="qt">eig로 eigenvalue와 eigenvector</b> column이 eigenvector인 V와 대각에 eigenvalue가 있는 D.</p>
     <div class="codebox"><pre>A = [4 1; 2 3];
 [V, D] = eig(A)
 check = A*V - V*D          % 0이어야 함 / should be 0
 V(:,2) / V(1,2)            % (1, 1) 꼴로 / rescaled to the form (1, 1)</pre></div>
-    <details><summary>기대값</summary><p class="mlout">D = diag(2, 5)   (순서는 다를 수 있음)
+    <details><summary>expected value</summary><p class="mlout">D = diag(2, 5)   (순서는 다를 수 있음)
 V ≈ [-0.4472  0.7071;  0.8944  0.7071]
 check ≈ 0
 V(:,2)/V(1,2) = 1  1</p><p>첫 column (−0.4472, 0.8944)은 (1, −2)를 길이 1로 줄이고 부호를 뒤집은 것입니다.</p></details></div>
-  <div class="prob"><p class="q"><b>M2.</b> <b class="qt">characteristic polynomial과 근</b> poly는 계수를, roots는 근을 줍니다.</p>
+  <div class="prob"><p class="q"><b>M2.</b> <b class="qt">characteristic polynomial과 근</b> poly는 coefficient를, roots는 근을 줍니다.</p>
     <div class="codebox"><pre>p = poly([4 1; 2 3])                  % λ² − 7λ + 10
 r = roots(p)
 A3 = [2 1 0; 1 3 1; 0 1 2];
 p3 = poly(A3)                          % λ³ − 7λ² + 14λ − 8
 r3 = sort(roots(p3))
 [trace(A3), sum(r3); det(A3), prod(r3)] % 합 = trace, 곱 = det / sum = trace, product = det</pre></div>
-    <details><summary>기대값</summary><p class="mlout">p = 1  -7  10
+    <details><summary>expected value</summary><p class="mlout">p = 1  -7  10
 r = 5  2
 p3 = 1  -7  14  -8
 r3 = 1  2  4
-[7 7; 8 8]</p><p>MATLAB의 poly는 <span class="m" data-tex="\det(\lambda I - A)">\det(\lambda I - A)</span>의 계수라서 3 × 3에서는 이 page의 <span class="m" data-tex="\det(A - \lambda I)">\det(A - \lambda I)</span>와 부호가 반대입니다.</p></details></div>
+[7 7; 8 8]</p><p>MATLAB의 poly는 <span class="m" data-tex="\det(\lambda I - A)">\det(\lambda I - A)</span>의 coefficient라서 3 × 3에서는 이 page의 <span class="m" data-tex="\det(A - \lambda I)">\det(A - \lambda I)</span>와 부호가 반대입니다.</p></details></div>
   <div class="prob"><p class="q"><b>M3.</b> <b class="qt">반복과 steady state</b> 7절의 두 가게를 20번 반복하고 eigenvector와 비교합니다.</p>
     <div class="codebox"><pre>A = [0.8 0.3; 0.2 0.7];
 x = [1; 0];
@@ -436,7 +436,7 @@ x
 [V, D] = eig(A);
 [~, i] = max(diag(D));          % λ = 1인 column / the column for λ = 1
 v = V(:, i) / sum(V(:, i))      % 합이 1이 되게 / scaled to sum 1</pre></div>
-    <details><summary>기대값</summary><p class="mlout">x = 0.6000  0.4000
+    <details><summary>expected value</summary><p class="mlout">x = 0.6000  0.4000
 v = 0.6000  0.4000</p></details></div>
 </section>
 
@@ -466,13 +466,13 @@ v = 0.6000  0.4000</p></details></div>
       <tr><td>E_λ</td><td>eigenspace</td><td>Nul(A − λI)</td></tr>
       <tr><td>대수·기하 중복도</td><td>algebraic / geometric multiplicity</td><td>근이 겹친 수 / eigenspace의 dimension</td></tr>
       <tr><td>tr A</td><td>trace</td><td>대각선의 합 = eigenvalue의 합</td></tr>
-      <tr><td>a ± bi</td><td>complex conjugate pair</td><td>실수 행렬의 복소 eigenvalue 한 쌍</td></tr>
+      <tr><td>a ± bi</td><td>complex conjugate pair</td><td>실수 matrix의 복소 eigenvalue 한 쌍</td></tr>
       <tr><td><span class="m" data-tex="\mathbf x_{k+1} = A\mathbf x_k">\mathbf x_{k+1} = A\mathbf x_k</span></td><td>discrete dynamical system</td><td>같은 행렬을 거듭 곱하는 반복</td></tr>
       <tr><td>지배 eigenvalue</td><td>dominant eigenvalue</td><td>|λ|가 가장 큰 것</td></tr>
       <tr><td>Markov</td><td>Markov (stochastic) matrix, steady state</td><td>column 합 1, eigenvalue 1의 eigenvector</td></tr>
     </tbody>
   </table></div>
-  <p class="note">다음 장: 14장 대각화와 symmetric 행렬. eigenvector를 basis로 쓰면 A가 대각행렬 D가 되는 것 (<span class="m" data-tex="A = PDP^{-1}">A = PDP^{-1}</span>), 그리고 symmetric 행렬에서는 eigenvector가 서로 수직이라는 것을 봅니다.</p>
+  <p class="note">다음 장: 14장 diagonalization과 symmetric matrix. eigenvector를 basis로 쓰면 A가 diagonal matrix D가 되는 것 (<span class="m" data-tex="A = PDP^{-1}">A = PDP^{-1}</span>), 그리고 symmetric matrix에서는 eigenvector가 서로 수직이라는 것을 봅니다.</p>
 </section>
 </main>
 </div>

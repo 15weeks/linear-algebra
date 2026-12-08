@@ -144,7 +144,7 @@ const ticks = (a, b, st) => { const out = []; for (let t = Math.ceil(a / st) * s
   function upd() {
     const M = [[4 - L, 1], [2, 3 - L]], d = det2(M);
     readMix("r2", [{ tex: "A - \\lambda I = " + texMat(M, { d: 2 }) + ",\\quad \\det(A - \\lambda I) = \\lambda^2 - 7\\lambda + 10 = " + numTex(d, 3) }, { br: true },
-      Math.abs(d) < 0.03 ? tr("det = 0: 평면이 직선으로 납작해지고 보라 방향이 0으로 갑니다. 이 λ는 eigenvalue.", "det = 0: the plane flattens onto a line and the violet direction goes to 0. This λ is an eigenvalue.") : tr("det ≠ 0: A − λI는 역행렬이 있어 0으로 가는 vector는 0뿐. eigenvalue가 아님.", "det ≠ 0: A − λI is invertible, so only 0 goes to 0. Not an eigenvalue.")]);
+      Math.abs(d) < 0.03 ? tr("det = 0: 평면이 직선으로 납작해지고 보라 방향이 0으로 갑니다. 이 λ는 eigenvalue.", "det = 0: the plane flattens onto a line and the violet direction goes to 0. This λ is an eigenvalue.") : tr("det ≠ 0: A − λI는 inverse가 있어 0으로 가는 vector는 0뿐. eigenvalue가 아님.", "det ≠ 0: A − λI is invertible, so only 0 goes to 0. Not an eigenvalue.")]);
   }
   const range = bindRange("i2l", "o2l", v => fx(v, 2), v => { L = v; fa.repaint(); paint(fb); upd(); });
   const set = v => { L = v; range.value = v; setOut("o2l", v); fa.repaint(); paint(fb); upd(); };
@@ -228,7 +228,7 @@ const ticks = (a, b, st) => { const out = []; for (let t = Math.ceil(a / st) * s
   function upd() {
     const a = R * Math.cos(TH * DEG), b = R * Math.sin(TH * DEG);
     const parts = [{ tex: "\\lambda = " + numTex(R, 2) + "(\\cos " + fx(TH, 0) + "^\\circ \\pm i\\sin " + fx(TH, 0) + "^\\circ) = " + numTex(a, 3) + " \\pm " + numTex(Math.abs(b), 3) + "\\,i,\\quad |\\lambda| = " + numTex(R, 2) }, { br: true }];
-    if (TH === 0 || TH === 180) parts.push(tr("θ = " + TH + "°: 허수부가 0, 실수 eigenvalue (모든 방향이 eigenvector).", "θ = " + TH + "°: no imaginary part, real eigenvalue (every direction is an eigenvector)."));
+    if (TH === 0 || TH === 180) parts.push(tr("θ = " + TH + "°: imaginary part가 0, 실수 eigenvalue (모든 방향이 eigenvector).", "θ = " + TH + "°: no imaginary part, real eigenvalue (every direction is an eigenvector)."));
     else parts.push(R > 1.0001 ? tr("|λ| > 1: 바깥으로 도는 나선.", "|λ| > 1: a spiral outward.") : R < 0.9999 ? tr("|λ| < 1: 안으로 도는 나선.", "|λ| < 1: a spiral inward.") : tr("|λ| = 1: 원을 따라 돌기만.", "|λ| = 1: just turning around a circle."));
     readMix("r5", parts);
   }

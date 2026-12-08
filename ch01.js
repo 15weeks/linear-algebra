@@ -1,4 +1,4 @@
-/* 1장 연립방정식과 소거: 그림 code (la.js, la3d.js, la2d.js 다음에 읽는다)
+/* 1장 연립방정식과 elimination: 그림 code (la.js, la3d.js, la2d.js 다음에 읽는다)
    Chapter 1, Linear Systems and Elimination: figure code (loaded after la.js, la3d.js and la2d.js)
    색 약속 / colour code: 1번째 식·column = 주황 (c.miss), 2번째 = 초록 (c.ok), 3번째 = 파랑 (c.sig), b = 빨강 (c.fa), 해 = 보라 (c.vio) */
 "use strict";
@@ -27,7 +27,7 @@ function axes3(S, o = {}) {
 function planeCenter(n, d, R) { const k = (V3.dot(n, R) - d) / V3.dot(n, n); return V3.sub(R, V3.mul(n, k)); }
 /* 평면 안의 방향 하나 (la3d.js의 plane()과 같은 규칙) / one in-plane direction (same rule as plane() in la3d.js) */
 function inPlaneDir(n) { const u = V3.unit(n); return V3.unit(Math.abs(u[2]) < 0.9 ? V3.cross(u, [0, 0, 1]) : V3.cross(u, [1, 0, 0])); }
-/* 행마다 평면 하나 / one plane per row [a, b, c, d] (계수가 모두 0인 행은 건너뜀 / all-zero coefficient rows skipped)
+/* 행마다 평면 하나 / one plane per row [a, b, c, d] (coefficient가 모두 0인 행은 건너뜀 / all-zero coefficient rows skipped)
    o: R (가운데 기준점 / centre reference), half, hi ([강조할 행 / rows to emphasise]), rule (빠진 미지수 방향의 선 / lines along each missing unknown), colors, labels */
 function drawPlanes(S, c, M, o = {}) {
   const R = o.R || SOL3, half = o.half || 1.8, cols = o.colors || IDX(c);
@@ -38,7 +38,7 @@ function drawPlanes(S, c, M, o = {}) {
     const al = o.hi && o.hi.length ? (o.hi.includes(i) ? 0.56 : 0.22) : (o.alpha ?? 0.38);
     S.plane(p0, n, half, { color: col, alpha: al, n: o.sub || 8, edgeColor: col });
     if (o.rule) {
-      // 계수가 0인 미지수의 축과 나란한 선 = '이 평면은 그 축과 나란하다' / lines along each axis whose coefficient is 0 = 'this plane is parallel to that axis'
+      // coefficient가 0인 미지수의 축과 나란한 선 = '이 평면은 그 축과 나란하다' / lines along each axis whose coefficient is 0 = 'this plane is parallel to that axis'
       [0, 1, 2].forEach(j => {
         if (Math.abs(n[j]) > 1e-9) return;
         const e = [0, 0, 0]; e[j] = 1;
@@ -57,7 +57,7 @@ function solPoint(S, c, p, o = {}) {
   S.point(p, { r: o.r || 6.5, fill: c.vio });
   if (o.label !== false) S.label(p, ptS(p), { color: c.vio, size: 12.5, dx: 9, dy: -9 });
 }
-/* 평면 두 장씩의 교선 (점선) / the pairwise lines of intersection (dashed) */
+/* 평면 두 장씩의 line of intersection (점선) / the pairwise lines of intersection (dashed) */
 function pairLines(S, c, M, R = SOL3) {
   for (let i = 0; i < M.length; i++) for (let j = i + 1; j < M.length; j++) {
     const n1 = M[i].slice(0, 3), n2 = M[j].slice(0, 3), d = V3.cross(n1, n2);
@@ -216,8 +216,8 @@ function describeRow(row, i) {
   const SAY = {
     point: ["세 평면이 한 점 (1, 2, 3)에서만 만납니다: 해 하나.", "The three planes meet only at (1, 2, 3): one solution."],
     line: ["셋째 식 = 첫째 + 둘째. 세 평면이 보라 직선 하나를 함께 품습니다: 해가 무수히 많음.", "Third equation = first + second. All three planes contain the violet line: infinitely many solutions."],
-    par: ["평면 ①과 ③은 계수가 같고 오른쪽만 달라 평행합니다: 셋이 함께 지나는 점이 없어 해 없음.", "Planes ① and ③ have the same coefficients but different right sides, so they are parallel: no common point, no solution."],
-    prism: ["어느 두 평면도 평행하지 않지만, 두 장씩의 교선 (회색 점선) 셋이 서로 평행합니다: 삼각기둥, 해 없음.", "No two planes are parallel, but the three pairwise lines (grey dashed) are parallel to each other: a triangular prism, no solution."]
+    par: ["평면 ①과 ③은 coefficient가 같고 오른쪽만 달라 평행합니다: 셋이 함께 지나는 점이 없어 해 없음.", "Planes ① and ③ have the same coefficients but different right sides, so they are parallel: no common point, no solution."],
+    prism: ["어느 두 평면도 평행하지 않지만, 두 장씩의 line of intersection (회색 점선) 셋이 서로 평행합니다: 삼각기둥, 해 없음.", "No two planes are parallel, but the three pairwise lines (grey dashed) are parallel to each other: a triangular prism, no solution."]
   };
   let cur = "point";
   const f = fig3("cv3", H3, (S, c) => {
@@ -288,7 +288,7 @@ function describeRow(row, i) {
   link3(figs);
 })();
 
-/* ---------- §5, §6 소거 기계 / elimination machines ---------- */
+/* ---------- §5, §6 elimination 기계 / elimination machines ---------- */
 function narrate(st, steps, k, mode) {
   const op = st.op, M = st.M;
   if (!op) return [tr("처음 연립방정식입니다. 첫 column의 pivot은 1 (파란 테두리). 그 아래의 2와 1을 0으로 만듭니다.", "The starting system. The pivot of the first column is 1 (blue box); the 2 and the 1 below it are to become 0.")];

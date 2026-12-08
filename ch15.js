@@ -1,6 +1,6 @@
-/* 15장 응용 (미분방정식, quadratic form, 수치 계산): 그림 code (la.js, la3d.js, la2d.js 다음에 읽는다)
+/* 15장 응용 (differential equation, quadratic form, 수치 계산): 그림 code (la.js, la3d.js, la2d.js 다음에 읽는다)
    Chapter 15, Applications (ODEs, quadratic forms, numerics): figure code (loaded after la.js, la3d.js and la2d.js)
-   색 약속 / colour code: 첫째 eigenvector·첫째 식 = 주황 (c.miss), 둘째 = 초록 (c.ok), 궤적·특별한 vector = 보라 (c.vio), 출발점 = 검정 (c.ink) */
+   색 약속 / colour code: 첫째 eigenvector·첫째 식 = 주황 (c.miss), 둘째 = 초록 (c.ok), trajectory·특별한 vector = 보라 (c.vio), 출발점 = 검정 (c.ink) */
 "use strict";
 
 const H2 = w => Math.round(Math.min(480, Math.max(300, w * 0.62)));   // 평면 그림 높이 / plane-figure height
@@ -93,11 +93,11 @@ const sci = v => { if (v === 0) return "0"; const [m, e] = v.toExponential(2).sp
   }, opt);
 })();
 
-/* ---------- §2 위상 그림 / phase portraits ---------- */
+/* ---------- §2 phase 그림 / phase portraits ---------- */
 (function () {
   const PRE = { saddle: [0.5, -2], sink: [-3, 1.5], source: [3, 1.5], spiral: [-1, 3], center: [0, 2] };
   let TD = PRE.spiral.slice();
-  const Aof = ([T, D]) => [[T / 2, 1], [T * T / 4 - D, T / 2]];   // trace T, det D인 행렬 / a matrix with trace T and det D
+  const Aof = ([T, D]) => [[T / 2, 1], [T * T / 4 - D, T / 2]];   // trace T, det D인 matrix / a matrix with trace T and det D
   const kind = ([T, D]) => {
     const disc = T * T / 4 - D, e = 1e-9;
     if (D < -e) return "saddle";
@@ -118,7 +118,7 @@ const sci = v => { if (v === 0) return "0"; const [m, e] = v.toExponential(2).sp
     degsource: ["경계 (포물선 위): λ가 겹침, source", "boundary (on the parabola): a repeated λ, source"],
     zero: ["경계 (Δ = 0): λ = 0, 평형점이 직선 전체", "boundary (Δ = 0): λ = 0, a whole line of equilibria"]
   };
-  // RK4로 궤적 / a path by RK4. dir = +1 앞으로, −1 뒤로 / forward or backward in time
+  // RK4로 trajectory / a path by RK4. dir = +1 앞으로, −1 뒤로 / forward or backward in time
   function traj(A, p0, dir, B) {
     const out = [p0], h = 0.02 * dir; let p = p0;
     for (let i = 0; i < 420; i++) {
@@ -190,7 +190,7 @@ function ellipseQ(P, c, cv, o = {}) {
     const r = TH * Math.PI / 180, R = [[Math.cos(r), -Math.sin(r)], [Math.sin(r), Math.cos(r)]], Sp = Mx.mm(Mx.mm(Mx.T(R), S15), R);
     const a = Sp[0][0], b = 2 * Sp[0][1], cc = Sp[1][1], zero = Math.abs(b) < 0.005;
     readMix("r3", [{ tex: "R^TSR = " + texMat(Sp, { d: 3 }) + ",\\qquad Q = " + numTex(a, 3) + "\\,y_1^2 " + (b < 0 ? "-" : "+") + " " + (zero ? "\\Cv{" : "") + numTex(Math.abs(b), 3) + "\\,y_1y_2" + (zero ? "}" : "") + " + " + numTex(cc, 3) + "\\,y_2^2" }, { br: true },
-      zero ? tr("교차항 0: y₁, y₂가 주축 (eigenvector)이고, 남은 계수 6과 1이 eigenvalue입니다.", "Cross term 0: y₁, y₂ are the principal axes (eigenvectors), and the remaining coefficients 6 and 1 are the eigenvalues.") : tr("θ = " + fx(TH, 2) + "°: 교차항 계수 " + fx(b, 3) + ". 0이 되는 각을 찾아보세요.", "θ = " + fx(TH, 2) + "°: cross coefficient " + fx(b, 3) + ". Find the angle that makes it 0.")]);
+      zero ? tr("교차항 0: y₁, y₂가 주축 (eigenvector)이고, 남은 coefficient 6과 1이 eigenvalue입니다.", "Cross term 0: y₁, y₂ are the principal axes (eigenvectors), and the remaining coefficients 6 and 1 are the eigenvalues.") : tr("θ = " + fx(TH, 2) + "°: 교차항 coefficient " + fx(b, 3) + ". 0이 되는 각을 찾아보세요.", "θ = " + fx(TH, 2) + "°: cross coefficient " + fx(b, 3) + ". Find the angle that makes it 0.")]);
   }
   bindRange("i3t", "o3t", v => fx(v, 1) + "°", v => { TH = v; f.repaint(); upd(); });
   document.getElementById("b3a").addEventListener("click", () => { TH = Math.atan(0.5) * 180 / Math.PI; setVal("i3t", TH); setOut("o3t", fx(TH, 2) + "°"); f.repaint(); upd(); });
@@ -276,8 +276,8 @@ function ellipseQ(P, c, cv, o = {}) {
   function upd() {
     const s = solve(K, D), g = v => String(v).replace("-", "−");
     readMix("r5", [tr("ε = 10" + sup(-K) + ", 유효숫자 " + D + "자리, 참값 x₁ = " + s.ex1.toPrecision(10) + ".", "ε = 10" + sup(-K) + ", " + D + " significant digits, true x₁ = " + s.ex1.toPrecision(10) + "."), { br: true },
-      tr("pivoting 없이: 승수 ", "No pivoting: multiplier ") + g(s.no.m) + ", u₂₂ = " + g(s.no.u22) + ", x = (" + g(s.no.x1) + ", " + g(s.no.x2) + tr("), x₁ 오차 ", "), error in x₁ ") + sci(s.no.err), { br: true },
-      tr("partial pivoting: 승수 ", "Partial pivoting: multiplier ") + g(s.pv.m) + ", u₂₂ = " + g(s.pv.u22) + ", x = (" + g(s.pv.x1) + ", " + g(s.pv.x2) + tr("), x₁ 오차 ", "), error in x₁ ") + sci(s.pv.err)]);
+      tr("pivoting 없이: multiplier ", "No pivoting: multiplier ") + g(s.no.m) + ", u₂₂ = " + g(s.no.u22) + ", x = (" + g(s.no.x1) + ", " + g(s.no.x2) + tr("), x₁ 오차 ", "), error in x₁ ") + sci(s.no.err), { br: true },
+      tr("partial pivoting: multiplier ", "Partial pivoting: multiplier ") + g(s.pv.m) + ", u₂₂ = " + g(s.pv.u22) + ", x = (" + g(s.pv.x1) + ", " + g(s.pv.x2) + tr("), x₁ 오차 ", "), error in x₁ ") + sci(s.pv.err)]);
   }
   bindRange("i5k", "o5k", v => String(v), v => { K = v; paint(f); upd(); });
   bindRange("i5d", "o5d", v => String(v), v => { D = v; paint(f); upd(); });

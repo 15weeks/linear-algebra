@@ -11,7 +11,7 @@ const IDX = c => [c.miss, c.ok, c.sig, c.ink];
 const IDXT = ["\\Co", "\\Cg", "\\Cb", ""];
 const SUBN = ["₁", "₂", "₃", "₄", "₅"];
 const O3 = [0, 0, 0];
-const A3 = [[1, 2, 1], [2, 4, 3], [3, 6, 4]];                          // 1절의 행렬 / the matrix of section 1
+const A3 = [[1, 2, 1], [2, 4, 3], [3, 6, 4]];                          // 1절의 matrix / the matrix of section 1
 const ptS = p => "(" + p.map(v => fx(v, 2)).join(", ") + ")";
 
 const rrefOf = A => { const st = rowSteps(A, { rref: true }); return st[st.length - 1]; };
@@ -37,7 +37,7 @@ const tvec = v => "(" + v.map(x => Q.of(x).tex()).join(",\\ ") + ")";
 function rightMark3(S, q, u, v, s, color) {
   S.curve([V3.add(q, V3.mul(u, s)), V3.add(V3.add(q, V3.mul(u, s)), V3.mul(v, s)), V3.add(q, V3.mul(v, s))], { color, lw: 1.6, bias: 0.06 });
 }
-/* 세 vector의 평행육면체 / the parallelepiped of three vectors */
+/* 세 vector의 parallelepiped / the parallelepiped of three vectors */
 function box3(S, c, a, b, d) {
   const P = (i, j, k) => V3.add(V3.add(V3.mul(a, i), V3.mul(b, j)), V3.mul(d, k));
   [[P(0, 0, 0), P(1, 0, 0), P(1, 1, 0), P(0, 1, 0)], [P(0, 0, 1), P(1, 0, 1), P(1, 1, 1), P(0, 1, 1)],
@@ -45,7 +45,7 @@ function box3(S, c, a, b, d) {
    [P(0, 0, 0), P(0, 1, 0), P(0, 1, 1), P(0, 0, 1)], [P(1, 0, 0), P(1, 1, 0), P(1, 1, 1), P(1, 0, 1)]]
     .forEach(q => S.poly(q, { fill: c.vio, alpha: 0.13, stroke: c.vio, lw: 1, salpha: 0.5, shade: false }));
 }
-/* 원점을 지나는 평면 조각: 법선 n, 가운데 p0 / a patch of the plane through 0 with normal n, centred at p0 */
+/* 원점을 지나는 평면 조각: normal n, 가운데 p0 / a patch of the plane through 0 with normal n, centred at p0 */
 function subPlane(S, n, p0, half, color, alpha = 0.2) {
   const k = V3.dot(n, p0) / V3.dot(n, n);
   S.plane(V3.sub(p0, V3.mul(n, k)), n, half, { color, alpha, n: 8 });
@@ -101,7 +101,7 @@ function subLine(S, d, L, color, lw = 3.2) { const u = V3.unit(d); S.curve([V3.m
   link3(figs);
 })();
 
-/* ---------- §2 행 연산 전후의 row space와 column space / row space and column space through row operations ---------- */
+/* ---------- §2 row operation 전후의 row space와 column space / row space and column space through row operations ---------- */
 (function () {
   const steps = rowSteps(A3, { rref: true });
   let k = 0;
@@ -123,12 +123,12 @@ function subLine(S, d, L, color, lw = 3.2) { const u = V3.unit(d); S.curve([V3.m
   link3([fa, fb]);
   stepper({ reset: "b2r", back: "b2b", next: "b2n", label: "l2" }, steps.length, kk => {
     k = kk; const st = steps[k], op = st.op, oEl = document.getElementById("o2");
-    if (!op) oEl.textContent = tr("처음 행렬 A", "the matrix A");
+    if (!op) oEl.textContent = tr("처음 matrix A", "the matrix A");
     else if (op.t === "mark") oEl.textContent = tr("echelon form", "echelon form");
     else setTex(oEl, opTex(op));
     setTex("m2", texMat(st.M, { piv: op ? st.piv : [], hl: op && op.i !== undefined ? op.i : undefined }), true);
     const cols = colsOf(st.M), n = intVec(V3.cross(cols[0], cols[2]).map(x => Math.round(x * 1e6) / 1e6));
-    readMix("r2", [tr("Row A: 늘 같은 평면 ", "Row A: always the same plane "), { tex: "2x - y = 0" }, tr(" · column space: 법선 ", " · column space: normal "), { tex: tvec(n) }, tr(", 평면 ", ", the plane "), { tex: eqLhs(n, ["x", "y", "z"]) + " = 0" },
+    readMix("r2", [tr("Row A: 늘 같은 평면 ", "Row A: always the same plane "), { tex: "2x - y = 0" }, tr(" · column space: normal ", " · column space: normal "), { tex: tvec(n) }, tr(", 평면 ", ", the plane "), { tex: eqLhs(n, ["x", "y", "z"]) + " = 0" },
       k === steps.length - 1 ? tr(" (RREF: 바닥). dimension은 양쪽 모두 2.", " (RREF: the floor). Both dimensions stay 2.") : ""]);
     fa.repaint(); fb.repaint();
   });
@@ -301,7 +301,7 @@ const BP_EX = [A3, RN_EX[0], RN_EX[2], RN_EX[3]];
   upd();
 })();
 
-/* ---------- §5 입력과 출력: A는 null 성분을 지운다 / input and output: A erases the null part ---------- */
+/* ---------- §5 입력과 출력: A는 null component를 지운다 / input and output: A erases the null part ---------- */
 (function () {
   let s = 0.2, t = 0.5;
   const nul = [-2, 1, 0];
@@ -327,7 +327,7 @@ const BP_EX = [A3, RN_EX[0], RN_EX[2], RN_EX[3]];
   function upd() {
     const dvec = v => "(" + v.map(x => numTex(x, 2)).join(",\\ ") + ")";
     readMix("r5b", [{ tex: "\\mathbf x = " + numTex(s) + "\\,(1, 2, 0) + (0, 0, 1) + (" + numTex(t) + ")\\,\\Cv{(-2, 1, 0)} = " + dvec(xOf()) }, { br: true },
-      { tex: "A\\mathbf x = " + dvec(Ax()) }, tr("   t를 바꿔도 그대로: A는 Nul A 성분을 지웁니다.", "   unchanged when t changes: A erases the Nul A part.")]);
+      { tex: "A\\mathbf x = " + dvec(Ax()) }, tr("   t를 바꿔도 그대로: A는 Nul A component를 지웁니다.", "   unchanged when t changes: A erases the Nul A part.")]);
   }
   bindRange("i5a", "o5a", v => fx(v, 2), v => { s = v; fd.repaint(); fc.repaint(); upd(); });
   bindRange("i5t", "o5t", v => fx(v, 2), v => { t = v; fd.repaint(); fc.repaint(); upd(); });

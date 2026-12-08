@@ -12,7 +12,7 @@
      World coordinates [x, y, z], z up. Drag to rotate (double-click resets), arrow keys work too.
    - 그림은 매번 build로 다시 만든다 (Scene에 넣고 깊이 순서로 그림: 먼 것부터).
      The scene is rebuilt by build on every paint (items are depth-sorted, far first).
-   - opts: az, el (도 / degrees), range (화면 반폭에 들어갈 세계 길이 / world half-size that fits), center, persp (0 = 정사영 / orthographic, 6 = 약한 원근 / mild perspective),
+   - opts: az, el (도 / degrees), range (화면 반폭에 들어갈 세계 길이 / world half-size that fits), center, persp (0 = projection / orthographic, 6 = 약한 원근 / mild perspective),
            zoom, pick(sx, sy, f) → hit | null, drag(hit, sx, sy, f), hint (false면 "끌어서 돌리기" 안 보임 / false hides the drag hint), touch ("pan-y" 기본 / default)
    - Scene 함수 / Scene methods: seg, curve, poly, arrow, point, label, text2d, axes, floorGrid, surface, psurf, plane, box, quiver, contour, legend, proj
    - f.pickPlane(sx, sy, n, h): 화면 점 → 평면 n·p = h 위의 세계 점 / screen point → world point on the plane n·p = h
@@ -232,7 +232,7 @@ class Scene {
     }
     return G;
   }
-  /* 평면 조각: p0을 지나고 법선 n, 반폭 half / plane patch through p0 with normal n, half-width half */
+  /* 평면 조각: p0을 지나고 normal n, 반폭 half / plane patch through p0 with normal n, half-width half */
   plane(p0, n, half, o = {}) {
     n = V3.unit(n);
     const a = V3.unit(Math.abs(n[2]) < 0.9 ? V3.cross(n, [0, 0, 1]) : V3.cross(n, [1, 0, 0])), b = V3.cross(n, a), k = o.n || 6;

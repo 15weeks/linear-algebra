@@ -1,4 +1,4 @@
-/* 14장 대각화와 symmetric 행렬: 그림 code (la.js, la3d.js, la2d.js 다음에 읽는다)
+/* 14장 diagonalization과 symmetric matrix: 그림 code (la.js, la3d.js, la2d.js 다음에 읽는다)
    Chapter 14, Diagonalization and Symmetric Matrices: figure code (loaded after la.js, la3d.js and la2d.js)
    색 약속 / colour code: v₁·λ₁·q₁ = 주황 (c.miss), v₂·λ₂·q₂ = 초록 (c.ok), 입력 x = 검정 (c.ink), 결과 Ax = 보라 (c.vio) */
 "use strict";
@@ -34,7 +34,7 @@ function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); if (ctx.roundRect) ctx.rou
   let X = [3, 0], S = 1;
   const f = fig2("cv1", H2, (P, c) => {
     const f1 = 1 + S * (LA1 - 1), f2 = 1 + S * (LA2 - 1);
-    const M = Mx.mm(Mx.mm(PM, [[f1, 0], [0, f2]]), Mx.inv(PM));   // 진행 s의 변환 / the map at progress s
+    const M = Mx.mm(Mx.mm(PM, [[f1, 0], [0, f2]]), Mx.inv(PM));   // 진행 s의 transformation / the map at progress s
     P.grid(1);
     P.tgrid(M, { color: c.vio, alpha: 0.16, n: 18 });
     P.axes({ ticks: 1, labels: t => t % 2 === 0 });
@@ -98,7 +98,7 @@ function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); if (ctx.roundRect) ctx.rou
   }, { xr: [-1, 13], yr: [-1.5, 11], hint: null });
 })();
 
-/* ---------- §2 대각화 조건 / when it works ---------- */
+/* ---------- §2 diagonalization 조건 / when it works ---------- */
 (function () {
   const MS = { dist: [[4, 1], [2, 3]], shear: [[1, 1], [0, 1]], scal: [[2, 0], [0, 2]], rot: [[0, -1], [1, 0]] };
   let cur = "dist", T = 0.6;
@@ -127,10 +127,10 @@ function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); if (ctx.roundRect) ctx.rou
     drag: (i, x, y) => { if (Math.hypot(x, y) > 0.05) T = Math.atan2(y, x); upd(); }
   });
   const SAY = {
-    dist: ["λ = 5, 2 (서로 다름) → eigenvector 직선 둘 (주황, 초록) → 대각화 됨.", "λ = 5, 2 (distinct) → two eigenvector lines (orange, green) → diagonalizable."],
-    defective: ["λ = 1이 두 번인데 eigenvector 직선은 x축 하나 (geometric multiplicity 1 < 2) → 대각화 안 됨.", "λ = 1 twice but only one eigenvector line, the x axis (geometric multiplicity 1 < 2) → not diagonalizable."],
+    dist: ["λ = 5, 2 (서로 다름) → eigenvector 직선 둘 (주황, 초록) → diagonalization 됨.", "λ = 5, 2 (distinct) → two eigenvector lines (orange, green) → diagonalizable."],
+    defective: ["λ = 1이 두 번인데 eigenvector 직선은 x축 하나 (geometric multiplicity 1 < 2) → diagonalization 안 됨.", "λ = 1 twice but only one eigenvector line, the x axis (geometric multiplicity 1 < 2) → not diagonalizable."],
     scalar: ["λ = 2가 두 번이고 모든 방향이 eigenvector (A = 2I) → 이미 대각.", "λ = 2 twice and every direction is an eigenvector (A = 2I) → already diagonal."],
-    complex: ["eigenvalue ±i (복소수): u와 Au가 한 직선에 놓이는 실수 방향이 없음 → 실수로는 대각화 안 됨.", "Eigenvalues ±i (complex): no real direction puts u and Au on one line → no real diagonalization."]
+    complex: ["eigenvalue ±i (복소수): u와 Au가 한 직선에 놓이는 실수 방향이 없음 → 실수로는 diagonalization 안 됨.", "Eigenvalues ±i (complex): no real direction puts u and Au on one line → no real diagonalization."]
   };
   function upd() {
     const A = MS[cur], I = info(A), u = [Math.cos(T), Math.sin(T)], Au = mv2(A, u);
@@ -224,7 +224,7 @@ function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); if (ctx.roundRect) ctx.rou
   }, { xr: [-0.25, 1.35], yr: [-0.25, 1.2], hint: null });
 })();
 
-/* ---------- §4 닮은 행렬 / similar matrices ---------- */
+/* ---------- §4 닮은 matrix / similar matrices ---------- */
 (function () {
   const BAS = { std: [[1, 0], [0, 1]], q: [[1, 0], [1, 1]], eig: [[1, 1], [1, -2]] };   // column = basis vector
   let cur = "q";
@@ -245,7 +245,7 @@ function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); if (ctx.roundRect) ctx.rou
     const B = BAS[cur], Bi = Mx.inv(B), M = Mx.mm(Mx.mm(Bi, A14), B);
     const name = { std: tr("표준 basis", "standard basis"), q: "basis {(1, 1), (0, 1)}", eig: "eigenbasis {(1, 1), (1, −2)}" }[cur];
     readMix("r4", [name + ": ", { tex: "B^{-1}AB = " + texMat(M.map(r => r.map(v => Q.of(Math.round(v * 6) / 6)))) }, { br: true },
-      tr("trace 7, det 10, eigenvalue 5와 2: 세 basis 모두 같습니다.", "Trace 7, det 10, eigenvalues 5 and 2: the same in all three bases.") + (cur === "eig" ? tr(" 이 basis에서는 대각 행렬 (Ab₁ = 5b₁, Ab₂ = 2b₂).", " In this basis the matrix is diagonal (Ab₁ = 5b₁, Ab₂ = 2b₂).") : "")]);
+      tr("trace 7, det 10, eigenvalue 5와 2: 세 basis 모두 같습니다.", "Trace 7, det 10, eigenvalues 5 and 2: the same in all three bases.") + (cur === "eig" ? tr(" 이 basis에서는 diagonal matrix (Ab₁ = 5b₁, Ab₂ = 2b₂).", " In this basis the matrix is diagonal (Ab₁ = 5b₁, Ab₂ = 2b₂).") : "")]);
   }
   bindSeg("i4s", v => { cur = v; f.repaint(); upd(); });
   upd();

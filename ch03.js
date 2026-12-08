@@ -1,4 +1,4 @@
-/* 3장 역행렬: 그림 code (la.js, la3d.js, la2d.js 다음에 읽는다)
+/* 3장 inverse: 그림 code (la.js, la3d.js, la2d.js 다음에 읽는다)
    Chapter 3, The Inverse Matrix: figure code (loaded after la.js, la3d.js and la2d.js)
    색 약속 / colour code: 1번째 column = 주황 (c.miss), 2번째 = 초록 (c.ok), 3번째 = 파랑 (c.sig), b = 빨강 (c.fa), 옮겨진 모양 = 보라 (c.vio), 결과 = 검정 (c.ink) */
 "use strict";
@@ -126,7 +126,7 @@ function drawTable(ctx, c, M, o) {
   function upd() {
     const d = det2(M), Mi = inv2(M);
     const parts = [{ tex: "A = " + texMat(M, { col: ["\\Co", "\\Cg"] }) + ",\\quad ad - bc = " + numTex(d) }, { br: true }];
-    if (!Mi) parts.push(tr("ad − bc = 0: 두 column이 한 직선 위, 역행렬 없음 (5절).", "ad − bc = 0: the two columns lie on one line, no inverse (section 5)."));
+    if (!Mi) parts.push(tr("ad − bc = 0: 두 column이 한 직선 위, inverse 없음 (5절).", "ad − bc = 0: the two columns lie on one line, no inverse (section 5)."));
     else {
       const qi = M.map(r => r.map(v => Q.of(v))), dq = Q.of(d);
       const Ai = [[qi[1][1].div(dq), qi[0][1].neg().div(dq)], [qi[1][0].neg().div(dq), qi[0][0].div(dq)]];
@@ -152,7 +152,7 @@ function drawTable(ctx, c, M, o) {
   function upd() {
     const e = E(), ei = inv2(e), op = type === "add" ? "R_2 \\to R_2 " + (K < 0 ? "- " + (K === -1 ? "" : numTex(-K)) : "+ " + (K === 1 ? "" : numTex(K))) + "R_1" : type === "scale" ? "R_2 \\to " + numTex(K) + "R_2" : "R_1 \\leftrightarrow R_2";
     const parts = [{ tex: op + ":\\quad E = " + qTex(e) + (ei ? ",\\quad E^{-1} = " + qTex(ei) : "") + ",\\quad E\\begin{bmatrix} 2 & 1 \\\\ 1 & 1 \\end{bmatrix} = " + qTex(Mx.mm(e, A0)) }, { br: true }];
-    if (!ei) parts.push(tr("k = 0을 곱하는 것은 행 연산이 아닙니다: 평면이 납작해져 되돌릴 수 없습니다.", "Multiplying by k = 0 is not a row operation: the plane is flattened and cannot be undone."));
+    if (!ei) parts.push(tr("k = 0을 곱하는 것은 row operation이 아닙니다: 평면이 납작해져 되돌릴 수 없습니다.", "Multiplying by k = 0 is not a row operation: the plane is flattened and cannot be undone."));
     else parts.push(type === "swap" ? tr("바꾸기 = 직선 y = x에 대한 반사. 두 번 하면 제자리라 E⁻¹ = E.", "A swap = the reflection across y = x; doing it twice returns home, so E⁻¹ = E.") : type === "scale" ? tr("곱하기 = y 방향으로 늘이기. 되돌리기는 1/k배.", "A scale = a stretch in the y direction; undo with 1/k.") : tr("더하기 = shear. 되돌리기는 k배 빼기 (점선 격자).", "An addition = a shear; undo by subtracting k copies (the dashed grid)."));
     readMix("r3", parts);
   }
@@ -223,7 +223,7 @@ function drawTable(ctx, c, M, o) {
   function upd() {
     const M = A(), d = det2(M), Mi = inv2(M);
     const parts = [{ tex: "A(t) = " + texMat(M, { d: 2 }) + ",\\quad ad - bc = 2t - 1 = " + numTex(d, 2) }, { br: true }];
-    if (!Mi) parts.push(tr("0: 평면 전체가 빨간 직선 하나에 겹쳤습니다. 역행렬이 없습니다 (singular).", "0: the whole plane lies on the red line. There is no inverse (singular)."));
+    if (!Mi) parts.push(tr("0: 평면 전체가 빨간 직선 하나에 겹쳤습니다. inverse가 없습니다 (singular).", "0: the whole plane lies on the red line. There is no inverse (singular)."));
     else parts.push({ tex: "A^{-1} = " + texMat(Mi, { d: 2 }) }, tr(Math.abs(d) < 0.1 ? "  ad − bc가 0에 가까워 A⁻¹의 수가 아주 큽니다." : "", Math.abs(d) < 0.1 ? "  With ad − bc near 0, the entries of A⁻¹ are huge." : ""));
     readMix("r5", parts);
   }
@@ -253,7 +253,7 @@ function drawTable(ctx, c, M, o) {
     const S = stages(), fc = Mx.mv(S[k][0], FCORNER);
     const chain = S.map((s, i) => (i === k ? "\\Cv{" + s[1] + "}" : s[1])).join(" \\;\\to\\; ");
     const parts = [{ tex: chain }, { br: true }, tr("F의 모서리: ", "Corner of F: ") + ptS(fc)];
-    if (k === 4) parts.push(order === "right" ? tr("  제자리로 돌아왔습니다: (AB)⁻¹ = B⁻¹A⁻¹.", "  Back home: (AB)⁻¹ = B⁻¹A⁻¹.") : tr("  (1, 2)로 돌아오지 않습니다: A⁻¹B⁻¹은 AB의 역행렬이 아닙니다.", "  It does not return to (1, 2): A⁻¹B⁻¹ is not the inverse of AB."));
+    if (k === 4) parts.push(order === "right" ? tr("  제자리로 돌아왔습니다: (AB)⁻¹ = B⁻¹A⁻¹.", "  Back home: (AB)⁻¹ = B⁻¹A⁻¹.") : tr("  (1, 2)로 돌아오지 않습니다: A⁻¹B⁻¹은 AB의 inverse가 아닙니다.", "  It does not return to (1, 2): A⁻¹B⁻¹ is not the inverse of AB."));
     readMix("r6", parts);
   }
   bindSeg("i6o", v => { order = v; paint(f); upd(); });
@@ -309,7 +309,7 @@ function drawTable(ctx, c, M, o) {
   fig("d8a", HS, (ctx, w, h, c) => {
     const cs = Math.min(42, (w - 30) / 3.4), x = (w - 3 * cs) / 2, y = h / 2 - 1.3 * cs * 0.86 + 6;
     one(ctx, c, U, x, y, cs, { "1,0": c.miss, "2,0": c.ok, "2,1": c.sig }, "U");
-    txt(ctx, tr("0을 만든 승수 2, 4, 3", "multipliers 2, 4, 3 made the zeros"), w / 2, y + 3 * cs * 0.86 + 22, { color: c.muted, size: 11.5, align: "center" });
+    txt(ctx, tr("0을 만든 multiplier 2, 4, 3", "multipliers 2, 4, 3 made the zeros"), w / 2, y + 3 * cs * 0.86 + 22, { color: c.muted, size: 11.5, align: "center" });
   });
   fig("d8b", HS, (ctx, w, h, c) => {
     const cs = Math.min(22, (w - 40) / 10.2), gap = (w - 9 * cs) / 4, y = h / 2 - 1.5 * cs * 0.86;
@@ -339,16 +339,16 @@ function drawTable(ctx, c, M, o) {
     marks.forEach((m, i) => { hiL[m[0] + "," + m[1]] = cols[i]; txL[m[0] + "," + m[1]] = cols[i]; });
     drawTable(ctx, c, L, { x: x0, y, cw: cs, ch, fs: 14, cellFill: hiL, textColor: txL, label: "L" });
     txt(ctx, "×", x0 + 3 * cs + opw / 2, y + 1.5 * ch + 6, { color: c.muted, size: 18, align: "center" });
-    drawTable(ctx, c, U, { x: x0 + 3 * cs + opw, y, cw: cs, ch, fs: 14, hlRow: op && op.i !== undefined ? op.i : null, label: k === steps.length - 1 ? "U" : tr("지금의 행렬", "current matrix") });
+    drawTable(ctx, c, U, { x: x0 + 3 * cs + opw, y, cw: cs, ch, fs: 14, hlRow: op && op.i !== undefined ? op.i : null, label: k === steps.length - 1 ? "U" : tr("지금의 matrix", "current matrix") });
     txt(ctx, "=", x0 + 6 * cs + 1.5 * opw, y + 1.5 * ch + 6, { color: c.muted, size: 18, align: "center" });
     drawTable(ctx, c, A, { x: x0 + 6 * cs + 2 * opw, y, cw: cs, ch, fs: 14, label: "A" });
-    txt(ctx, tr("어느 단계에서나 L × (지금의 행렬) = A", "at every step L × (current matrix) = A"), w / 2, y + 3 * ch + 30, { color: c.muted, size: 12, align: "center" });
+    txt(ctx, tr("어느 단계에서나 L × (지금의 matrix) = A", "at every step L × (current matrix) = A"), w / 2, y + 3 * ch + 30, { color: c.muted, size: 12, align: "center" });
   });
   stepper({ reset: "b8r", back: "b8b", next: "b8n", label: "l8" }, steps.length, kk => {
     k = kk; const op = steps[k].op, oEl = document.getElementById("o8");
     if (!op) oEl.textContent = tr("처음: L = I", "start: L = I"); else if (op.t === "mark") oEl.textContent = tr("U 완성", "U reached"); else setTex(oEl, opTex(op) + "\\quad (\\ell_{" + (op.i + 1) + (op.j + 1) + "} = " + op.k.neg().tex() + ")");
-    if (k === steps.length - 1) readMix("r8", [{ tex: "L\\mathbf c = (4, 10, 24) \\Rightarrow \\mathbf c = (4,\\ 2,\\ 2),\\qquad U\\mathbf x = \\mathbf c \\Rightarrow \\mathbf x = (1,\\ 1,\\ 1)" }, { br: true }, tr("U의 대각선 2, 1, 2가 pivot이고, L의 승수는 소거에 쓴 수 그대로입니다.", "The diagonal 2, 1, 2 of U holds the pivots; the multipliers in L are exactly the numbers used in elimination.")]);
-    else readMix("r8", [tr("소거 한 번마다 그 승수를 L의 같은 자리에 적습니다. 지금까지 ", "Each elimination writes its multiplier into the same place of L. So far "), String(Lk(k).marks.length), tr("개.", " recorded.")]);
+    if (k === steps.length - 1) readMix("r8", [{ tex: "L\\mathbf c = (4, 10, 24) \\Rightarrow \\mathbf c = (4,\\ 2,\\ 2),\\qquad U\\mathbf x = \\mathbf c \\Rightarrow \\mathbf x = (1,\\ 1,\\ 1)" }, { br: true }, tr("U의 대각선 2, 1, 2가 pivot이고, L의 multiplier는 elimination에 쓴 수 그대로입니다.", "The diagonal 2, 1, 2 of U holds the pivots; the multipliers in L are exactly the numbers used in elimination.")]);
+    else readMix("r8", [tr("elimination 한 번마다 그 multiplier를 L의 같은 자리에 적습니다. 지금까지 ", "Each elimination writes its multiplier into the same place of L. So far "), String(Lk(k).marks.length), tr("개.", " recorded.")]);
     paint(f);
   });
 })();

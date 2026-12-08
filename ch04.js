@@ -1,6 +1,6 @@
 /* 4장 해 공간: 그림 code (la.js, la3d.js, la2d.js 다음에 읽는다)
    Chapter 4, Solution Spaces: figure code (loaded after la.js, la3d.js and la2d.js)
-   색 약속 / colour code: 1·2·3번째 식, column, free variable = 주황·초록·파랑 (c.miss, c.ok, c.sig), b = 빨강 (c.fa), null space와 해 = 보라 (c.vio), 특수해 p = 검정 (c.ink) */
+   색 약속 / colour code: 1·2·3번째 식, column, free variable = 주황·초록·파랑 (c.miss, c.ok, c.sig), b = 빨강 (c.fa), null space와 해 = 보라 (c.vio), particular solution p = 검정 (c.ink) */
 "use strict";
 
 const H2 = w => Math.round(Math.min(480, Math.max(300, w * 0.62)));   // 평면 그림 높이 / plane-figure height
@@ -43,7 +43,7 @@ function seg3(S, p, d, r, o) { const u = V3.unit(d); S.curve([V3.add(p, V3.mul(u
   const SAY = {
     1: ["pivot 1개, free variable 2개 (y, z): 해 = 평면 전체. 이 평면이 null space.", "One pivot, two free variables (y, z): the solutions fill the plane; this plane is the null space."],
     2: ["pivot 2개, free variable 1개 (y): 해 = 보라 직선 t(−2, 1, 0).", "Two pivots, one free variable (y): the solutions are the violet line t(−2, 1, 0)."],
-    3: ["pivot 3개, free variable 없음: 해는 x = 0 하나뿐 (자명한 해).", "Three pivots, no free variable: the only solution is x = 0 (the trivial solution)."]
+    3: ["pivot 3개, free variable 없음: 해는 x = 0 하나뿐 (trivial solution).", "Three pivots, no free variable: the only solution is x = 0 (the trivial solution)."]
   };
   let k = 1;
   const f = fig3("cv1", H3, (S, c) => {
@@ -159,7 +159,7 @@ function basisArrows(S, c) {
   upd();
 })();
 
-/* ---------- §4 유도 띠 (2D): 특수해 + null space / derivation strip (2D): particular + null space ---------- */
+/* ---------- §4 유도 띠 (2D): particular solution + null space / derivation strip (2D): particular + null space ---------- */
 (function () {
   const opt = { xr: [-3.5, 5], yr: [-1.6, 3.2], hint: null };
   const base = (P, c) => { P.grid(1); P.axes({ ticks: 1, labels: false }); P.lineEq(1, 2, 4, { color: c.miss, lw: 2.6 }); };
@@ -199,7 +199,7 @@ function basisArrows(S, c) {
     const p = pOf(), R = rowSteps([[1, 2, -1, b1], [2, 4, 1, b2]], { aug: 1, rref: true, full: true }).pop();
     readMix("r4", [{ tex: "\\text{RREF }" + texMat(R.M, { aug: 1, piv: R.piv }) + "\\;\\Longrightarrow\\; \\Cv{\\mathbf x} = " + vecTexQ(p) + " + t\\,\\Cv{\\begin{bmatrix}-2\\\\1\\\\0\\end{bmatrix}}" }, { br: true },
       V3.len(p) < 1e-9 ? tr("b = 0: 해 직선 = null space (원점을 지남).", "b = 0: the solution line is the null space itself (through the origin).")
-                       : tr("방향 (−2, 1, 0)은 b와 상관없이 같고, 특수해 p만 바뀝니다.", "The direction (−2, 1, 0) is the same for every b; only the particular solution p changes.")]);
+                       : tr("방향 (−2, 1, 0)은 b와 상관없이 같고, particular solution p만 바뀝니다.", "The direction (−2, 1, 0) is the same for every b; only the particular solution p changes.")]);
   }
   bindRange("i4a", "o4a", v => fx(v, 2), v => { b1 = v; f.repaint(); upd(); });
   bindRange("i4b", "o4b", v => fx(v, 2), v => { b2 = v; f.repaint(); upd(); });

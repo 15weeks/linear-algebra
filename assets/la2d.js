@@ -1,4 +1,4 @@
-/* MATH240 평면 그림 엔진 + 행렬 도구 (외부 library 없음). la.js, la3d.js 다음에 읽는다.
+/* MATH240 평면 그림 엔진 + matrix 도구 (외부 library 없음). la.js, la3d.js 다음에 읽는다.
    MATH240 plane-figure engine + matrix helpers (no external library). Load after la.js and la3d.js.
 
    평면 그림 / plane figures
@@ -13,12 +13,12 @@
    - pick(wx, wy, f) → hit | null, drag(hit, wx, wy, f): 세계 좌표로 / in world coordinates. f.near(pts, wx, wy, rad px) → 가장 가까운 점 번호 / index of the nearest point.
    - 그림은 매번 build로 다시 그린다. 글자 (label, text)는 늘 맨 위에 halo와 함께. / The figure is rebuilt by build on every paint; labels go on top with a halo.
 
-   행렬 도구 / matrix helpers
-   - Q: 분수 (행 연산 단계를 정확히 보여 줄 때) / fractions (exact row-operation steps)
-   - rowSteps(A, {aug, rref}): 행 연산 단계 기록 / record of row-operation steps; opTex(op): 단계 이름 (KaTeX) / the step's name in KaTeX
-   - texMat(M, o): 행렬 → KaTeX (augmented 막대, pivot 상자, 바뀐 행, 열 색) / matrix → KaTeX (augmented bar, pivot boxes, changed row, column colours)
-   - Mx: 숫자 행렬 계산 (곱, 전치, det, inv, solve, rank, 2×2 eigen, 대칭 eigen) / numeric matrix work (products, transpose, det, inv, solve, rank, 2×2 eigen, symmetric eigen)
-   - stepper(ids, n, on): 처음·이전·다음 단추 / reset · back · next buttons */
+   matrix 도구 / matrix helpers
+   - Q: 분수 (row operation 단계를 정확히 보여 줄 때) / fractions (exact row-operation steps)
+   - rowSteps(A, {aug, rref}): row operation 단계 기록 / record of row-operation steps; opTex(op): 단계 이름 (KaTeX) / the step's name in KaTeX
+   - texMat(M, o): matrix → KaTeX (augmented 막대, pivot 상자, 바뀐 행, 열 색) / matrix → KaTeX (augmented bar, pivot boxes, changed row, column colours)
+   - Mx: 숫자 matrix 계산 (곱, transpose, det, inv, solve, rank, 2×2 eigen, 대칭 eigen) / numeric matrix work (products, transpose, det, inv, solve, rank, 2×2 eigen, symmetric eigen)
+   - stepper(ids, n, on): 처음·이전·다음 button / reset · back · next buttons */
 "use strict";
 
 /* ---------- 2D vector ---------- */
@@ -78,7 +78,7 @@ class Plane {
     if (names[0]) this.top.push(cx => txt(cx, names[0], this.X(xa[1]) - 2, this.Y(0) - 7, { color: c.ink, size: 13, it: true, align: "right", halo: c.bg }));
     if (names[1]) this.top.push(cx => txt(cx, names[1], this.X(0) + 7, this.Y(ya[1]) + 10, { color: c.ink, size: 13, it: true, halo: c.bg }));
   }
-  /* 행렬 A가 옮긴 격자 / the grid moved by the matrix A = [[a, b], [c, d]]. o: color, alpha, lw, n (격자선 수 / lines each way), step */
+  /* matrix A가 옮긴 격자 / the grid moved by the matrix A = [[a, b], [c, d]]. o: color, alpha, lw, n (격자선 수 / lines each way), step */
   tgrid(A, o = {}) {
     const ctx = this.ctx, n = o.n || 14, st = o.step || 1, col = o.color || this.c.sig;
     const T = p => [A[0][0] * p[0] + A[0][1] * p[1], A[1][0] * p[0] + A[1][1] * p[1]];
@@ -237,9 +237,9 @@ class Q {
 const qMat = A => A.map(r => r.map(v => Q.of(v)));
 const copyMat = A => A.map(r => r.slice());
 
-/* ---------- 행 연산 단계 / row-operation steps ----------
-   rowSteps(A, o): A = 숫자나 Q의 행렬. o.aug = 막대 오른쪽 열 수 (그 열에서는 pivot을 찾지 않음), o.rref = true면 reduced echelon form까지
-   (앞으로 소거 → echelon, 그다음 아래에서 위로: pivot을 1로, pivot 위를 0으로)
+/* ---------- row operation 단계 / row-operation steps ----------
+   rowSteps(A, o): A = 숫자나 Q의 matrix. o.aug = 막대 오른쪽 열 수 (그 열에서는 pivot을 찾지 않음), o.rref = true면 reduced echelon form까지
+   (앞으로 elimination → echelon, 그다음 아래에서 위로: pivot을 1로, pivot 위를 0으로)
    A = matrix of numbers or Q. o.aug = columns right of the bar (no pivots searched there); o.rref = true goes on to the reduced echelon form
    o.full = true면 막대 오른쪽에서도 pivot을 찾는다 (해가 없는 [0 … 0 | c]가 [0 … 0 | 1]로) / o.full = true also searches pivots right of the bar (an inconsistent [0 … 0 | c] becomes [0 … 0 | 1])
    (forward elimination → echelon form, then bottom-up: scale pivots to 1, clear above the pivots)
@@ -282,7 +282,7 @@ function opTex(op) {
   const k = op.k, a = k.n < 0 ? k.neg() : k;
   return R(op.i) + " \\to " + R(op.i) + (k.n < 0 ? " - " : " + ") + (a.one ? "" : a.tex()) + R(op.j);
 }
-/* 행렬 → KaTeX / matrix → KaTeX
+/* matrix → KaTeX / matrix → KaTeX
    o: aug (막대 오른쪽 열 수 / columns right of the bar), piv ([[r, c]] 상자 / boxed), hl (강조할 행 / row to highlight),
       dim ([행] 흐리게 / dimmed rows), col (열마다 색 macro, 예 / colour macro per column, e.g. ["\\Co", "\\Cg", "\\Cb", "\\Cr"]), d (소수 자리 / decimals for plain numbers),
       cell (함수 (글자, i, j) → 글자 / function to post-process each entry) */
@@ -304,7 +304,7 @@ function texMat(M, o = {}) {
 /* 열 vector → KaTeX / column vector → KaTeX */
 const texVec = (v, o = {}) => texMat(v.map(x => [x]), o);
 
-/* ---------- 숫자 행렬 계산 / numeric matrix work (행의 배열 / arrays of rows) ---------- */
+/* ---------- 숫자 matrix 계산 / numeric matrix work (행의 배열 / arrays of rows) ---------- */
 const Mx = {
   I: n => Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => +(i === j))),
   T: A => A[0].map((_, j) => A.map(r => r[j])),
@@ -313,7 +313,7 @@ const Mx = {
   add: (A, B) => A.map((r, i) => r.map((v, j) => v + B[i][j])),
   scale: (A, s) => A.map(r => r.map(v => v * s)),
   col: (A, j) => A.map(r => r[j]),
-  /* 부분 pivoting 소거로 det / det by elimination with partial pivoting */
+  /* 부분 pivoting elimination으로 det / det by elimination with partial pivoting */
   det(A0) {
     const A = A0.map(r => r.slice()), n = A.length; let d = 1;
     for (let c = 0; c < n; c++) {
@@ -325,7 +325,7 @@ const Mx = {
     }
     return d;
   },
-  /* Gauss–Jordan 역행렬 (특이하면 null) / inverse by Gauss–Jordan (null when singular) */
+  /* Gauss–Jordan inverse (특이하면 null) / inverse by Gauss–Jordan (null when singular) */
   inv(A0) {
     const n = A0.length, A = A0.map((r, i) => [...r, ...Mx.I(n)[i]]);
     for (let c = 0; c < n; c++) {
@@ -362,7 +362,7 @@ const Mx = {
     };
     return { real: true, l, v: [vec(l[0]), vec(l[1])] };
   },
-  /* 대칭 행렬의 eigen (Jacobi 회전) / eigen of a symmetric matrix (Jacobi rotations): {l: [큰 것부터 / descending], V: 열 = unit eigenvector / columns = unit eigenvectors} */
+  /* symmetric matrix의 eigen (Jacobi 회전) / eigen of a symmetric matrix (Jacobi rotations): {l: [큰 것부터 / descending], V: 열 = unit eigenvector / columns = unit eigenvectors} */
   symEig(S0) {
     const n = S0.length, S = S0.map(r => r.slice()), V = Mx.I(n);
     for (let sweep = 0; sweep < 60; sweep++) {
@@ -381,8 +381,8 @@ const Mx = {
   }
 };
 
-/* ---------- 단계 단추 / step buttons ----------
-   stepper({reset, back, next, label}, n, on): 단추 id들, 단계 수, on(k) 호출 / button ids, number of steps, calls on(k). 반환 / returns {go(k), get k, set n} */
+/* ---------- 단계 button / step buttons ----------
+   stepper({reset, back, next, label}, n, on): button id들, 단계 수, on(k) 호출 / button ids, number of steps, calls on(k). 반환 / returns {go(k), get k, set n} */
 function stepper(ids, n, on, start = 0) {
   let k = start, N = n;
   const $ = id => (id ? document.getElementById(id) : null), bR = $(ids.reset), bB = $(ids.back), bN = $(ids.next), lab = $(ids.label);
@@ -401,7 +401,7 @@ function stepper(ids, n, on, start = 0) {
 
 /* ---------- 식 글자 / equation text ----------
    eqLhs([1, -2, 0.5], ["x", "y", "z"]) → "x - 2y + \tfrac{1}{2}z" (0은 빼고, 1은 숨김 / zeros dropped, 1 hidden)
-   sysTex(M, vars, o): 행렬의 행마다 식 하나 (aligned). o.col = 행마다 색 macro (예 / e.g. ["\\Co", "\\Cg", "\\Cb"]) */
+   sysTex(M, vars, o): matrix의 행마다 식 하나 (aligned). o.col = 행마다 색 macro (예 / e.g. ["\\Co", "\\Cg", "\\Cb"]) */
 function eqLhs(row, vars) {
   let s = "";
   row.forEach((v, j) => {

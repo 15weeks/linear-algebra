@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>MATH240 1장 · 연립방정식과 소거</title>
+<title>MATH240 1장 · 연립방정식과 elimination</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/katex/katex.min.css">
@@ -14,9 +14,9 @@
 <main>
 <header class="ch-head">
   <p class="kicker">MATH240 LINEAR ALGEBRA · 1장 · PART I · WEEK 1</p>
-  <h1>연립방정식과 소거</h1>
-  <p class="topic">연립일차방정식의 row 그림과 column 그림, 평면 세 장, 행 연산이 해를 지키는 이유, augmented matrix, forward elimination과 back substitution, reduced row echelon form, free variable과 해의 세 경우, 세 점을 지나는 포물선</p>
-  <p class="lead">선형대수는 연립일차방정식에서 시작합니다. 이 장은 같은 연립방정식을 두 그림으로 봅니다: <b>row 그림</b> (식 하나 = 직선이나 평면, 해 = 그것들이 만나는 곳)과 <b>column 그림</b> (계수의 column을 몇 배씩 더해 오른쪽 b를 만드는 법). 그다음 손으로 푸는 방법인 소거 (Gaussian elimination)가 그림에서 무엇을 하는지 봅니다: 식을 더하고 빼면 평면이 돌아가지만 만나는 점은 그대로이고, 끝에는 평면들이 축과 나란하게 섭니다. 이 장의 색은 '몇 번째'를 뜻합니다: 첫째 식 (또는 column)은 <span class="c-miss"><span class="ck"></span>주황</span>, 둘째는 <span class="c-ok"><span class="ck"></span>초록</span>, 셋째는 <span class="c-sig"><span class="ck"></span>파랑</span>, 오른쪽 b는 <span class="c-fa"><span class="ck"></span>빨강</span>, 해는 <span class="c-vio"><span class="ck"></span>보라</span>입니다. 그림에서 '검정'이라 부르는 선과 점은 어두운 화면에서는 흰색으로 보입니다.</p>
+  <h1>연립방정식과 elimination</h1>
+  <p class="topic">연립일차방정식의 row 그림과 column 그림, 평면 세 장, row operation이 해를 지키는 이유, augmented matrix, forward elimination과 back substitution, reduced row echelon form, free variable과 해의 세 경우, 세 점을 지나는 포물선</p>
+  <p class="lead">linear algebra는 연립일차방정식에서 시작합니다. 이 장은 같은 연립방정식을 두 그림으로 봅니다: <b>row 그림</b> (식 하나 = 직선이나 평면, 해 = 그것들이 만나는 곳)과 <b>column 그림</b> (coefficient의 column을 몇 배씩 더해 오른쪽 b를 만드는 법). 그다음 손으로 푸는 방법인 elimination (Gaussian elimination)이 그림에서 무엇을 하는지 봅니다: 식을 더하고 빼면 평면이 돌아가지만 만나는 점은 그대로이고, 끝에는 평면들이 축과 나란하게 섭니다. 이 장의 색은 '몇 번째'를 뜻합니다: 첫째 식 (또는 column)은 <span class="c-miss"><span class="ck"></span>주황</span>, 둘째는 <span class="c-ok"><span class="ck"></span>초록</span>, 셋째는 <span class="c-sig"><span class="ck"></span>파랑</span>, 오른쪽 b는 <span class="c-fa"><span class="ck"></span>빨강</span>, 해는 <span class="c-vio"><span class="ck"></span>보라</span>입니다. 그림에서 '검정'이라 부르는 선과 점은 어두운 화면에서는 흰색으로 보입니다.</p>
   <div class="stage mapstage">
     <svg viewBox="0 0 780 214" role="img" aria-label="1장 지도" style="font-family: var(--sans);">
       <defs><marker id="m1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
@@ -25,8 +25,8 @@
       <a href="#s1"><rect x="16" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">직선이 만나는 곳</text><text x="101" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">① row 그림</text></a>
       <a href="#s2"><rect x="206" y="52" width="170" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="291" y="76" font-size="11" text-anchor="middle" fill="var(--ink)">x <tspan font-style="italic">a</tspan><tspan dy="3.3" font-size="7.92">1</tspan><tspan dy="-3.3"> + y </tspan><tspan font-style="italic">a</tspan><tspan dy="3.3" font-size="7.92">2</tspan><tspan dy="-3.3"> = b</tspan></text><text x="291" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② column 그림</text></a>
       <a href="#s3"><rect x="396" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">평면 세 장</text><text x="481" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">③ 미지수 셋</text></a>
-      <text x="16" y="136" font-size="11.5" font-weight="700" fill="var(--fa)">소거: 푸는 법</text>
-      <a href="#s4"><rect x="16" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">해는 그대로</text><text x="101" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ 행 연산</text></a>
+      <text x="16" y="136" font-size="11.5" font-weight="700" fill="var(--fa)">elimination: 푸는 법</text>
+      <a href="#s4"><rect x="16" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">해는 그대로</text><text x="101" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ row operation</text></a>
       <a href="#s5"><rect x="206" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">[A | b] → 계단</text><text x="291" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ Forward elimination</text></a>
       <a href="#s6"><rect x="396" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">[ I | x ]</text><text x="481" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑥ RREF</text></a>
       <text x="594" y="44" font-size="11.5" font-weight="700" fill="var(--ok)">해의 모양</text>
@@ -64,7 +64,7 @@
     <div class="read tex" id="r1" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\Co{x + 2y = 4} \qquad \Cg{3x - y = 5} \qquad \Longrightarrow \qquad (x, y) = \Cv{(2,\ 1)}"></div>
-  <p class="say">말로 하면: 일차방정식 하나 = 평면 위의 직선 하나 (그 위의 점 전체가 그 식의 해). 두 식을 동시에 만족하는 점 = 두 직선이 모두 지나는 점 = 교점. 직선 두 개의 관계는 셋뿐입니다: 한 점에서 만남 (해 하나), 평행 (해 없음), 같은 직선 (해가 무수히 많음). '해가 딱 둘'인 경우는 없습니다. 두 직선이 두 점을 공유하면 그 두 점을 잇는 직선 전체를 공유하기 때문입니다.</p>
+  <p class="say">쉽게 말하면: 일차방정식 하나 = 평면 위의 직선 하나 (그 위의 점 전체가 그 식의 해). 두 식을 동시에 만족하는 점 = 두 직선이 모두 지나는 점 = 교점. 직선 두 개의 관계는 셋뿐입니다: 한 점에서 만남 (해 하나), 평행 (해 없음), 같은 직선 (해가 무수히 많음). '해가 딱 둘'인 경우는 없습니다. 두 직선이 두 점을 공유하면 그 두 점을 잇는 직선 전체를 공유하기 때문입니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li>대입으로: 첫 식에서 <span class="m" data-tex="x = 4 - 2y">x = 4 - 2y</span>, 둘째 식에 넣으면 <span class="m" data-tex="3(4 - 2y) - y = 5">3(4 - 2y) - y = 5</span> → <span class="m" data-tex="12 - 7y = 5">12 - 7y = 5</span> → <span class="m" data-tex="y = 1">y = 1</span>, <span class="m" data-tex="x = 2">x = 2</span>. 확인: <span class="m" data-tex="2 + 2 = 4">2 + 2 = 4</span>, <span class="m" data-tex="6 - 1 = 5">6 - 1 = 5</span>.</li>
@@ -78,12 +78,12 @@
 <!-- 2 -->
 <section id="s2">
   <h2 data-short="column 그림"><span class="no">2</span>Column 그림: column을 섞어 b 만들기</h2>
-  <div class="ask"><p class="tag">질문</p><p>같은 두 식의 숫자를 세로로 읽으면 무엇이 보일까요? 계수 표의 column 두 개를 몇 배씩 더해야 오른쪽 (4, 5)가 될까요?</p></div>
+  <div class="ask"><p class="tag">질문</p><p>같은 두 식의 숫자를 세로로 읽으면 무엇이 보일까요? coefficient 표의 column 두 개를 몇 배씩 더해야 오른쪽 (4, 5)가 될까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
-    <dt><span class="m" data-tex="\mathbf a_1">\mathbf a_1</span>, <span class="m" data-tex="\mathbf a_2">\mathbf a_2</span></dt><dd>x에 곱해지는 계수들의 column (1, 3)과 y에 곱해지는 column (2, −1).</dd>
+    <dt><span class="m" data-tex="\mathbf a_1">\mathbf a_1</span>, <span class="m" data-tex="\mathbf a_2">\mathbf a_2</span></dt><dd>x에 곱해지는 coefficient들의 column (1, 3)과 y에 곱해지는 column (2, −1).</dd>
     <dt>b</dt><dd>오른쪽 숫자들의 column (4, 5). 만들고 싶은 목표.</dd>
     <dt>linear combination</dt><dd><span class="m" data-tex="x\mathbf a_1 + y\mathbf a_2">x\mathbf a_1 + y\mathbf a_2</span>처럼 vector를 늘이고 (scalar 배) 더한 것.</dd>
-    <dt>Ax = b</dt><dd>계수 행렬 A의 column을 x의 성분만큼 섞으면 b가 된다는 뜻 (2장에서 자세히).</dd>
+    <dt>Ax = b</dt><dd>coefficient matrix A의 column을 x의 component만큼 섞으면 b가 된다는 뜻 (2장에서 자세히).</dd>
   </dl></div>
   <div class="derive" aria-label="Row 그림과 column 그림 유도 띠: 식 두 개, 같은 숫자 표, column 섞기">
     <div class="dstep"><span class="dn">1</span><canvas id="d2a" aria-label="두 직선과 교점"></canvas>
@@ -112,7 +112,7 @@
     <div class="read tex" id="r2" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="x\Co{\begin{bmatrix}1\\3\end{bmatrix}} + y\Cg{\begin{bmatrix}2\\-1\end{bmatrix}} = \Cr{\begin{bmatrix}4\\5\end{bmatrix}} \quad\Longleftrightarrow\quad \begin{bmatrix}\Co{1} & \Cg{2}\\ \Co{3} & \Cg{-1}\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix} = \Cr{\begin{bmatrix}4\\5\end{bmatrix}}"></div>
-  <p class="say">말로 하면: column 그림에서 연립방정식은 '재료 (column)를 몇 배씩 섞어야 목표 b가 되나'라는 질문입니다. 재료 두 개가 한 직선 위에 있지 않으면 평면의 어떤 b든 만들 수 있고, 섞는 비율은 하나뿐입니다. 이 섞기를 행렬로 줄여 쓴 것이 <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>입니다 (2장).</p>
+  <p class="say">쉽게 말하면: column 그림에서 연립방정식은 '재료 (column)를 몇 배씩 섞어야 목표 b가 되나'라는 질문입니다. 재료 두 개가 한 직선 위에 있지 않으면 평면의 어떤 b든 만들 수 있고, 섞는 비율은 하나뿐입니다. 이 섞기를 matrix로 줄여 쓴 것이 <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>입니다 (2장).</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li>같은 <span class="m" data-tex="\mathbf a_1">\mathbf a_1</span>, <span class="m" data-tex="\mathbf a_2">\mathbf a_2</span>로 <span class="m" data-tex="\mathbf b = (3, 2)">\mathbf b = (3, 2)</span>를 만들려면 <span class="m" data-tex="x + 2y = 3">x + 2y = 3</span>, <span class="m" data-tex="3x - y = 2">3x - y = 2</span>. 첫 식에서 <span class="m" data-tex="x = 3 - 2y">x = 3 - 2y</span> → <span class="m" data-tex="9 - 7y = 2">9 - 7y = 2</span> → <span class="m" data-tex="y = 1">y = 1</span>, <span class="m" data-tex="x = 1">x = 1</span>. 확인: <span class="m" data-tex="1\cdot(1, 3) + 1\cdot(2, -1) = (3, 2)">1\cdot(1, 3) + 1\cdot(2, -1) = (3, 2)</span>.</li>
@@ -128,14 +128,14 @@
   <div class="ask"><p class="tag">질문</p><p>미지수가 x, y, z 셋이면 식 하나는 무엇을 그릴까요? 그런 것 세 장은 어떤 방법으로 만날 수 있을까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt>plane</dt><dd><span class="m" data-tex="a x + b y + c z = d">a x + b y + c z = d</span>를 만족하는 공간의 점 전체 (a, b, c가 모두 0은 아님).</dd>
-    <dt>normal vector</dt><dd>계수 (a, b, c)를 vector로 보면 평면에 수직입니다 (6장). 계수가 비례하는 두 평면은 평행.</dd>
-    <dt>교선</dt><dd>평행하지 않은 두 평면이 만나는 직선.</dd>
+    <dt>normal vector</dt><dd>coefficient (a, b, c)를 vector로 보면 평면에 수직입니다 (6장). coefficient가 비례하는 두 평면은 평행.</dd>
+    <dt>line of intersection</dt><dd>평행하지 않은 두 평면이 만나는 직선.</dd>
   </dl></div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
       <li>빈 곳을 끌면 그림이 돕니다. '한 점': 세 평면이 보라 점 (1, 2, 3)에서만 만납니다.</li>
       <li>'한 직선': 셋째 식 = 첫째 식 + 둘째 식. 세 평면이 보라 직선 하나를 함께 품습니다.</li>
-      <li>'평행'과 '삼각기둥'에서는 셋이 함께 지나는 점이 없습니다. 삼각기둥에서는 두 장씩은 만나지만 (회색 점선) 그 세 교선이 서로 평행합니다.</li>
+      <li>'평행'과 '삼각기둥'에서는 셋이 함께 지나는 점이 없습니다. 삼각기둥에서는 두 장씩은 만나지만 (회색 점선) 그 세 line of intersection이 서로 평행합니다.</li>
     </ol></div>
     <div class="ctl">
       <div class="seg" id="i3s"><span>경우</span>
@@ -149,12 +149,12 @@
     <div class="read tex" id="r3" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\begin{aligned} \Co{x + y + z} &= \Co{6} \\ \Cg{2x + y - z} &= \Cg{1} \\ \Cb{x - y + 2z} &= \Cb{5} \end{aligned} \qquad\Longrightarrow\qquad (x, y, z) = \Cv{(1,\ 2,\ 3)}"></div>
-  <p class="say">말로 하면: 미지수가 셋이면 식 하나 = 공간의 평면 하나. 평행하지 않은 두 평면은 직선에서 만나고, 셋째 평면이 그 직선을 한 점에서 자르면 해가 하나입니다. 셋째 평면이 그 직선을 통째로 품으면 해는 직선 전체 (무수히 많음), 직선과 나란히 비켜 가면 해가 없습니다. 여기서도 해의 개수는 0, 1, 무수히 많음뿐입니다.</p>
+  <p class="say">쉽게 말하면: 미지수가 셋이면 식 하나 = 공간의 평면 하나. 평행하지 않은 두 평면은 직선에서 만나고, 셋째 평면이 그 직선을 한 점에서 자르면 해가 하나입니다. 셋째 평면이 그 직선을 통째로 품으면 해는 직선 전체 (무수히 많음), 직선과 나란히 비켜 가면 해가 없습니다. 여기서도 해의 개수는 0, 1, 무수히 많음뿐입니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li>확인: (1, 2, 3)을 넣으면 <span class="m" data-tex="1 + 2 + 3 = 6">1 + 2 + 3 = 6</span>, <span class="m" data-tex="2 + 2 - 3 = 1">2 + 2 - 3 = 1</span>, <span class="m" data-tex="1 - 2 + 6 = 5">1 - 2 + 6 = 5</span>. 세 식 모두 참.</li>
       <li>'한 직선': 셋째 식을 <span class="m" data-tex="3x + 2y = 7">3x + 2y = 7</span> (첫째 + 둘째)로 바꾸면 해는 <span class="m" data-tex="(x, y, z) = (-5, 11, 0) + t\,(2, -3, 1)">(x, y, z) = (-5, 11, 0) + t\,(2, -3, 1)</span>. <span class="m" data-tex="t = 3">t = 3</span>이면 (1, 2, 3).</li>
-      <li>'삼각기둥': 셋째 식이 <span class="m" data-tex="3x + 2y = 9">3x + 2y = 9</span>이면, 첫 두 평면의 교선 위에서는 늘 <span class="m" data-tex="3x + 2y = 7">3x + 2y = 7</span>이라 9가 될 수 없습니다. 세 평면이 함께 지나는 점이 없습니다.</li>
+      <li>'삼각기둥': 셋째 식이 <span class="m" data-tex="3x + 2y = 9">3x + 2y = 9</span>이면, 첫 두 평면의 line of intersection 위에서는 늘 <span class="m" data-tex="3x + 2y = 7">3x + 2y = 7</span>이라 9가 될 수 없습니다. 세 평면이 함께 지나는 점이 없습니다.</li>
     </ol></div>
   <p class="ref">더 읽기: <b>ULA §1.1</b>, <b>MIT 18.06 Lecture 1</b>.</p>
   <p class="key"><b>기억할 한 줄.</b> 미지수 셋 = 평면 세 장. 해 = 셋이 함께 지나는 곳 (점, 직선, 또는 없음).</p>
@@ -162,14 +162,14 @@
 
 <!-- 4 -->
 <section id="s4">
-  <h2 data-short="행 연산"><span class="no">4</span>행 연산은 왜 해를 바꾸지 않나</h2>
-  <div class="ask"><p class="tag">질문</p><p>소거법은 한 식에 수를 곱해 다른 식에서 빼는 일입니다. 식을 바꾸는데 왜 해는 그대로일까요?</p></div>
+  <h2 data-short="Row operation"><span class="no">4</span>Row operation은 왜 해를 바꾸지 않나</h2>
+  <div class="ask"><p class="tag">질문</p><p>elimination은 한 식에 수를 곱해 다른 식에서 빼는 일입니다. 식을 바꾸는데 왜 해는 그대로일까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt><span class="m" data-tex="R_1">R₁</span>, <span class="m" data-tex="R_2">R₂</span>, …</dt><dd>첫째 식 (행), 둘째 식 (행) … (row의 R).</dd>
     <dt>elementary row operations</dt><dd>세 가지: 두 행 바꾸기 (interchange), 한 행에 0 아닌 수 곱하기 (scaling), 한 행에 다른 행의 배수 더하기 (replacement).</dd>
     <dt>equivalent systems</dt><dd>해 집합이 같은 두 연립방정식.</dd>
   </dl></div>
-  <div class="derive" aria-label="행 연산 유도 띠: 교점, 교점을 지나는 직선 묶음, x가 사라진 수평선">
+  <div class="derive" aria-label="row operation 유도 띠: 교점, 교점을 지나는 직선 묶음, x가 사라진 수평선">
     <div class="dstep"><span class="dn">1</span><canvas id="d4a" aria-label="두 직선이 P에서 만남"></canvas>
       <p class="dt">두 직선이 P(2, 1)에서 만납니다. P는 두 식을 모두 참으로 만듭니다.</p>
       <div class="dm" data-tex="\Co{x + 2y = 4},\quad \Cg{3x - y = 5}"></div></div>
@@ -177,7 +177,7 @@
       <p class="dt">둘째 식에 첫째 식의 k배를 더한 식도 P에서 참 (참 + k × 참). k를 바꾸면 새 직선이 P를 중심으로 돕니다.</p>
       <div class="dm" data-tex="\Cg{(3x - y)} + k\,\Co{(x + 2y)} = \Cg{5} + k\cdot\Co{4}"></div></div>
     <div class="dstep last"><span class="dn">3</span><canvas id="d4c" aria-label="x가 사라진 수평선 y = 1"></canvas>
-      <p class="dt">k = −3을 고르면 x의 계수가 <span class="m" data-tex="3 - 3 = 0">3 - 3 = 0</span>: 수평선 y = 1. 이것이 소거 (elimination)입니다.</p>
+      <p class="dt">k = −3을 고르면 x의 coefficient가 <span class="m" data-tex="3 - 3 = 0">3 - 3 = 0</span>: 수평선 y = 1. 이것이 elimination입니다.</p>
       <div class="dm" data-tex="k = -3:\quad -7y = -7 \;\Rightarrow\; y = 1"></div></div>
   </div>
   <p class="derive-cap">돌아가는 직선은 늘 P를 지나므로 해를 잃지 않습니다. 거꾸로 k배를 다시 빼면 원래 식으로 돌아오니 해가 새로 생기지도 않습니다.</p>
@@ -195,11 +195,11 @@
     <div class="read tex" id="r4" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="R_i \leftrightarrow R_j \qquad\quad R_i \to c\,R_i\ \ (c \ne 0) \qquad\quad R_i \to R_i + k\,R_j"></div>
-  <p class="say">말로 하면: 세 행 연산은 모두 되돌릴 수 있습니다. 바꾸기는 다시 바꾸면, c배는 1/c배 하면, k배 더하기는 k배 빼면 원래대로. 그래서 새 연립방정식의 해 집합 = 옛 연립방정식의 해 집합입니다 (equivalent systems). 0을 곱하는 것만은 금지: 식이 <span class="m" data-tex="0 = 0">0 = 0</span>이 되어 정보를 잃고 되돌릴 수 없습니다.</p>
+  <p class="say">쉽게 말하면: 세 row operation은 모두 되돌릴 수 있습니다. 바꾸기는 다시 바꾸면, c배는 1/c배 하면, k배 더하기는 k배 빼면 원래대로. 그래서 새 연립방정식의 해 집합 = 옛 연립방정식의 해 집합입니다 (equivalent systems). 0을 곱하는 것만은 금지: 식이 <span class="m" data-tex="0 = 0">0 = 0</span>이 되어 정보를 잃고 되돌릴 수 없습니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <p>x 없애기: <span class="m" data-tex="R_2 \to R_2 - 3R_1">R_2 \to R_2 - 3R_1</span>: <span class="m" data-tex="(3x - y) - 3(x + 2y) = 5 - 12">(3x - y) - 3(x + 2y) = 5 - 12</span> → <span class="m" data-tex="-7y = -7">-7y = -7</span> → <span class="m" data-tex="y = 1">y = 1</span>. y 없애기: <span class="m" data-tex="R_1 \to R_1 + 2R_2">R_1 \to R_1 + 2R_2</span>: <span class="m" data-tex="(x + 2y) + 2(3x - y) = 4 + 10">(x + 2y) + 2(3x - y) = 4 + 10</span> → <span class="m" data-tex="7x = 14">7x = 14</span> → <span class="m" data-tex="x = 2">x = 2</span>. 두 길 모두 P(2, 1).</p></div>
   <p class="ref">더 읽기: <b>ULA §1.2</b> (Gaussian elimination), <b>MIT 18.06 Lecture 2</b> (Elimination with matrices).</p>
-  <p class="key"><b>기억할 한 줄.</b> 행 연산 = 해를 지키며 식의 모양만 바꾸기. 소거의 목표는 미지수를 하나씩 없애는 것.</p>
+  <p class="key"><b>기억할 한 줄.</b> row operation = 해를 지키며 식의 모양만 바꾸기. elimination의 목표는 미지수를 하나씩 없애는 것.</p>
 </section>
 
 <!-- 5 -->
@@ -207,8 +207,8 @@
   <h2 data-short="Forward elimination"><span class="no">5</span>Augmented matrix와 forward elimination</h2>
   <div class="ask"><p class="tag">질문</p><p>식 셋, 미지수 셋을 체계적으로 풀려면? 매번 x, y, z와 =를 쓰지 않고 숫자만 다루면 어떨까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
-    <dt>[A | b]</dt><dd>augmented matrix: 계수 행렬 A 옆에 오른쪽 b를 막대로 붙인 표. 한 행 = 식 하나.</dd>
-    <dt>pivot</dt><dd>소거의 기준이 되는 수: 각 행에서 처음 나오는 0 아닌 수 (파란 테두리). 그 아래를 모두 0으로 만듭니다.</dd>
+    <dt>[A | b]</dt><dd>augmented matrix: coefficient matrix A 옆에 오른쪽 b를 막대로 붙인 표. 한 행 = 식 하나.</dd>
+    <dt>pivot</dt><dd>elimination의 기준이 되는 수: 각 행에서 처음 나오는 0 아닌 수 (파란 테두리). 그 아래를 모두 0으로 만듭니다.</dd>
     <dt>echelon form</dt><dd>계단 모양: pivot 아래는 모두 0, 아래 행의 pivot은 위 행의 pivot보다 오른쪽.</dd>
     <dt>back substitution</dt><dd>맨 아래 식 (미지수 하나)부터 풀어 위로 대입하는 것.</dd>
   </dl></div>
@@ -226,7 +226,7 @@
   <p class="derive-cap">세 그림은 함께 돕니다. 평면은 바뀌어도 보라 점은 그대로입니다 (4절). 끝 모양에서는 아래에서부터 한 미지수씩 읽힙니다: 수평면 ③ → z, x축과 나란한 평면 ② → y, 평면 ① → x.</p>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
-      <li>'다음'을 누를 때마다 행 연산 하나. 파란 테두리 = pivot, 칠한 행 = 방금 바뀐 행.</li>
+      <li>'다음'을 누를 때마다 row operation 하나. 파란 테두리 = pivot, 칠한 행 = 방금 바뀐 행.</li>
       <li>3D 그림에서 바뀐 평면이 돌아가는 것을 보세요. 세 평면이 만나는 보라 점은 끝까지 그대로입니다.</li>
       <li>마지막 단계에서 echelon form을 아래 식부터 풀어 올라갑니다 (back substitution).</li>
     </ol></div>
@@ -242,7 +242,7 @@
     <div class="read tex" id="r5" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\left[\begin{array}{rrr|r} \Pv{1} & 1 & 1 & 6 \\ 0 & \Pv{-1} & -3 & -11 \\ 0 & 0 & \Pv{7} & 21 \end{array}\right] \;\Longrightarrow\; z = \frac{21}{7} = 3,\quad y = \frac{-11 + 3z}{-1} = 2,\quad x = 6 - y - z = 1"></div>
-  <p class="say">말로 하면: augmented matrix는 x, y, z와 =를 지우고 숫자만 남긴 연립방정식이고, 행 연산은 식 연산과 똑같습니다. 왼쪽 column부터 pivot을 정하고 그 아래를 0으로 만드는 일을 반복하면 계단 모양 (echelon form)이 됩니다. 맨 아래 식에는 미지수가 하나뿐이라 바로 풀리고, 위로 올라가며 대입합니다 (back substitution). pivot 자리에 0이 오면 아래 행과 바꿉니다.</p>
+  <p class="say">쉽게 말하면: augmented matrix는 x, y, z와 =를 지우고 숫자만 남긴 연립방정식이고, row operation은 식 연산과 똑같습니다. 왼쪽 column부터 pivot을 정하고 그 아래를 0으로 만드는 일을 반복하면 계단 모양 (echelon form)이 됩니다. 맨 아래 식에는 미지수가 하나뿐이라 바로 풀리고, 위로 올라가며 대입합니다 (back substitution). pivot 자리에 0이 오면 아래 행과 바꿉니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li><span class="m" data-tex="R_2 \to R_2 - 2R_1">R_2 \to R_2 - 2R_1</span>: <span class="m" data-tex="(2, 1, -1 \mid 1) - 2(1, 1, 1 \mid 6) = (0, -1, -3 \mid -11)">(2, 1, -1 \mid 1) - 2(1, 1, 1 \mid 6) = (0, -1, -3 \mid -11)</span>.</li>
@@ -256,7 +256,7 @@
 <!-- 6 -->
 <section id="s6">
   <h2 data-short="RREF"><span class="no">6</span>Gauss–Jordan: reduced row echelon form</h2>
-  <div class="ask"><p class="tag">질문</p><p>back substitution까지 행 연산으로 할 수는 없을까요? 끝까지 가면 행렬과 평면은 어떤 모양이 될까요?</p></div>
+  <div class="ask"><p class="tag">질문</p><p>back substitution까지 row operation으로 할 수는 없을까요? 끝까지 가면 matrix와 평면은 어떤 모양이 될까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt>RREF</dt><dd>reduced row echelon form: echelon form이면서 (1) pivot이 모두 1, (2) pivot이 있는 column의 다른 수는 모두 0.</dd>
     <dt>Gauss–Jordan elimination</dt><dd>forward elimination 다음에 아래에서 위로 pivot을 1로, pivot 위를 0으로 만드는 방법.</dd>
@@ -267,7 +267,7 @@
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
       <li>5절의 echelon form에서 출발합니다. 이번에는 아래에서 위로: pivot을 1로 만들고 (곱하기), pivot 위를 0으로 (빼기).</li>
       <li>3D 그림: 평면이 하나씩 좌표평면과 나란해지고, 끝에는 x = 1, y = 2, z = 3 세 벽이 만드는 모서리가 남습니다.</li>
-      <li>마지막 행렬의 막대 오른쪽 column이 바로 해입니다.</li>
+      <li>마지막 matrix의 막대 오른쪽 column이 바로 해입니다.</li>
     </ol></div>
     <div class="ctl stepbar">
       <button type="button" id="b6r">⏮ 처음</button>
@@ -281,7 +281,7 @@
     <div class="read tex" id="r6" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\left[\begin{array}{rrr|r} 1 & 0 & 0 & \Cv{1} \\ 0 & 1 & 0 & \Cv{2} \\ 0 & 0 & 1 & \Cv{3} \end{array}\right] \quad\Longleftrightarrow\quad x = \Cv{1},\ \ y = \Cv{2},\ \ z = \Cv{3}"></div>
-  <p class="say">말로 하면: Gauss–Jordan은 back substitution도 행 연산으로 하는 방법입니다. 끝 모양 (RREF)은 시작 행렬이 정해지면 하나뿐이라, 누가 어떤 순서로 행 연산을 하든 같은 RREF에 닿습니다. 그림으로는 평면 셋이 '좌표축에 수직인 벽' 셋이 되는 것. 손으로 풀 때는 echelon form + back substitution이 계산이 적고, RREF는 해를 바로 읽을 때와 column 사이의 관계를 볼 때 (4장, 8장) 씁니다.</p>
+  <p class="say">쉽게 말하면: Gauss–Jordan은 back substitution도 row operation으로 하는 방법입니다. 끝 모양 (RREF)은 시작 matrix가 정해지면 하나뿐이라, 누가 어떤 순서로 row operation을 하든 같은 RREF에 닿습니다. 그림으로는 평면 셋이 '좌표축에 수직인 벽' 셋이 되는 것. 손으로 풀 때는 echelon form + back substitution이 계산이 적고, RREF는 해를 바로 읽을 때와 column 사이의 관계를 볼 때 (4장, 8장) 씁니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li><span class="m" data-tex="R_3 \to \tfrac17 R_3">R_3 \to \tfrac17 R_3</span>: <span class="m" data-tex="(0, 0, 1 \mid 3)">(0, 0, 1 \mid 3)</span>. <span class="m" data-tex="R_2 \to R_2 + 3R_3">R_2 \to R_2 + 3R_3</span>: <span class="m" data-tex="(0, -1, 0 \mid -2)">(0, -1, 0 \mid -2)</span>. <span class="m" data-tex="R_1 \to R_1 - R_3">R_1 \to R_1 - R_3</span>: <span class="m" data-tex="(1, 1, 0 \mid 3)">(1, 1, 0 \mid 3)</span>.</li>
@@ -319,7 +319,7 @@
     <div class="read tex" id="r7" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\left[\begin{array}{rrr|r} \Pv{1} & 2 & 0 & 4 \\ 0 & 0 & \Pv{1} & 1 \end{array}\right] \;\Longrightarrow\; \begin{bmatrix} x\\ y\\ z \end{bmatrix} = \begin{bmatrix} 4\\ 0\\ 1 \end{bmatrix} + t\,\Cv{\begin{bmatrix} -2\\ 1\\ 0 \end{bmatrix}} \qquad (y = t \text{ free})"></div>
-  <p class="say">말로 하면: echelon form만 보면 해의 개수가 보입니다. (1) <span class="m" data-tex="[\,0 \cdots 0 \mid c\,]">[\,0 \cdots 0 \mid c\,]</span>, <span class="m" data-tex="c \ne 0">c \ne 0</span>인 행이 있으면 <span class="m" data-tex="0 = c">0 = c</span>라는 거짓 → 해 없음. (2) 그런 행이 없고 모든 미지수 column에 pivot → 해 하나. (3) 그런 행이 없고 pivot 없는 column이 있으면 → 해가 무수히 많음: free variable 하나마다 방향 하나 (직선, 평면, …).</p>
+  <p class="say">쉽게 말하면: echelon form만 보면 해의 개수가 보입니다. (1) <span class="m" data-tex="[\,0 \cdots 0 \mid c\,]">[\,0 \cdots 0 \mid c\,]</span>, <span class="m" data-tex="c \ne 0">c \ne 0</span>인 행이 있으면 <span class="m" data-tex="0 = c">0 = c</span>라는 거짓 → 해 없음. (2) 그런 행이 없고 모든 미지수 column에 pivot → 해 하나. (3) 그런 행이 없고 pivot 없는 column이 있으면 → 해가 무수히 많음: free variable 하나마다 방향 하나 (직선, 평면, …).</p>
   <div class="tbl"><table>
     <caption>echelon form으로 해의 개수 읽기</caption>
     <thead><tr><th>echelon form에 보이는 것</th><th>해</th><th>그림 (미지수 셋)</th></tr></thead>
@@ -345,8 +345,8 @@
   <div class="ask"><p class="tag">질문</p><p>세 점 (1, 2), (2, 3), (3, 6)을 모두 지나는 포물선 <span class="m" data-tex="y = a + bx + cx^2">y = a + bx + cx^2</span>은 하나뿐일까요? 어떻게 찾을까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt>interpolation</dt><dd>보간: 주어진 점을 정확히 지나는 곡선 찾기.</dd>
-    <dt>Vandermonde matrix</dt><dd>column이 1, x, x²인 행렬. 점 하나가 행 하나.</dd>
-    <dt>a, b, c</dt><dd>여기서는 미지수가 x, y가 아니라 포물선의 계수입니다.</dd>
+    <dt>Vandermonde matrix</dt><dd>column이 1, x, x²인 matrix. 점 하나가 행 하나.</dd>
+    <dt>a, b, c</dt><dd>여기서는 미지수가 x, y가 아니라 포물선의 coefficient입니다.</dd>
   </dl></div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
@@ -358,27 +358,27 @@
     <div class="read tex" id="r8" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\begin{bmatrix} 1 & x_1 & x_1^2 \\ 1 & x_2 & x_2^2 \\ 1 & x_3 & x_3^2 \end{bmatrix} \begin{bmatrix} a\\ b\\ c \end{bmatrix} = \Cr{\begin{bmatrix} y_1\\ y_2\\ y_3 \end{bmatrix}}"></div>
-  <p class="say">말로 하면: 점 하나가 식 하나 (<span class="m" data-tex="a + b x_i + c x_i^2 = y_i">a + b x_i + c x_i^2 = y_i</span>)를 주니, 점 셋 = 식 셋 = 미지수 셋. x가 모두 다르면 소거에서 pivot이 셋 나와 포물선은 꼭 하나입니다. 점이 넷 이상이면 식이 미지수보다 많아 보통 해가 없고, 그때는 '가장 가까운' 포물선을 찾습니다 (11장 least squares).</p>
+  <p class="say">쉽게 말하면: 점 하나가 식 하나 (<span class="m" data-tex="a + b x_i + c x_i^2 = y_i">a + b x_i + c x_i^2 = y_i</span>)를 주니, 점 셋 = 식 셋 = 미지수 셋. x가 모두 다르면 elimination에서 pivot이 셋 나와 포물선은 꼭 하나입니다. 점이 넷 이상이면 식이 미지수보다 많아 보통 해가 없고, 그때는 '가장 가까운' 포물선을 찾습니다 (11장 least squares).</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <p>(1, 2), (2, 3), (3, 6): <span class="m" data-tex="[1\ 1\ 1 \mid 2;\ 1\ 2\ 4 \mid 3;\ 1\ 3\ 9 \mid 6]">[1\ 1\ 1 \mid 2;\ 1\ 2\ 4 \mid 3;\ 1\ 3\ 9 \mid 6]</span>. <span class="m" data-tex="R_2 - R_1">R_2 - R_1</span> → <span class="m" data-tex="(0, 1, 3 \mid 1)">(0, 1, 3 \mid 1)</span>, <span class="m" data-tex="R_3 - R_1">R_3 - R_1</span> → <span class="m" data-tex="(0, 2, 8 \mid 4)">(0, 2, 8 \mid 4)</span>, <span class="m" data-tex="R_3 - 2R_2">R_3 - 2R_2</span> → <span class="m" data-tex="(0, 0, 2 \mid 2)">(0, 0, 2 \mid 2)</span>. 그래서 <span class="m" data-tex="c = 1">c = 1</span>, <span class="m" data-tex="b = 1 - 3c = -2">b = 1 - 3c = -2</span>, <span class="m" data-tex="a = 2 - b - c = 3">a = 2 - b - c = 3</span>: <span class="m" data-tex="y = 3 - 2x + x^2">y = 3 - 2x + x^2</span>. 확인: <span class="m" data-tex="x = 3">x = 3</span>이면 <span class="m" data-tex="3 - 6 + 9 = 6">3 - 6 + 9 = 6</span>.</p></div>
   <p class="ref">더 읽기: 점이 더 많을 때의 맞추기는 <b>11장</b>과 <b>ULA §6.5</b>.</p>
-  <p class="key"><b>기억할 한 줄.</b> 점 n개를 지나는 (n − 1)차 다항식 = 계수에 대한 n × n 연립방정식. x가 모두 다르면 해는 하나.</p>
+  <p class="key"><b>기억할 한 줄.</b> 점 n개를 지나는 (n − 1)차 다항식 = coefficient에 대한 n × n 연립방정식. x가 모두 다르면 해는 하나.</p>
 </section>
 
 <!-- 9 -->
 <section id="s9">
   <h2 data-short="연습 문제"><span class="no">9</span>연습 문제</h2>
-  <div class="prob"><p class="q"><b>P1.</b> <span class="m" data-tex="2x + 3y = 7">2x + 3y = 7</span>, <span class="m" data-tex="x - y = 1">x - y = 1</span>을 소거로 풀고, 두 직선의 관계를 말하세요.</p>
+  <div class="prob"><p class="q"><b>P1.</b> <span class="m" data-tex="2x + 3y = 7">2x + 3y = 7</span>, <span class="m" data-tex="x - y = 1">x - y = 1</span>을 elimination으로 풀고, 두 직선의 관계를 말하세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="R_1 \leftrightarrow R_2">R_1 \leftrightarrow R_2</span>로 pivot 1을 위로: <span class="m" data-tex="x - y = 1">x - y = 1</span>, <span class="m" data-tex="2x + 3y = 7">2x + 3y = 7</span>.</li><li><span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span>: <span class="m" data-tex="5y = 5">5y = 5</span> → <span class="m" data-tex="y = 1">y = 1</span>, <span class="m" data-tex="x = 2">x = 2</span>.</li><li>해가 하나: 두 직선은 (2, 1)에서 만납니다.</li></ol></details></div>
   <div class="prob"><p class="q"><b>P2.</b> <span class="m" data-tex="x\,(1, 2) + y\,(3, 1) = (5, 5)">x\,(1, 2) + y\,(3, 1) = (5, 5)</span>가 되는 x, y를 구하고, column 그림으로 설명하세요.</p>
-    <details><summary>풀이 보기</summary><ol class="stepsol"><li>성분마다: <span class="m" data-tex="x + 3y = 5">x + 3y = 5</span>, <span class="m" data-tex="2x + y = 5">2x + y = 5</span>.</li><li><span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span>: <span class="m" data-tex="-5y = -5">-5y = -5</span> → <span class="m" data-tex="y = 1">y = 1</span>, <span class="m" data-tex="x = 2">x = 2</span>.</li><li>(1, 2)를 2번, (3, 1)을 1번 이으면 (5, 5)에 닿습니다: <span class="m" data-tex="(2, 4) + (3, 1) = (5, 5)">(2, 4) + (3, 1) = (5, 5)</span>.</li></ol></details></div>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li>component마다: <span class="m" data-tex="x + 3y = 5">x + 3y = 5</span>, <span class="m" data-tex="2x + y = 5">2x + y = 5</span>.</li><li><span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span>: <span class="m" data-tex="-5y = -5">-5y = -5</span> → <span class="m" data-tex="y = 1">y = 1</span>, <span class="m" data-tex="x = 2">x = 2</span>.</li><li>(1, 2)를 2번, (3, 1)을 1번 이으면 (5, 5)에 닿습니다: <span class="m" data-tex="(2, 4) + (3, 1) = (5, 5)">(2, 4) + (3, 1) = (5, 5)</span>.</li></ol></details></div>
   <div class="prob"><p class="q"><b>P3.</b> augmented matrix로 쓰고 echelon form과 back substitution으로 푸세요: <span class="m" data-tex="x + 2y + z = 4">x + 2y + z = 4</span>, <span class="m" data-tex="2x + 5y + 3z = 10">2x + 5y + 3z = 10</span>, <span class="m" data-tex="-x + y + 4z = 4">-x + y + 4z = 4</span>.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span> → <span class="m" data-tex="(0, 1, 1 \mid 2)">(0, 1, 1 \mid 2)</span>; <span class="m" data-tex="R_3 + R_1">R_3 + R_1</span> → <span class="m" data-tex="(0, 3, 5 \mid 8)">(0, 3, 5 \mid 8)</span>.</li><li><span class="m" data-tex="R_3 - 3R_2">R_3 - 3R_2</span> → <span class="m" data-tex="(0, 0, 2 \mid 2)">(0, 0, 2 \mid 2)</span>. pivot 1, 1, 2.</li><li><span class="m" data-tex="z = 1">z = 1</span>, <span class="m" data-tex="y = 2 - z = 1">y = 2 - z = 1</span>, <span class="m" data-tex="x = 4 - 2y - z = 1">x = 4 - 2y - z = 1</span>: 해 (1, 1, 1).</li></ol></details></div>
   <div class="prob"><p class="q"><b>P4.</b> RREF로 풀고 해를 parametric form으로 쓰세요: <span class="m" data-tex="x - y + 2z = 1">x - y + 2z = 1</span>, <span class="m" data-tex="2x - 2y + 5z = 4">2x - 2y + 5z = 4</span>.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span> → <span class="m" data-tex="(0, 0, 1 \mid 2)">(0, 0, 1 \mid 2)</span>; <span class="m" data-tex="R_1 - 2R_2">R_1 - 2R_2</span> → <span class="m" data-tex="(1, -1, 0 \mid -3)">(1, -1, 0 \mid -3)</span>.</li><li>pivot은 column 1과 3, y가 free: <span class="m" data-tex="z = 2">z = 2</span>, <span class="m" data-tex="x = -3 + y">x = -3 + y</span>.</li><li><span class="m" data-tex="(x, y, z) = (-3, 0, 2) + t\,(1, 1, 0)">(x, y, z) = (-3, 0, 2) + t\,(1, 1, 0)</span>: 두 평면이 만나는 직선.</li></ol></details></div>
   <div class="prob"><p class="q"><b>P5.</b> 다음 augmented matrix가 echelon form인지, RREF인지 말하세요. (a) <span class="m" data-tex="[1\ 2\ 0 \mid 3;\ 0\ 0\ 1 \mid 4]">[1\ 2\ 0 \mid 3;\ 0\ 0\ 1 \mid 4]</span> (b) <span class="m" data-tex="[1\ 3\ 2 \mid 1;\ 0\ 2\ 4 \mid 0;\ 0\ 0\ 0 \mid 0]">[1\ 3\ 2 \mid 1;\ 0\ 2\ 4 \mid 0;\ 0\ 0\ 0 \mid 0]</span> (c) <span class="m" data-tex="[0\ 1\ 2 \mid 1;\ 1\ 0\ 3 \mid 2]">[0\ 1\ 2 \mid 1;\ 1\ 0\ 3 \mid 2]</span> (d) <span class="m" data-tex="[1\ 0\ 5 \mid 0;\ 0\ 1\ {-1} \mid 0;\ 0\ 0\ 0 \mid 1]">[1\ 0\ 5 \mid 0;\ 0\ 1\ {-1} \mid 0;\ 0\ 0\ 0 \mid 1]</span></p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li>(a) RREF (pivot 1이 column 1, 3; 그 column의 다른 수는 0). y가 free.</li><li>(b) echelon이지만 RREF 아님: 둘째 pivot이 2이고 그 위에 3이 있음.</li><li>(c) 어느 쪽도 아님: 아래 행의 pivot이 위 행의 pivot보다 왼쪽 (행을 바꾸면 echelon).</li><li>(d) RREF. 마지막 행이 <span class="m" data-tex="0 = 1">0 = 1</span>이라 해가 없습니다.</li></ol></details></div>
-  <div class="prob"><p class="q"><b>P6.</b> <span class="m" data-tex="x + 2y = 3">x + 2y = 3</span>, <span class="m" data-tex="2x + 4y = 5">2x + 4y = 5</span>에 해가 있나요? 소거와 그림으로 설명하세요.</p>
+  <div class="prob"><p class="q"><b>P6.</b> <span class="m" data-tex="x + 2y = 3">x + 2y = 3</span>, <span class="m" data-tex="2x + 4y = 5">2x + 4y = 5</span>에 해가 있나요? elimination과 그림으로 설명하세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span>: <span class="m" data-tex="0x + 0y = -1">0x + 0y = -1</span>, 즉 <span class="m" data-tex="0 = -1">0 = -1</span>: 거짓이라 해가 없습니다.</li><li>그림: 기울기가 같고 (−1/2) 절편이 다른 평행선 (3/2와 5/4).</li></ol></details></div>
   <div class="prob"><p class="q"><b>P7.</b> (0, 1), (1, 0), (2, 3)을 지나는 포물선 <span class="m" data-tex="y = a + bx + cx^2">y = a + bx + cx^2</span>을 구하세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="x = 0">x = 0</span>: <span class="m" data-tex="a = 1">a = 1</span>. <span class="m" data-tex="x = 1">x = 1</span>: <span class="m" data-tex="a + b + c = 0">a + b + c = 0</span>. <span class="m" data-tex="x = 2">x = 2</span>: <span class="m" data-tex="a + 2b + 4c = 3">a + 2b + 4c = 3</span>.</li><li><span class="m" data-tex="b + c = -1">b + c = -1</span>, <span class="m" data-tex="2b + 4c = 2">2b + 4c = 2</span> → <span class="m" data-tex="2c = 4">2c = 4</span> → <span class="m" data-tex="c = 2">c = 2</span>, <span class="m" data-tex="b = -3">b = -3</span>.</li><li><span class="m" data-tex="y = 1 - 3x + 2x^2">y = 1 - 3x + 2x^2</span>. 확인: <span class="m" data-tex="x = 2">x = 2</span>이면 <span class="m" data-tex="1 - 6 + 8 = 3">1 - 6 + 8 = 3</span>.</li></ol></details></div>
@@ -388,13 +388,13 @@
 <section id="sx">
   <h2 data-short="시험 대비"><span class="no">10</span>시험 대비 문제</h2>
   <div class="tip"><p class="tag">이 장에서 시험에 잘 나오는 것</p><ul class="plain">
-    <li>3×3 연립방정식을 Gaussian elimination + back substitution으로 풀기 (행 연산을 하나씩 적으며).</li>
-    <li>계수에 문자 (k, h)가 있을 때 해가 없음 / 하나 / 무수히 많음이 되는 조건.</li>
+    <li>3×3 연립방정식을 Gaussian elimination + back substitution으로 풀기 (row operation을 하나씩 적으며).</li>
+    <li>coefficient에 문자 (k, h)가 있을 때 해가 없음 / 하나 / 무수히 많음이 되는 조건.</li>
     <li>RREF를 구하고 해를 parametric vector form으로 쓰기 (free variable이 하나나 둘).</li>
     <li>응용: 교통 흐름 같은 network, 점을 지나는 다항식.</li>
-    <li>참/거짓: 해의 개수, 행 연산, 평면의 배치에 대한 문장.</li>
+    <li>참/거짓: 해의 개수, row operation, 평면의 배치에 대한 문장.</li>
   </ul></div>
-  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 3×3 소거와 back substitution</span><span class="chip lvl">★★</span><span class="chip">약 10분</span></p>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 3×3 elimination과 back substitution</span><span class="chip lvl">★★</span><span class="chip">약 10분</span></p>
     <p class="q"><b>E1.</b> Gaussian elimination으로 풀고, 답을 세 식에 넣어 확인하세요.</p>
     <div class="eq" data-tex="x + 2y - z = -3,\qquad 2x + 3y + z = 4,\qquad -x + y + 2z = 3"></div>
     <details><summary>풀이 보기</summary><ol class="stepsol">
@@ -404,7 +404,7 @@
       <li><span class="m" data-tex="z = 3">z = 3</span>; <span class="m" data-tex="-y + 3 \cdot 3 = 10">-y + 3 \cdot 3 = 10</span> → <span class="m" data-tex="y = -1">y = -1</span>; <span class="m" data-tex="x + 2(-1) - 3 = -3">x + 2(-1) - 3 = -3</span> → <span class="m" data-tex="x = 2">x = 2</span>.</li>
       <li>확인: <span class="m" data-tex="2 - 2 - 3 = -3">2 - 2 - 3 = -3</span>, <span class="m" data-tex="4 - 3 + 3 = 4">4 - 3 + 3 = 4</span>, <span class="m" data-tex="-2 - 1 + 6 = 3">-2 - 1 + 6 = 3</span>. 해 (2, −1, 3).</li>
     </ol><p class="pitfall"><b>자주 하는 실수</b> <span class="m" data-tex="R_3 + R_1">R_3 + R_1</span>을 해야 할 때 <span class="m" data-tex="R_3 - R_1">R_3 - R_1</span>을 하는 것 (첫 수가 −1이라 더해야 0). 연산을 적을 때 '무엇을 0으로 만드나'를 먼저 확인하세요.</p></details></div>
-  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 문자 계수와 해의 개수</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 문자 coefficient와 해의 개수</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
     <p class="q"><b>E2.</b> 다음 연립방정식에 대해</p>
     <div class="eq" data-tex="x + 2y + z = 2,\qquad 2x + 5y + 3z = 5,\qquad x + 3y + kz = h"></div>
     <ol class="parts"><li>해가 꼭 하나인 k, h는?</li><li>해가 없는 k, h는?</li><li>해가 무수히 많은 k, h와 그때의 해는?</li><li>(b)의 경우 세 평면은 어떻게 놓여 있나요?</li></ol>
@@ -413,7 +413,7 @@
       <li>(a) <span class="m" data-tex="k \ne 2">k \ne 2</span>: 셋째 pivot <span class="m" data-tex="k - 2 \ne 0">k - 2 \ne 0</span>, h는 아무 값이나 → 해 하나.</li>
       <li>(b) <span class="m" data-tex="k = 2">k = 2</span>, <span class="m" data-tex="h \ne 3">h \ne 3</span>: 마지막 행 <span class="m" data-tex="0 = h - 3 \ne 0">0 = h - 3 \ne 0</span> → 해 없음.</li>
       <li>(c) <span class="m" data-tex="k = 2">k = 2</span>, <span class="m" data-tex="h = 3">h = 3</span>: z가 free. <span class="m" data-tex="z = t">z = t</span>, <span class="m" data-tex="y = 1 - t">y = 1 - t</span>, <span class="m" data-tex="x = 2 - 2y - z = t">x = 2 - 2y - z = t</span> → <span class="m" data-tex="(x, y, z) = (0, 1, 0) + t\,(1, -1, 1)">(x, y, z) = (0, 1, 0) + t\,(1, -1, 1)</span>.</li>
-      <li>(d) 셋째 평면의 계수 (1, 3, 2) = 둘째 − 첫째라 어느 두 평면도 평행하지 않습니다. 두 장씩의 교선 셋이 서로 평행한 삼각기둥.</li>
+      <li>(d) 셋째 평면의 coefficient (1, 3, 2) = 둘째 − 첫째라 어느 두 평면도 평행하지 않습니다. 두 장씩의 line of intersection 셋이 서로 평행한 삼각기둥.</li>
     </ol><p class="pitfall"><b>자주 하는 실수</b> (a)에서 h에 조건을 거는 것. pivot <span class="m" data-tex="k - 2">k - 2</span>가 0이 아니면 오른쪽 수와 상관없이 해가 하나입니다.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: RREF와 parametric form (free variable 둘)</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
     <p class="q"><b>E3.</b> RREF를 구하고, 해를 parametric vector form으로 쓰세요.</p>
@@ -423,7 +423,7 @@
       <li>RREF <span class="m" data-tex="[1\ 2\ 0\ 3 \mid 4;\ 0\ 0\ 1\ {-1} \mid 2;\ 0\ 0\ 0\ 0 \mid 0]">[1\ 2\ 0\ 3 \mid 4;\ 0\ 0\ 1\ {-1} \mid 2;\ 0\ 0\ 0\ 0 \mid 0]</span>. pivot은 column 1, 3; <span class="m" data-tex="x_2 = s">x_2 = s</span>, <span class="m" data-tex="x_4 = t">x_4 = t</span>가 free.</li>
       <li><span class="m" data-tex="x_1 = 4 - 2s - 3t">x_1 = 4 - 2s - 3t</span>, <span class="m" data-tex="x_3 = 2 + t">x_3 = 2 + t</span> → <span class="m" data-tex="\mathbf x = (4, 0, 2, 0) + s\,(-2, 1, 0, 0) + t\,(-3, 0, 1, 1)">\mathbf x = (4, 0, 2, 0) + s\,(-2, 1, 0, 0) + t\,(-3, 0, 1, 1)</span>.</li>
       <li>확인 (s = t = 1): <span class="m" data-tex="\mathbf x = (-1, 1, 3, 1)">\mathbf x = (-1, 1, 3, 1)</span> → <span class="m" data-tex="-1 + 2 + 0 + 3 = 4">-1 + 2 + 0 + 3 = 4</span>, <span class="m" data-tex="-1 + 2 + 3 + 2 = 6">-1 + 2 + 3 + 2 = 6</span>, <span class="m" data-tex="-2 + 4 + 3 + 5 = 10">-2 + 4 + 3 + 5 = 10</span>.</li>
-    </ol><p class="pitfall"><b>자주 하는 실수</b> free variable의 방향 vector에서 free variable 자리 (1)를 빼먹는 것. <span class="m" data-tex="x_2 = s">x_2 = s</span>이면 방향 vector의 둘째 성분이 1입니다.</p></details></div>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> free variable의 방향 vector에서 free variable 자리 (1)를 빼먹는 것. <span class="m" data-tex="x_2 = s">x_2 = s</span>이면 방향 vector의 둘째 component가 1입니다.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 교통 흐름 network</span><span class="chip lvl">★★</span><span class="chip">약 10분</span></p>
     <p class="q"><b>E4.</b> 일방통행 네 길이 교차로 A, B, C, D를 시계 방향으로 잇습니다 (흐름 <span class="m" data-tex="x_1">x₁</span> … <span class="m" data-tex="x_4">x₄</span>, 대/시간). 바깥에서 A로 300, C로 150이 들어오고, B에서 200, D에서 250이 나갑니다. 교차로마다 들어오는 양 = 나가는 양입니다.</p>
     <div class="stage mini">
@@ -437,7 +437,7 @@
         <g font-size="11.5" fill="var(--muted)" text-anchor="middle"><text x="36" y="40">300</text><text x="284" y="40">200</text><text x="284" y="168">150</text><text x="36" y="168">250</text></g>
       </svg>
     </div>
-    <ol class="parts"><li>교차로마다 식을 쓰세요.</li><li>일반해를 구하세요.</li><li>흐름은 음수가 될 수 없습니다. <span class="m" data-tex="x_2">x₂</span>의 가장 작은 값은?</li><li>D → A 길 (<span class="m" data-tex="x_4">x₄</span>)을 막으면 나머지 흐름은?</li></ol>
+    <ol class="parts"><li>교차로마다 식을 쓰세요.</li><li>general solution을 구하세요.</li><li>흐름은 음수가 될 수 없습니다. <span class="m" data-tex="x_2">x₂</span>의 가장 작은 값은?</li><li>D → A 길 (<span class="m" data-tex="x_4">x₄</span>)을 막으면 나머지 흐름은?</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li>A: <span class="m" data-tex="x_4 + 300 = x_1">x_4 + 300 = x_1</span>; B: <span class="m" data-tex="x_1 = x_2 + 200">x_1 = x_2 + 200</span>; C: <span class="m" data-tex="x_2 + 150 = x_3">x_2 + 150 = x_3</span>; D: <span class="m" data-tex="x_3 = x_4 + 250">x_3 = x_4 + 250</span>.</li>
       <li>RREF에서 넷째 행은 0행 (들어오는 합 450 = 나가는 합 450). <span class="m" data-tex="x_4 = t">x_4 = t</span>가 free: <span class="m" data-tex="(x_1, x_2, x_3, x_4) = (300, 100, 250, 0) + t\,(1, 1, 1, 1)">(x_1, x_2, x_3, x_4) = (300, 100, 250, 0) + t\,(1, 1, 1, 1)</span>.</li>
@@ -453,11 +453,11 @@
     </ol><p class="pitfall"><b>자주 하는 실수</b> <span class="m" data-tex="x = -1">x = -1</span>을 넣을 때 <span class="m" data-tex="x^2">x^2</span> 항의 부호를 틀리는 것: <span class="m" data-tex="(-1)^2 = +1">(-1)^2 = +1</span>.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 참/거짓과 이유</span><span class="chip lvl">★★</span><span class="chip">약 6분</span></p>
     <p class="q"><b>E6.</b> 참이면 이유를, 거짓이면 반례를 드세요.</p>
-    <ol class="parts"><li>미지수가 식보다 많으면 해는 늘 무수히 많다.</li><li>[A | b]의 echelon form에 <span class="m" data-tex="[0\ 0\ 0 \mid 5]">[0\ 0\ 0 \mid 5]</span> 행이 있으면 해가 없다.</li><li>행 연산은 해 집합을 바꿀 수 있다.</li><li>어느 두 평면도 평행하지 않은 3×3 연립방정식은 해가 꼭 하나다.</li></ol>
+    <ol class="parts"><li>미지수가 식보다 많으면 해는 늘 무수히 많다.</li><li>[A | b]의 echelon form에 <span class="m" data-tex="[0\ 0\ 0 \mid 5]">[0\ 0\ 0 \mid 5]</span> 행이 있으면 해가 없다.</li><li>row operation은 해 집합을 바꿀 수 있다.</li><li>어느 두 평면도 평행하지 않은 3×3 연립방정식은 해가 꼭 하나다.</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li>(a) 거짓. <span class="m" data-tex="x + y + z = 1">x + y + z = 1</span>, <span class="m" data-tex="x + y + z = 2">x + y + z = 2</span>는 미지수 셋, 식 둘인데 평행한 평면이라 해가 없습니다. (해가 있다면 무수히 많은 것은 맞음.)</li>
       <li>(b) 참. 그 행은 <span class="m" data-tex="0 = 5">0 = 5</span>라는 거짓 식입니다.</li>
-      <li>(c) 거짓. 세 행 연산은 모두 되돌릴 수 있어 해 집합이 같습니다.</li>
+      <li>(c) 거짓. 세 row operation은 모두 되돌릴 수 있어 해 집합이 같습니다.</li>
       <li>(d) 거짓. 삼각기둥 (해 없음)이나 세 평면이 한 직선을 품는 경우 (해 무수히 많음)가 있습니다 (3절, E2).</li>
     </ol><p class="pitfall"><b>자주 하는 실수</b> (d)를 '평행이 아니면 만난다'로 판단하는 것. 두 장씩은 만나도 세 장이 한 점에서 만난다는 보장은 없습니다.</p></details></div>
 </section>
@@ -465,13 +465,13 @@
 <!-- 11 -->
 <section id="sm">
   <h2 data-short="MATLAB 실습"><span class="no">11</span>MATLAB 실습</h2>
-  <p class="note">UMD MATH 240은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. 기대값은 같은 계산을 Python (tools/ch01_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
+  <p class="note">UMD MATH 240은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. expected value는 같은 계산을 Python (tools/ch01_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
   <div class="prob"><p class="q"><b>M1.</b> <b class="qt">rref와 A\b</b> 3절의 연립방정식을 두 방법으로 풉니다.</p>
     <div class="codebox"><pre>A = [1 1 1; 2 1 -1; 1 -1 2];  b = [6; 1; 5];
 R = rref([A b])        % 마지막 column이 해 / last column = solution
-x = A \ b              % 소거로 푸는 MATLAB 연산자 / MATLAB's elimination solver
+x = A \ b              % elimination으로 푸는 MATLAB operator / MATLAB's elimination solver
 check = A*x - b        % 0이어야 함 / should be 0</pre></div>
-    <details><summary>기대값</summary><p class="mlout">R = 1 0 0 1
+    <details><summary>expected value</summary><p class="mlout">R = 1 0 0 1
     0 1 0 2
     0 0 1 3
 x = 1 2 3
@@ -486,15 +486,15 @@ surf(X, Y, Z2, 'FaceAlpha', 0.4, 'EdgeColor', 'none')
 surf(X, Y, Z3, 'FaceAlpha', 0.4, 'EdgeColor', 'none')
 plot3(1, 2, 3, 'ko', 'MarkerFaceColor', 'k', 'MarkerSize', 8)
 xlabel x; ylabel y; zlabel z; view(35, 20); grid on</pre></div>
-    <details><summary>기대값</summary><p>세 곡면이 검은 점 (1, 2, 3)에서 만납니다. (x, y) = (1, 2)에서 Z1 = Z2 = Z3 = 3.</p></details></div>
-  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">세 점을 지나는 포물선</b> Vandermonde 행렬로 풀고 polyfit과 비교합니다.</p>
+    <details><summary>expected value</summary><p>세 곡면이 검은 점 (1, 2, 3)에서 만납니다. (x, y) = (1, 2)에서 Z1 = Z2 = Z3 = 3.</p></details></div>
+  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">세 점을 지나는 포물선</b> Vandermonde matrix로 풀고 polyfit과 비교합니다.</p>
     <div class="codebox"><pre>xs = [1 2 3];  ys = [2 3 6];
 V = [ones(3,1) xs' xs'.^2];     % column: 1, x, x² / columns 1, x, x²
 coef = V \ ys'                  % a, b, c
-p = polyfit(xs, ys, 2)          % 높은 차수부터 / highest power first
+p = polyfit(xs, ys, 2)          % 높은 degree부터 / highest power first
 t = linspace(0, 4, 100);
 plot(t, coef(1) + coef(2)*t + coef(3)*t.^2, xs, ys, 'o'); grid on</pre></div>
-    <details><summary>기대값</summary><p class="mlout">coef = 3 -2 1
+    <details><summary>expected value</summary><p class="mlout">coef = 3 -2 1
 p = 1 -2 3</p><p>같은 포물선 <span class="m" data-tex="y = 3 - 2x + x^2">y = 3 - 2x + x^2</span>을 두 순서로 적은 것입니다.</p></details></div>
 </section>
 
@@ -508,11 +508,11 @@ p = 1 -2 3</p><p>같은 포물선 <span class="m" data-tex="y = 3 - 2x + x^2">y 
       <tr><td class="num">1</td><td>식 하나 = 직선; 해 = 교점; 해의 개수는 0, 1, ∞.</td></tr>
       <tr><td class="num">2</td><td>column 그림: <span class="m" data-tex="x\mathbf a_1 + y\mathbf a_2 = \mathbf b">x\mathbf a_1 + y\mathbf a_2 = \mathbf b</span>; 교점의 좌표 = column의 배수.</td></tr>
       <tr><td class="num">3</td><td>미지수 셋 = 평면 세 장: 점, 직선, 또는 없음.</td></tr>
-      <tr><td class="num">4</td><td>행 연산 셋 (바꾸기, 0 아닌 수 곱하기, 배수 더하기)은 되돌릴 수 있어 해를 지킨다.</td></tr>
+      <tr><td class="num">4</td><td>row operation 셋 (바꾸기, 0 아닌 수 곱하기, 배수 더하기)은 되돌릴 수 있어 해를 지킨다.</td></tr>
       <tr><td class="num">5</td><td>[A | b] → echelon form (pivot 아래 0) → back substitution.</td></tr>
-      <tr><td class="num">6</td><td>RREF: pivot 1, pivot column의 나머지 0; 행렬마다 하나뿐.</td></tr>
+      <tr><td class="num">6</td><td>RREF: pivot 1, pivot column의 나머지 0; matrix마다 하나뿐.</td></tr>
       <tr><td class="num">7</td><td>거짓 행 → 해 없음, free variable 없음 → 하나, 있음 → 무수히 (parametric form).</td></tr>
-      <tr><td class="num">8</td><td>점 n개 → (n − 1)차 다항식의 계수에 대한 n × n 연립방정식.</td></tr>
+      <tr><td class="num">8</td><td>점 n개 → (n − 1)차 다항식의 coefficient에 대한 n × n 연립방정식.</td></tr>
     </tbody>
   </table></div>
   <div class="tbl"><table>
@@ -525,16 +525,16 @@ p = 1 -2 3</p><p>같은 포물선 <span class="m" data-tex="y = 3 - 2x + x^2">y 
       <tr><td><span class="m" data-tex="x\mathbf a_1">x\mathbf a_1</span> + <span class="m" data-tex="y\mathbf a_2">y\mathbf a_2</span></td><td>linear combination</td><td>늘이고 더하기</td></tr>
       <tr><td>[A | b]</td><td>augmented matrix</td><td>계수와 오른쪽을 한 표로</td></tr>
       <tr><td><span class="m" data-tex="R_i">R_i</span> ↔ <span class="m" data-tex="R_j">R_j</span>, cR_i, <span class="m" data-tex="R_i">R_i</span> + kR_j</td><td>elementary row operations</td><td>바꾸기, 0 아닌 수 곱하기, 배수 더하기</td></tr>
-      <tr><td>pivot</td><td>pivot</td><td>행의 첫 0 아닌 수, 소거의 기준</td></tr>
+      <tr><td>pivot</td><td>pivot</td><td>행의 첫 0 아닌 수, elimination의 기준</td></tr>
       <tr><td>echelon form</td><td>row echelon form</td><td>pivot 아래가 0인 계단 모양</td></tr>
       <tr><td>RREF</td><td>reduced row echelon form</td><td>pivot 1, pivot column의 나머지 0</td></tr>
       <tr><td>대입</td><td>back substitution</td><td>아래 식부터 거꾸로 대입</td></tr>
       <tr><td>기본·자유 변수</td><td>basic variable, free variable</td><td>pivot이 있는 / 없는 column의 미지수</td></tr>
       <tr><td>p + t v</td><td>parametric vector form</td><td>해 = 점 + t × 방향</td></tr>
-      <tr><td>[1 x x²]</td><td>Vandermonde matrix</td><td>column 1, x, x², …인 행렬</td></tr>
+      <tr><td>[1 x x²]</td><td>Vandermonde matrix</td><td>column 1, x, x², …인 matrix</td></tr>
     </tbody>
   </table></div>
-  <p class="note">다음 장: 2장 행렬 연산. column 그림의 '섞기'를 행렬 곱 Ax로 쓰고, 행렬을 평면 전체를 옮기는 변환으로 봅니다.</p>
+  <p class="note">다음 장: 2장 matrix 연산. column 그림의 '섞기'를 matrix 곱 Ax로 쓰고, matrix를 평면 전체를 옮기는 transformation으로 봅니다.</p>
 </section>
 </main>
 </div>

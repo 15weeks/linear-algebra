@@ -1,4 +1,4 @@
-/* 8장 일차독립, basis, dimension: 그림 code (la.js, la3d.js, la2d.js 다음에 읽는다)
+/* 8장 linear independence, basis, dimension: 그림 code (la.js, la3d.js, la2d.js 다음에 읽는다)
    Chapter 8, Independence, Basis, Dimension: figure code (loaded after la.js, la3d.js and la2d.js)
    색 약속 / colour code: 1번째 vector = 주황 (c.miss), 2번째 = 초록 (c.ok), 3번째 = 파랑 (c.sig), 목표 x = 빨강 (c.fa), 종속 관계·부피 = 보라 (c.vio) */
 "use strict";
@@ -65,7 +65,7 @@ function colTable(ctx, w, h, c, o) {
   if (o.bar !== undefined) { ctx.save(); ctx.strokeStyle = c.muted; ctx.lineWidth = 1.5; ctx.beginPath(); const bx = X(o.bar) - gapB / 2; ctx.moveTo(bx, y0 - 4); ctx.lineTo(bx, y0 + nR * rh + 4); ctx.stroke(); ctx.restore(); }
   if (o.rhs) txt(ctx, o.rhs, X(nC - 1) + cw + 6, y0 + nR * rh / 2 + 6, { color: c.ink, size: 16, w: "600" });
 }
-/* 세 vector의 평행육면체 / the parallelepiped of three vectors */
+/* 세 vector의 parallelepiped / the parallelepiped of three vectors */
 function box3(S, c, a, b, d, o = {}) {
   const P = (i, j, k) => V3.add(V3.add(V3.mul(a, i), V3.mul(b, j)), V3.mul(d, k));
   [[P(0, 0, 0), P(1, 0, 0), P(1, 1, 0), P(0, 1, 0)], [P(0, 0, 1), P(1, 0, 1), P(1, 1, 1), P(0, 1, 1)],
@@ -73,7 +73,7 @@ function box3(S, c, a, b, d, o = {}) {
    [P(0, 0, 0), P(0, 1, 0), P(0, 1, 1), P(0, 0, 1)], [P(1, 0, 0), P(1, 1, 0), P(1, 1, 1), P(1, 0, 1)]]
     .forEach(q => S.poly(q, { fill: o.color || c.vio, alpha: o.alpha ?? 0.13, stroke: o.color || c.vio, lw: 1, salpha: 0.5, shade: false }));
 }
-/* 2D 격자 행렬: column = 두 vector / the 2×2 grid matrix whose columns are two vectors */
+/* 2D 격자 matrix: column = 두 vector / the 2×2 grid matrix whose columns are two vectors */
 const M2 = (p, q) => [[p[0], q[0]], [p[1], q[1]]];
 
 /* ---------- §1 셋째 vector와 평면 / the third vector and the plane ---------- */
