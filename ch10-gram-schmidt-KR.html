@@ -402,7 +402,7 @@
 <!-- 10 -->
 <section id="sm">
   <h2 data-short="MATLAB 실습"><span class="no">10</span>MATLAB 실습</h2>
-  <p class="note">UMD MATH 240은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. expected value는 같은 계산을 Python (tools/ch10_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
+  <p class="note">UMD MATH 240은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. 예상 결과는 같은 계산을 Python (tools/ch10_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
   <div class="prob"><p class="q"><b>M1.</b> <b class="qt">Gram–Schmidt를 loop로</b> 5절의 세 vector에 classical Gram–Schmidt를 쓰고 <span class="m" data-tex="Q^{T}Q = I">Q^{T}Q = I</span>를 확인합니다.</p>
     <div class="codebox"><pre>V = [1 1 0; 1 0 1; 0 1 1]';     % column = v1, v2, v3 / columns v1, v2, v3
 Q = zeros(3);
@@ -415,7 +415,7 @@ for j = 1:3
 end
 Q
 check = Q' * Q                   % I가 되어야 함 / should be I</pre></div>
-    <details><summary>expected value</summary><p class="mlout">Q = 0.7071  0.4082 -0.5774
+    <details><summary>예상 결과</summary><p class="mlout">Q = 0.7071  0.4082 -0.5774
     0.7071 -0.4082  0.5774
          0  0.8165  0.5774
 check = 1 0 0; 0 1 0; 0 0 1  (반올림 오차 정도)</p></details></div>
@@ -423,7 +423,7 @@ check = 1 0 0; 0 1 0; 0 0 1  (반올림 오차 정도)</p></details></div>
     <div class="codebox"><pre>A = [1 1 0; 1 0 1; 0 1 1]';
 [Q, R] = qr(A, 0)                % economy-size QR / economy-size QR
 err = norm(Q*R - A)              % 0에 가까움 / close to 0</pre></div>
-    <details><summary>expected value</summary><p class="mlout">R = -1.4142 -0.7071 -0.7071
+    <details><summary>예상 결과</summary><p class="mlout">R = -1.4142 -0.7071 -0.7071
          0  1.2247  0.4082
          0       0  1.1547
 err ≈ 1e-16</p><p>MATLAB (Householder 방식)은 R의 첫 행과 Q의 첫 column의 부호를 −로 낼 수 있습니다 (위 값은 같은 LAPACK 계열인 numpy의 결과). 부호를 함께 바꾸면 6절의 R과 같습니다.</p></details></div>
@@ -433,7 +433,7 @@ Q2 = [q1 q2];
 P = Q2 * Q2'                     % W 위로의 projection / projection onto W
 p = P * [3; 1; 4]                % 3절의 p / the p of section 3
 idem = norm(P*P - P)             % P² = P (11장) / P² = P (chapter 11)</pre></div>
-    <details><summary>expected value</summary><p class="mlout">P = 0.8333  0.1667  0.3333
+    <details><summary>예상 결과</summary><p class="mlout">P = 0.8333  0.1667  0.3333
     0.1667  0.8333 -0.3333
     0.3333 -0.3333  0.3333
 p = 4 0 2

@@ -410,7 +410,7 @@
 <!-- 10 -->
 <section id="sm">
   <h2 data-short="MATLAB 실습"><span class="no">10</span>MATLAB 실습</h2>
-  <p class="note">UMD MATH 240은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. expected value는 같은 계산을 Python (tools/ch12_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
+  <p class="note">UMD MATH 240은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. 예상 결과는 같은 계산을 Python (tools/ch12_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
   <div class="prob"><p class="q"><b>M1.</b> <b class="qt">집 모양 옮기기</b> 꼭짓점을 column으로 모은 matrix에 transformation matrix를 곱합니다.</p>
     <div class="codebox"><pre>H = [0 1 1 0.5 0 0;      % x 좌표 / x coordinates
      0 0 1 1.5 1 0];     % y 좌표 / y coordinates
@@ -418,7 +418,7 @@ A = [1 0.5; 0 1];        % shear
 AH = A * H
 plot(H(1,:), H(2,:), 'k--', AH(1,:), AH(2,:), 'r', 'LineWidth', 2)
 axis equal; grid on</pre></div>
-    <details><summary>expected value</summary><p class="mlout">AH = 0  1  1.5  1.25  0.5  0
+    <details><summary>예상 결과</summary><p class="mlout">AH = 0  1  1.5  1.25  0.5  0
      0  0  1    1.5   1    0</p><p>지붕 꼭대기 (0.5, 1.5)는 (1.25, 1.5)로: 높이에 비례해 오른쪽으로 밀립니다.</p></details></div>
   <div class="prob"><p class="q"><b>M2.</b> <b class="qt">합성의 순서</b> 90° 회전 R과 shear H를 두 순서로 곱합니다.</p>
     <div class="codebox"><pre>R = [0 -1; 1 0];  H = [1 1; 0 1];
@@ -426,7 +426,7 @@ HR = H * R          % 회전 다음 shear / rotate, then shear
 RH = R * H          % shear 다음 회전 / shear, then rotate
 same = isequal(HR, RH)
 inv(HR) - inv(R) * inv(H)   % (HR)^-1 = R^-1 H^-1</pre></div>
-    <details><summary>expected value</summary><p class="mlout">HR = 1 -1
+    <details><summary>예상 결과</summary><p class="mlout">HR = 1 -1
      1  0
 RH = 0 -1
      1  1
@@ -439,7 +439,7 @@ r = rank(A)
 b = [0; 3; 3];
 inRange = rank([A b]) == rank(A) % 같으면 b가 range에 있음 / equal ⇒ b in range
 x = A(:, [1 3]) \ b             % pivot column으로 풀기 / solve with the pivot columns</pre></div>
-    <details><summary>expected value</summary><p class="mlout">K = -2  1  0  (column)
+    <details><summary>예상 결과</summary><p class="mlout">K = -2  1  0  (column)
 r = 2
 inRange = 1 (true)
 x = 1  1   (b = column 1 + column 3)</p></details></div>

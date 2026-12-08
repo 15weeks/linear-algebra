@@ -379,7 +379,7 @@
 <!-- 10 -->
 <section id="sm">
   <h2 data-short="MATLAB 실습"><span class="no">10</span>MATLAB 실습</h2>
-  <p class="note">UMD MATH 240은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. expected value는 같은 계산을 Python (tools/ch11_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
+  <p class="note">UMD MATH 240은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. 예상 결과는 같은 계산을 Python (tools/ch11_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
   <div class="prob"><p class="q"><b>M1.</b> <b class="qt">직선 맞추기</b> 3절의 data를 backslash와 polyfit으로 맞춥니다.</p>
     <div class="codebox"><pre>t = [0 1 2 3]';  y = [1 3 2 4]';
 A = [ones(4,1) t];              % column: 1, t / columns 1, t
@@ -387,7 +387,7 @@ x = A \ y                        % least squares (C, D) / least squares (C, D)
 p = polyfit(t, y, 1)             % 기울기부터 / slope first
 r = y - A*x;  SSE = r' * r
 plot(t, y, 'o', t, A*x, '-'); grid on</pre></div>
-    <details><summary>expected value</summary><p class="mlout">x = 1.3000  0.8000
+    <details><summary>예상 결과</summary><p class="mlout">x = 1.3000  0.8000
 p = 0.8000  1.3000
 SSE = 1.8000</p></details></div>
   <div class="prob"><p class="q"><b>M2.</b> <b class="qt">normal equation, QR, projection matrix</b> 2절의 예를 세 방법으로 확인합니다.</p>
@@ -397,7 +397,7 @@ xn = (A'*A) \ (A'*b)            % normal equation / normal equations
 xq = R \ (Q'*b)                 % QR (6절) / QR (section 6)
 P = A * ((A'*A) \ A');
 idem = norm(P*P - P)            % P² = P</pre></div>
-    <details><summary>expected value</summary><p class="mlout">xn = 1.5000  0.5000
+    <details><summary>예상 결과</summary><p class="mlout">xn = 1.5000  0.5000
 xq = 1.5000  0.5000
 idem ≈ 1e-16</p><p>MATLAB의 R은 <span class="m" data-tex="[-1.7321\ \ {-1.7321};\ 0\ \ {-1.4142}]">[-1.7321\ \ {-1.7321};\ 0\ \ {-1.4142}]</span>처럼 부호가 −일 수 있지만 (Q도 함께 −), <span class="m" data-tex="\hat{\mathbf x}">\hat{\mathbf x}</span>는 같습니다.</p></details></div>
   <div class="prob"><p class="q"><b>M3.</b> <b class="qt">degree별 SSE</b> 4절의 data에 1–4차 다항식을 맞춥니다.</p>
@@ -409,7 +409,7 @@ for d = 1:4
 end
 SSE                              % degree가 오를수록 작아짐 / shrinks with degree
 c2 = polyfit(t, y, 2)            % t², t, 1의 coefficient / coefficients of t², t, 1</pre></div>
-    <details><summary>expected value</summary><p class="mlout">SSE = 15.1000  1.1000  0.7000  0.0000
+    <details><summary>예상 결과</summary><p class="mlout">SSE = 15.1000  1.1000  0.7000  0.0000
 c2 = 1.0000  0.5000  1.0000</p><p>4차에서는 점 5개를 정확히 지나 SSE가 0 (반올림 오차 정도)입니다.</p></details></div>
 </section>
 

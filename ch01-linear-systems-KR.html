@@ -465,13 +465,13 @@
 <!-- 11 -->
 <section id="sm">
   <h2 data-short="MATLAB 실습"><span class="no">11</span>MATLAB 실습</h2>
-  <p class="note">UMD MATH 240은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. expected value는 같은 계산을 Python (tools/ch01_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
+  <p class="note">UMD MATH 240은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. 예상 결과는 같은 계산을 Python (tools/ch01_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
   <div class="prob"><p class="q"><b>M1.</b> <b class="qt">rref와 A\b</b> 3절의 연립방정식을 두 방법으로 풉니다.</p>
     <div class="codebox"><pre>A = [1 1 1; 2 1 -1; 1 -1 2];  b = [6; 1; 5];
 R = rref([A b])        % 마지막 column이 해 / last column = solution
 x = A \ b              % elimination으로 푸는 MATLAB operator / MATLAB's elimination solver
 check = A*x - b        % 0이어야 함 / should be 0</pre></div>
-    <details><summary>expected value</summary><p class="mlout">R = 1 0 0 1
+    <details><summary>예상 결과</summary><p class="mlout">R = 1 0 0 1
     0 1 0 2
     0 0 1 3
 x = 1 2 3
@@ -486,7 +486,7 @@ surf(X, Y, Z2, 'FaceAlpha', 0.4, 'EdgeColor', 'none')
 surf(X, Y, Z3, 'FaceAlpha', 0.4, 'EdgeColor', 'none')
 plot3(1, 2, 3, 'ko', 'MarkerFaceColor', 'k', 'MarkerSize', 8)
 xlabel x; ylabel y; zlabel z; view(35, 20); grid on</pre></div>
-    <details><summary>expected value</summary><p>세 곡면이 검은 점 (1, 2, 3)에서 만납니다. (x, y) = (1, 2)에서 Z1 = Z2 = Z3 = 3.</p></details></div>
+    <details><summary>예상 결과</summary><p>세 곡면이 검은 점 (1, 2, 3)에서 만납니다. (x, y) = (1, 2)에서 Z1 = Z2 = Z3 = 3.</p></details></div>
   <div class="prob"><p class="q"><b>M3.</b> <b class="qt">세 점을 지나는 포물선</b> Vandermonde matrix로 풀고 polyfit과 비교합니다.</p>
     <div class="codebox"><pre>xs = [1 2 3];  ys = [2 3 6];
 V = [ones(3,1) xs' xs'.^2];     % column: 1, x, x² / columns 1, x, x²
@@ -494,7 +494,7 @@ coef = V \ ys'                  % a, b, c
 p = polyfit(xs, ys, 2)          % 높은 degree부터 / highest power first
 t = linspace(0, 4, 100);
 plot(t, coef(1) + coef(2)*t + coef(3)*t.^2, xs, ys, 'o'); grid on</pre></div>
-    <details><summary>expected value</summary><p class="mlout">coef = 3 -2 1
+    <details><summary>예상 결과</summary><p class="mlout">coef = 3 -2 1
 p = 1 -2 3</p><p>같은 포물선 <span class="m" data-tex="y = 3 - 2x + x^2">y = 3 - 2x + x^2</span>을 두 순서로 적은 것입니다.</p></details></div>
 </section>
 

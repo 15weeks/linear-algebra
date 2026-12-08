@@ -399,13 +399,13 @@
 <!-- 10 -->
 <section id="sm">
   <h2 data-short="MATLAB 실습"><span class="no">10</span>MATLAB 실습</h2>
-  <p class="note">UMD MATH 240은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. expected value는 같은 계산을 Python (tools/ch14_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어, eig가 돌려주는 eigenvalue의 순서와 eigenvector의 부호는 다를 수 있습니다).</p>
+  <p class="note">UMD MATH 240은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. 예상 결과는 같은 계산을 Python (tools/ch14_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어, eig가 돌려주는 eigenvalue의 순서와 eigenvector의 부호는 다를 수 있습니다).</p>
   <div class="prob"><p class="q"><b>M1.</b> <b class="qt">eig로 diagonalization</b> [P, D] = eig(A)로 P와 D를 얻고 <span class="m" data-tex="PDP^{-1}">PDP^{-1}</span>을 확인합니다.</p>
     <div class="codebox"><pre>A = [4 1; 2 3];
 [P, D] = eig(A)          % column = unit eigenvector / unit eigenvectors
 back = P*D/P             % P*D*inv(P)와 같음 / same as P*D*inv(P)
 v1 = P(:,1) / P(1,1)     % 첫 component를 1로 / scale the first entry to 1</pre></div>
-    <details><summary>expected value</summary><p class="mlout">D = diag(5, 2)   (순서는 다를 수 있음)
+    <details><summary>예상 결과</summary><p class="mlout">D = diag(5, 2)   (순서는 다를 수 있음)
 P = ±(0.7071, 0.7071) and ±(-0.4472, 0.8944)
 back = 4 1
        2 3</p></details></div>
@@ -415,7 +415,7 @@ A10a = A^10
 A10b = P * D^10 / P
 diffAB = norm(A10a - A10b) / norm(A10a)   % 상대 차이 / relative difference
 F = [1 1; 1 0];  F^10                     % Fibonacci / Fibonacci</pre></div>
-    <details><summary>expected value</summary><p class="mlout">A10a = 6510758   3254867
+    <details><summary>예상 결과</summary><p class="mlout">A10a = 6510758   3254867
        6509734   3255891
 A10b = (반올림 오차 안에서 같음)
 F^10 = 89 55
@@ -429,7 +429,7 @@ t = linspace(0, 2*pi, 200);  C = [cos(t); sin(t)];
 E = S*C;                   % 단위원의 상 / image of the unit circle
 plot(C(1,:), C(2,:), E(1,:), E(2,:)); axis equal; grid on; hold on
 quiver([0 0], [0 0], Q(1,:).*diag(D)', Q(2,:).*diag(D)', 0)   % 반축 / semi-axes</pre></div>
-    <details><summary>expected value</summary><p class="mlout">D = diag(1, 6)
+    <details><summary>예상 결과</summary><p class="mlout">D = diag(1, 6)
 Q = ±(0.4472, -0.8944) and ±(0.8944, 0.4472)
 check1 = 1 0      check2 = 5 2
          0 1               2 2</p><p>타원의 반축은 <span class="m" data-tex="\mathbf q_2">\mathbf q_2</span> 방향 1, <span class="m" data-tex="\mathbf q_1">\mathbf q_1</span> 방향 6입니다.</p></details></div>

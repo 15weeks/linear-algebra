@@ -420,7 +420,7 @@
 <!-- 10 -->
 <section id="sm">
   <h2 data-short="MATLAB 실습"><span class="no">10</span>MATLAB 실습</h2>
-  <p class="note">UMD MATH 240은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. expected value는 같은 계산을 Python (tools/ch09_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
+  <p class="note">UMD MATH 240은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. 예상 결과는 같은 계산을 Python (tools/ch09_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
   <div class="prob"><p class="q"><b>M1.</b> <b class="qt">rank와 네 subspace</b> basis를 구하고 수직 관계를 확인합니다.</p>
     <div class="codebox"><pre>A = [1 2 1; 2 4 3; 3 6 4];
 r = rank(A)
@@ -430,7 +430,7 @@ N = null(A, 'r')              % Nul A
 L = null(A', 'r')             % Nul A^T (left null space)
 check1 = rowbasis * N         % 0: Row ⟂ Nul
 check2 = A' * L               % 0: Col ⟂ Nul A^T</pre></div>
-    <details><summary>expected value</summary><p class="mlout">r = 2
+    <details><summary>예상 결과</summary><p class="mlout">r = 2
 rowbasis = [1 2 0; 0 0 1]
 N = -2 1 0
 L = -1 -1 1
@@ -442,7 +442,7 @@ check1 = 0 0,  check2 = 0 0 0</p></details></div>
   k = size(null(A), 2);           % nullity
   fprintf('rank %d + nullity %d = %d\n', r, k, r + k)
 end</pre></div>
-    <details><summary>expected value</summary><p class="mlout">rank 4 + nullity 2 = 6   (거의 늘 / almost always)</p><p>무작위 4×6 matrix는 거의 늘 rank 4입니다. 어떤 경우든 합은 늘 6 (column 수).</p></details></div>
+    <details><summary>예상 결과</summary><p class="mlout">rank 4 + nullity 2 = 6   (거의 늘 / almost always)</p><p>무작위 4×6 matrix는 거의 늘 rank 4입니다. 어떤 경우든 합은 늘 6 (column 수).</p></details></div>
   <div class="prob"><p class="q"><b>M3.</b> <b class="qt">rank k 근사로 그림 압축</b> 7절의 집 그림을 만들고 svd로 근사합니다.</p>
     <div class="codebox"><pre>N = 32;  [J, I] = meshgrid(0:N-1, 0:N-1);   % I = 행, J = column (0부터) / I = row, J = column (from 0)
 A = 0.15 + 0.30*(I >= 22);                   % 하늘과 땅 / sky and ground
@@ -459,7 +459,7 @@ for k = [1 4 8]
 end
 rank(A)
 imagesc(Ak); colormap gray; axis image</pre></div>
-    <details><summary>expected value</summary><p class="mlout">k = 1: error 0.4187
+    <details><summary>예상 결과</summary><p class="mlout">k = 1: error 0.4187
 k = 4: error 0.1556
 k = 8: error 0.0543
 ans = 13</p></details></div>

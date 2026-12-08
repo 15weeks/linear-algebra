@@ -414,7 +414,7 @@
 <!-- 10 -->
 <section id="sm">
   <h2 data-short="MATLAB 실습"><span class="no">10</span>MATLAB 실습</h2>
-  <p class="note">UMD MATH 240은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. expected value는 같은 계산을 Python (tools/ch15_numbers.py, scipy의 expm·lu 포함)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림은 직접 확인하세요).</p>
+  <p class="note">UMD MATH 240은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. 예상 결과는 같은 계산을 Python (tools/ch15_numbers.py, scipy의 expm·lu 포함)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림은 직접 확인하세요).</p>
   <div class="prob"><p class="q"><b>M1.</b> <b class="qt">x′ = Ax를 두 가지로</b> matrix 지수 expm과 eigenvector로 <span class="m" data-tex="\mathbf x(1)">\mathbf x(1)</span>을 구해 비교합니다.</p>
     <div class="codebox"><pre>A = [-2 1; 1 -2];  x0 = [3; 1];  t = 1;
 x1 = expm(A*t) * x0                    % matrix 지수 / matrix exponential
@@ -423,7 +423,7 @@ x1b = V * (exp(diag(D)*t) .* c)        % eigenvector마다 e^(λt) / e^(λt) per
 ts = linspace(0, 4, 200);  X = zeros(2, numel(ts));
 for i = 1:numel(ts), X(:,i) = expm(A*ts(i)) * x0; end
 plot(X(1,:), X(2,:)); axis equal; grid on</pre></div>
-    <details><summary>expected value</summary><p class="mlout">x1  = 0.7855
+    <details><summary>예상 결과</summary><p class="mlout">x1  = 0.7855
       0.6860
 x1b = (같은 값)
 diag(D) = -3, -1</p></details></div>
@@ -432,7 +432,7 @@ diag(D) = -3, -1</p></details></div>
 [Q, D] = eig(S)                        % 주축 = column / principal axes = columns
 fcontour(@(x,y) 5*x.^2 + 4*x.*y + 2*y.^2, [-2 2 -2 2], 'LevelList', [1 3 6]); hold on
 quiver([0 0], [0 0], Q(1,:), Q(2,:), 0, 'LineWidth', 2); axis equal; grid on</pre></div>
-    <details><summary>expected value</summary><p class="mlout">D = diag(1, 6)
+    <details><summary>예상 결과</summary><p class="mlout">D = diag(1, 6)
 Q = ±(0.4472, -0.8944) and ±(0.8944, 0.4472)</p><p>타원의 짧은 축이 (0.8944, 0.4472) 방향 (λ = 6), 긴 축이 그와 수직 (λ = 1).</p></details></div>
   <div class="prob"><p class="q"><b>M3.</b> <b class="qt">pivoting과 power method</b> lu가 행을 바꾸는 것을 확인하고, power method를 20번 돌립니다.</p>
     <div class="codebox"><pre>[L, U, P] = lu([1e-8 1; 1 1])          % P가 행을 바꿈 / P swaps the rows
@@ -441,7 +441,7 @@ for k = 1:20
     x = A*x;  x = x / norm(x);          % 곱하고 길이 1로 / multiply, rescale
 end
 x, lambda = x' * A * x                 % Rayleigh quotient / Rayleigh quotient</pre></div>
-    <details><summary>expected value</summary><p class="mlout">P = 0 1
+    <details><summary>예상 결과</summary><p class="mlout">P = 0 1
     1 0
 L = 1      0      U = 1  1
     1e-08  1          0  1.0000
