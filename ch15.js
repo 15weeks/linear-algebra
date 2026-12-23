@@ -1,5 +1,5 @@
 /* 15장 응용 (differential equation, quadratic form, 수치 계산): 그림 code (la.js, la3d.js, la2d.js 다음에 읽는다)
-   Chapter 15, Applications (ODEs, quadratic forms, numerics): figure code (loaded after la.js, la3d.js and la2d.js)
+   Chapter 15, Applications (differential equations, quadratic forms, numerics): figure code (loaded after la.js, la3d.js and la2d.js)
    색 약속 / colour code: 첫째 eigenvector·첫째 식 = 주황 (c.miss), 둘째 = 초록 (c.ok), trajectory·특별한 vector = 보라 (c.vio), 출발점 = 검정 (c.ink) */
 "use strict";
 
@@ -10,6 +10,10 @@ const H3 = w => Math.round(Math.min(470, Math.max(320, w * 0.62)));   // 3D 그�
 const snap = (v, st = 0.5) => Math.round(v / st) * st;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const ptS = (p, d = 2) => "(" + p.map(v => fx(v, d)).join(", ") + ")";
+// 반올림했으면 ≈, 아니면 = / '≈' when the shown value is rounded, '=' otherwise
+const isRound = (v, d) => Math.abs(v * 10 ** d - Math.round(v * 10 ** d)) < 1e-6;
+const eqV = (vs, d) => ([vs].flat(2).every(v => isRound(v, d)) ? " = " : " \\approx ");
+const abt = (v, d) => (isRound(v, d) ? "" : tr("약 ", "about "));
 const setOut = (id, s) => { const el = document.getElementById(id); if (el) el.textContent = s; };
 const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
 const qTex = v => Q.of(v).tex();
@@ -56,7 +60,7 @@ const sci = v => { if (v === 0) return "0"; const [m, e] = v.toExponential(2).sp
   function dyn() {
     const el = document.getElementById("r1d"); if (!el) return;
     const [c1, c2] = cOf(X0), p = xAt(X0, T);
-    el.textContent = "t = " + fx(T, 2) + ": x(t) = " + ptS(p, 4) + tr(" · 주황 몫 ", " · orange part ") + fx(c1 * Math.exp(-T), 4) + tr(", 초록 몫 ", ", green part ") + fx(c2 * Math.exp(-3 * T), 4);
+    el.textContent = "t = " + fx(T, 2) + ": x(t)" + eqV(p, 4).replace("\\approx", "≈") + ptS(p, 4) + tr(" · 주황 부분 ", " · orange part ") + fx(c1 * Math.exp(-T), 4) + tr(", 초록 부분 ", ", green part ") + fx(c2 * Math.exp(-3 * T), 4);
   }
   const an = anim(f, dt => { T += dt * 0.7; if (T > 4) T = 0; syncT(); dyn(); return true; });
   const btn = document.getElementById("b1p");
@@ -113,7 +117,7 @@ const sci = v => { if (v === 0) return "0"; const [m, e] = v.toExponential(2).sp
     source: ["node, source: 모두 밖으로 (불안정)", "node, source: everything flows out (unstable)"],
     spiralsink: ["spiral sink: 돌며 원점으로 (안정)", "spiral sink: winding into the origin (stable)"],
     spiralsource: ["spiral source: 돌며 밖으로 (불안정)", "spiral source: winding outward (unstable)"],
-    center: ["center: 닫힌 궤도", "center: closed orbits"],
+    center: ["center: 닫힌 trajectory", "center: closed trajectories"],
     degsink: ["경계 (포물선 위): λ가 겹침, sink", "boundary (on the parabola): a repeated λ, sink"],
     degsource: ["경계 (포물선 위): λ가 겹침, source", "boundary (on the parabola): a repeated λ, source"],
     zero: ["경계 (Δ = 0): λ = 0, 평형점이 직선 전체", "boundary (Δ = 0): λ = 0, a whole line of equilibria"]
@@ -163,16 +167,16 @@ const sci = v => { if (v === 0) return "0"; const [m, e] = v.toExponential(2).sp
   }, { xr: [-3, 3], yr: [-3, 3], hint: null });
   function upd() {
     const A = Aof(TD), [T, D] = TD, disc = T * T / 4 - D, k = kind(TD);
-    const lam = disc >= 0 ? "\\lambda = " + numTex(T / 2 + Math.sqrt(disc)) + ",\\ " + numTex(T / 2 - Math.sqrt(disc)) : "\\lambda = " + numTex(T / 2) + " \\pm " + numTex(Math.sqrt(-disc)) + "\\,i";
-    readMix("r2", [{ tex: "A = " + texMat(A, { d: 3 }) + ",\\quad \\tau = " + numTex(T) + ",\\ \\Delta = " + numTex(D) + ",\\quad " + lam }, { br: true }, tr(NAME[k][0], NAME[k][1])]);
+    const lam = disc >= 0 ? "\\lambda" + eqV([T / 2 + Math.sqrt(disc), T / 2 - Math.sqrt(disc)], 2) + numTex(T / 2 + Math.sqrt(disc)) + ",\\ " + numTex(T / 2 - Math.sqrt(disc)) : "\\lambda" + eqV([T / 2, Math.sqrt(-disc)], 2) + numTex(T / 2) + " \\pm " + numTex(Math.sqrt(-disc)) + "\\,i";
+    readMix("r2", [{ tex: "A" + eqV(A, 3) + texMat(A, { d: 3 }) + ",\\quad \\tau" + eqV(T, 2) + numTex(T) + ",\\ \\Delta" + eqV(D, 2) + numTex(D) + ",\\quad " + lam }, { br: true }, tr(NAME[k][0], NAME[k][1])]);
   }
   bindSeg("i2s", v => { TD = PRE[v].slice(); fa.repaint(); fb.repaint(); upd(); });
   upd();
 })();
 
-/* ---------- §3 주축 / principal axes ---------- */
+/* ---------- §3 principal axes / principal axes ---------- */
 function ellipseQ(P, c, cv, o = {}) {
-  // Q(x) = xᵀSx = cv인 타원: q₁ 방향 반지름 √(cv/6), q₂ 방향 √(cv/1) / the ellipse Q = cv: semi-axes √(cv/6) along q₁, √cv along q₂
+  // f(x) = xᵀSx = cv인 타원: q₁ 방향 반지름 √(cv/6), q₂ 방향 √(cv/1) / the ellipse f = cv: semi-axes √(cv/6) along q₁, √cv along q₂
   P.curve(t => V2.add(V2.mul(QV1, Math.sqrt(cv / 6) * Math.cos(t)), V2.mul(QV2, Math.sqrt(cv) * Math.sin(t))), 0, 2 * Math.PI, { color: o.color || c.muted, lw: o.lw || 1.4, n: 160 });
 }
 (function () {
@@ -180,7 +184,7 @@ function ellipseQ(P, c, cv, o = {}) {
   const f = fig2("cv3", H2, (P, c) => {
     P.grid(1); P.axes({ ticks: 1, labels: t => true });
     [1, 3].forEach(v => ellipseQ(P, c, v)); ellipseQ(P, c, 6, { color: c.vio, lw: 2.2 });
-    P.label(V2.mul(QV2, Math.sqrt(6)), "Q = 6", { color: c.vio, dx: 6, dy: -6 });
+    P.label(V2.mul(QV2, Math.sqrt(6)), "f = 6", { color: c.vio, dx: 6, dy: -6 });
     const r = TH * Math.PI / 180, u1 = [Math.cos(r), Math.sin(r)], u2 = [-Math.sin(r), Math.cos(r)];
     P.line([0, 0], u1, { color: c.miss, lw: 2.2, dash: [9, 6] }); P.line([0, 0], u2, { color: c.ok, lw: 2.2, dash: [9, 6] });
     P.label(V2.mul(u1, 2.75), "y₁", { color: c.miss, bold: true, size: 15, dx: -4, dy: -8, align: "right" });
@@ -189,8 +193,8 @@ function ellipseQ(P, c, cv, o = {}) {
   function upd() {
     const r = TH * Math.PI / 180, R = [[Math.cos(r), -Math.sin(r)], [Math.sin(r), Math.cos(r)]], Sp = Mx.mm(Mx.mm(Mx.T(R), S15), R);
     const a = Sp[0][0], b = 2 * Sp[0][1], cc = Sp[1][1], zero = Math.abs(b) < 0.005;
-    readMix("r3", [{ tex: "R^TSR = " + texMat(Sp, { d: 3 }) + ",\\qquad Q = " + numTex(a, 3) + "\\,y_1^2 " + (b < 0 ? "-" : "+") + " " + (zero ? "\\Cv{" : "") + numTex(Math.abs(b), 3) + "\\,y_1y_2" + (zero ? "}" : "") + " + " + numTex(cc, 3) + "\\,y_2^2" }, { br: true },
-      zero ? tr("교차항 0: y₁, y₂가 주축 (eigenvector)이고, 남은 coefficient 6과 1이 eigenvalue입니다.", "Cross term 0: y₁, y₂ are the principal axes (eigenvectors), and the remaining coefficients 6 and 1 are the eigenvalues.") : tr("θ = " + fx(TH, 2) + "°: 교차항 coefficient " + fx(b, 3) + ". 0이 되는 각을 찾아보세요.", "θ = " + fx(TH, 2) + "°: cross coefficient " + fx(b, 3) + ". Find the angle that makes it 0.")]);
+    readMix("r3", [{ tex: "R^TSR" + eqV(Sp, 3) + texMat(Sp, { d: 3 }) + ",\\qquad f" + eqV([a, b, cc], 3) + numTex(a, 3) + "\\,y_1^2 " + (b < 0 ? "-" : "+") + " " + (zero ? "\\Cv{" : "") + numTex(Math.abs(b), 3) + "\\,y_1y_2" + (zero ? "}" : "") + " + " + numTex(cc, 3) + "\\,y_2^2" }, { br: true },
+      zero ? tr("cross term 0: y₁, y₂가 principal axes (eigenvector)이고, 남은 coefficient 6과 1이 eigenvalue입니다.", "Cross term 0: y₁, y₂ are the principal axes (eigenvectors), and the remaining coefficients 6 and 1 are the eigenvalues.") : tr("θ = " + fx(TH, 2) + "°: cross term coefficient " + abt(b, 3) + fx(b, 3) + ". 0이 되는 각을 찾아보세요.", "θ = " + fx(TH, 2) + "°: cross-term coefficient " + abt(b, 3) + fx(b, 3) + ". Find the angle that makes it 0.")]);
   }
   bindRange("i3t", "o3t", v => fx(v, 1) + "°", v => { TH = v; f.repaint(); upd(); });
   document.getElementById("b3a").addEventListener("click", () => { TH = Math.atan(0.5) * 180 / Math.PI; setVal("i3t", TH); setOut("o3t", fx(TH, 2) + "°"); f.repaint(); upd(); });
@@ -243,7 +247,7 @@ function ellipseQ(P, c, cv, o = {}) {
   }, { az: 35, el: 24, range: 2.5 });
   function upd() {
     const M = PRE[cur], E = Mx.symEig(M), det = M[0][0] * M[1][1] - M[0][1] * M[1][0];
-    readMix("r4", [{ tex: "S = " + texMat(M) + ",\\quad \\lambda = \\Co{" + numTex(E.l[0], 3) + "},\\ \\Cg{" + numTex(E.l[1], 3) + "},\\quad a = " + M[0][0] + ",\\ \\det S = " + numTex(det) }, { br: true }, tr(SAY[cur][0], SAY[cur][1])]);
+    readMix("r4", [{ tex: "S = " + texMat(M) + ",\\quad \\lambda" + eqV([E.l[0], E.l[1]], 3) + "\\Co{" + numTex(E.l[0], 3) + "},\\ \\Cg{" + numTex(E.l[1], 3) + "},\\quad a = " + M[0][0] + ",\\ \\det S = " + numTex(det) }, { br: true }, tr(SAY[cur][0], SAY[cur][1])]);
   }
   bindSeg("i4s", v => { cur = v; f.view.range = v === "ind" || v === "nd" ? 3.1 : 2.5; f.repaint(); upd(); });   // 아래로 내려가는 곡면은 더 넓게 / wider view for surfaces that dip below 0
   upd();
@@ -275,7 +279,7 @@ function ellipseQ(P, c, cv, o = {}) {
   });
   function upd() {
     const s = solve(K, D), g = v => String(v).replace("-", "−");
-    readMix("r5", [tr("ε = 10" + sup(-K) + ", 유효숫자 " + D + "자리, 참값 x₁ = " + s.ex1.toPrecision(10) + ".", "ε = 10" + sup(-K) + ", " + D + " significant digits, true x₁ = " + s.ex1.toPrecision(10) + "."), { br: true },
+    readMix("r5", [tr("ε = 10" + sup(-K) + ", 유효숫자 " + D + "자리, 참값 x₁ ≈ " + s.ex1.toPrecision(10) + ".", "ε = 10" + sup(-K) + ", " + D + " significant digits, true x₁ ≈ " + s.ex1.toPrecision(10) + "."), { br: true },
       tr("pivoting 없이: multiplier ", "No pivoting: multiplier ") + g(s.no.m) + ", u₂₂ = " + g(s.no.u22) + ", x = (" + g(s.no.x1) + ", " + g(s.no.x2) + tr("), x₁ 오차 ", "), error in x₁ ") + sci(s.no.err), { br: true },
       tr("partial pivoting: multiplier ", "Partial pivoting: multiplier ") + g(s.pv.m) + ", u₂₂ = " + g(s.pv.u22) + ", x = (" + g(s.pv.x1) + ", " + g(s.pv.x2) + tr("), x₁ 오차 ", "), error in x₁ ") + sci(s.pv.err)]);
   }
@@ -362,8 +366,8 @@ function ellipseQ(P, c, cv, o = {}) {
   });
   function upd() {
     const m = MS[cur], xs = iters(), x = xs[K], ray = V2.dot(x, mv2(m.M, x));
-    readMix("r7", [{ tex: "\\mathbf x_{" + K + "} = " + vecTex(x, v => numTex(v, 4)) + ",\\quad \\mathbf x_{" + K + "}^TA\\,\\mathbf x_{" + K + "} = " + numTex(ray, 4) }, { br: true },
-      tr("v₁과의 각 " + fx(angTo(x, m.v1), 3) + "°, 한 번에 약 " + fx(m.l[1] / m.l[0], 2) + "배로 줄어듭니다.", "Angle to v₁: " + fx(angTo(x, m.v1), 3) + "°, shrinking about " + fx(m.l[1] / m.l[0], 2) + " times per step.")]);
+    readMix("r7", [{ tex: "\\mathbf x_{" + K + "}" + eqV(x, 4) + vecTex(x, v => numTex(v, 4)) + ",\\quad \\mathbf x_{" + K + "}^TA\\,\\mathbf x_{" + K + "}" + eqV(ray, 4) + numTex(ray, 4) }, { br: true },
+      tr("v₁과의 각 " + abt(angTo(x, m.v1), 3) + fx(angTo(x, m.v1), 3) + "°, 한 번에 약 " + fx(m.l[1] / m.l[0], 2) + "배로 줄어듭니다.", "Angle to v₁: " + abt(angTo(x, m.v1), 3) + fx(angTo(x, m.v1), 3) + "°, shrinking about " + fx(m.l[1] / m.l[0], 2) + " times per step.")]);
   }
   bindSeg("i7s", v => { cur = v; f.repaint(); paint(g); upd(); });
   bindRange("i7k", "o7k", v => String(v), v => { K = v; f.repaint(); paint(g); upd(); });

@@ -13,7 +13,7 @@
 <div class="page">
 <main>
 <header class="ch-head">
-  <p class="kicker">MATH240 LINEAR ALGEBRA · CHAPTER 2 · PART I · WEEK 2</p>
+  <p class="kicker">MATH240 LINEAR ALGEBRA · CHAPTER 2 · PART I</p>
   <h1>Matrix Operations</h1>
   <p class="topic">Matrices and vectors, Ax as a combination of columns and as dot products with rows, a matrix as a transformation of the plane, AB as one transformation after another, the rules (associative yes, commutative no), the transpose and special matrices, a migration matrix</p>
   <p class="lead">Chapter 1's column picture gave the idea of mixing ingredient columns. This chapter writes that mixing as the matrix-vector product Ax and treats a matrix as <b>a machine that moves the whole plane</b>. Then the product AB is no longer a rule to memorise but 'run two machines in turn', and the picture shows at once why AB and BA differ. As in chapter 1, colour means 'which one': the first column (and its weight <span class="m" data-tex="x_1">x₁</span>) is <span class="c-miss"><span class="ck"></span>orange</span>, the second <span class="c-ok"><span class="ck"></span>green</span>, the third <span class="c-sig"><span class="ck"></span>blue</span>, the right side b <span class="c-fa"><span class="ck"></span>red</span>, a special vector or a moved shape <span class="c-vio"><span class="ck"></span>violet</span>, and the result Ax black. Lines and dots called 'black' in the figures appear white in dark mode.</p>
@@ -46,7 +46,7 @@
     <dt>m × n</dt><dd>The size of a matrix with m rows and n columns; always rows first, columns second.</dd>
     <dt><span class="m" data-tex="a_{ij}">a_ij</span></dt><dd>The number in row i, column j (an entry); e.g. <span class="m" data-tex="a_{23}">a_{23}</span> = row 2, column 3.</dd>
     <dt>A + B, cA</dt><dd>Add entry by entry, multiply every entry by c (entrywise); addition needs equal sizes.</dd>
-    <dt>row / column vector</dt><dd>A 1 × n matrix and an n × 1 matrix; on these pages a vector is usually a column vector.</dd>
+    <dt>row / column vector</dt><dd>A 1 × n matrix and an n × 1 matrix; on these pages a vector is usually a column vector. Written on one line in the text, like (2, 1, 1), it still means the upright column vector.</dd>
   </dl></div>
   <div class="stage">
     <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
@@ -88,7 +88,7 @@
   </dl></div>
   <div class="derive" aria-label="Ax derivation strip: one equation per row, grouping by column, the picture">
     <div class="dstep"><span class="dn">1</span><canvas id="d2a" aria-label="The matrix and x, with the sum of products for each row"></canvas>
-      <p class="dt">By entries: each entry of Ax adds 'that row's numbers × x's numbers' (more in section 3).</p>
+      <p class="dt">Example: <span class="m" data-tex="A = [2\ {-1};\ 1\ 1]">A = [2\ {-1};\ 1\ 1]</span>, <span class="m" data-tex="\mathbf x = (2, 1)">\mathbf x = (2, 1)</span> (columns <span class="m" data-tex="\mathbf a_1 = (2, 1)">\mathbf a_1 = (2, 1)</span>, <span class="m" data-tex="\mathbf a_2 = (-1, 1)">\mathbf a_2 = (-1, 1)</span>). By entries: each entry of Ax adds 'that row's numbers × x's numbers' (more in section 3).</p>
       <div class="dm" data-tex="A\mathbf x = \begin{bmatrix} 2\cdot\Co{2} + (-1)\cdot\Cg{1} \\ 1\cdot\Co{2} + 1\cdot\Cg{1} \end{bmatrix}"></div></div>
     <div class="dstep"><span class="dn">2</span><canvas id="d2b" aria-label="The numbers multiplied by x₁ and by x₂ grouped into columns"></canvas>
       <p class="dt">Group vertically the terms multiplied by <span class="m" data-tex="x_1">x₁</span> (= 2) and those multiplied by <span class="m" data-tex="x_2">x₂</span> (= 1): the columns appear.</p>
@@ -97,7 +97,7 @@
       <p class="dt">As a picture: two copies of <span class="m" data-tex="\mathbf a_1">\mathbf a_1</span> and one of <span class="m" data-tex="\mathbf a_2">\mathbf a_2</span>, chained, end at (3, 3).</p>
       <div class="dm" data-tex="= \begin{bmatrix} 3 \\ 3 \end{bmatrix}"></div></div>
   </div>
-  <p class="derive-cap">① and ③ add the same products in a different order: ① one row at a time, ③ one column at a time. The definition of the product is ③: Ax is a combination of the columns.</p>
+  <p class="derive-cap">① and ② add the same products in a different order: ① one row at a time, ② one column at a time; ③ draws ②. The definition of the product is ②: Ax is a combination of the columns.</p>
   <div class="stage">
     <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
       <li>Change the three weights with the sliders. The orange → green → blue arrows chain up, and the black end point is Ax.</li>
@@ -129,12 +129,12 @@
   <div class="ask"><p class="tag">QUESTION</p><p>By hand, Ax is usually computed 'row times vector'. What is each of those numbers in a picture?</p></div>
   <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
     <dt><span class="m" data-tex="r_1">r₁</span>, <span class="m" data-tex="r_2">r₂</span></dt><dd>The first and second rows of A read as vectors; here <span class="m" data-tex="\mathbf r_1 = (2, -1)">\mathbf r_1 = (2, -1)</span> and <span class="m" data-tex="\mathbf r_2 = (1, 1)">\mathbf r_2 = (1, 1)</span>.</dd>
-    <dt>dot product</dt><dd>Multiply entry by entry and add: <span class="m" data-tex="\mathbf r\cdot\mathbf x = r_1x_1 + r_2x_2">\mathbf r\cdot\mathbf x = r_1x_1 + r_2x_2</span> (its geometric meaning is chapter 6).</dd>
-    <dt>level line</dt><dd>All points where <span class="m" data-tex="\mathbf r\cdot\mathbf x">\mathbf r\cdot\mathbf x</span> has one value: a line (chapter 1's 'one equation = one line').</dd>
+    <dt>dot product</dt><dd>Multiply entry by entry and add: <span class="m" data-tex="\mathbf u\cdot\mathbf x = u_1x_1 + u_2x_2">\mathbf u\cdot\mathbf x = u_1x_1 + u_2x_2</span> (its geometric meaning is chapter 6); e.g. <span class="m" data-tex="\mathbf r_1\cdot\mathbf x = 2x_1 - x_2">\mathbf r_1\cdot\mathbf x = 2x_1 - x_2</span>.</dd>
+    <dt>level line</dt><dd>All points where <span class="m" data-tex="\mathbf r_1\cdot\mathbf x">\mathbf r_1\cdot\mathbf x</span> (or <span class="m" data-tex="\mathbf r_2\cdot\mathbf x">\mathbf r_2\cdot\mathbf x</span>) has one value: a line (chapter 1's 'one equation → one line').</dd>
   </dl></div>
   <div class="stage">
     <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
-      <li>Drag the black point x. The orange lines are where <span class="m" data-tex="\mathbf r_1\cdot\mathbf x">\mathbf r_1\cdot\mathbf x</span> takes one value each, the green lines where <span class="m" data-tex="\mathbf r_2\cdot\mathbf x">\mathbf r_2\cdot\mathbf x</span> does.</li>
+      <li>Drag the black point x. Here orange and green mean the first and second rows. The orange lines are where <span class="m" data-tex="\mathbf r_1\cdot\mathbf x">\mathbf r_1\cdot\mathbf x</span> takes one value each, the green lines where <span class="m" data-tex="\mathbf r_2\cdot\mathbf x">\mathbf r_2\cdot\mathbf x</span> does.</li>
       <li>The labels of the orange and green lines through x are exactly the two entries of Ax.</li>
       <li>Solving <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span> = finding where the orange line '<span class="m" data-tex="b_1">b_1</span>' meets the green line '<span class="m" data-tex="b_2">b_2</span>': chapter 1's row picture exactly.</li>
     </ol></div>
@@ -157,9 +157,9 @@
   <h2 data-short="Moving the plane"><span class="no">4</span>A matrix moves the plane</h2>
   <div class="ask"><p class="tag">QUESTION</p><p>If Ax is applied to every x at once, how does the whole plane move? Can you draw that motion just by looking at the matrix?</p></div>
   <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
-    <dt><span class="m" data-tex="e_1">e₁</span>, <span class="m" data-tex="e_2">e₂</span></dt><dd>The standard basis vectors (1, 0) and (0, 1): one step along x and along y.</dd>
-    <dt>x ↦ Ax</dt><dd>A matrix transformation: the rule sending each point x to the point Ax.</dd>
-    <dt>image</dt><dd>The moved shape (e.g. the image of the unit square is a parallelogram).</dd>
+    <dt><span class="m" data-tex="e_1">e₁</span>, <span class="m" data-tex="e_2">e₂</span></dt><dd>The standard basis vectors <span class="m" data-tex="\mathbf e_1 = (1, 0)">\mathbf e_1 = (1, 0)</span> and <span class="m" data-tex="\mathbf e_2 = (0, 1)">\mathbf e_2 = (0, 1)</span>: one step along x and along y (the word basis is explained in chapter 8).</dd>
+    <dt>x ↦ Ax</dt><dd>A matrix transformation: the rule sending each point x to the point Ax; read ↦ as 'goes to'.</dd>
+    <dt>unit square</dt><dd>The square with corners (0, 0), (1, 0), (1, 1), (0, 1) (area 1).</dd>
   </dl></div>
   <div class="derive" aria-label="Moving-the-plane derivation strip: steps on the standard grid, the grid moved by the columns, the same step counts">
     <div class="dstep"><span class="dn">1</span><canvas id="d4a" aria-label="Two steps along e₁ and one along e₂ on the standard grid"></canvas>
@@ -169,15 +169,15 @@
       <p class="dt">A sends <span class="m" data-tex="e_1">e₁</span> to its first column <span class="m" data-tex="\mathbf a_1 = (2, 1)">\mathbf a_1 = (2, 1)</span> and <span class="m" data-tex="e_2">e₂</span> to its second column <span class="m" data-tex="\mathbf a_2 = (-1, 1)">\mathbf a_2 = (-1, 1)</span>; the whole grid follows.</p>
       <div class="dm" data-tex="A\mathbf e_1 = \Co{\mathbf a_1},\qquad A\mathbf e_2 = \Cg{\mathbf a_2}"></div></div>
     <div class="dstep last"><span class="dn">3</span><canvas id="d4c" aria-label="Two steps along a₁ and one along a₂ on the moved grid"></canvas>
-      <p class="dt">The step counts stay; only the step directions change: <span class="m" data-tex="A\mathbf x = 2\mathbf a_1 + 1\mathbf a_2 = (3, 3)">A\mathbf x = 2\mathbf a_1 + 1\mathbf a_2 = (3, 3)</span>.</p>
+      <p class="dt">The step counts stay; the steps themselves change, <span class="m" data-tex="\mathbf e_1 \to \mathbf a_1">\mathbf e_1 \to \mathbf a_1</span> and <span class="m" data-tex="\mathbf e_2 \to \mathbf a_2">\mathbf e_2 \to \mathbf a_2</span> (direction and length): <span class="m" data-tex="A\mathbf x = 2\mathbf a_1 + 1\mathbf a_2 = (3, 3)">A\mathbf x = 2\mathbf a_1 + 1\mathbf a_2 = (3, 3)</span>.</p>
       <div class="dm" data-tex="A\mathbf x = \Co{2}\,\mathbf a_1 + \Cg{1}\,\mathbf a_2 = (3,\ 3)"></div></div>
   </div>
   <p class="derive-cap">Grid lines stay straight, parallel and evenly spaced, and the origin stays put. So knowing where <span class="m" data-tex="e_1">e₁</span> and <span class="m" data-tex="e_2">e₂</span> go (= the columns of A) fixes the motion of the whole plane (more in chapter 12).</p>
   <div class="stage">
     <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
       <li>Drag the tips of the orange and green arrows to change the two columns of A. The grid, the unit square and the letter F all move together.</li>
-      <li>Pick a standard transformation with the buttons. A reflection flips F into its mirror image; a projection flattens the whole plane onto one line.</li>
-      <li>The 'area factor' below is the area of the parallelogram the unit square becomes (the determinant of chapter 5).</li>
+      <li>Pick a standard transformation with the buttons: rotate 90° = a quarter turn counterclockwise; shear = push right more the higher you go; stretch = ×2 along x and ×0.5 along y. A reflection flips F into its mirror image; a projection flattens the whole plane onto one line.</li>
+      <li>The 'area factor' <span class="m" data-tex="ad - bc">ad - bc</span> below (<span class="m" data-tex="A = [a\ b;\ c\ d]">A = [a\ b;\ c\ d]</span>) is the area of the parallelogram the unit square becomes; when it is negative, its size is the area and the sign means a flip (why: chapter 5, the determinant).</li>
     </ol></div>
     <div class="ctl">
       <div class="seg" id="i4s"><span>Map</span>
@@ -193,11 +193,11 @@
     <div class="read tex" id="r4" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="A = \begin{bmatrix} \Co{a} & \Cg{b} \\ \Co{c} & \Cg{d} \end{bmatrix}:\qquad \mathbf e_1 \mapsto \Co{(a,\ c)},\qquad \mathbf e_2 \mapsto \Cg{(b,\ d)},\qquad \mathbf x \mapsto x_1\Co{(a,\ c)} + x_2\Cg{(b,\ d)}"></div>
-  <p class="say">In words: one matrix = one rule for moving the plane (or space). The origin stays, lines go to lines, parallel lines to parallel lines, equal spacing to equal spacing. So the columns of A are enough to draw the picture: the first column is where <span class="m" data-tex="e_1">e₁</span> goes, the second where <span class="m" data-tex="e_2">e₂</span> goes.</p>
+  <p class="say">In words: one 2 × 2 matrix is one rule for moving the plane. The origin stays, lines go to lines (or to a point when the map flattens, like a projection), parallel lines to parallel lines, equal spacing to equal spacing. So the columns of A are enough to draw the picture: the first column is where <span class="m" data-tex="e_1">e₁</span> goes, the second where <span class="m" data-tex="e_2">e₂</span> goes.</p>
   <div class="ex"><p class="tag">WORKED EXAMPLES</p>
     <ol>
       <li>90° rotation <span class="m" data-tex="[0\ {-1};\ 1\ 0]">[0\ {-1};\ 1\ 0]</span>: <span class="m" data-tex="\mathbf e_1 \mapsto (0, 1)">\mathbf e_1 \mapsto (0, 1)</span>, <span class="m" data-tex="\mathbf e_2 \mapsto (-1, 0)">\mathbf e_2 \mapsto (-1, 0)</span>, <span class="m" data-tex="(1, 1) \mapsto (-1, 1)">(1, 1) \mapsto (-1, 1)</span>; area factor 1.</li>
-      <li>Shear <span class="m" data-tex="[1\ 1;\ 0\ 1]">[1\ 1;\ 0\ 1]</span>: <span class="m" data-tex="(1, 1) \mapsto (2, 1)">(1, 1) \mapsto (2, 1)</span>; reflection <span class="m" data-tex="[0\ 1;\ 1\ 0]">[0\ 1;\ 1\ 0]</span>: area factor −1 (flipped); projection onto the x axis <span class="m" data-tex="[1\ 0;\ 0\ 0]">[1\ 0;\ 0\ 0]</span>: area factor 0.</li>
+      <li>Shear <span class="m" data-tex="[1\ 1;\ 0\ 1]">[1\ 1;\ 0\ 1]</span>: <span class="m" data-tex="(1, 1) \mapsto (2, 1)">(1, 1) \mapsto (2, 1)</span>; reflection <span class="m" data-tex="[0\ 1;\ 1\ 0]">[0\ 1;\ 1\ 0]</span>: <span class="m" data-tex="ad - bc = -1">ad - bc = -1</span> (area unchanged; the minus sign means flipped); projection onto the x axis <span class="m" data-tex="[1\ 0;\ 0\ 0]">[1\ 0;\ 0\ 0]</span>: area factor 0.</li>
       <li><span class="m" data-tex="A = [2\ {-1};\ 1\ 1]">A = [2\ {-1};\ 1\ 1]</span>: <span class="m" data-tex="(1, 1) \mapsto (1, 2)">(1, 1) \mapsto (1, 2)</span>; area factor <span class="m" data-tex="2\cdot1 - (-1)\cdot1 = 3">2\cdot1 - (-1)\cdot1 = 3</span>.</li>
     </ol></div>
   <p class="ref">Read more: <b>ULA §2.5–2.6</b> (Matrix transformations; The geometry of matrix transformations).</p>
@@ -229,7 +229,7 @@
     <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
       <li>Choose A and B. From the left: the original F → apply B → apply A to that. The orange and green arrows show where <span class="m" data-tex="e_1">e₁</span> and <span class="m" data-tex="e_2">e₂</span> went.</li>
       <li>Switch to 'BA' and the order flips (A first, B second): the final shape changes, so usually AB ≠ BA.</li>
-      <li>Two rotations, or two stretches, give the same result in either order (one of the rare commuting cases).</li>
+      <li>'Stretch' and 'reflect in x' give the same result in either order: both are diagonal matrices (section 7), one of the rare commuting cases.</li>
     </ol></div>
     <div class="ctl">
       <div class="seg" id="i5a"><span>A</span>
@@ -255,7 +255,7 @@
   <div class="eq" data-tex="(AB)\mathbf x = A(B\mathbf x), \qquad AB = A\begin{bmatrix} \Co{\mathbf b_1} & \Cg{\mathbf b_2} & \cdots & \mathbf b_p \end{bmatrix} = \begin{bmatrix} A\Co{\mathbf b_1} & A\Cg{\mathbf b_2} & \cdots & A\mathbf b_p \end{bmatrix}"></div>
   <p class="say">In words: AB is the single transformation 'do B, then A', and its columns are A times the columns of B. The sizes are (m × n)(n × p) = m × p: A has to accept what B puts out (n entries), so the columns of A must match the rows of B.</p>
   <div class="ex"><p class="tag">WORKED EXAMPLE</p>
-    <p>A = rotate 90°, B = shear: <span class="m" data-tex="AB = [0\ {-1};\ 1\ 1]">AB = [0\ {-1};\ 1\ 1]</span> and <span class="m" data-tex="BA = [1\ {-1};\ 1\ 0]">BA = [1\ {-1};\ 1\ 0]</span>. The corner (1, 2) of F goes, under AB, (1, 2) → B → (3, 2) → A → (−2, 3); under BA, (1, 2) → A → (−2, 1) → B → (−1, 1).</p></div>
+    <p>A = rotate 90°, B = shear: <span class="m" data-tex="AB = [0\ {-1};\ 1\ 1]">AB = [0\ {-1};\ 1\ 1]</span> and <span class="m" data-tex="BA = [1\ {-1};\ 1\ 0]">BA = [1\ {-1};\ 1\ 0]</span>. F's top-right corner (1, 2) goes, under AB, (1, 2) → B → (3, 2) → A → (−2, 3); under BA, (1, 2) → A → (−2, 1) → B → (−1, 1).</p></div>
   <p class="ref">Read more: <b>ULA §2.2</b> (Matrix-matrix products), <b>ULA §2.5</b> (Composing matrix transformations), <b>MIT 18.06 Lecture 3</b>.</p>
   <p class="key"><b>One line to remember.</b> AB = B first, A second; the columns of AB are A times the columns of B.</p>
 </section>
@@ -266,9 +266,11 @@
   <div class="ask"><p class="tag">QUESTION</p><p>How do you get just one entry of AB quickly? And can matrix products be regrouped and reordered like products of numbers?</p></div>
   <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
     <dt>(AB)_ij</dt><dd>The entry of AB in row i, column j = (row i of A) · (column j of B).</dd>
+    <dt><span class="m" data-tex="\mathbf r_i(A)">\mathbf r_i(A)</span>, <span class="m" data-tex="\mathbf c_j(B)">\mathbf c_j(B)</span></dt><dd>Row i of A and column j of B.</dd>
+    <dt>diagonal</dt><dd>The entries from top left to bottom right of an n × n matrix (<span class="m" data-tex="a_{11}, a_{22}, \dots">a_{11}, a_{22}, \dots</span>).</dd>
     <dt>associative, distributive</dt><dd><span class="m" data-tex="(AB)C = A(BC)">(AB)C = A(BC)</span> and <span class="m" data-tex="A(B + C) = AB + AC">A(B + C) = AB + AC</span> always hold.</dd>
     <dt>commutative</dt><dd><span class="m" data-tex="AB = BA">AB = BA</span> usually fails.</dd>
-    <dt>I</dt><dd>The identity matrix: 1 on the diagonal, 0 elsewhere; <span class="m" data-tex="AI = IA = A">AI = IA = A</span> (the map that moves nothing).</dd>
+    <dt>I</dt><dd>The identity matrix: 1 on the diagonal, 0 elsewhere; for an n × n A, <span class="m" data-tex="AI = IA = A">AI = IA = A</span> (the map that moves nothing).</dd>
   </dl></div>
   <div class="stage">
     <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
@@ -284,7 +286,7 @@
     <canvas id="cv6" aria-label="Tables of A, B and their product, with the chosen entry's row and column highlighted"></canvas>
     <div class="read tex" id="r6" aria-live="polite"></div>
   </div>
-  <div class="eq" data-tex="(AB)_{ij} = \Cb{\mathbf r_i(A)}\cdot\Cg{\mathbf c_j(B)} = a_{i1}b_{1j} + a_{i2}b_{2j} + \cdots + a_{in}b_{nj} \qquad (AB)C = A(BC),\quad A(B + C) = AB + AC,\quad AB \ne BA"></div>
+  <div class="eq" data-tex="(AB)_{ij} = \Cb{\mathbf r_i(A)}\cdot\Cg{\mathbf c_j(B)} = a_{i1}b_{1j} + a_{i2}b_{2j} + \cdots + a_{in}b_{nj} \qquad (AB)C = A(BC),\quad A(B + C) = AB + AC,\quad \text{usually } AB \ne BA"></div>
   <p class="say">In words: for a single entry 'row times column' (a dot product) is fastest; for the overall structure the column way (section 5) is better. Matrix multiplication is associative and distributive but usually not commutative, because changing the order of transformations changes the result. Associativity is obvious in the transformation picture too: <span class="m" data-tex="(AB)C">(AB)C</span> and <span class="m" data-tex="A(BC)">A(BC)</span> both mean 'C, then B, then A'.</p>
   <div class="ex"><p class="tag">WORKED EXAMPLES</p>
     <ol>
@@ -323,7 +325,7 @@
     <div class="read tex" id="r7" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="(A^T)_{ij} = a_{ji}, \qquad (A^T)^T = A, \qquad (A + B)^T = A^T + B^T, \qquad (AB)^T = B^T A^T, \qquad S^T = S"></div>
-  <p class="say">In words: transposing swaps rows and columns: row i of A becomes column i of <span class="m" data-tex="A^T">A^T</span>. Flipping a product flips the order, <span class="m" data-tex="(AB)^T = B^TA^T">(AB)^T = B^TA^T</span>; the sizes agree: if A is 2 × 3 and B is 3 × 2, AB is 2 × 2 and so is <span class="m" data-tex="B^TA^T">B^TA^T</span> = (2 × 3)(3 × 2), while <span class="m" data-tex="A^TB^T">A^TB^T</span> is 3 × 3. <span class="m" data-tex="A^TA">A^TA</span> is always symmetric, which is why it keeps appearing in chapters 10–11 (projection, least squares) and 14 (symmetric matrices).</p>
+  <p class="say">In words: transposing swaps rows and columns: row i of A becomes column i of <span class="m" data-tex="A^T">A^T</span>. Flipping a product flips the order, <span class="m" data-tex="(AB)^T = B^TA^T">(AB)^T = B^TA^T</span>. Why: entry (i, j) of <span class="m" data-tex="(AB)^T">(AB)^T</span> = entry (j, i) of AB = (row j of A) · (column i of B) = (row i of <span class="m" data-tex="B^T">B^T</span>) · (column j of <span class="m" data-tex="A^T">A^T</span>) = entry (i, j) of <span class="m" data-tex="B^TA^T">B^TA^T</span>; the sizes agree: if A is 2 × 3 and B is 3 × 2, AB is 2 × 2 and so is <span class="m" data-tex="B^TA^T">B^TA^T</span> = (2 × 3)(3 × 2), while <span class="m" data-tex="A^TB^T">A^TB^T</span> is 3 × 3. <span class="m" data-tex="A^TA">A^TA</span> is always symmetric, which is why it keeps appearing in chapters 10–11 (projection, least squares) and 14 (symmetric matrices).</p>
   <div class="ex"><p class="tag">WORKED EXAMPLES</p>
     <ol>
       <li><span class="m" data-tex="A = [1\ 2\ 3;\ 4\ 5\ 6]">A = [1\ 2\ 3;\ 4\ 5\ 6]</span> → <span class="m" data-tex="A^T = [1\ 4;\ 2\ 5;\ 3\ 6]">A^T = [1\ 4;\ 2\ 5;\ 3\ 6]</span> (2 × 3 → 3 × 2).</li>
@@ -361,15 +363,15 @@
     <div class="read tex" id="r8" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\begin{bmatrix} \Co{c_{k+1}} \\ \Cg{s_{k+1}} \end{bmatrix} = \underbrace{\begin{bmatrix} 0.95 & 0.03 \\ 0.05 & 0.97 \end{bmatrix}}_{M}\begin{bmatrix} \Co{c_k} \\ \Cg{s_k} \end{bmatrix}, \qquad \mathbf x_k = M^k\,\mathbf x_0"></div>
-  <p class="say">In words: the first column of M, (0.95, 0.05), says where one city resident is a year later; the second column, (0.03, 0.97), where a suburban resident goes. <span class="m" data-tex="M\mathbf x_k">M\mathbf x_k</span> mixes these two columns by the current populations (section 2!). The same M is applied every year, so after k years the state is <span class="m" data-tex="M^k\mathbf x_0">M^k\mathbf x_0</span>, and it approaches the state with <span class="m" data-tex="M\mathbf x = \mathbf x">M\mathbf x = \mathbf x</span>, (375, 625). Why it must go there, and why the remaining gap shrinks by a factor 0.92 each year, is explained by the eigenvalues of chapter 13.</p>
+  <p class="say">In words: the first column of M, (0.95, 0.05), says where one city resident is a year later; the second column, (0.03, 0.97), where a suburban resident goes. <span class="m" data-tex="M\mathbf x_k">M\mathbf x_k</span> mixes these two columns by the current populations (section 2!). The same M is applied every year, so after k years the state is <span class="m" data-tex="M^k\mathbf x_0">M^k\mathbf x_0</span>, and it approaches the state with <span class="m" data-tex="M\mathbf x = \mathbf x">M\mathbf x = \mathbf x</span>, (375, 625). With the total 1000, <span class="m" data-tex="c_{k+1} = 0.95c_k + 0.03(1000 - c_k) = 30 + 0.92c_k">c_{k+1} = 0.95c_k + 0.03(1000 - c_k) = 30 + 0.92c_k</span>, so <span class="m" data-tex="c_{k+1} - 375 = 0.92\,(c_k - 375)">c_{k+1} - 375 = 0.92\,(c_k - 375)</span>: the gap from 375 shrinks by 0.92 (= 1 − 0.05 − 0.03) every year. What this is in matrix terms is explained by the eigenvalues of chapter 13.</p>
   <div class="ex"><p class="tag">WORKED EXAMPLES</p>
     <ol>
       <li><span class="m" data-tex="\mathbf x_1 = (0.95\cdot600 + 0.03\cdot400,\ 0.05\cdot600 + 0.97\cdot400) = (582, 418)">\mathbf x_1 = (0.95\cdot600 + 0.03\cdot400,\ 0.05\cdot600 + 0.97\cdot400) = (582, 418)</span>, <span class="m" data-tex="\mathbf x_2 = (565.44, 434.56)">\mathbf x_2 = (565.44, 434.56)</span>.</li>
       <li><span class="m" data-tex="\mathbf x_{10} \approx (472.74, 527.26)">\mathbf x_{10} \approx (472.74, 527.26)</span>, <span class="m" data-tex="\mathbf x_{50} \approx (378.48, 621.52)">\mathbf x_{50} \approx (378.48, 621.52)</span>.</li>
-      <li>Steady state: <span class="m" data-tex="0.95c + 0.03s = c">0.95c + 0.03s = c</span> → <span class="m" data-tex="0.03s = 0.05c">0.03s = 0.05c</span>, with <span class="m" data-tex="c + s = 1000">c + s = 1000</span> → <span class="m" data-tex="(c, s) = (375, 625)">(c, s) = (375, 625)</span>.</li>
+      <li>Steady state: <span class="m" data-tex="0.95c + 0.03s = c">0.95c + 0.03s = c</span> → <span class="m" data-tex="0.03s = 0.05c">0.03s = 0.05c</span> → <span class="m" data-tex="s = \tfrac53 c">s = \tfrac53 c</span>. Put into <span class="m" data-tex="c + s = 1000">c + s = 1000</span>: <span class="m" data-tex="\tfrac83 c = 1000">\tfrac83 c = 1000</span> → <span class="m" data-tex="(c, s) = (375, 625)">(c, s) = (375, 625)</span>. (The second row gives the same equation <span class="m" data-tex="0.05c = 0.03s">0.05c = 0.03s</span>.)</li>
     </ol></div>
   <p class="ref">Read more: <b>ULA §2.5</b> (discrete dynamical systems), <b>ULA §4.5</b> (Markov chains), <b>MIT 18.06 Lecture 24</b> (Markov matrices).</p>
-  <p class="key"><b>One line to remember.</b> <span class="m" data-tex="\mathbf x_{k+1} = M\mathbf x_k">\mathbf x_{k+1} = M\mathbf x_k</span> → <span class="m" data-tex="\mathbf x_k = M^k\mathbf x_0">\mathbf x_k = M^k\mathbf x_0</span>. With columns adding to 1 the total is conserved, and the state settles where <span class="m" data-tex="M\mathbf x = \mathbf x">M\mathbf x = \mathbf x</span>.</p>
+  <p class="key"><b>One line to remember.</b> <span class="m" data-tex="\mathbf x_{k+1} = M\mathbf x_k">\mathbf x_{k+1} = M\mathbf x_k</span> → <span class="m" data-tex="\mathbf x_k = M^k\mathbf x_0">\mathbf x_k = M^k\mathbf x_0</span>. With columns adding to 1 the total is conserved, and when every entry is positive, as here, the state settles where <span class="m" data-tex="M\mathbf x = \mathbf x">M\mathbf x = \mathbf x</span>.</p>
 </section>
 
 <!-- 9 -->
@@ -399,7 +401,7 @@
     <li>Writing a linear combination as Ax, or finding x with Ax = b.</li>
     <li>Writing rotations, reflections and shears as matrices and composing them (mind the order!).</li>
     <li>Examples of AB ≠ BA, finding the matrices that commute with A, rules for the transpose.</li>
-    <li>A few steps with a migration (Markov) matrix, and its steady state.</li>
+    <li>A few steps with a migration matrix, and its steady state.</li>
   </ul></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: which products are defined, and computing them</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
     <p class="q"><b>E1.</b> With <span class="m" data-tex="A = [1\ 0\ 2;\ {-1}\ 3\ 1]">A = [1\ 0\ 2;\ {-1}\ 3\ 1]</span>, <span class="m" data-tex="B = [3\ 1;\ 2\ 1;\ 1\ 0]">B = [3\ 1;\ 2\ 1;\ 1\ 0]</span> and <span class="m" data-tex="C = [1\ 1;\ 0\ 2]">C = [1\ 1;\ 0\ 2]</span>:</p>
@@ -437,29 +439,32 @@
     <details><summary>Show the solution</summary><ol class="stepsol">
       <li><span class="m" data-tex="A^TA = [2\ 2;\ 2\ 5]">A^TA = [2\ 2;\ 2\ 5]</span> (2 × 2) and <span class="m" data-tex="AA^T = [5\ 2\ 1;\ 2\ 1\ 0;\ 1\ 0\ 1]">AA^T = [5\ 2\ 1;\ 2\ 1\ 0;\ 1\ 0\ 1]</span> (3 × 3).</li>
       <li><span class="m" data-tex="(A^TA)^T = A^T(A^T)^T = A^TA">(A^TA)^T = A^T(A^T)^T = A^TA</span>: unchanged by transposing, hence symmetric.</li>
-    </ol><p class="pitfall"><b>Common mistake</b> Writing <span class="m" data-tex="(A^TA)^T = A^TA^T">(A^TA)^T = A^TA^T</span> with the order kept. Transposing a product reverses the order.</p></details></div>
+    </ol><p class="pitfall"><b>Common mistake</b> Keeping the order and writing <span class="m" data-tex="(A^TA)^T = (A^T)^TA^T = AA^T">(A^TA)^T = (A^T)^TA^T = AA^T</span>. Transposing a product reverses the order.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: a transition matrix and its steady state</span><span class="chip lvl">★★</span><span class="chip">about 10 min</span></p>
     <p class="q"><b>E6.</b> Customers of two carriers X and Y move each year: 90% of X's stay and 10% go to Y; 80% of Y's stay and 20% go to X. The current shares are (0.5, 0.5).</p>
     <ol class="parts"><li>Write the transition matrix M.</li><li>Find the shares after 1 and 2 years.</li><li>Find the steady state.</li></ol>
     <details><summary>Show the solution</summary><ol class="stepsol">
       <li>Columns = where customers start: <span class="m" data-tex="M = [0.9\ 0.2;\ 0.1\ 0.8]">M = [0.9\ 0.2;\ 0.1\ 0.8]</span> (each column adds to 1).</li>
       <li><span class="m" data-tex="\mathbf x_1 = M(0.5, 0.5) = (0.55, 0.45)">\mathbf x_1 = M(0.5, 0.5) = (0.55, 0.45)</span> and <span class="m" data-tex="\mathbf x_2 = M\mathbf x_1 = (0.585, 0.415)">\mathbf x_2 = M\mathbf x_1 = (0.585, 0.415)</span>.</li>
-      <li><span class="m" data-tex="M\mathbf x = \mathbf x">M\mathbf x = \mathbf x</span>: <span class="m" data-tex="0.9p + 0.2q = p">0.9p + 0.2q = p</span> → <span class="m" data-tex="0.2q = 0.1p">0.2q = 0.1p</span> → <span class="m" data-tex="p = 2q">p = 2q</span>; with <span class="m" data-tex="p + q = 1">p + q = 1</span>, <span class="m" data-tex="(p, q) = (2/3, 1/3)">(p, q) = (2/3, 1/3)</span>.</li>
+      <li>Call the steady shares <span class="m" data-tex="(p, q)">(p, q)</span> (X and Y). <span class="m" data-tex="M\mathbf x = \mathbf x">M\mathbf x = \mathbf x</span>: <span class="m" data-tex="0.9p + 0.2q = p">0.9p + 0.2q = p</span> → <span class="m" data-tex="0.2q = 0.1p">0.2q = 0.1p</span> → <span class="m" data-tex="p = 2q">p = 2q</span>; with <span class="m" data-tex="p + q = 1">p + q = 1</span>, <span class="m" data-tex="(p, q) = (2/3, 1/3)">(p, q) = (2/3, 1/3)</span>.</li>
     </ol><p class="pitfall"><b>Common mistake</b> Swapping rows and columns (making the rows add to 1). Here the columns are the starting points, so that <span class="m" data-tex="M\mathbf x_k">M\mathbf x_k</span> is the next year.</p></details></div>
 </section>
 
 <!-- 11 -->
 <section id="sm">
   <h2 data-short="MATLAB practice"><span class="no">11</span>MATLAB practice</h2>
-  <p class="note">UMD MATH 240 uses MATLAB in every section. Copy the code below into MATLAB. The expected values were checked by doing the same calculation in Python (tools/ch02_numbers.py); MATLAB itself was not available here, so check the plots yourself.</p>
+  <p class="note">Copy the code below into MATLAB. The expected values were checked by doing the same calculation in Python. Check the plots yourself.</p>
   <div class="prob"><p class="q"><b>M1.</b> <b class="qt">Ax as a combination of columns</b> Compare MATLAB's product with mixing the columns by hand.</p>
     <div class="codebox"><pre>A = [1 2 -1; 2 0 1];  x = [2; 1; 1];
 y1 = A*x                                          % matrix product
 y2 = x(1)*A(:,1) + x(2)*A(:,2) + x(3)*A(:,3)      % mixing columns
 z  = A*[1; -1.5; -2]                              % an x giving 0</pre></div>
-    <details><summary>Expected results</summary><p class="mlout">y1 = 3 5
-y2 = 3 5
-z = 0 0</p></details></div>
+    <details><summary>Expected results</summary><p class="mlout">y1 = 3
+     5
+y2 = 3
+     5
+z = 0
+    0</p></details></div>
   <div class="prob"><p class="q"><b>M2.</b> <b class="qt">AB versus BA, a moved square</b> Compose a rotation and a shear in both orders and draw the unit square.</p>
     <div class="codebox"><pre>R = [0 -1; 1 0];  S = [1 1; 0 1];
 RS = R*S, SR = S*R                     % different orders, different matrices
@@ -478,10 +483,14 @@ for k = 1:50
 end
 x
 y = M^50 * [600; 400]           % the same answer
-v = null(M - eye(2));  v = v / sum(v) * 1000    % Mx = x with total 1000</pre></div>
-    <details><summary>Expected results</summary><p class="mlout">x = 378.4800  621.5200   (to two decimals)
-y = 378.4800  621.5200
-v = 375  625</p></details></div>
+v = null(M - eye(2));                % the direction with (M − I)v = 0, i.e. Mv = v
+v = v / sum(v) * 1000              % scale to total 1000</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">x = 378.4800
+    621.5200
+y = 378.4800
+    621.5200
+v = 375.0000
+    625.0000</p><p>MATLAB shows four decimals (the exact value is 378.47996…).</p></details></div>
 </section>
 
 <!-- 12 -->
@@ -515,7 +524,7 @@ v = 375  625</p></details></div>
       <tr><td>I</td><td>identity matrix</td><td>moves nothing</td></tr>
       <tr><td><span class="m" data-tex="A^T">A^T</span></td><td>transpose</td><td>rows ↔ columns</td></tr>
       <tr><td><span class="m" data-tex="S = S^T">S = S^T</span></td><td>symmetric matrix</td><td>mirror symmetric across the diagonal</td></tr>
-      <tr><td>D, U, L</td><td>diagonal, upper / lower triangular</td><td>zeros off the diagonal, below it, above it</td></tr>
+      <tr><td>diagonal, triangular</td><td>diagonal, upper / lower triangular</td><td>zeros off the diagonal, below it, above it</td></tr>
       <tr><td>M</td><td>transition (migration) matrix</td><td>columns = where each starting group goes, adding to 1</td></tr>
       <tr><td>Mx = x</td><td>steady state</td><td>a state that no longer changes</td></tr>
     </tbody>

@@ -75,7 +75,7 @@ function onBoxClick(f, getBoxes, pick) {
   });
   function upd() {
     const [i, j] = sel, ij = "_{" + (i + 1) + (j + 1) + "}", a = A[i][j], b = B[i][j], r = res()[i][j];
-    const parts = [{ tex: "a" + ij + " = " + numTex(a) + (op === "scale" ? "" : ",\\quad b" + ij + " = " + numTex(b)) }, "  ", tr(`(${i + 1}행, ${j + 1}열)`, `(row ${i + 1}, column ${j + 1})`), { br: true }];
+    const parts = [{ tex: "a" + ij + " = " + numTex(a) + (op === "scale" ? "" : ",\\quad b" + ij + " = " + numTex(b)) }, "  ", tr(`(row ${i + 1}, column ${j + 1})`, `(row ${i + 1}, column ${j + 1})`), { br: true }];
     if (op === "sum") parts.push({ tex: "(A + B)" + ij + " = " + numTex(a) + " + (" + numTex(b) + ") = " + numTex(r) });
     else if (op === "diff") parts.push({ tex: "(A - B)" + ij + " = " + numTex(a) + " - (" + numTex(b) + ") = " + numTex(r) });
     else parts.push({ tex: "(cA)" + ij + " = " + numTex(C) + "\\cdot(" + numTex(a) + ") = " + numTex(r) });
@@ -122,7 +122,7 @@ function onBoxClick(f, getBoxes, pick) {
 /* ---------- §2 유도 띠 / derivation strip ---------- */
 (function () {
   const A = [[2, -1], [1, 1]];
-  // ① matrix × x, 행마다 / matrix times x, row by row
+  // ① matrix × x, row마다 / matrix times x, row by row
   fig("d2a", HS, (ctx, w, h, c) => {
     const cw = Math.min(40, w / 7.5), ch = Math.min(38, h / 5.2), x0 = w / 2 - 2.6 * cw, y0 = h / 2 - ch;
     drawTable(ctx, c, A, { x: x0, y: y0, cw, ch, fs: 15 });
@@ -162,7 +162,7 @@ function onBoxClick(f, getBoxes, pick) {
   }, { xr: [-0.8, 4.8], yr: [-0.8, 3.8], hint: null });
 })();
 
-/* ---------- §3 행으로: level line / by rows: level lines ---------- */
+/* ---------- §3 row로: level line / by rows: level lines ---------- */
 (function () {
   const r1 = [2, -1], r2 = [1, 1];
   let X = [2, 1];
@@ -321,7 +321,7 @@ function onBoxClick(f, getBoxes, pick) {
   upd();
 })();
 
-/* ---------- §6 행 × column 칸 찾기 / entry finder ---------- */
+/* ---------- §6 row × column 칸 찾기 / entry finder ---------- */
 (function () {
   const A = [[1, 0, 2], [-1, 3, 1]], B = [[3, 1], [2, 1], [1, 0]];
   let ord = "AB", sel = [1, 0], boxes = [];
@@ -347,7 +347,7 @@ function onBoxClick(f, getBoxes, pick) {
     let s = 0;
     for (let k = 0; k < n; k++) { terms.push("\\Cb{" + (L[i][k] < 0 ? "(" + numTex(L[i][k]) + ")" : numTex(L[i][k])) + "}\\cdot\\Cg{" + (R[k][j] < 0 ? "(" + numTex(R[k][j]) + ")" : numTex(R[k][j])) + "}"); s += L[i][k] * R[k][j]; }
     readMix("r6", [{ tex: "(" + ord + ")" + ij + " = " + terms.join(" + ") + " = " + numTex(s) }, { br: true },
-      tr(`${ord === "AB" ? "A" : "B"}의 ${i + 1}번째 행 (파랑) · ${ord === "AB" ? "B" : "A"}의 ${j + 1}번째 column (초록). `, `Row ${i + 1} of ${ord === "AB" ? "A" : "B"} (blue) · column ${j + 1} of ${ord === "AB" ? "B" : "A"} (green). `) +
+      tr(`${ord === "AB" ? "A" : "B"}의 ${i + 1}번째 row (파랑) · ${ord === "AB" ? "B" : "A"}의 ${j + 1}번째 column (초록). `, `Row ${i + 1} of ${ord === "AB" ? "A" : "B"} (blue) · column ${j + 1} of ${ord === "AB" ? "B" : "A"} (green). `) +
       (ord === "AB" ? tr("(2 × 3)(3 × 2) = 2 × 2", "(2 × 3)(3 × 2) = 2 × 2") : tr("(3 × 2)(2 × 3) = 3 × 3", "(3 × 2)(2 × 3) = 3 × 3"))]);
   }
   onBoxClick(f, () => boxes, bx => { sel = [bx.i, bx.j]; paint(f); upd(); });
@@ -380,7 +380,7 @@ function onBoxClick(f, getBoxes, pick) {
   function upd() {
     const A = MATS[key], At = trans(A), same = JSON.stringify(A) === JSON.stringify(At);
     readMix("r7", [{ tex: "A = " + texMat(A) + ",\\qquad A^T = " + texMat(At) }, { br: true },
-      same ? tr("뒤집어도 그대로: symmetric.", "Unchanged by the flip: symmetric.") : key === "tri" ? tr("위쪽 삼각형 (upper triangular)의 transpose는 아래쪽 삼각형 (lower triangular).", "The transpose of an upper triangular matrix is lower triangular.") : tr("2 × 3의 transpose는 3 × 2: 행이 column이 됩니다.", "The transpose of a 2 × 3 matrix is 3 × 2: rows become columns.")]);
+      same ? tr("뒤집어도 그대로: symmetric.", "Unchanged by the flip: symmetric.") : key === "tri" ? tr("위쪽 삼각형 (upper triangular)의 transpose는 아래쪽 삼각형 (lower triangular).", "The transpose of an upper triangular matrix is lower triangular.") : tr("2 × 3의 transpose는 3 × 2: row가 column이 됩니다.", "The transpose of a 2 × 3 matrix is 3 × 2: rows become columns.")]);
   }
   const setT = v => { T = v; setVal("i7t", v); setOut("o7t", v); paint(f); };
   bindSeg("i7s", v => { key = v; paint(f); upd(); });
@@ -412,8 +412,9 @@ function onBoxClick(f, getBoxes, pick) {
   });
   function upd() {
     const S = series(), x = S[K], c0 = X0[key][0], gap = c0 - 375;
-    readMix("r8", [{ tex: "\\mathbf x_{" + K + "} = M^{" + K + "}\\mathbf x_0 = (\\Co{" + numTex(x[0], 2) + "},\\ \\Cg{" + numTex(x[1], 2) + "}),\\qquad \\text{sum} = " + numTex(x[0] + x[1], 2) }, { br: true },
-      tr("식으로: ", "As a formula: "), { tex: "\\mathbf x_k = (375,\\ 625) + (" + numTex(gap) + ")\\,(0.92)^k\\,(1,\\ -1)" }, tr(" (0.92 = M의 다른 eigenvalue, 13장)", " (0.92 = the other eigenvalue of M, chapter 13)")]);
+    const ex2 = v => Math.abs(v * 100 - Math.round(v * 100)) < 1e-6;
+    readMix("r8", [{ tex: "\\mathbf x_{" + K + "} = M^{" + K + "}\\mathbf x_0 " + (ex2(x[0]) && ex2(x[1]) ? "=" : "\\approx") + " (\\Co{" + numTex(x[0], 2) + "},\\ \\Cg{" + numTex(x[1], 2) + "}),\\qquad \\text{sum} = " + numTex(Math.round(x[0] + x[1])) }, { br: true },
+      tr("식으로: ", "As a formula: "), { tex: "\\mathbf x_k = (375,\\ 625) + (" + numTex(gap) + ")\\,(0.92)^k\\,(1,\\ -1)" }, tr(" (0.92 = 1 − 0.05 − 0.03, 13장 eigenvalue)", " (0.92 = 1 − 0.05 − 0.03, an eigenvalue in chapter 13)")]);
   }
   bindSeg("i8s", v => { key = v; paint(f); upd(); });
   bindRange("i8k", "o8k", v => fx(v, 0), v => { K = v; paint(f); upd(); });

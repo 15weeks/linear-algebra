@@ -266,8 +266,8 @@ function drawTable(ctx, c, M, o) {
   const NODES = [
     ["A⁻¹ 있음 (1절)", "A⁻¹ exists (§1)"], ["RREF = I (4절)", "RREF = I (§4)"], ["pivot n개", "n pivots"],
     ["Ax = 0이면 x = 0 (4장)", "Ax = 0 only if x = 0 (ch. 4)"], ["모든 b에 Ax = b의 해", "Ax = b solvable for all b"],
-    ["평면을 납작하게 안 함", "does not flatten the plane"], ["det A ≠ 0 (5장)", "det A ≠ 0 (ch. 5)"],
-    ["column 독립 (8장)", "independent columns (ch. 8)"], ["Aᵀ invertible (6절)", "Aᵀ invertible (§6)"], ["E들의 곱 (3절)", "a product of E's (§3)"]
+    ["평면을 납작하게 안 함", "does not flatten the plane"], ["ad − bc ≠ 0 (5장)", "ad − bc ≠ 0 (ch. 5)"],
+    ["column이 independent (8장)", "independent columns (ch. 8)"], ["Aᵀ invertible (6절)", "Aᵀ invertible (§6)"], ["E들의 곱 (3절)", "a product of E's (§3)"]
   ];
   const narrow = w => w < 660;
   const f = fig("cv7", w => (narrow(w) ? 330 : Math.round(Math.min(400, Math.max(330, w * 0.42)))), (ctx, w, h, c) => {

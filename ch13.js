@@ -6,6 +6,10 @@
 
 const H2 = w => Math.round(Math.min(460, Math.max(300, w * 0.62)));   // 평면 그림 높이 / plane-figure height
 const H2s = w => Math.round(Math.min(330, Math.max(240, w * 0.86)));  // 나란한 두 그림 / two side-by-side figures
+// 반올림했으면 ≈, 아니면 = / '≈' when the shown value is rounded, '=' otherwise
+const isRound = (v, d) => Math.abs(v * 10 ** d - Math.round(v * 10 ** d)) < 1e-6;
+const eqV = (vs, d) => ([vs].flat(2).every(v => isRound(v, d)) ? " = " : " \\approx ");
+const abt = (v, d) => (isRound(v, d) ? "" : tr("약 ", "about "));
 const HG = w => Math.round(Math.min(360, Math.max(240, w * 0.5)));    // 함수 그래프 / function graph
 const H3 = w => Math.round(Math.min(470, Math.max(300, w * 0.64)));   // 3D 그림 높이 / 3D figure height
 const HS = w => Math.round(Math.min(230, Math.max(180, w * 0.86)));   // 유도 띠 그림 높이 / derivation-strip picture height
@@ -70,9 +74,9 @@ const ticks = (a, b, st) => { const out = []; for (let t = Math.ceil(a / st) * s
     drag: (i, x, y) => { if (Math.hypot(x, y) < 1e-6) return; TH = ((Math.atan2(y, x) / DEG) + 360) % 360; setVal("i1t", TH); setOut("o1t", TH, 1); upd(); }
   }));
   function upd() {
-    const st = state(), parts = [{ tex: "\\mathbf v = " + vecTex(st.u) + ",\\quad A\\mathbf v = " + vecTex(st.Au) }, { br: true }];
-    if (st.par) parts.push(tr("나란합니다! v는 eigenvector, ", "Parallel! v is an eigenvector, "), { tex: "\\lambda = " + numTex(st.lam, 2) });
-    else parts.push(tr("Av는 v에서 " + fx(st.phi, 1) + "° 돌아가 있습니다: eigenvector가 아님.", "Av is turned by " + fx(st.phi, 1) + "° from v: not an eigenvector."));
+    const st = state(), parts = [{ tex: "\\mathbf v" + eqV(st.u, 2) + vecTex(st.u) + ",\\quad A\\mathbf v" + eqV(st.Au, 2) + vecTex(st.Au) }, { br: true }];
+    if (st.par) parts.push(tr("나란합니다! v는 eigenvector, ", "Parallel! v is an eigenvector, "), { tex: "\\lambda" + eqV(st.lam, 2) + numTex(st.lam, 2) });
+    else parts.push(tr("Av는 v에서 " + abt(st.phi, 1) + fx(st.phi, 1) + "° 돌아가 있습니다: eigenvector가 아님.", "Av is turned by " + abt(st.phi, 1) + fx(st.phi, 1) + "° from v: not an eigenvector."));
     readMix("r1", parts);
   }
   const range = bindRange("i1t", "o1t", v => fx(v, 1), v => { TH = v; f.repaint(); upd(); });
@@ -113,9 +117,9 @@ const ticks = (a, b, st) => { const out = []; for (let t = Math.ceil(a / st) * s
     P.grid(1, { alpha: 0.6 }); P.axes({ ticks: 0, labels: false });
     const a = [0.5, 2], b = [1, -0.5];   // λ = 3.5: A − λI의 두 column / the two columns of A − λI
     P.poly([[0, 0], a, V2.add(a, b), b], { fill: c.sig, alpha: 0.25, stroke: c.sig, lw: 1.2 });
-    P.label(V2.add(a, b), "λ = 3.5: area 2.25", { color: c.sig, size: 11.5, dx: 4, dy: -6 });
+    P.label(V2.add(a, b), tr("λ = 3.5: 넓이 2.25", "λ = 3.5: area 2.25"), { color: c.sig, size: 11.5, dx: 4, dy: -6 });
     P.seg([-1, 2], [1, -2], { color: c.vio, lw: 3.4 });
-    P.label([-1, 2], "λ = 5: area 0", { color: c.vio, size: 11.5, dx: 6, dy: 4 });
+    P.label([-1, 2], tr("λ = 5: 넓이 0", "λ = 5: area 0"), { color: c.vio, size: 11.5, dx: 6, dy: 4 });
   }, { xr: [-1.6, 2.4], yr: [-2.3, 2.6], hint: null });
   graphFig("d2d", HS, (ctx, c, box) => {
     const { X, Y } = axes(ctx, c, box, [0, 7], [-3, 10], { xt: [1, 2, 3, 4, 5, 6], yt: [5, 10], cross: true, xlabel: "λ", xit: true });
@@ -143,7 +147,7 @@ const ticks = (a, b, st) => { const out = []; for (let t = Math.ceil(a / st) * s
   });
   function upd() {
     const M = [[4 - L, 1], [2, 3 - L]], d = det2(M);
-    readMix("r2", [{ tex: "A - \\lambda I = " + texMat(M, { d: 2 }) + ",\\quad \\det(A - \\lambda I) = \\lambda^2 - 7\\lambda + 10 = " + numTex(d, 3) }, { br: true },
+    readMix("r2", [{ tex: "A - \\lambda I = " + texMat(M, { d: 2 }) + ",\\quad \\det(A - \\lambda I) = \\lambda^2 - 7\\lambda + 10" + eqV(d, 3) + numTex(d, 3) }, { br: true },
       Math.abs(d) < 0.03 ? tr("det = 0: 평면이 직선으로 납작해지고 보라 방향이 0으로 갑니다. 이 λ는 eigenvalue.", "det = 0: the plane flattens onto a line and the violet direction goes to 0. This λ is an eigenvalue.") : tr("det ≠ 0: A − λI는 inverse가 있어 0으로 가는 vector는 0뿐. eigenvalue가 아님.", "det ≠ 0: A − λI is invertible, so only 0 goes to 0. Not an eigenvalue.")]);
   }
   const range = bindRange("i2l", "o2l", v => fx(v, 2), v => { L = v; fa.repaint(); paint(fb); upd(); });
@@ -172,7 +176,7 @@ const ticks = (a, b, st) => { const out = []; for (let t = Math.ceil(a / st) * s
   });
   function upd() {
     const p = PRE[cur], l = clamp(L, p.xr[0], p.xr[1]);
-    readMix("r3", [{ tex: p.tex + ",\\qquad p(" + numTex(l, 2) + ") = " + numTex(p.f(l), 3) }, { br: true },
+    readMix("r3", [{ tex: p.tex + ",\\qquad p(" + numTex(l, 2) + ")" + eqV(p.f(l), 3) + numTex(p.f(l), 3) }, { br: true },
       cur === "rot" ? tr("그래프가 λ축에 닿지 않습니다: 실수 eigenvalue 없음.", "The graph never touches the λ axis: no real eigenvalue.") : cur === "shear" ? tr("그래프가 λ = 1에서 축에 접합니다: 근이 두 번 겹침.", "The graph just touches the axis at λ = 1: a double root.") : tr("보라 점이 근 = eigenvalue입니다.", "The violet dots are the roots = the eigenvalues.")]);
   }
   bindSeg("i3s", v => { cur = v; paint(g); upd(); });
@@ -202,9 +206,9 @@ const ticks = (a, b, st) => { const out = []; for (let t = Math.ceil(a / st) * s
   function upd() {
     const v = V3.add(V3.mul([-1, 1, 0], s), V3.mul([-1, 0, 1], t)), Av = M3(v), w = V3.add(u, v), Aw = M3(w);
     const cosw = V3.len(w) > 1e-9 ? V3.dot(w, Aw) / (V3.len(w) * V3.len(Aw)) : 1;
-    readMix("r4", [{ tex: "\\Cg{\\mathbf v} = " + vecTex(v) + ",\\ A\\mathbf v = " + vecTex(Av) + " = 2\\Cg{\\mathbf v};\\quad \\Co{\\mathbf u} = " + vecTex(u) + ",\\ A\\mathbf u = 5\\Co{\\mathbf u}" }, { br: true },
-      { tex: "\\mathbf w = \\mathbf u + \\mathbf v = " + vecTex(w) + ",\\quad A\\mathbf w = 5\\mathbf u + 2\\mathbf v = \\Cr{" + vecTex(Aw) + "}" }, " ",
-      tr("w와 Aw 사이의 각 " + fx(Math.acos(clamp(cosw, -1, 1)) / DEG, 1) + "°: w는 eigenvector가 아닙니다.", "angle between w and Aw: " + fx(Math.acos(clamp(cosw, -1, 1)) / DEG, 1) + "°, so w is not an eigenvector.")]);
+    readMix("r4", [{ tex: "\\Cg{\\mathbf v}" + eqV(v, 2) + vecTex(v) + ",\\ A\\mathbf v" + eqV(Av, 2) + vecTex(Av) + " = 2\\Cg{\\mathbf v};\\quad \\Co{\\mathbf u} = " + vecTex(u) + ",\\ A\\mathbf u = 5\\Co{\\mathbf u}" }, { br: true },
+      { tex: "\\mathbf w = \\mathbf u + \\mathbf v" + eqV(w, 2) + vecTex(w) + ",\\quad A\\mathbf w = 5\\mathbf u + 2\\mathbf v" + eqV(Aw, 2) + "\\Cr{" + vecTex(Aw) + "}" }, " ",
+      V3.len(v) < 1e-9 ? tr("v = 0이면 w = u: w는 eigenvector입니다 (λ = 5).", "With v = 0, w = u: w is an eigenvector (λ = 5).") : tr("w와 Aw 사이의 각 " + abt(Math.acos(clamp(cosw, -1, 1)) / DEG, 1) + fx(Math.acos(clamp(cosw, -1, 1)) / DEG, 1) + "°: w는 eigenvector가 아닙니다.", "angle between w and Aw: " + abt(Math.acos(clamp(cosw, -1, 1)) / DEG, 1) + fx(Math.acos(clamp(cosw, -1, 1)) / DEG, 1) + "°, so w is not an eigenvector.")]);
   }
   bindRange("i4s", "o4s", v => fx(v, 2), v => { s = v; f.repaint(); upd(); });
   bindRange("i4t", "o4t", v => fx(v, 2), v => { t = v; f.repaint(); upd(); });
@@ -227,7 +231,7 @@ const ticks = (a, b, st) => { const out = []; for (let t = Math.ceil(a / st) * s
   }, { xr: [-4.5, 4.5], yr: [-4.5, 4.5] });
   function upd() {
     const a = R * Math.cos(TH * DEG), b = R * Math.sin(TH * DEG);
-    const parts = [{ tex: "\\lambda = " + numTex(R, 2) + "(\\cos " + fx(TH, 0) + "^\\circ \\pm i\\sin " + fx(TH, 0) + "^\\circ) = " + numTex(a, 3) + " \\pm " + numTex(Math.abs(b), 3) + "\\,i,\\quad |\\lambda| = " + numTex(R, 2) }, { br: true }];
+    const parts = [{ tex: "\\lambda = " + numTex(R, 2) + "(\\cos " + fx(TH, 0) + "^\\circ \\pm i\\sin " + fx(TH, 0) + "^\\circ)" + eqV([a, b], 3) + numTex(a, 3) + " \\pm " + numTex(Math.abs(b), 3) + "\\,i,\\quad |\\lambda| = " + numTex(R, 2) }, { br: true }];
     if (TH === 0 || TH === 180) parts.push(tr("θ = " + TH + "°: imaginary part가 0, 실수 eigenvalue (모든 방향이 eigenvector).", "θ = " + TH + "°: no imaginary part, real eigenvalue (every direction is an eigenvector)."));
     else parts.push(R > 1.0001 ? tr("|λ| > 1: 바깥으로 도는 나선.", "|λ| > 1: a spiral outward.") : R < 0.9999 ? tr("|λ| < 1: 안으로 도는 나선.", "|λ| < 1: a spiral inward.") : tr("|λ| = 1: 원을 따라 돌기만.", "|λ| = 1: just turning around a circle."));
     readMix("r5", parts);
@@ -286,8 +290,8 @@ const ticks = (a, b, st) => { const out = []; for (let t = Math.ceil(a / st) * s
     (on, sx, sy) => { const [t, d] = inv(sx, sy); T = clamp(snap(t, 0.5), XR[0], XR[1]); D = clamp(snap(d, 0.5), YR[0], YR[1]); paint(f); upd(); });
   function upd() {
     const disc = T * T - 4 * D, parts = [{ tex: "\\operatorname{tr} = " + numTex(T, 2) + ",\\ \\det = " + numTex(D, 2) + ":\\quad \\lambda = \\tfrac12\\big(" + numTex(T, 2) + " \\pm \\sqrt{" + numTex(disc, 2) + "}\\big)" }, { br: true }];
-    if (disc > 1e-9) { const r = Math.sqrt(disc); parts.push({ tex: "\\lambda = " + numTex((T + r) / 2, 3) + ",\\ " + numTex((T - r) / 2, 3) }, " ", D < 0 ? tr("(부호가 반대)", "(opposite signs)") : tr("(실수 둘)", "(two real)")); }
-    else if (disc < -1e-9) { const r = Math.sqrt(-disc); parts.push({ tex: "\\lambda = " + numTex(T / 2, 3) + " \\pm " + numTex(r / 2, 3) + "\\,i" }, " ", tr("(복소수: 돌리기)", "(complex: turning)")); }
+    if (disc > 1e-9) { const r = Math.sqrt(disc); parts.push({ tex: "\\lambda" + eqV([(T + r) / 2, (T - r) / 2], 3) + numTex((T + r) / 2, 3) + ",\\ " + numTex((T - r) / 2, 3) }, " ", D < 0 ? tr("(부호가 반대)", "(opposite signs)") : tr("(실수 둘)", "(two real)")); }
+    else if (disc < -1e-9) { const r = Math.sqrt(-disc); parts.push({ tex: "\\lambda" + eqV([T / 2, r / 2], 3) + numTex(T / 2, 3) + " \\pm " + numTex(r / 2, 3) + "\\,i" }, " ", tr("(복소수: 돌리기)", "(complex: turning)")); }
     else parts.push({ tex: "\\lambda = " + numTex(T / 2, 3) }, " ", tr("(두 번 겹침)", "(repeated)"));
     readMix("r6", parts);
   }
@@ -341,7 +345,7 @@ const ticks = (a, b, st) => { const out = []; for (let t = Math.ceil(a / st) * s
   });
   function upd() {
     const A = PRE[cur], E = Mx.eig2(A); let x = X0; for (let k = 0; k < 12; k++) x = mv2(A, x);
-    const parts = [{ tex: "A = " + texMat(A, { d: 2 }) + ",\\quad \\lambda_1 = " + numTex(E.l[0], 2) + ",\\ \\lambda_2 = " + numTex(E.l[1], 2) + ",\\quad \\mathbf x_{12} = " + vecTex(x, 3) }, { br: true }];
+    const parts = [{ tex: "A = " + texMat(A, { d: 2 }) + ",\\quad \\lambda_1" + eqV(E.l[0], 2) + numTex(E.l[0], 2) + ",\\ \\lambda_2" + eqV(E.l[1], 2) + numTex(E.l[1], 2) + ",\\quad \\mathbf x_{12}" + eqV(x, 3) + vecTex(x, 3) }, { br: true }];
     if (cur === "M") parts.push(tr("Markov: 합 x + y가 그대로 (지금 " + fx(X0[0] + X0[1], 2) + "), 점들이 그 합의 (0.6, 0.4) 비율로 갑니다.", "Markov: the total x + y is preserved (now " + fx(X0[0] + X0[1], 2) + "), and the points head to that total split 0.6 : 0.4."));
     else if (cur === "A5") parts.push(tr("λ₁ = 1은 그대로, λ₂ = 0.4는 사라짐: 점들이 주황 직선 위의 한 점에 멈춥니다.", "λ₁ = 1 stays, λ₂ = 0.4 fades: the points stop at one point of the orange line."));
     else parts.push(tr("λ₁ = 1.25 > 1: 점들이 주황 직선을 따라 점점 멀어집니다. 방향은 그 직선으로 모입니다.", "λ₁ = 1.25 > 1: the points run off along the orange line; their direction settles on that line."));

@@ -97,3 +97,14 @@ print("MATLAB")
 a, b = np.array([3, 1.]), np.array([1, 3.]); print("  M1 dot", a @ b, " norm", np.linalg.norm(a), " acosd", np.degrees(np.arccos(a @ b / np.linalg.norm(a) / np.linalg.norm(b))))
 a, b = np.array([1, 2, 2.]), np.array([3, 0, 3.]); p = a @ b / (a @ a) * a; print("  M2 p", p, " e", b - p, " a.e", a @ (b - p))
 P, Q_, R = np.array([1, 0, 2.]), np.array([2, 1, 1.]), np.array([0, 2, 3.]); n = np.cross(Q_ - P, R - P); print("  M3 n", n, " d", n @ P, " dist", abs(n @ P) / np.linalg.norm(n))
+
+# 학습자 검토 (2차)에서 새로 쓴 수 / numbers added in the learner review
+print("review")
+a, b = np.array([3, 1.]), np.array([1, 3.])
+print("  M1 theta2", np.degrees(np.arctan2(3, 1) - np.arctan2(1, 3)), " check", np.linalg.norm(a) * np.linalg.norm(b) * np.cos(np.arctan2(3, 1) - np.arctan2(1, 3)) - a @ b)
+n, P0 = np.array([2, -1, 3.]), np.array([1, 2, 1.]); print("  d = n.P0", n @ P0)
+n, B, P0 = np.array([1, 2, 2.]), np.array([2, 4, 4.]), np.array([2, 0, 2.]); w = B - P0
+print("  P0 on plane", n @ P0, " w", w, " c = n.w/n.n", (n @ w) / (n @ n), " foot", B - (n @ w) / (n @ n) * n, " n.B - d", n @ B - 6)
+F = np.array([6, 8.]); print("  cos alpha", F @ np.array([5, 0.]) / np.linalg.norm(F) / 5, " angle", np.degrees(np.arctan2(8, 6)))
+a = np.array([2, 1, 0.]); k = 3.; bb = np.array([1, 3, 2.])
+print("  rescale: p(a) == p(ka)", np.allclose((a @ bb) / (a @ a) * a, (k * a @ bb) / ((k * a) @ (k * a)) * (k * a)))

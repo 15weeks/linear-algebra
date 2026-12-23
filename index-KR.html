@@ -15,20 +15,20 @@
 <header class="ch-head">
   <p class="kicker">MATH240 LINEAR ALGEBRA · 차례</p>
   <h1>Linear algebra를 그림으로</h1>
-  <p class="lead">미국 대학의 linear algebra 입문 과목을 15장짜리 책으로 만든 공부 page입니다. 다루는 주제는 University of Maryland의 MATH 240 (Introduction to Linear Algebra) 강의 소개 page에 있는 주제 목록 일곱 묶음 (연립일차방정식 · determinant · 2·3차원 vector · vector space · linear transformation · eigenvalue와 eigenvector · 응용)을 15주로 나눈 것입니다. 원칙은 두 가지입니다: <b>그림이 먼저</b> (점과 vector는 끌고, 3D 그림은 돌리고, elimination은 한 단계씩 넘겨 봅니다), 그리고 <b>식은 개념에서 유도</b> (번호 붙은 단계 그림과 같은 색으로 칠한 식). 장마다 질문 → 그림 → 유도 → 쉽게 말하면 → 계산 예제 → 연습 문제 → 시험 대비 문제 → MATLAB 실습 순서입니다.</p>
+  <p class="lead">미국 대학의 linear algebra 입문 과목을 15장짜리 책으로 만든 공부 page입니다. 다루는 주제는 University of Maryland의 MATH 240 (Introduction to Linear Algebra) 강의 소개 page에 있는 주제 목록 일곱 묶음 (연립일차방정식 · determinant · 2·3차원 vector · vector space · linear transformation · eigenvalue와 eigenvector · 응용)을 15장으로 나눈 것입니다. 원칙은 두 가지입니다: <b>그림이 먼저</b> (점과 vector는 끌고, 3D 그림은 돌리고, elimination은 한 단계씩 넘겨 봅니다), 그리고 <b>식은 개념에서 유도</b> (번호 붙은 단계 그림과 같은 색으로 칠한 식). 장마다 질문 → 그림 → 유도 → 쉽게 말하면 → 계산 예제 → 연습 문제 → 시험 대비 문제 → MATLAB 실습 순서입니다.</p>
   <div class="stage mapstage" id="homeMap"></div>
 </header>
 
 <section id="plan">
   <h2 data-short="15장 계획"><span class="no">§</span>15장 계획</h2>
-  <p class="note">장 이름을 누르면 다루는 것, 목표, 주와 더 읽을 곳, MATLAB 실습, 절과 그림 목록이 펼쳐집니다.</p>
+  <p class="note">장 이름을 누르면 다루는 것, 목표, 더 읽을 곳, MATLAB 실습, 절과 그림 목록이 펼쳐집니다.</p>
   <div class="ctl"><button id="toggleAll" type="button">모두 펼치기</button></div>
   <div class="plan" id="planList"></div>
 </section>
 
 <section id="umd">
   <h2 data-short="UMD 주제와 장"><span class="no">§</span>UMD MATH 240 주제와 장</h2>
-  <p>UMD 강의 소개 page의 주제 목록 (2026-12-05 읽음)을 줄마다 어느 장에서 다루는지 적었습니다. 그 page에 따르면 모든 반이 MATLAB을 쓰므로 장마다 짧은 MATLAB 실습을 넣었습니다. UMD page는 교과서 이름을 적지 않아, 더 읽을 곳은 무료 교과서 <i>Understanding Linear Algebra</i> (David Austin, CC BY 4.0; 표의 ULA)의 절 번호와 MIT OpenCourseWare 18.06 (Gilbert Strang) 강의 video 번호로 적었습니다.</p>
+  <p>UMD 강의 소개 page의 주제 목록을 줄마다 어느 장에서 다루는지 적었습니다. 그 page에 따르면 모든 반이 MATLAB을 쓰므로 장마다 짧은 MATLAB 실습을 넣었습니다. UMD page는 교과서 이름을 적지 않아, 더 읽을 곳은 무료 교과서 <i>Understanding Linear Algebra</i> (David Austin, CC BY 4.0; 표의 ULA)의 절 번호와 MIT OpenCourseWare 18.06 (Gilbert Strang) 강의 video 번호로 적었습니다.</p>
   <div class="tbl"><table>
     <thead><tr><th>UMD 주제</th><th>세부 주제</th><th>장</th><th>ULA</th><th>MIT 18.06</th></tr></thead>
     <tbody>
@@ -61,7 +61,7 @@
     <div><h4>⑤ 계산 예제</h4><p>숫자를 넣은 계산. 모든 숫자는 <code>tools/chNN_numbers.py</code> (Python)로 다시 계산했습니다.</p></div>
     <div><h4>⑥ 기억할 한 줄</h4><p>절의 결론. 장 끝의 정리에 다시 모읍니다.</p></div>
   </div>
-  <p class="note">색 약속 (모든 장): 첫째 식·column·미지수는 주황, 둘째는 초록, 셋째는 파랑, 오른쪽 b는 빨강, 해나 특별한 vector는 보라, 결과는 검정 (어두운 화면에서는 흰색). matrix 안의 파란 테두리는 pivot, 칠한 행은 방금 바뀐 행입니다.</p>
+  <p class="note">색 약속 (모든 장): 첫째 식·column·미지수는 주황, 둘째는 초록, 셋째는 파랑, 오른쪽 b는 빨강, 해나 특별한 vector는 보라, 결과는 검정 (어두운 화면에서는 흰색). matrix 안의 파란 테두리는 pivot, 칠한 row는 방금 바뀐 row입니다.</p>
 </section>
 
 <section id="howto">

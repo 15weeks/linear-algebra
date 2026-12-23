@@ -114,3 +114,10 @@ R, piv = sp.Matrix([[1, 2, -1, 3], [2, 4, 1, 9]]).rref(); print("  M2 rref([A b]
 A = np.array(A4, float); pp = np.array([4, 0, 1.]); nn = np.array([-2, 1, 0.])
 print("  M2 A*(p + 3n) - b =", A @ (pp + 3 * nn) - np.array([3, 9.]))
 R, piv = sp.Matrix(Mc).rref(); print("  M3 null(M, 'r') =", [str(v) for v in R[:, 3]], "-> with x4 = 1: (1/4, 5/4, 3/4, 1), times 4 = (1, 5, 3, 4)")
+
+# 학습자 검토 (2026-12-23)에서 더한 단계의 숫자 / numbers of the steps added in the learner review
+import sympy as _sp
+print("review: three planes rank:", _sp.Matrix([[1, 2, -1], [2, 4, 1], [1, -1, 1]]).rank())
+_b1, _b2 = _sp.symbols("b1 b2"); _x, _z = _sp.symbols("x z")
+print("review: y = 0 particular:", _sp.solve([_x - _z - _b1, 2 * _x + _z - _b2], [_x, _z]))
+print("review: propane RREF:", _sp.Matrix([[3, 0, -1, 0], [8, 0, 0, -2], [0, 2, -2, -1]]).rref())

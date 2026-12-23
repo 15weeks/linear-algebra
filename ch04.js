@@ -21,7 +21,7 @@ const vecTexQ = v => "\\begin{bmatrix}" + v.map(qTex).join("\\\\") + "\\end{bmat
 /* ---------- 3D 평면 도구 (1장과 같은 규칙) / 3D plane helpers (same rules as chapter 1) ---------- */
 function planeCenter(n, d, R) { const k = (V3.dot(n, R) - d) / V3.dot(n, n); return V3.sub(R, V3.mul(n, k)); }
 function inPlaneDir(n) { const u = V3.unit(n); return V3.unit(Math.abs(u[2]) < 0.9 ? V3.cross(u, [0, 0, 1]) : V3.cross(u, [1, 0, 0])); }
-/* 행 [a, b, c, d]마다 평면 하나 / one plane per row [a, b, c, d]. o: R (가운데 기준점 / centre reference), half, alpha, colors, labels, names */
+/* row [a, b, c, d]마다 평면 하나 / one plane per row [a, b, c, d]. o: R (가운데 기준점 / centre reference), half, alpha, colors, labels, names */
 function drawPlanes(S, c, M, o = {}) {
   const R = o.R || [0, 0, 0], half = o.half || 1.8, cols = o.colors || IDX(c);
   M.forEach((row0, i) => {
@@ -108,7 +108,7 @@ function seg3(S, p, d, r, o) { const u = V3.unit(d); S.curve([V3.add(p, V3.mul(u
     const Y = Mx.mv(A, X), zero = V2.len(Y) < 1e-9;
     readMix("r2", [{ tex: "\\begin{bmatrix}2 & 4\\\\ 1 & 2\\end{bmatrix}" + vecTexQ(X) + " = " + vecTexQ(Y) }, "   ",
       zero ? tr("x가 null space 위에 있어 Ax = 0입니다.", "x lies in the null space, so Ax = 0.")
-           : tr("Ax는 파란 직선 (Col A) 위의 점입니다. 검은 점선을 따라 x를 옮겨도 Ax는 그대로.", "Ax is a point on the blue line (Col A). Sliding x along the black dashed line leaves Ax unchanged.")]);
+           : tr("Ax는 파란 직선 (Col A, 5절의 column space) 위의 점입니다. 검은 점선을 따라 x를 옮겨도 Ax는 그대로.", "Ax is a point on the blue line (Col A, the column space of section 5). Sliding x along the black dashed line leaves Ax unchanged.")]);
   }
   document.getElementById("b2n").addEventListener("click", () => { X = V2.mul(NU, V2.dot(X, NU)); paint(f); upd(); });
   document.getElementById("b2r").addEventListener("click", () => { X = X0.slice(); paint(f); upd(); });
@@ -253,8 +253,8 @@ function cols3(S, c) {
   function upd() {
     const gap = b[2] - b[0] - b[1], M = [[1, 0, b[0]], [0, 1, b[1]], [0, 0, gap]];
     const parts = [{ tex: texMat(M, { aug: 1, piv: [[0, 0], [1, 1]], hl: 2 }) }, "   "];
-    if (Math.abs(gap) < 1e-9) parts.push(tr("마지막 행이 0 = 0: b가 평면 위, 해 ", "Last row 0 = 0: b is on the plane; the solution is "), { tex: "\\mathbf x = (" + numTex(b[0]) + ",\\ " + numTex(b[1]) + ")" });
-    else parts.push(tr("마지막 행이 0 = " + fx(gap, 2) + ": 거짓, 해 없음. 빨간 점선의 길이가 |" + fx(gap, 2) + "|, 평면까지의 가장 짧은 (수직) 거리는 " + fx(Math.abs(gap) / Math.sqrt(3), 3) + ".", "Last row says 0 = " + fx(gap, 2) + ": false, no solution. The red dashed segment has length |" + fx(gap, 2) + "|; the shortest (perpendicular) distance to the plane is " + fx(Math.abs(gap) / Math.sqrt(3), 3) + "."));
+    if (Math.abs(gap) < 1e-9) parts.push(tr("마지막 row가 0 = 0: b가 평면 위, 해 ", "Last row 0 = 0: b is on the plane; the solution is "), { tex: "\\mathbf x = (" + numTex(b[0]) + ",\\ " + numTex(b[1]) + ")" });
+    else parts.push(tr("마지막 row가 0 = " + fx(gap, 2) + ": 거짓, 해 없음. 빨간 점선의 길이 = |" + fx(gap, 2) + "|.", "Last row says 0 = " + fx(gap, 2) + ": false, no solution. The red dashed segment has length |" + fx(gap, 2) + "|."));
     readMix("r5", parts);
   }
   ["i5a", "i5b", "i5c"].forEach((id, k) => bindRange(id, "o5" + "abc"[k], v => fx(v, 2), v => { b[k] = v; f.repaint(); upd(); }));
@@ -295,8 +295,8 @@ function cols3(S, c) {
   });
   function upd() {
     const free = n - r, parts = [];
-    parts.push({ b: tr("Ax = 0: ", "Ax = 0: ") }, free > 0 ? tr(`free variable ${free}개 → 0 아닌 해가 있습니다 (해 vector ${free}개).`, `${free} free variable${free > 1 ? "s" : ""} → nonzero solutions exist (${free} solution vector${free > 1 ? "s" : ""}).`) : tr("free variable 없음 → 해는 x = 0뿐.", "no free variable → only x = 0."), { br: true });
-    parts.push({ b: tr("모든 b에 해? ", "A solution for every b? ") }, r === m ? tr("예 (r = m: 모든 행에 pivot).", "Yes (r = m: a pivot in every row).") : tr(`아니오: 0행 ${m - r}개의 '?'가 0인 b만 해가 있습니다.`, `No: only the b that make the ${m - r} zero row${m - r > 1 ? "s'" : "'s"} '?' equal 0.`), { br: true });
+    parts.push({ b: tr("Ax = 0: ", "Ax = 0: ") }, free > 0 ? tr(`free variable ${free}개 → 0 아닌 해가 있습니다 (special solution ${free}개).`, `${free} free variable${free > 1 ? "s" : ""} → nonzero solutions exist (${free} special solution${free > 1 ? "s" : ""}).`) : tr("free variable 없음 → 해는 x = 0뿐.", "no free variable → only x = 0."), { br: true });
+    parts.push({ b: tr("모든 b에 해? ", "A solution for every b? ") }, r === m ? tr("예 (r = m: 모든 row에 pivot).", "Yes (r = m: a pivot in every row).") : tr(`아니오: zero row ${m - r}개의 '?'가 0인 b만 해가 있습니다.`, `No: only the b that make the ${m - r} zero row${m - r > 1 ? "s'" : "'s"} '?' equal 0.`), { br: true });
     parts.push({ b: tr("해가 있으면: ", "When there is a solution: ") }, r === n ? tr("하나뿐 (r = n).", "exactly one (r = n).") : tr("무수히 많음 (free variable이 있음).", "infinitely many (free variables)."));
     readMix("r6", parts);
   }

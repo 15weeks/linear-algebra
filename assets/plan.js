@@ -1,7 +1,7 @@
 /* MATH240 Linear Algebra 15장 계획. 차례 page, 왼쪽 메뉴, wiki 장 page (tools/study_import.py)가 모두 이 파일 하나에서 나온다
    MATH240 Linear Algebra 15-chapter plan. The home pages, the left menu and the wiki chapter pages (tools/study_import.py) all come from this one file
-   주제 출처: UMD MATH 240 강의 소개 page의 주제 목록 7묶음 (2026-12-05 읽음). 더 읽기: Understanding Linear Algebra (D. Austin, CC BY 4.0) 절 번호, MIT OCW 18.06 (G. Strang) 강의 번호
-   Topic source: the seven topic groups on UMD's MATH 240 course page (read 2026-12-05). Further reading: section numbers of Understanding Linear Algebra (D. Austin, CC BY 4.0) and lecture numbers of MIT OCW 18.06 (G. Strang) */
+   주제 출처: UMD MATH 240 강의 소개 page의 주제 목록 7묶음. 더 읽기: Understanding Linear Algebra (D. Austin, CC BY 4.0) 절 번호, MIT OCW 18.06 (G. Strang) 강의 번호
+   Topic source: the seven topic groups on UMD's MATH 240 course page. Further reading: section numbers of Understanding Linear Algebra (D. Austin, CC BY 4.0) and lecture numbers of MIT OCW 18.06 (G. Strang) */
 "use strict";
 
 /* Part: 차례 page 지도의 줄. "|"는 줄바꿈. col = wiki 개념도 (tools/study_import.py --maps)에서 놓일 열 / Parts: the rows of the home-page map. "|" is a line break. col = the column in the wiki concept map (tools/study_import.py --maps) */
@@ -58,17 +58,17 @@ const LA_PLAN = [
   {
     n: 2, file: "ch02-matrix-operations", ready: true, week: 2,
     name: { ko: "Matrix 연산", en: "Matrix Operations" },
-    topic: { ko: "Matrix와 vector, Ax를 column의 조합과 행의 dot product로, matrix = 평면을 옮기는 transformation, AB = transformation을 차례로, 곱의 규칙 (결합 O, 교환 X), transpose와 특별한 matrix, 인구 이동 matrix", en: "Matrices and vectors, Ax as a combination of columns and as dot products with rows, a matrix as a transformation of the plane, AB as one transformation after another, the rules (associative yes, commutative no), the transpose and special matrices, a migration matrix" },
+    topic: { ko: "Matrix와 vector, Ax를 column의 조합과 row의 dot product로, matrix = 평면을 옮기는 transformation, AB = transformation을 차례로, 곱의 규칙 (결합 O, 교환 X), transpose와 특별한 matrix, 인구 이동 matrix", en: "Matrices and vectors, Ax as a combination of columns and as dot products with rows, a matrix as a transformation of the plane, AB as one transformation after another, the rules (associative yes, commutative no), the transpose and special matrices, a migration matrix" },
     goal: { ko: "Matrix 곱을 외운 규칙이 아니라 'transformation을 차례로 하기'로 이해한다: AB의 column = A가 B의 column을 옮긴 것.", en: "Understand matrix multiplication not as a memorised rule but as doing transformations in turn: each column of AB is A applied to a column of B." },
     lab: { ko: "MATLAB: A*x를 column 조합으로 확인, A*B와 B*A, 옮긴 격자 그리기, 인구 이동을 matrix 거듭제곱으로", en: "MATLAB: checking A*x as a combination of columns, A*B versus B*A, plotting a transformed grid, population movement with matrix powers" },
     ref: { ko: "ULA §2.1–2.2, 2.5 · MIT 18.06 L3, L5 · UMD 주제: Matrix operations", en: "ULA §2.1–2.2, 2.5 · MIT 18.06 L3, L5 · UMD topic: Matrix operations" },
     sections: [
       ["Matrix와 vector: 표 하나, 두 가지 읽기", "Matrices and vectors: one table, two readings"],
       ["Ax = column의 조합", "Ax as a combination of columns"],
-      ["Ax를 행으로: dot product", "Ax by rows: dot products"],
+      ["Ax를 row로: dot product", "Ax by rows: dot products"],
       ["Matrix는 평면을 옮긴다", "A matrix moves the plane"],
       ["AB = transformation을 차례로", "AB: one transformation after another"],
-      ["행 × column 규칙과 곱의 성질", "The row-column rule and the laws of multiplication"],
+      ["row × column 규칙과 곱의 성질", "The row-column rule and the laws of multiplication"],
       ["Transpose와 특별한 matrix", "The transpose and special matrices"],
       ["응용: 도시와 교외의 인구 이동", "Application: moving between city and suburbs"],
       ["연습 문제", "Problems"],
@@ -77,15 +77,15 @@ const LA_PLAN = [
       ["정리와 기호 사전", "Summary and dictionary"]
     ],
     figures: [
-      ["표 셋: A, B와 A + B · A − B · cA, 고른 칸의 행과 column 강조", "Three tables: A, B and A + B · A − B · cA, with the chosen entry's row and column shaded"],
-      ["Ax 유도 띠: 행마다의 곱 → column으로 묶기 → 화살표", "Ax derivation strip: products by rows → grouping by columns → arrows"],
+      ["표 셋: A, B와 A + B · A − B · cA, 고른 칸의 row와 column 강조", "Three tables: A, B and A + B · A − B · cA, with the chosen entry's row and column shaded"],
+      ["Ax 유도 띠: row마다의 곱 → column으로 묶기 → 화살표", "Ax derivation strip: products by rows → grouping by columns → arrows"],
       ["2 × 3 column 섞기 기계: x₁a₁ + x₂a₂ + x₃a₃ (slider 셋)", "2 × 3 column-mixing machine: x₁a₁ + x₂a₂ + x₃a₃ (three sliders)"],
-      ["행으로: 두 행의 level line 묶음과 끌 수 있는 x", "By rows: level lines of the two rows and a draggable x"],
+      ["row로: 두 row의 level line 묶음과 끌 수 있는 x", "By rows: level lines of the two rows and a draggable x"],
       ["평면 옮기기 유도 띠: 걸음 수는 그대로, 방향만 column으로", "Moving-the-plane derivation strip: same step counts, directions become the columns"],
       ["격자 transformation: column 두 개를 끌어 격자·단위 정사각형·F를 옮기기 (transformation 6가지)", "Grid transformation: drag the two columns to move the grid, unit square and F (six presets)"],
       ["AB 유도 띠: B가 옮기고 A가 다시 옮김 → AB의 column", "AB derivation strip: B moves, A moves again → the columns of AB"],
       ["세 칸 그림: x → Bx → ABx, AB와 BA 바꾸기", "Three panels: x → Bx → ABx, switch AB and BA"],
-      ["행 × column 칸 찾기: AB (2 × 2)와 BA (3 × 3)", "Row-times-column entry finder: AB (2 × 2) and BA (3 × 3)"],
+      ["row × column 칸 찾기: AB (2 × 2)와 BA (3 × 3)", "Row-times-column entry finder: AB (2 × 2) and BA (3 × 3)"],
       ["Transpose animation: 수들이 대각선 건너편으로 (symmetric, triangular, diagonal)", "Transpose animation: entries cross the diagonal (symmetric, triangular, diagonal)"],
       ["인구 이동 그래프: k년 뒤 도시·교외, 출발점 셋, steady state 375 : 625", "Migration graph: city and suburbs after k years, three starts, steady state 375 : 625"]
     ],
@@ -175,7 +175,7 @@ const LA_PLAN = [
       ["Row operation과 determinant", "Row operations and the determinant"],
       ["Elimination으로 계산: pivot의 곱", "Evaluation by elimination: the product of the pivots"],
       ["Minor와 cofactor expansion", "Minors and cofactor expansion"],
-      ["곱의 규칙과 inverse", "The product rule and invertibility"],
+      ["Product rule과 inverse", "The product rule and invertibility"],
       ["Cramer's rule: 넓이의 비", "Cramer's rule: a ratio of areas"],
       ["연습 문제", "Problems"],
       ["시험 대비 문제", "Exam-style problems"],
@@ -188,9 +188,9 @@ const LA_PLAN = [
       ["a, b, c, d slider로 직사각형 − 조각 = ad − bc", "Box − pieces = ad − bc with the sliders a, b, c, d"],
       ["단위 정육면체 → parallelepiped: 밑넓이 × 높이 h (3D)", "Unit cube → parallelepiped: base × height h (3D)"],
       ["Row operation 유도 띠: shear는 그대로, swap은 부호, scale은 배", "Row-operation derivation strip: a shear keeps it, a swap flips the sign, scaling multiplies"],
-      ["행 두 개의 평행사변형: k (shear), c (scale), 행 바꾸기", "The parallelogram of two rows: k (shear), c (scale), swap"],
-      ["Elimination 단계마다 det tracking: 행 셋의 parallelepiped (3D)", "Tracking det through elimination: the parallelepiped of the rows (3D)"],
-      ["Cofactor expansion: 행과 열을 지우고 부호 체스판", "Cofactor expansion: crossing out a row and a column, the sign checkerboard"],
+      ["row 두 개의 평행사변형: k (shear), c (scale), row 바꾸기", "The parallelogram of two rows: k (shear), c (scale), swap"],
+      ["Elimination 단계마다 det tracking: row 셋의 parallelepiped (3D)", "Tracking det through elimination: the parallelepiped of the rows (3D)"],
+      ["Cofactor expansion: row와 열을 지우고 부호 체스판", "Cofactor expansion: crossing out a row and a column, the sign checkerboard"],
       ["det(AB): 단위 정사각형 → B → AB 세 칸", "det(AB): unit square → B → AB in three panels"],
       ["Cramer's rule 유도 띠: shear와 넓이의 비", "Cramer's-rule derivation strip: a shear and a ratio of areas"],
       ["b를 끌며 x₁, x₂를 넓이의 비로 읽기", "Drag b and read x₁, x₂ as ratios of areas"]
@@ -257,7 +257,7 @@ const LA_PLAN = [
       ["R⁵ vector 막대 그림: u, v를 끌고 s u + t v (slider)", "Bar chart of R⁵ vectors: drag u, v and build s u + t v (sliders)"],
       ["Vector 1–3개의 span: 직선·평면·R³와 linear combination 점 (3D)", "The span of one to three vectors: line, plane, R³ and a combination point (3D)"],
       ["Span 판정 유도 띠: 그림 → 식 → matrix (3D, 같이 돌기)", "Span-test derivation strip: picture → equations → matrix (3D, linked)"],
-      ["b를 바꾸면 평면 위 (조합) / 밖 (틈과 거짓 행) (3D)", "Change b: on the plane (combination) or off it (gap and false row) (3D)"],
+      ["b를 바꾸면 평면 위 (조합) / 밖 (틈과 거짓 row) (3D)", "Change b: on the plane (combination) or off it (gap and false row) (3D)"],
       ["0을 꼭 품는 이유 유도 띠: c v → c = 0 → y = x + 1", "Why 0 must be in: c v → c = 0 → the line y = x + 1"],
       ["Subspace 시험대: 직선·평행이동·두 축·1사분면·원판", "Subspace test bench: line, shifted line, two axes, quadrant, disk"],
       ["R³의 예와 아닌 예 다섯 (3D)", "Five examples and non-examples in R³ (3D)"],
@@ -270,13 +270,13 @@ const LA_PLAN = [
   {
     n: 8, file: "ch08-basis-dimension", ready: true, week: 8,
     name: { ko: "Basis와 dimension", en: "Independence, Basis, Dimension" },
-    topic: { ko: "Linear independence (군더더기 vector가 없음), Ax = 0으로 판정, basis = span + 독립, basis로 읽는 좌표, dimension, Col A와 Nul A의 basis, 좌표 바꾸기", en: "Linear independence (no redundant vector), the test with Ax = 0, a basis = spanning + independent, coordinates in a basis, dimension, bases for Col A and Nul A, changing coordinates" },
+    topic: { ko: "Linear independence (군더더기 vector가 없음), Ax = 0으로 판정, basis = span + independent, basis로 읽는 좌표, dimension, Col A와 Nul A의 basis, 좌표 바꾸기", en: "Linear independence (no redundant vector), the test with Ax = 0, a basis = spanning + independent, coordinates in a basis, dimension, bases for Col A and Nul A, changing coordinates" },
     goal: { ko: "'꼭 필요한 만큼의 vector'라는 basis의 생각으로 dimension을 세고, 같은 점을 다른 basis의 좌표로 읽는다.", en: "Count dimension with the idea of a basis, 'just enough vectors', and read the same point in the coordinates of different bases." },
-    lab: { ko: "MATLAB: rank([v1 v2 v3])로 독립 판정, A\\b로 좌표, [R, p] = rref(A)의 pivot column으로 basis", en: "MATLAB: independence with rank([v1 v2 v3]), coordinates with A\\b, a basis from the pivot columns of [R, p] = rref(A)" },
+    lab: { ko: "MATLAB: rank([v1 v2 v3])로 independence 판정, A\\b로 좌표, [R, p] = rref(A)의 pivot column으로 basis", en: "MATLAB: independence with rank([v1 v2 v3]), coordinates with A\\b, a basis from the pivot columns of [R, p] = rref(A)" },
     ref: { ko: "ULA §2.4, 3.2 · MIT 18.06 L9 · UMD 주제: Linear independence, Basis and dimension", en: "ULA §2.4, 3.2 · MIT 18.06 L9 · UMD topic: Linear independence, Basis and dimension" },
     sections: [
       ["Linear independence: redundant가 없다", "Linear independence: nothing redundant"],
-      ["판정: Ax = 0의 해가 0뿐인가", "The test: is x = 0 the only solution of Ax = 0?"],
+      ["판정: Ac = 0의 해가 c = 0뿐인가", "The test: is c = 0 the only solution of Ac = 0?"],
       ["Basis: 꼭 필요한 만큼", "A basis: just enough vectors"],
       ["좌표: basis로 읽는 주소", "Coordinates: an address in a basis"],
       ["Dimension: basis의 크기는 늘 같다", "Dimension: every basis has the same size"],
@@ -288,14 +288,14 @@ const LA_PLAN = [
       ["정리와 기호 사전", "Summary and dictionary"]
     ],
     figures: [
-      ["v₃의 높이를 바꾸면 세 vector의 상자가 납작해진다 (3D, h = 3에서 종속)", "Raise or lower v₃: the box of three vectors goes flat at h = 3 (3D)"],
-      ["독립 판정 유도 띠: 세 vector → column으로 세우기 → 원점으로 돌아오는 사슬", "Independence-test derivation strip: three vectors → stood up as columns → a chain back to the origin"],
-      ["묶음 고르기 (독립 셋 · 평면 안의 셋 · 평행한 둘 · R³에 넷): RREF와 0으로 돌아오는 사슬 (3D)", "Choose a set (independent three · three in a plane · parallel two · four in R³): RREF and the chain back to 0 (3D)"],
-      ["basis 끌기: 조합의 격자, 평행이면 직선으로 납작, 셋째 vector는 종속", "Drag a basis: the grid of combinations, collapsing when parallel; a third vector is dependent"],
+      ["v₃의 높이를 바꾸면 세 vector의 상자가 납작해진다 (3D, h = 3에서 dependent)", "Raise or lower v₃: the box of three vectors goes flat at h = 3 (3D)"],
+      ["independence 판정 유도 띠: 세 vector → column으로 세우기 → 원점으로 돌아오는 사슬", "Independence-test derivation strip: three vectors → stood up as columns → a chain back to the origin"],
+      ["묶음 고르기 (independent 셋 · 평면 안의 셋 · 평행한 둘 · R³에 넷): RREF와 0으로 돌아오는 사슬 (3D)", "Choose a set (independent three · three in a plane · parallel two · four in R³): RREF and the chain back to 0 (3D)"],
+      ["basis 끌기: 조합의 격자, 평행이면 직선으로 납작, 셋째 vector는 dependent", "Drag a basis: the grid of combinations, collapsing when parallel; a third vector is dependent"],
       ["좌표 유도 띠: 기울어진 격자 → 격자선 따라 걷기 → Bc = x", "Coordinates derivation strip: slanted grid → walk the grid lines → Bc = x"],
       ["기울어진 격자에서 x의 주소 읽기 (x와 basis 끌기)", "Reading the address of x on a slanted grid (drag x and the basis)"],
       ["dimension 유도 띠: R²의 vector 셋, 평면 안의 vector 셋, 같은 평면의 두 basis", "Dimension derivation strip: three vectors in R², three in a plane, two bases of one plane"],
-      ["평면의 vector 셋은 늘 종속: 원점으로 돌아오는 보라 사슬 (끌기)", "Three vectors in the plane are always dependent: the violet chain back to the origin (drag)"],
+      ["평면의 vector 셋은 늘 dependent: 원점으로 돌아오는 보라 사슬 (끌기)", "Three vectors in the plane are always dependent: the violet chain back to the origin (drag)"],
       ["A의 column 넷과 Col A 평면 vs RREF의 column이 만드는 다른 평면 (3D)", "The four columns of A and the Col A plane vs the different plane of the RREF's columns (3D)"],
       ["두 basis 격자 (주황 B, 파랑 C)와 같은 점의 두 주소, P = C⁻¹B", "Two basis grids (orange B, blue C), two addresses of one point, P = C⁻¹B"]
     ],
@@ -309,7 +309,7 @@ const LA_PLAN = [
     lab: { ko: "MATLAB: rank, orth·null로 basis, rank + nullity = n 확인, svd로 rank k 근사 그림", en: "MATLAB: rank, bases with orth and null, checking rank + nullity = n, rank-k approximations of an image with svd" },
     ref: { ko: "ULA §3.5 · MIT 18.06 L10–11 · UMD 주제: Row space, rank", en: "ULA §3.5 · MIT 18.06 L10–11 · UMD topic: Row space, rank" },
     sections: [
-      ["Row space: 행들이 만드는 공간", "The row space"],
+      ["Row space: row들이 만드는 공간", "The row space"],
       ["Row operation은 row space를 지킨다", "Row operations keep the row space"],
       ["Rank: 숫자 하나, 뜻 셋", "Rank: one number, three meanings"],
       ["Rank–nullity theorem", "The rank–nullity theorem"],
@@ -322,13 +322,13 @@ const LA_PLAN = [
       ["정리와 기호 사전", "Summary and dictionary"]
     ],
     figures: [
-      ["세 행과 Row A 평면, Nul A 직선과 직각 (3D)", "Three rows and the Row A plane, the Nul A line at right angles (3D)"],
-      ["row space 유도 띠: 두 행의 평면 → r₂ − 2r₁도 같은 평면 → RREF의 행 (3D, 같이 돌기)", "Row-space derivation strip: plane of two rows → r₂ − 2r₁ in the same plane → rows of the RREF (3D, rotating together)"],
-      ["Row operation 단계마다: 행의 평면은 그대로, column의 평면은 기운다 (3D 둘, 단계 button)", "Step by step: the plane of the rows stays, the plane of the columns tilts (two 3D views, step buttons)"],
-      ["β, γ로 행을 움직이면 직선 → 평면 → 상자 (rank 1, 2, 3)", "Move the rows with β, γ: line → plane → box (rank 1, 2, 3)"],
+      ["세 row와 Row A 평면, Nul A 직선과 직각 (3D)", "Three rows and the Row A plane, the Nul A line at right angles (3D)"],
+      ["row space 유도 띠: 두 row의 평면 → r₂ − 2r₁도 같은 평면 → RREF의 row (3D, 같이 돌기)", "Row-space derivation strip: plane of two rows → r₂ − 2r₁ in the same plane → rows of the RREF (3D, rotating together)"],
+      ["Row operation 단계마다: row의 평면은 그대로, column의 평면은 기운다 (3D 둘, 단계 button)", "Step by step: the plane of the rows stays, the plane of the columns tilts (two 3D views, step buttons)"],
+      ["β, γ로 row를 움직이면 직선 → 평면 → 상자 (rank 1, 2, 3)", "Move the rows with β, γ: line → plane → box (rank 1, 2, 3)"],
       ["rank–nullity 유도 띠: pivot·free column, pivot column, special solution", "Rank–nullity derivation strip: pivot / free columns, the pivot columns, the special solutions"],
       ["RREF와 pivot·free 막대 (matrix 넷)", "The RREF and the pivot / free bar (four matrices)"],
-      ["Row ⟂ Nul 유도 띠: dot product → 각 행과 직각 → 평면 전체와 직각 (3D, 같이 돌기)", "Row ⟂ Nul derivation strip: dot products → right angles with each row → with the whole plane (3D, rotating together)"],
+      ["Row ⟂ Nul 유도 띠: dot product → 각 row와 직각 → 평면 전체와 직각 (3D, 같이 돌기)", "Row ⟂ Nul derivation strip: dot products → right angles with each row → with the whole plane (3D, rotating together)"],
       ["네 subspace의 큰 그림 (Rⁿ = Row ⊕ Nul, Rᵐ = Col ⊕ Nul Aᵀ)", "The big picture of the four subspaces (Rⁿ = Row ⊕ Nul, Rᵐ = Col ⊕ Nul Aᵀ)"],
       ["입력 x와 출력 Ax: t (Nul 성분)를 바꿔도 Ax는 그대로 (3D 둘)", "Input x and output Ax: changing t (the Nul part) leaves Ax unchanged (two 3D views)"],
       ["Col A 평면과 b: h로 평면을 떠나면 rank [A | b] = 3 (3D)", "The Col A plane and b: leaving the plane with h makes rank [A | b] = 3 (3D)"],
@@ -340,7 +340,7 @@ const LA_PLAN = [
   {
     n: 10, file: "ch10-gram-schmidt", ready: true, week: 10,
     name: { ko: "Orthogonality와 Gram–Schmidt", en: "Orthogonality" },
-    topic: { ko: "Rⁿ의 길이와 각 (Cauchy–Schwarz), orthogonal 집합과 orthonormal basis (좌표 = dot product), subspace 위로 projection, orthogonal complement, Gram–Schmidt, QR 분해, orthogonal matrix", en: "Length and angle in Rⁿ (Cauchy–Schwarz), orthogonal sets and orthonormal bases (coordinates = dot products), projection onto a subspace, the orthogonal complement, Gram–Schmidt, QR factorization, orthogonal matrices" },
+    topic: { ko: "Rⁿ의 길이와 각 (Cauchy–Schwarz), orthogonal 집합과 orthonormal basis (좌표 = dot product), subspace 위로 projection, orthogonal complement, Gram–Schmidt, QR factorization, orthogonal matrix", en: "Length and angle in Rⁿ (Cauchy–Schwarz), orthogonal sets and orthonormal bases (coordinates = dot products), projection onto a subspace, the orthogonal complement, Gram–Schmidt, QR factorization, orthogonal matrices" },
     goal: { ko: "Orthogonal basis에서는 좌표가 dot product 하나로 끝나는 편리함을 보고, 기울어진 basis를 곧게 펴는 Gram–Schmidt를 3D 그림으로 유도한다.", en: "See how convenient an orthogonal basis is (each coordinate is one dot product), and derive Gram–Schmidt, which straightens a slanted basis, in 3D pictures." },
     lab: { ko: "MATLAB: Gram–Schmidt loop, qr(A, 0), Q'*Q = I 확인, projection matrix", en: "MATLAB: a Gram–Schmidt loop, qr(A, 0), checking Q'*Q = I, the projection matrix" },
     ref: { ko: "ULA §6.1–6.4 · MIT 18.06 L14, L17 · UMD 주제: Length and angle, Gram-Schmidt", en: "ULA §6.1–6.4 · MIT 18.06 L14, L17 · UMD topic: Length and angle, Gram-Schmidt" },
@@ -350,7 +350,7 @@ const LA_PLAN = [
       ["Subspace 위로 projection", "Projection onto a subspace"],
       ["Orthogonal complement", "The orthogonal complement"],
       ["Gram–Schmidt: 기울어진 basis를 곧게", "Gram–Schmidt: straightening a basis"],
-      ["QR 분해", "QR factorization"],
+      ["QR factorization", "QR factorization"],
       ["Orthogonal matrix: 길이와 각을 지킨다", "Orthogonal matrices keep lengths and angles"],
       ["연습 문제", "Problems"],
       ["시험 대비 문제", "Exam-style problems"],
@@ -410,13 +410,13 @@ const LA_PLAN = [
   {
     n: 12, file: "ch12-linear-transformations", ready: true, week: 12,
     name: { ko: "Linear transformation", en: "Linear Transformations" },
-    topic: { ko: "Linear transformation의 정의 (덧셈과 scalar 곱을 지킴), 표준 matrix (column = T(e₁), T(e₂)), 회전·반사·늘임·shear·projection, kernel과 range, one-to-one과 onto, 합성과 역변환, 다른 basis에서의 matrix", en: "What makes a transformation linear (it keeps sums and scalar multiples), the standard matrix (columns = T(e₁), T(e₂)), rotations, reflections, scalings, shears and projections, kernel and range, one-to-one and onto, composition and inverses, the matrix in another basis" },
+    topic: { ko: "Linear transformation의 정의 (덧셈과 scalar 곱을 지킴), standard matrix (column = T(e₁), T(e₂)), 회전·반사·늘임·shear·projection, kernel과 range, one-to-one과 onto, 합성과 역변환, 다른 basis에서의 matrix", en: "What makes a transformation linear (it keeps sums and scalar multiples), the standard matrix (columns = T(e₁), T(e₂)), rotations, reflections, scalings, shears and projections, kernel and range, one-to-one and onto, composition and inverses, the matrix in another basis" },
     goal: { ko: "'선형 = 격자선이 평행하고 같은 간격으로 남고, 원점은 그대로'라는 그림에서, 모든 linear transformation이 matrix 하나이고 그 column이 기본 vector의 행선지임을 유도한다.", en: "From the picture 'linear = grid lines stay parallel and evenly spaced, the origin stays put', derive that every linear transformation is a matrix whose columns are where the standard basis vectors go." },
     lab: { ko: "MATLAB: 집 모양 점들을 matrix로 transformation, 회전·shear 합성, null로 kernel", en: "MATLAB: transforming the points of a house shape, composing rotations and shears, the kernel with null" },
     ref: { ko: "ULA §2.5–2.6 · MIT 18.06 L30–31 · UMD 주제: Linear Transformations", en: "ULA §2.5–2.6 · MIT 18.06 L30–31 · UMD topic: Linear Transformations" },
     sections: [
       ["Linear transformation이란", "What makes a transformation linear"],
-      ["표준 matrix: column은 T(e₁), T(e₂)", "The standard matrix: columns are T(e₁), T(e₂)"],
+      ["standard matrix: column은 T(e₁), T(e₂)", "The standard matrix: columns are T(e₁), T(e₂)"],
       ["기하 transformation 모음", "A gallery of geometric transformations"],
       ["Kernel과 range", "Kernel and range"],
       ["One-to-one과 onto", "One-to-one and onto"],
@@ -429,7 +429,7 @@ const LA_PLAN = [
     ],
     figures: [
       ["선형인가? 격자 시험: shear·회전·이동·휨과 u, v, T(u + v)", "Linear or not? The grid test: shear, rotation, shift, bend with u, v, T(u + v)"],
-      ["표준 matrix 유도 띠: x = 2e₁ + e₂ → 2T(e₁) + T(e₂) → Ax", "Standard-matrix derivation strip: x = 2e₁ + e₂ → 2T(e₁) + T(e₂) → Ax"],
+      ["standard matrix 유도 띠: x = 2e₁ + e₂ → 2T(e₁) + T(e₂) → Ax", "Standard-matrix derivation strip: x = 2e₁ + e₂ → 2T(e₁) + T(e₂) → Ax"],
       ["T(e₁), T(e₂)를 끌면 평면 전체가 따라온다 (x₁, x₂ slider)", "Drag T(e₁), T(e₂) and the whole plane follows (x₁, x₂ sliders)"],
       ["회전 matrix 유도 띠: e₁ → (cos θ, sin θ), e₂ → (−sin θ, cos θ)", "Rotation-matrix derivation strip: e₁ → (cos θ, sin θ), e₂ → (−sin θ, cos θ)"],
       ["Transformation 모음: 회전, 반사, 늘이기, shear, projection (집 모양, det)", "Gallery: rotation, reflection, stretch, shear, projection (a house shape, det)"],
@@ -478,7 +478,7 @@ const LA_PLAN = [
   {
     n: 14, file: "ch14-diagonalization", ready: true, week: 14,
     name: { ko: "Diagonalization과 symmetric matrix", en: "Diagonalization" },
-    topic: { ko: "A = PDP⁻¹ (eigenvector 좌표에서는 늘이기만), diagonalization 조건, Aᵏ 빠르게 (Fibonacci), 닮은 matrix, symmetric matrix의 실수 eigenvalue와 orthogonal eigenvector, orthogonal diagonalization (spectral theorem), spectral 분해", en: "A = PDP⁻¹ (in eigenvector coordinates A only stretches), when diagonalization works, fast powers Aᵏ (Fibonacci), similar matrices, real eigenvalues and perpendicular eigenvectors of symmetric matrices, orthogonal diagonalization (the spectral theorem), the spectral decomposition" },
+    topic: { ko: "A = PDP⁻¹ (eigenvector 좌표에서는 늘이기만), diagonalization 조건, Aᵏ 빠르게 (Fibonacci), similar matrix, symmetric matrix의 실수 eigenvalue와 orthogonal eigenvector, orthogonal diagonalization (spectral theorem), spectral decomposition", en: "A = PDP⁻¹ (in eigenvector coordinates A only stretches), when diagonalization works, fast powers Aᵏ (Fibonacci), similar matrices, real eigenvalues and perpendicular eigenvectors of symmetric matrices, orthogonal diagonalization (the spectral theorem), the spectral decomposition" },
     goal: { ko: "PDP⁻¹을 '좌표 바꾸기 → 늘이기 → 되돌리기' 세 동작으로 그려 보고, symmetric matrix에서는 그 좌표 바꾸기가 orthogonal (회전)임을 본다.", en: "Draw PDP⁻¹ as three moves, change coordinates → stretch → change back, and see that for a symmetric matrix the coordinate change is orthogonal (a rotation)." },
     lab: { ko: "MATLAB: [P, D] = eig(A), P*D/P, A^k와 P*D^k/P, symmetric: Q'*A*Q", en: "MATLAB: [P, D] = eig(A), P*D/P, A^k versus P*D^k/P, symmetric: Q'*A*Q" },
     ref: { ko: "ULA §4.3, 7.1 · MIT 18.06 L22, L25, L28 · UMD 주제: Diagonalization, Orthogonal diagonalization, Symmetric matrices", en: "ULA §4.3, 7.1 · MIT 18.06 L22, L25, L28 · UMD topic: Diagonalization, Orthogonal diagonalization, Symmetric matrices" },
@@ -486,10 +486,10 @@ const LA_PLAN = [
       ["A = PDP⁻¹: eigenvector 좌표에서는 늘이기만", "A = PDP⁻¹: in eigenvector coordinates A only stretches"],
       ["Diagonalization이 되는 조건", "When can a matrix be diagonalized?"],
       ["Aᵏ 빠르게: Fibonacci", "Fast powers Aᵏ: Fibonacci"],
-      ["닮은 matrix", "Similar matrices"],
+      ["Similar matrix", "Similar matrices"],
       ["Symmetric matrix: 실수 λ, 수직인 eigenvector", "Symmetric matrices: real λ, perpendicular eigenvectors"],
       ["Orthogonal diagonalization (spectral theorem)", "Orthogonal diagonalization (the spectral theorem)"],
-      ["Spectral 분해: rank 1 조각의 합", "Spectral decomposition: a sum of rank-one pieces"],
+      ["Spectral decomposition: rank 1 조각의 합", "Spectral decomposition: a sum of rank-one pieces"],
       ["연습 문제", "Problems"],
       ["시험 대비 문제", "Exam-style problems"],
       ["MATLAB 실습", "MATLAB practice"],
@@ -499,46 +499,46 @@ const LA_PLAN = [
       ["PDP⁻¹ 유도 띠: eigen 좌표 → 좌표마다 늘이기 → 되돌리기", "PDP⁻¹ derivation strip: eigen-coordinates → stretch each → change back"],
       ["x를 eigenvector로 나누고 λ배 해서 Ax (진행 slider로 평면 전체가 늘어남)", "Split x into eigenvectors and stretch to Ax (a progress slider stretches the whole plane)"],
       ["단위원 위의 u와 Au: 서로 다른 λ, shear, 2I, 회전", "u and Au on the unit circle: distinct λ, shear, 2I, rotation"],
-      ["Aᵏ 유도 띠: P⁻¹P 지우기 → 작은 λ의 몫이 줄어듦 → 방향이 v₁로", "Aᵏ derivation strip: P⁻¹P cancels → the small λ's share shrinks → the direction turns to v₁"],
+      ["Aᵏ 유도 띠: P⁻¹P 지우기 → 작은 λ의 부분이 줄어듦 → 방향이 v₁로", "Aᵏ derivation strip: P⁻¹P cancels → the small λ's share shrinks → the direction turns to v₁"],
       ["Fibonacci 비율이 φ로, (Fₖ₊₁, Fₖ)가 (φ, 1) 방향으로 (slider k)", "Fibonacci ratios approach φ and (Fₖ₊₁, Fₖ) turns onto (φ, 1) (slider k)"],
       ["같은 transformation을 세 basis의 칸으로 재기 (B⁻¹AB)", "One map measured with three basis cells (B⁻¹AB)"],
       ["단위원 → 타원: symmetric S와 non-symmetric A의 eigenvector와 타원 축", "Unit circle → ellipse: eigenvectors and ellipse axes for symmetric S and non-symmetric A"],
       ["QDQᵀ 유도 띠: −26.6° 돌리기 → ×6, ×1 → 되돌리기", "QDQᵀ derivation strip: turn −26.6° → ×6, ×1 → turn back"],
       ["세 단계 slider: 단위원을 돌리고 늘이고 되돌리기", "Three-stage slider: turn, stretch and turn back the unit circle"],
-      ["Spectral 분해: 두 그림자 p₁, p₂를 λ배 해서 Sx (큰 조각만 보기)", "Spectral decomposition: the shadows p₁, p₂ stretched by λ to make Sx (largest piece only)"]
+      ["Spectral decomposition: 두 그림자 p₁, p₂를 λ배 해서 Sx (큰 조각만 보기)", "Spectral decomposition: the shadows p₁, p₂ stretched by λ to make Sx (largest piece only)"]
     ],
     src: ["UMD MATH 240 · Eigenvalues and Eigenvectors: Diagonalization · Orthogonal diagonalization · Symmetric matrices"]
   },
   {
     n: 15, file: "ch15-applications", ready: true, week: 15,
     name: { ko: "응용", en: "Applications" },
-    topic: { ko: "x′ = Ax (eigenvector 방향의 지수함수), phase 그림 (saddle, node, spiral), quadratic form xᵀAx와 주축 정리, positive definite과 conic section 분류, LU와 partial pivoting, Jacobi·Gauss–Seidel 반복법, power method", en: "x′ = Ax (exponentials along eigenvectors), phase portraits (saddle, node, spiral), quadratic forms xᵀAx and the principal axes theorem, positive definiteness and conic sections, LU and partial pivoting, Jacobi and Gauss–Seidel iteration, the power method" },
-    goal: { ko: "UMD 목록의 세 응용을 eigenvector라는 하나의 눈으로 본다: differential equation의 해, 이차형식의 주축, 큰 eigenvalue를 찾는 power method. 끝으로 컴퓨터가 실제로 푸는 방법 (pivoting, 반복법)을 본다.", en: "See the three applications on the UMD list through one lens, eigenvectors: solutions of differential equations, the principal axes of quadratic forms, the power method for the largest eigenvalue; finish with how computers actually solve (pivoting, iterative methods)." },
+    topic: { ko: "x′ = Ax (eigenvector 방향의 지수함수), phase 그림 (saddle, node, spiral), quadratic form xᵀSx와 principal axes theorem, positive definite과 conic section 분류, LU와 partial pivoting, Jacobi·Gauss–Seidel 반복법, power method", en: "x′ = Ax (exponentials along eigenvectors), phase portraits (saddle, node, spiral), quadratic forms xᵀAx and the principal axes theorem, positive definiteness and conic sections, LU and partial pivoting, Jacobi and Gauss–Seidel iteration, the power method" },
+    goal: { ko: "UMD 목록의 세 응용을 eigenvector라는 하나의 눈으로 본다: differential equation의 해, quadratic form의 principal axes, 절댓값이 가장 큰 eigenvalue를 찾는 power method. 끝으로 컴퓨터가 실제로 푸는 방법 (pivoting, 반복법)을 본다.", en: "See the three applications on the UMD list through one lens, eigenvectors: solutions of differential equations, the principal axes of quadratic forms, the power method for the largest eigenvalue; finish with how computers actually solve (pivoting, iterative methods)." },
     lab: { ko: "MATLAB: expm과 eig로 x′ = Ax 풀기, quadratic form 등고선, [L, U, P] = lu(A), Jacobi 반복, power method loop", en: "MATLAB: solving x′ = Ax with expm and eig, quadratic-form contours, [L, U, P] = lu(A), Jacobi iteration, a power-method loop" },
     ref: { ko: "MIT 18.06 L23, L25, L27 · ULA §7.2, 5.1–5.2 · UMD 주제: Applications (differential equations, quadratic forms, numerical methods)", en: "MIT 18.06 L23, L25, L27 · ULA §7.2, 5.1–5.2 · UMD topic: Applications (differential equations, quadratic forms, numerical methods)" },
     sections: [
       ["x′ = Ax: eigenvector 방향의 지수함수", "x′ = Ax: exponentials along eigenvectors"],
       ["Phase 그림: saddle, node, spiral", "Phase portraits: saddle, node, spiral"],
-      ["Quadratic form과 주축", "Quadratic forms and principal axes"],
+      ["Quadratic form과 principal axes", "Quadratic forms and principal axes"],
       ["Positive definite과 conic section", "Definiteness and conic sections"],
       ["LU와 partial pivoting", "LU and partial pivoting"],
       ["반복법: Jacobi와 Gauss–Seidel", "Iterative methods: Jacobi and Gauss–Seidel"],
-      ["Power method: 가장 큰 eigenvalue", "The power method: the largest eigenvalue"],
+      ["Power method: 절댓값이 가장 큰 eigenvalue", "The power method: the eigenvalue of largest absolute value"],
       ["연습 문제", "Problems"],
       ["시험 대비 문제", "Exam-style problems"],
       ["MATLAB 실습", "MATLAB practice"],
       ["정리와 기호 사전", "Summary and dictionary"]
     ],
     figures: [
-      ["x(t) 유도 띠: eigenvector 위의 e^(λt) → 출발점 나누기 → 두 몫을 따로 줄여 더하기", "x(t) derivation strip: e^(λt) on an eigenvector → split the start → shrink the two parts separately and add"],
-      ["Phase 평면: 출발점을 끌면 trajectory가 흐른다 (재생 animation, 두 몫의 화살표)", "Phase plane: drag the start and the path flows (play animation, the two parts as arrows)"],
+      ["x(t) 유도 띠: eigenvector 위의 e^(λt) → 출발점을 eigenvector의 합으로 쓰기 → 두 부분을 따로 줄여 더하기", "x(t) derivation strip: e^(λt) on an eigenvector → split the start → shrink the two parts separately and add"],
+      ["Phase 평면: 출발점을 끌면 trajectory가 흐른다 (재생 animation, 두 부분의 화살표)", "Phase plane: drag the start and the path flows (play animation, the two parts as arrows)"],
       ["trace–det 평면의 점을 끌면 바뀌는 phase 그림 (saddle, node, spiral, center)", "Drag a point in the trace–det plane and the phase portrait changes (saddle, node, spiral, center)"],
-      ["주축 유도 띠: 기울어진 타원 → eigenvector 축 → 바른 타원", "Principal-axes derivation strip: tilted ellipse → eigenvector axes → upright ellipse"],
-      ["좌표축을 돌려 xy 항 없애기 (θ slider, 주축 button)", "Turn the axes to remove the xy term (θ slider, principal-axes button)"],
-      ["Quadratic form의 곡면, 바닥 등고선, 주축, xᵀSx = 1 (3D, 네 종류)", "Quadratic-form surface with floor contours, principal axes and xᵀSx = 1 (3D, four kinds)"],
+      ["principal axes 유도 띠: 기울어진 타원 → eigenvector 축 → 바른 타원", "Principal-axes derivation strip: tilted ellipse → eigenvector axes → upright ellipse"],
+      ["좌표축을 돌려 xy 항 없애기 (θ slider, principal axes button)", "Turn the axes to remove the xy term (θ slider, principal-axes button)"],
+      ["Quadratic form의 곡면, 바닥 등고선, principal axes, xᵀSx = 1 (3D, 네 종류)", "Quadratic-form surface with floor contours, principal axes and xᵀSx = 1 (3D, four kinds)"],
       ["작은 pivot의 반올림 오차: pivoting 전후 (k, 유효숫자 slider)", "Round-off with a tiny pivot, without and with pivoting (k and digits sliders)"],
       ["Jacobi와 Gauss–Seidel의 반복 경로 (출발점 끌기, n slider)", "Jacobi and Gauss–Seidel paths (drag the start, n slider)"],
-      ["Power method 유도 띠: 출발점 나누기 → 5ᵏ와 2ᵏ (log) → 방향이 v₁로", "Power-method derivation strip: split the start → 5ᵏ versus 2ᵏ (log) → direction to v₁"],
+      ["Power method 유도 띠: 출발점을 eigenvector의 합으로 쓰기 → 5ᵏ와 2ᵏ (log) → 방향이 v₁로", "Power-method derivation strip: split the start → 5ᵏ versus 2ᵏ (log) → direction to v₁"],
       ["Power method: 단위원 위의 반복과 v₁과의 각 (log 그래프), A와 B 비교", "Power method: iterates on the unit circle and the angle to v₁ (log graph), A versus B"]
     ],
     src: ["UMD MATH 240 · Applications: Differential equations · Quadratic forms · Numerical methods"]

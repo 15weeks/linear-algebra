@@ -1,6 +1,6 @@
 /* 9장 row space와 rank: 그림 code (la.js, la3d.js, la2d.js 다음에 읽는다)
    Chapter 9, Row Space and Rank: figure code (loaded after la.js, la3d.js and la2d.js)
-   색 약속 / colour code: 1·2·3번째 행 (또는 column) = 주황·초록·파랑; Row A = 파랑 평면, Nul A = 보라 직선, Col A = 초록 평면, Nul Aᵀ = 주황 직선, b = 빨강
+   색 약속 / colour code: 1·2·3번째 row (또는 column) = 주황·초록·파랑; Row A = 파랑 평면, Nul A = 보라 직선, Col A = 초록 평면, Nul Aᵀ = 주황 직선, b = 빨강
    rows (or columns) 1, 2, 3 = orange, green, blue; Row A = blue plane, Nul A = violet line, Col A = green plane, Nul Aᵀ = orange line, b = red */
 "use strict";
 
@@ -12,6 +12,8 @@ const IDXT = ["\\Co", "\\Cg", "\\Cb", ""];
 const SUBN = ["₁", "₂", "₃", "₄", "₅"];
 const O3 = [0, 0, 0];
 const A3 = [[1, 2, 1], [2, 4, 3], [3, 6, 4]];                          // 1절의 matrix / the matrix of section 1
+// 반올림했으면 ≈, 아니면 = / '≈' when the shown value is rounded, '=' otherwise
+const eqs = (v, d) => (Math.abs(v * 10 ** d - Math.round(v * 10 ** d)) < 1e-6 ? " = " : " \\approx ");
 const ptS = p => "(" + p.map(v => fx(v, 2)).join(", ") + ")";
 
 const rrefOf = A => { const st = rowSteps(A, { rref: true }); return st[st.length - 1]; };
@@ -71,8 +73,8 @@ function subLine(S, d, L, color, lw = 3.2) { const u = V3.unit(d); S.curve([V3.m
   function upd() {
     const R = rrefOf(A3);
     const parts = [{ tex: texMat(A3, { cell: (s, i) => IDXT[i] + "{" + s + "}" }) + " \\to " + texMat(R.M, { piv: R.piv }) }, { br: true },
-      tr("Row A의 basis (RREF의 0 아닌 행): ", "Basis of Row A (nonzero rows of the RREF): "), { tex: "(1, 2, 0),\\ (0, 0, 1)" }, tr(" · dim Row A = 2", " · dim Row A = 2")];
-    if (mode === "nul") parts.push({ br: true }, tr("Nul A = span", "Nul A = span"), { tex: "\\{\\Cv{(-2, 1, 0)}\\}" }, tr(": 세 행과의 dot product가 모두 0", ": its dot products with all three rows are 0"), { tex: "\\ (-2 + 2 + 0 = 0,\\ -4 + 4 + 0 = 0,\\ -6 + 6 + 0 = 0)" });
+      tr("Row A의 basis (RREF의 0 아닌 row): ", "Basis of Row A (nonzero rows of the RREF): "), { tex: "(1, 2, 0),\\ (0, 0, 1)" }, tr(" · dim Row A = 2", " · dim Row A = 2")];
+    if (mode === "nul") parts.push({ br: true }, tr("Nul A = span", "Nul A = span"), { tex: "\\{\\Cv{(-2, 1, 0)}\\}" }, tr(": 세 row와의 dot product가 모두 0", ": its dot products with all three rows are 0"), { tex: "\\ (-2 + 2 + 0 = 0,\\ -4 + 4 + 0 = 0,\\ -6 + 6 + 0 = 0)" });
     readMix("r1", parts);
   }
   bindSeg("i1s", v => { mode = v; f.repaint(); upd(); });
@@ -110,7 +112,7 @@ function subLine(S, d, L, color, lw = 3.2) { const u = V3.unit(d); S.curve([V3.m
     const rows = rowsOf(steps[k].M), op = steps[k].op;
     S.axes({ x: [-0.5, 3.4], y: [-0.5, 6.4], z: [-0.5, 4.4], ticks: 0, labels: false });
     subPlane(S, [2, -1, 0], [1.2, 2.4, 1.8], 2.6, c.sig, 0.18);
-    S.text2d(10, 18, tr("행 (Rⁿ): Row A", "rows (Rⁿ): Row A"), { color: c.sig, size: 12.5, w: "700", halo: true });
+    S.text2d(10, 18, tr("row (Rⁿ): Row A", "rows (Rⁿ): Row A"), { color: c.sig, size: 12.5, w: "700", halo: true });
     rows.forEach((r, i) => { if (V3.len(r) < 1e-9) return; const hi = op && op.i === i; S.arrow(O3, r, { color: IDX(c)[i], lw: hi ? 3.6 : 2.6 }); S.label(r, "r" + SUBN[i], { color: IDX(c)[i], bold: true, dx: 7, dy: i === 1 ? 12 : -4 }); });
   }, { az: 24, el: 16, range: 3.9, center: [0.8, 2.4, 1.7] });
   const fb = fig3("cv2b", H3h, (S, c) => {
@@ -152,7 +154,7 @@ function subLine(S, d, L, color, lw = 3.2) { const u = V3.unit(d); S.curve([V3.m
   function upd() {
     const R = rows(), rr = rrefOf(R), rk = rr.piv.length;
     readMix("r3", [{ tex: texMat(R, { cell: (s, i) => IDXT[i] + "{" + s + "}" }) + " \\to " + texMat(rr.M, { piv: rr.piv }) }, { br: true },
-      { tex: "\\operatorname{rank} = " + rk + " = \\dim\\text{Row } A = \\dim\\text{Col } A,\\qquad \\det = 5\\beta\\gamma = " + numTex(5 * be * ga) }]);
+      { tex: "\\operatorname{rank} = " + rk + " = \\dim\\text{Row } A = \\dim\\text{Col } A,\\qquad \\det = 5\\beta\\gamma" + eqs(5 * be * ga, 2) + numTex(5 * be * ga) }]);
   }
   bindRange("i3b", "o3b", v => fx(v, 2), v => { be = v; f.repaint(); upd(); });
   bindRange("i3g", "o3g", v => fx(v, 2), v => { ga = v; f.repaint(); upd(); });
@@ -160,7 +162,7 @@ function subLine(S, d, L, color, lw = 3.2) { const u = V3.unit(d); S.curve([V3.m
 })();
 
 /* ---------- §4 rank–nullity: 판 그리기 / drawing the boards ---------- */
-/* 숫자 판 하나 / one board of numbers. o: M (행렬), x0, y0, cw, rh, colStyle(j) → {box, faint}, hiCell(i, j) → 색 / colour */
+/* 숫자 판 하나 / one board of numbers. o: M (matrix), x0, y0, cw, rh, colStyle(j) → {box, faint}, hiCell(i, j) → 색 / colour */
 function board(ctx, c, o) {
   const m = o.M.length, n = o.M[0].length;
   for (let j = 0; j < n; j++) {
@@ -382,7 +384,7 @@ const divCol = (c, v) => (v >= 0 ? mixc(c.bg, c.sig, Math.min(1, v)) : mixc(c.bg
     txt(ctx, "vᵀ", x0 + size + 8, y0 - cell / 2 - 3, { color: c.ink, size: 14, bold: true });
     txt(ctx, "u vᵀ", x0 + size / 2, y0 + size + 18, { color: c.ink, size: 14, align: "center", bold: true });
   });
-  const upd = () => readMix("r7a", [tr("rank 1: 모든 행이 vᵀ의 배수 (가로 무늬가 같음), 모든 column이 u의 배수. 144칸 = 숫자 12 + 12 = 24개.", "Rank one: every row is a multiple of vᵀ (the same horizontal pattern), every column a multiple of u. 144 cells = 12 + 12 = 24 numbers.")]);
+  const upd = () => readMix("r7a", [tr("rank 1: 모든 row가 vᵀ의 배수 (가로 무늬가 같음), 모든 column이 u의 배수. 144칸 = 숫자 12 + 12 = 24개.", "Rank one: every row is a multiple of vᵀ (the same horizontal pattern), every column a multiple of u. 144 cells = 12 + 12 = 24 numbers.")]);
   bindSeg("i7u", x => { uk = x; paint(f); });
   bindSeg("i7v", x => { vk = x; paint(f); });
   upd();
@@ -420,7 +422,7 @@ const divCol = (c, v) => (v >= 0 ? mixc(c.bg, c.sig, Math.min(1, v)) : mixc(c.bg
     if (side) { const g = (w - 2 * size) / 3; draw(A, g, 8, tr("원래 (숫자 1024개)", "original (1024 numbers)")); draw(B, 2 * g + size, 8, tr("rank " + k + " (숫자 " + 65 * k + "개)", "rank " + k + " (" + 65 * k + " numbers)")); }
     else { const x0 = (w - size) / 2; draw(A, x0, 6, tr("원래 (숫자 1024개)", "original (1024 numbers)")); draw(B, x0, size + 40, tr("rank " + k + " (숫자 " + 65 * k + "개)", "rank " + k + " (" + 65 * k + " numbers)")); }
   });
-  const upd = () => readMix("r7b", [{ tex: "k = " + k + ":\\quad \\frac{\\|A - A_k\\|_F}{\\|A\\|_F} = " + numTex(100 * errOf(k), 1) + "\\%" }, tr("   ·   숫자 " + 65 * k + "개 = 1024개의 " + fx(100 * 65 * k / 1024, 0) + "%", "   ·   " + 65 * k + " numbers = " + fx(100 * 65 * k / 1024, 0) + "% of 1024")]);
+  const upd = () => readMix("r7b", [{ tex: "k = " + k + ":\\quad \\frac{\\|A - A_k\\|_F}{\\|A\\|_F}" + eqs(100 * errOf(k), 1) + numTex(100 * errOf(k), 1) + "\\%" }, tr("   ·   숫자 " + 65 * k + "개 = 1024개의 약 " + fx(100 * 65 * k / 1024, 1) + "%", "   ·   " + 65 * k + " numbers ≈ " + fx(100 * 65 * k / 1024, 1) + "% of 1024")]);
   bindRange("i7k", "o7k", v => String(v), v => { k = v; paint(f); upd(); });
   upd();
 })();

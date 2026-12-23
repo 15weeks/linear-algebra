@@ -119,3 +119,14 @@ Qh, Rh = np.linalg.qr(Vn)
 print("  M2 numpy qr (LAPACK, same family as MATLAB): Q =\n", Qh, "\n  R =\n", Rh)
 Q2 = np.column_stack([np.array([1, 1, 0]) / np.sqrt(2), np.array([1, -1, 1]) / np.sqrt(3)]); P = Q2 @ Q2.T
 print("  M3 P =\n", P, "\n  P b =", P @ np.array([3, 1, 4.]), " |P^2 - P| max", np.abs(P @ P - P).max(), " trace", np.trace(P))
+
+# 학습자 검토 (2차)에서 새로 쓴 수 / numbers added in the learner review
+print("review")
+import sympy as sp
+a, b = sp.Matrix([1, 1, 1, 1]), sp.Matrix([1, 2, 0, 2])
+print("  P1 a·b", a.dot(b), " |a|", sp.sqrt(a.dot(a)), " |b|", sp.sqrt(b.dot(b)), " angle", float(sp.acos(sp.Rational(5, 6)) * 180 / sp.pi))
+s1, s2 = sp.Matrix([2, 1]), sp.Matrix([1, 2]); bb = sp.Matrix([3, 4])
+print("  slanted shadows", (bb.dot(s1) / s1.dot(s1)) * s1 + (bb.dot(s2) / s2.dot(s2)) * s2, " true coords", sp.Matrix([[2, 1], [1, 2]]).solve(bb).T)
+Qr = sp.Matrix([[sp.Rational(3, 5), sp.Rational(-4, 5)], [sp.Rational(4, 5), sp.Rational(3, 5)]]); Qf = sp.Matrix([[sp.Rational(3, 5), sp.Rational(4, 5)], [sp.Rational(4, 5), sp.Rational(-3, 5)]])
+print("  rotation inverse", Qr.inv().tolist(), " reflection inverse", Qf.inv().tolist(), " = Q:", Qf.inv() == Qf, " angle", float(sp.atan2(4, 3) * 180 / sp.pi))
+Q2 = sp.Matrix.hstack(sp.Matrix([1, 1, 0]) / sp.sqrt(2), sp.Matrix([1, -1, 1]) / sp.sqrt(3)); print("  QQ^T b", list(sp.simplify(Q2 * Q2.T * sp.Matrix([3, 1, 4]))))

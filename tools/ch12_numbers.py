@@ -93,3 +93,13 @@ print("  M1 shear * house =\n", Ash @ Hh)
 Rn = np.array([[0, -1], [1, 0]]); Hn = np.array([[1, 1], [0, 1]])
 print("  M2 H*R =", (Hn @ Rn).tolist(), " R*H =", (Rn @ Hn).tolist())
 print("  M3 rank", np.linalg.matrix_rank(np.array(AE3, dtype=float)), " rank [A b]", np.linalg.matrix_rank(np.column_stack([np.array(AE3, dtype=float), [0, 3, 3]])))
+
+# 학습자 검토 (2차)에서 새로 쓴 수 / numbers added in the learner review
+print("review")
+import sympy as sp
+ph = sp.symbols("phi", real=True)
+F = sp.Matrix([[sp.cos(2 * ph), sp.sin(2 * ph)], [sp.sin(2 * ph), -sp.cos(2 * ph)]]); u = sp.Matrix([sp.cos(ph), sp.sin(ph)])
+print("  F e2 = (cos(2φ−90°), sin(2φ−90°)):", sp.simplify(F[:, 1] - sp.Matrix([sp.cos(2 * ph - sp.pi / 2), sp.sin(2 * ph - sp.pi / 2)])).T, " P = uuᵀ columns", (u * u.T).tolist())
+Fm = F.subs(ph, -sp.pi / 4); print("  φ = −45° reflection", Fm.tolist(), " (1,−1) →", list(Fm * sp.Matrix([1, -1])), " (1,1) →", list(Fm * sp.Matrix([1, 1])))
+A = sp.Matrix([[2, 1], [1, 2]]); Bm = sp.Matrix([[1, -1], [1, 1]]); print("  A b1", list(A * Bm[:, 0]), " B⁻¹AB", (Bm.inv() * A * Bm).tolist(), " B⁻¹(5/2, 7/2)", list(Bm.inv() * sp.Matrix([sp.Rational(5, 2), sp.Rational(7, 2)])))
+print("  cos30, sin30", float(sp.cos(sp.pi / 6)), float(sp.sin(sp.pi / 6)))

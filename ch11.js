@@ -12,6 +12,11 @@ const setOut = (id, v) => { const el = document.getElementById(id); if (el) el.t
 const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
 const O3 = [0, 0, 0];
 const qv = v => "(" + v.map(x => Q.of(x).tex()).join(",\\ ") + ")";
+// 반올림했으면 ≈, 아니면 = / '≈' when the shown value is rounded, '=' otherwise
+const isRound = (v, d) => Math.abs(v * 10 ** d - Math.round(v * 10 ** d)) < 1e-6;
+const eqs = (v, d) => (isRound(v, d) ? " = " : " \\approx ");
+const eqsAll = (vs, d) => (vs.every(v => isRound(v, d)) ? " = " : " \\approx ");
+const abt = (v, d) => (isRound(v, d) ? "" : tr("약 ", "about "));
 const nv = (v, d = 3) => "(" + v.map(x => numTex(x, d)).join(",\\ ") + ")";
 function mark3(S, c, q, u, v, s = 0.25, color) {
   const a = V3.unit(u), b = V3.unit(v);
@@ -53,7 +58,7 @@ function colPlane(S, c, o = {}) {
   }, VIEW);
   function upd() {
     const ax = Mx.mv(A1, [X1, X2]), d = Math.hypot(...B.map((v, i) => v - ax[i]));
-    readMix("r1", [{ tex: "A\\mathbf x = " + numTex(X1) + "\\,\\Co{\\mathbf a_1} + " + "(" + numTex(X2) + ")\\,\\Cg{\\mathbf a_2} = " + nv(ax, 2) + ",\\qquad |\\Cr{\\mathbf b} - A\\mathbf x| = " + numTex(d, 3) }, { br: true },
+    readMix("r1", [{ tex: "A\\mathbf x = " + numTex(X1) + "\\,\\Co{\\mathbf a_1} + " + "(" + numTex(X2) + ")\\,\\Cg{\\mathbf a_2} = " + nv(ax, 2) + ",\\qquad |\\Cr{\\mathbf b} - A\\mathbf x|" + eqs(d, 3) + numTex(d, 3) }, { br: true },
       Math.abs(d - Math.sqrt(1.5)) < 2e-3 ? tr("가장 가까운 점입니다: x̂ = (1.5, 0.5), 거리 √1.5 ≈ 1.225.", "This is the closest point: x̂ = (1.5, 0.5), distance √1.5 ≈ 1.225.") : tr("가장 짧은 거리는 √1.5 ≈ 1.225 (보라 점 p).", "The shortest possible distance is √1.5 ≈ 1.225 (the violet point p).")]);
   }
   bindRange("i1a", "o1a", v => fx(v, 2), v => { X1 = v; f.repaint(); upd(); });
@@ -86,7 +91,7 @@ function drawNormal(S, c, B, stage) {
   function upd() {
     const ex = lsExact(A1, B), r = lsNum(A1, B), Ate = Mx.mv(Mx.T(A1), r.e);
     readMix("r2", [{ tex: "A^{T}A = " + texMat(ex.AtA, { d: 0 }) + ",\\quad A^{T}\\Cr{\\mathbf b} = " + texVec(ex.Atb.map(v => Q.of(v))) + ",\\quad \\hat{\\mathbf x} = " + texVec(ex.x) }, { br: true },
-      { tex: "\\Cv{\\mathbf p} = A\\hat{\\mathbf x} = " + qv(r.p) + ",\\quad \\Cv{\\mathbf e} = " + qv(r.e) + ",\\quad A^{T}\\mathbf e = " + nv(Ate, 3) + ",\\quad |\\mathbf e| = " + numTex(Math.hypot(...r.e), 3) },
+      { tex: "\\Cv{\\mathbf p} = A\\hat{\\mathbf x} = " + qv(r.p) + ",\\quad \\Cv{\\mathbf e} = " + qv(r.e) + ",\\quad A^{T}\\mathbf e = " + nv(Ate, 3) + ",\\quad |\\mathbf e|" + eqs(Math.hypot(...r.e), 3) + numTex(Math.hypot(...r.e), 3) },
       Math.hypot(...r.e) < 1e-9 ? tr("  b가 평면 위: 진짜 해.", "  b is on the plane: a true solution.") : ""]);
   }
   const setB = j => v => { B = B.slice(); B[j] = v; f.repaint(); upd(); };
@@ -166,11 +171,11 @@ const DATA3 = [[0, 1], [1, 3], [2, 2], [3, 4]];
   }, { az: -150, el: 38, range: 2.1, center: [1.3, 0.8, 0.8] });
   function upd() {
     const L = lineLS(pts), k = cur(), s = sse(pts, k.C, k.D);
-    const parts = [{ tex: "y = " + numTex(k.C, 3) + (k.D < 0 ? " - " + numTex(-k.D, 3) : " + " + numTex(k.D, 3)) + "\\,t,\\qquad \\text{SSE} = " + numTex(s, 3) }, { br: true }];
+    const parts = [{ tex: "y" + eqsAll([k.C, k.D], 3) + numTex(k.C, 3) + (k.D < 0 ? " - " + numTex(-k.D, 3) : " + " + numTex(k.D, 3)) + "\\,t,\\qquad \\text{SSE}" + eqs(s, 3) + numTex(s, 3) }, { br: true }];
     if (L) {
       const rs = pts.map(([t, y]) => y - L.C - L.D * t);
-      parts.push({ tex: "\\begin{bmatrix} " + L.n + " & " + numTex(L.st) + " \\\\ " + numTex(L.st) + " & " + numTex(L.stt) + " \\end{bmatrix}\\begin{bmatrix} C \\\\ D \\end{bmatrix} = \\begin{bmatrix} " + numTex(L.sy) + " \\\\ " + numTex(L.sty) + " \\end{bmatrix} \\Rightarrow \\Cv{C = " + numTex(L.C, 3) + ",\\ D = " + numTex(L.D, 3) + "},\\ \\ \\text{SSE}_{\\min} = " + numTex(sse(pts, L.C, L.D), 3) }, { br: true },
-        mode === "ls" ? tr("residual의 합 = " + fx(rs.reduce((a, b) => a + b, 0), 3) + " (늘 0).", "Sum of residuals = " + fx(rs.reduce((a, b) => a + b, 0), 3) + " (always 0).") : tr("내 직선의 SSE는 least squares보다 " + fx(s - sse(pts, L.C, L.D), 3) + " 큽니다.", "My line's SSE exceeds least squares by " + fx(s - sse(pts, L.C, L.D), 3) + "."));
+      parts.push({ tex: "\\begin{bmatrix} " + L.n + " & " + numTex(L.st) + " \\\\ " + numTex(L.st) + " & " + numTex(L.stt) + " \\end{bmatrix}\\begin{bmatrix} C \\\\ D \\end{bmatrix} = \\begin{bmatrix} " + numTex(L.sy) + " \\\\ " + numTex(L.sty) + " \\end{bmatrix} \\Rightarrow \\Cv{C" + eqs(L.C, 3) + numTex(L.C, 3) + ",\\ D" + eqs(L.D, 3) + numTex(L.D, 3) + "},\\ \\ \\text{SSE}_{\\min}" + eqs(sse(pts, L.C, L.D), 3) + numTex(sse(pts, L.C, L.D), 3) }, { br: true },
+        mode === "ls" ? tr("residual의 합 = " + fx(rs.reduce((a, b) => a + b, 0), 3) + " (늘 0).", "Sum of residuals = " + fx(rs.reduce((a, b) => a + b, 0), 3) + " (always 0).") : tr("내 직선의 SSE는 least squares보다 " + abt(s - sse(pts, L.C, L.D), 3) + fx(s - sse(pts, L.C, L.D), 3) + " 큽니다.", "My line's SSE exceeds least squares by " + abt(s - sse(pts, L.C, L.D), 3) + fx(s - sse(pts, L.C, L.D), 3) + "."));
     }
     readMix("r3", parts);
     g.repaint();
@@ -203,8 +208,8 @@ const DATA3 = [[0, 1], [1, 3], [2, 2], [3, 4]];
     const F = fitDeg(deg), all = [1, 2, 3, 4].map(d => fitDeg(d));
     const coef = v => (Math.abs(Math.abs(v) - 1) < 5e-4 ? "" : numTex(Math.abs(v), 3));  // 1은 숨김 / hide a coefficient of 1
     const terms = F ? F.c.map((ck, k) => (k === 0 ? numTex(ck, 3) : (Math.abs(ck) < 5e-4 ? "" : (ck < 0 ? " - " : " + ") + coef(ck) + (k === 1 ? "t" : "t^{" + k + "}")))).join("") : "";
-    readMix("r4", [{ tex: "y = \\Cv{" + terms + "},\\qquad \\text{SSE} = " + numTex(F ? F.sse : NaN, 3) }, { br: true },
-      tr("degree별 SSE: ", "SSE by degree: "), { tex: all.map((a, i) => (i + 1) + ":\\ " + numTex(a ? Math.max(0, a.sse) : NaN, 3)).join(",\\quad ") },
+    readMix("r4", [{ tex: "y" + (F ? eqsAll(F.c, 3) : " = ") + "\\Cv{" + terms + "},\\qquad \\text{SSE}" + (F ? eqs(Math.max(0, F.sse), 3) : " = ") + numTex(F ? F.sse : NaN, 3) }, { br: true },
+      tr("degree별 SSE: ", "SSE by degree: "), { tex: all.map((a, i) => (i + 1) + ":\\ " + (a && !isRound(Math.max(0, a.sse), 3) ? "\\approx " : "") + numTex(a ? Math.max(0, a.sse) : NaN, 3)).join(",\\quad ") },
       deg === 4 ? tr("  (4차: 다섯 점을 모두 지남, overfitting)", "  (degree 4 passes through all five points: overfitting)") : ""]);
   }
   bindSeg("i4s", v => { deg = +v; f.repaint(); upd(); });
@@ -238,7 +243,7 @@ function drawProjM(S, c, B, stage, again) {
   function upd() {
     const p = Mx.mv(PM, B), pp = Mx.mv(PM, p), e = V3.sub(B, p), P2 = Mx.mm(PM, PM), err = Math.max(...P2.flat().map((v, i) => Math.abs(v - PM.flat()[i])));
     readMix("r5", [{ tex: "P = \\tfrac16" + texMat([[5, 2, -1], [2, 2, 2], [-1, 2, 5]]) + ",\\quad P\\Cr{\\mathbf b} = " + qv(p) + ",\\quad (I - P)\\Cr{\\mathbf b} = " + qv(e) }, { br: true },
-      { tex: "P(P\\mathbf b) = " + qv(pp) + ",\\quad \\max|P^2 - P| = " + numTex(err, 3) + ",\\quad \\operatorname{tr} P = " + numTex(PM[0][0] + PM[1][1] + PM[2][2], 3) },
+      { tex: "P(P\\mathbf b) = " + qv(pp) + ",\\quad \\max|P^2 - P| = " + numTex(err, 3) },
       again ? tr("  한 번 더 비춰도 그대로 (고리).", "  Projecting again changes nothing (ring).") : ""]);
   }
   const setB = j => v => { B = B.slice(); B[j] = v; f.repaint(); upd(); };
@@ -274,7 +279,7 @@ function drawProjM(S, c, B, stage, again) {
     if (mode === "q") readMix("r6", [{ tex: "Q^{T}\\Cr{\\mathbf b} = (\\mathbf q_1\\cdot\\mathbf b,\\ \\mathbf q_2\\cdot\\mathbf b) = (2\\sqrt3,\\ \\tfrac{\\sqrt2}{2}) \\approx (3.464,\\ 0.707),\\qquad \\Cv{\\mathbf p} = 2\\sqrt3\\,\\mathbf q_1 + \\tfrac{\\sqrt2}{2}\\,\\mathbf q_2 = (1.5,\\ 2,\\ 2.5)" }, { br: true },
       tr("orthogonal 방향이라 그림자 둘을 더하기만 하면 p.", "Orthogonal directions: just add the two shadows to get p.")]);
     else readMix("r6", [{ tex: "R\\hat{\\mathbf x} = Q^{T}\\mathbf b:\\ \\begin{bmatrix} \\sqrt3 & \\sqrt3 \\\\ 0 & \\sqrt2 \\end{bmatrix}\\begin{bmatrix} C \\\\ D \\end{bmatrix} = \\begin{bmatrix} 2\\sqrt3 \\\\ \\tfrac{\\sqrt2}{2} \\end{bmatrix} \\Rightarrow D = \\tfrac12,\\ C = 2 - D = \\tfrac32" }, { br: true },
-      tr("R이 위삼각이라 아래 식부터 바로 풀립니다 (back substitution).", "R is upper triangular, so it solves from the bottom up (back substitution).")]);
+      tr("R이 upper triangular라 아래 식부터 바로 풀립니다 (back substitution).", "R is upper triangular, so it solves from the bottom up (back substitution).")]);
   }
   bindSeg("i6s", v => { mode = v; f.repaint(); upd(); });
   upd();
@@ -309,8 +314,8 @@ function drawProjM(S, c, B, stage, again) {
   function upd() {
     const L = lineLS(pts), G0 = pts.reduce((s, p) => s + p[0] * p[1], 0) / pts.reduce((s, p) => s + p[0] * p[0], 0);
     if (!L) return;
-    readMix("r7", [{ tex: "\\Cv{I_0 = " + numTex(L.C, 3) + "\\ \\text{mA},\\ \\ G = " + numTex(L.D, 3) + "\\ \\text{mA/V}} \\Rightarrow R = \\frac{1000}{G} = " + numTex(1000 / L.D, 1) + "\\ \\Omega,\\qquad \\text{SSE} = " + numTex(sse(pts, L.C, L.D), 3) }, { br: true },
-      { tex: "G_0 = \\frac{\\mathbf V\\cdot\\mathbf I}{\\mathbf V\\cdot\\mathbf V} = " + numTex(G0, 3) + " \\Rightarrow R_0 = " + numTex(1000 / G0, 1) + "\\ \\Omega" }, tr("  (원점 강제: 영점 오차가 기울기에 섞임)", "  (forced through the origin: the zero offset leaks into the slope)")]);
+    readMix("r7", [{ tex: "\\Cv{I_0" + eqs(L.C, 3) + numTex(L.C, 3) + "\\ \\text{mA},\\ \\ G" + eqs(L.D, 3) + numTex(L.D, 3) + "\\ \\text{mA/V}} \\Rightarrow R = \\frac{1}{G}" + eqs(1000 / L.D, 1) + numTex(1000 / L.D, 1) + "\\ \\Omega,\\qquad \\text{SSE}" + eqs(sse(pts, L.C, L.D), 3) + numTex(sse(pts, L.C, L.D), 3) }, { br: true },
+      { tex: "G_0 = \\frac{\\mathbf V\\cdot\\mathbf I}{\\mathbf V\\cdot\\mathbf V}" + eqs(G0, 3) + numTex(G0, 3) + "\\ \\text{mA/V} \\Rightarrow R_0 = \\frac{1}{G_0}" + eqs(1000 / G0, 1) + numTex(1000 / G0, 1) + "\\ \\Omega" }, tr("  (원점 강제: 영점 오차가 기울기에 섞임)", "  (forced through the origin: the zero offset leaks into the slope)")]);
   }
   upd();
 })();

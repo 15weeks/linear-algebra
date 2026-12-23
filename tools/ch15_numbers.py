@@ -122,3 +122,31 @@ An = np.array([[4, 1], [2, 3]], float); xv = np.array([1., 0.])
 for it in range(20):
     xv = An @ xv; xv = xv / np.linalg.norm(xv)
 print("  M3 power method 20 steps: x =", xv, " lambda =", xv @ An @ xv)
+
+# 학습자 검토 (2차)에서 새로 쓴 수 / numbers added in the learner review
+print("review")
+import sympy as sp, numpy as np, math
+t = sp.symbols("t"); x1 = [2 * sp.exp(-1) + sp.exp(-3), 2 * sp.exp(-1) - sp.exp(-3)]
+print("  x(1)", [round(float(v), 5) for v in x1], " 2e^-1", round(float(2 * sp.exp(-1)), 5), " e^-3", round(float(sp.exp(-3)), 5), " ratio %", round(float(sp.exp(-3) / (2 * sp.exp(-1))) * 100, 2))
+s_ = sp.Function("s"); print("  s' = λs check", sp.simplify(sp.diff(3 * sp.exp(-2 * t), t) - (-2) * 3 * sp.exp(-2 * t)))
+a, b, c = sp.symbols("a b c", real=True); print("  ac>b^2 → disc", sp.expand((a + c) ** 2 - 4 * (a * c - b ** 2)))
+print("  unit circle f = 1 + 5y1^2 range", [1 + 5 * v ** 2 for v in (0, 1)])
+rnd = lambda v, d: 0 if v == 0 else float(f"{v:.{d}g}")
+worst = {}
+for d in range(2, 9):
+    for k in range(1, 11):
+        e = 10 ** -k; ex1 = 1 / (1 - e); mp = rnd(e, d); u = rnd(1 - rnd(mp, d), d); y2 = rnd(1 - rnd(2 * mp, d), d); x2 = rnd(y2 / u, d); x1p = rnd(2 - x2, d)
+        worst[d] = max(worst.get(d, 0), abs(x1p - ex1))
+print("  pivot err max / 10^-d", {d: round(w / 10 ** -d, 3) for d, w in worst.items()})
+print("  no-pivot d=4 k=5", rnd(1 - 1e5, 4), rnd(2 - 1e5, 4), " pivot u22, rhs", rnd(1 - 1e-5, 4), rnd(1 - 2e-5, 4))
+A5 = sp.Matrix([[0, 1, 1], [2, 1, 1], [4, 3, 5]]); P = sp.Matrix([[0, 1, 0], [1, 0, 0], [0, 0, 1]]); Lm = sp.Matrix([[1, 0, 0], [0, 1, 0], [2, 1, 1]]); Um = sp.Matrix([[2, 1, 1], [0, 1, 1], [0, 0, 2]])
+print("  E5 PA == LU", P * A5 == Lm * Um, " b", list(A5 * sp.Matrix([1, 1, 1])), " c", list(Lm.solve(P * sp.Matrix([2, 4, 12]))), " x", list(A5.solve(sp.Matrix([2, 4, 12]))), " det", A5.det())
+M = sp.Matrix([[0, sp.Rational(1, 4)], [-sp.Rational(1, 3), 0]]); print("  Jacobi M^2", M ** 2, " |eig|", float(1 / sp.sqrt(12)))
+print("  Jacobi errors", [round(math.hypot(p[0] - 2, p[1] - 1), 4) for p in [(1.75, 5 / 3), (13 / 6, 13 / 12), (97 / 48, 17 / 18)]])
+A = np.array([[4., 1], [2, 3]]); x = np.array([1., 0]); ray = []
+for k in range(8):
+    ray.append(x @ A @ x); x = A @ x; x = x / np.linalg.norm(x)
+err = [r - 5 for r in ray]; print("  Rayleigh", np.round(ray, 4), " err ratios", np.round([err[i + 1] / err[i] for i in range(2, 7)], 3))
+print("  x1..x3", [np.round(v, 4).tolist() for v in [np.array([4, 2]) / math.hypot(4, 2), np.array([18, 14]) / math.hypot(18, 14), np.array([86, 78]) / math.hypot(86, 78)]])
+print("  E2 check", sp.simplify(sp.diff(sp.cos(2 * t), t) - (-2 * sp.sin(2 * t))), sp.simplify(sp.diff(-2 * sp.sin(2 * t), t) + 4 * sp.cos(2 * t)))
+print("  f=6 semi-axes on y", [sp.sqrt(sp.Rational(6, 6)), sp.sqrt(6)], " M2 window needs", round(math.sqrt(6), 3))

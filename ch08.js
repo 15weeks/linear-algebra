@@ -1,6 +1,6 @@
 /* 8장 linear independence, basis, dimension: 그림 code (la.js, la3d.js, la2d.js 다음에 읽는다)
    Chapter 8, Independence, Basis, Dimension: figure code (loaded after la.js, la3d.js and la2d.js)
-   색 약속 / colour code: 1번째 vector = 주황 (c.miss), 2번째 = 초록 (c.ok), 3번째 = 파랑 (c.sig), 목표 x = 빨강 (c.fa), 종속 관계·부피 = 보라 (c.vio) */
+   색 약속 / colour code: 1번째 vector = 주황 (c.miss), 2번째 = 초록 (c.ok), 3번째 = 파랑 (c.sig), 목표 x = 빨강 (c.fa), dependency relation·부피 = 보라 (c.vio) */
 "use strict";
 
 const H2 = w => Math.round(Math.min(480, Math.max(300, w * 0.62)));   // 평면 그림 높이 / plane-figure height
@@ -36,7 +36,7 @@ function intVec(v) {
   const first = iv.find(x => x !== 0);
   return first < 0 ? iv.map(x => -x) : iv;
 }
-/* 종속 관계를 KaTeX로 / a dependency relation in KaTeX: c₁v₁ + c₂v₂ + … = 0 */
+/* dependency relation를 KaTeX로 / a dependency relation in KaTeX: c₁v₁ + c₂v₂ + … = 0 */
 function relTex(cs, name = "v") {
   let s = "";
   cs.forEach((k, i) => {
@@ -47,7 +47,7 @@ function relTex(cs, name = "v") {
   return (s || "0") + " = \\mathbf 0";
 }
 /* 숫자 표를 column으로 묶어 보이기 / a table of numbers grouped by column
-   o: nums (행의 배열, 글자 / rows of strings), cols (column 색), names, mult (column 위 글자 / labels above), bar (막대 앞 column 번호 / bar before this column), rhs */
+   o: nums (row의 배열, 글자 / rows of strings), cols (column 색), names, mult (column 위 글자 / labels above), bar (막대 앞 column 번호 / bar before this column), rhs */
 function colTable(ctx, w, h, c, o) {
   const nC = o.nums[0].length, nR = o.nums.length, gapB = o.bar !== undefined ? 18 : 0;
   const cw = Math.min(54, (w - 70) / (nC + 0.6)), rh = Math.min(38, (h - 80) / nR);
@@ -94,8 +94,8 @@ const M2 = (p, q) => [[p[0], q[0]], [p[1], q[1]]];
   }, { az: 30, el: 18, range: 3.5, center: [0.8, 1.3, 2.3] });
   function upd() {
     const d = h - 3, parts = [{ tex: "\\det[\\Co{\\mathbf v_1}\\ \\Cg{\\mathbf v_2}\\ \\Cb{\\mathbf v_3}] = h - 3 = " + numTex(d) }, { br: true }];
-    if (Math.abs(d) < 1e-9) parts.push(tr("종속: v₃가 평면 안에 들어와 상자가 납작해졌습니다. ", "Dependent: v₃ has dropped into the plane and the box is flat. "), { tex: "\\Cb{\\mathbf v_3} = \\Co{\\mathbf v_1} + 2\\Cg{\\mathbf v_2}" });
-    else parts.push(tr("독립: v₃가 평면에서 " + fx(Math.abs(d), 2) + "만큼 " + (d > 0 ? "위" : "아래") + "에 있어 상자의 부피가 |h − 3| = " + fx(Math.abs(d), 2) + "입니다.", "Independent: v₃ sits " + fx(Math.abs(d), 2) + (d > 0 ? " above" : " below") + " the plane, so the box has volume |h − 3| = " + fx(Math.abs(d), 2) + "."));
+    if (Math.abs(d) < 1e-9) parts.push(tr("dependent: v₃가 평면 안에 들어와 상자가 납작해졌습니다. ", "Dependent: v₃ has dropped into the plane and the box is flat. "), { tex: "\\Cb{\\mathbf v_3} = \\Co{\\mathbf v_1} + 2\\Cg{\\mathbf v_2}" });
+    else parts.push(tr("independent: v₃의 끝이 평면에서 z 방향으로 " + fx(Math.abs(d), 2) + "만큼 " + (d > 0 ? "위" : "아래") + "에 있어 상자의 부피가 |h − 3| = " + fx(Math.abs(d), 2) + "입니다.", "Independent: v₃'s tip sits " + fx(Math.abs(d), 2) + (d > 0 ? " above" : " below") + " the plane in the z direction, so the box has volume |h − 3| = " + fx(Math.abs(d), 2) + "."));
     readMix("r1", parts);
   }
   bindRange("i1h", "o1h", v => fx(v, 2), v => { h = v; f.repaint(); upd(); });
@@ -147,8 +147,8 @@ const M2 = (p, q) => [[p[0], q[0]], [p[1], q[1]]];
   function upd() {
     const st = solve(), n = st.vs.length;
     const parts = [{ tex: texMat(st.A, { col: IDXT.slice(0, n).map(x => x || null) }) + " \\to " + texMat(st.R.M, { piv: st.R.piv }) }, { br: true }];
-    if (!st.rel) parts.push(tr("모든 column에 pivot: Ac = 0의 해는 c = 0뿐이라 독립입니다.", "A pivot in every column: c = 0 is the only solution of Ac = 0, so the vectors are independent."));
-    else parts.push(tr("pivot 없는 column이 있어 종속. 보라 사슬: ", "A column without a pivot, so dependent. The violet chain: "), { tex: relTex(st.rel) });
+    if (!st.rel) parts.push(tr("모든 column에 pivot: Ac = 0의 해는 c = 0뿐이라 independent입니다.", "A pivot in every column: c = 0 is the only solution of Ac = 0, so the vectors are independent."));
+    else parts.push(tr("pivot 없는 column이 있어 dependent. 보라 사슬: ", "A column without a pivot, so dependent. The violet chain: "), { tex: relTex(st.rel) });
     readMix("r2", parts);
   }
   const zoom = () => { const m = Math.max(...SETS[cur].flat()); f.view.range = Math.max(1.9, 0.62 * m + 0.6); f.view.center = [0.6, m > 3 ? 1.4 : 0.8, 0.8]; };
@@ -180,11 +180,11 @@ const M2 = (p, q) => [[p[0], q[0]], [p[1], q[1]]];
   });
   function upd() {
     const det = V2.cross(b1, b2), parts = [{ tex: "\\det[\\Co{\\mathbf b_1}\\ \\Cg{\\mathbf b_2}] = " + Q.of(det).tex() }, "   "];
-    if (mode === "2") parts.push(Math.abs(det) > 1e-9 ? tr("독립이고 평면 전체를 덮습니다: R²의 basis.", "Independent and covering the whole plane: a basis of R².") : tr("평행: 격자가 직선 하나로 납작해져 R²를 span하지 못합니다. basis가 아님.", "Parallel: the grid collapses onto one line and cannot span R². Not a basis."));
+    if (mode === "2") parts.push(Math.abs(det) > 1e-9 ? tr("independent이고 평면 전체를 덮습니다: R²의 basis.", "Independent and covering the whole plane: a basis of R².") : tr("평행: 격자가 직선 하나로 납작해져 R²를 span하지 못합니다. basis가 아님.", "Parallel: the grid collapses onto one line and cannot span R². Not a basis."));
     else if (Math.abs(det) > 1e-9) {
       const a = Q.of(V2.cross(v3, b2)).div(Q.of(det)), b = Q.of(V2.cross(b1, v3)).div(Q.of(det));
-      parts.push(tr("평면을 덮지만 셋은 종속 (보라 점선): ", "They cover the plane, but the three are dependent (violet dashed): "), { tex: "\\Cb{\\mathbf v_3} = " + a.tex() + "\\,\\Co{\\mathbf b_1} + (" + b.tex() + ")\\,\\Cg{\\mathbf b_2}" }, tr(". 하나를 빼야 basis.", ". Drop one to get a basis."));
-    } else parts.push(tr("b₁ ∥ b₂라 b₁, b₂로는 부족하고, 셋을 합쳐도 R²의 vector 셋이라 종속입니다. basis가 아님.", "b₁ ∥ b₂ is not enough on its own, and three vectors in R² are dependent anyway. Not a basis."));
+      parts.push(tr("평면을 덮지만 셋은 dependent (보라 점선): ", "They cover the plane, but the three are dependent (violet dashed): "), { tex: "\\Cb{\\mathbf v_3} = " + a.tex() + "\\,\\Co{\\mathbf b_1} + (" + b.tex() + ")\\,\\Cg{\\mathbf b_2}" }, tr(". 하나를 빼야 basis.", ". Drop one to get a basis."));
+    } else parts.push(tr("b₁ ∥ b₂라 b₁, b₂로는 부족하고, 셋을 합쳐도 R²의 vector 셋이라 dependent입니다. basis가 아님.", "b₁ ∥ b₂ is not enough on its own, and three vectors in R² are dependent anyway. Not a basis."));
     readMix("r3", parts);
   }
   bindSeg("i3s", v => { mode = v; f.repaint(); upd(); });

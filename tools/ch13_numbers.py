@@ -107,3 +107,16 @@ xn = np.array([1.0, 0.0]); An = np.array([[0.8, 0.3], [0.2, 0.7]])
 for _ in range(20):
     xn = An @ xn
 wv, Vv = np.linalg.eig(An); i1 = int(np.argmax(wv)); print("  M3 x after 20 steps", xn, " eigenvector for 1 scaled to sum 1:", Vv[:, i1] / Vv[:, i1].sum())
+
+# 학습자 검토 (2차)에서 새로 쓴 수 / numbers added in the learner review
+print("review")
+import sympy as sp, numpy as np
+lam = sp.symbols("lambda")
+A3 = sp.Matrix([[2, 1, 0], [1, 3, 1], [0, 1, 2]]); print("  A3 step", sp.expand((2 - lam) * ((3 - lam) * (2 - lam) - 2) - (A3 - lam * sp.eye(3)).det()), " factor", sp.factor((2 - lam) * (lam ** 2 - 5 * lam + 4)))
+A4 = sp.Matrix([[3, 1, 1], [1, 3, 1], [1, 1, 3]]); print("  A4 cofactor", sp.expand((3 - lam) * ((3 - lam) ** 2 - 1) - 2 * (2 - lam) - (A4 - lam * sp.eye(3)).det()), sp.expand((2 - lam) * ((3 - lam) * (4 - lam) - 2) - (A4 - lam * sp.eye(3)).det()))
+th = sp.symbols("theta", real=True); Rt = sp.Matrix([[sp.cos(th), -sp.sin(th)], [sp.sin(th), sp.cos(th)]]); print("  R det", sp.simplify((Rt - lam * sp.eye(2)).det() - (lam ** 2 - 2 * sp.cos(th) * lam + 1)))
+print("  eigen angles", [round(float(np.degrees(np.arctan2(y, x)) % 360), 2) for x, y in [(1, 1), (-1, -1), (-1, 2), (1, -2)]], " A(1,0) angle", round(float(np.degrees(np.arctan2(2, 4))), 3))
+print("  x0 = c1 v1 + c2 v2", sp.Matrix([[1, 1], [1, -2]]).solve(sp.Matrix([2, -1])).T)
+M = sp.Matrix([[sp.Rational(8, 10), sp.Rational(3, 10)], [sp.Rational(2, 10), sp.Rational(7, 10)]]); print("  Markov tr det", M.trace(), M.det(), " A − I", (M - sp.eye(2)).tolist(), " A(1,−1)", list(M * sp.Matrix([1, -1])))
+w, V = np.linalg.eig(np.array([[4., 1], [2, 3]])); i = int(np.argmax(w)); print("  numpy eig order", w, " V", np.round(V, 4).tolist(), " V(:,i)/V(1,i)", V[:, i] / V[0, i])
+print("  [1 −2; 1 3] det", sp.Matrix([[1, -2], [1, 3]]).det(), " sqrt5^k k=6", float(sp.sqrt(5) ** 6))

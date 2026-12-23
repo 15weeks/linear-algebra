@@ -106,3 +106,10 @@ P_, L_, U_ = sla.lu(A5n)   # A = P L U (MATLAB: P A = L U with P = P_^T)
 print("  M1 det(A)", round(np.linalg.det(A5n), 6), " diag(U) (partial pivoting)", np.round(np.diag(U_), 4), " prod", round(np.prod(np.diag(U_)), 6), " det(P)", round(np.linalg.det(P_), 6))
 print("  M2 cofactor sum along row 1:", sum((-1) ** (0 + j) * A6[0, j] * minor(A6, 0, j) for j in range(3)))
 print("  M3 Cramer:", [A.det() / A83.det() for A in [M.hstack(b83, A83[:, 1:]), M.hstack(A83[:, :1], b83, A83[:, 2:]), M.hstack(A83[:, :2], b83)]])
+
+# 학습자 검토 (2026-12-23)에서 더한 단계의 숫자 / numbers of the steps added in the learner review
+import math as _m, sympy as _sp
+print("review: 10! =", _m.factorial(10), " 10^3/3 =", round(10 ** 3 / 3, 1))
+_A = _sp.Matrix([[1, 1, 1], [2, 1, -1], [1, -1, 2]]); print("review: ch1 3x3 det =", _A.det(), " A2 2x2 det =", _sp.Matrix([[1, 2], [3, -1]]).det())
+_A = _sp.Matrix(3, 3, _sp.symbols("a:3:3"))
+_Ai = _A.inv(); print("review: (A^-1)_23 == C_32/det:", _sp.simplify(_Ai[1, 2] - _A.cofactor(2, 1) / _A.det()) == 0)

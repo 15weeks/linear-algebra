@@ -27,8 +27,8 @@ function axes3(S, o = {}) {
 function planeCenter(n, d, R) { const k = (V3.dot(n, R) - d) / V3.dot(n, n); return V3.sub(R, V3.mul(n, k)); }
 /* 평면 안의 방향 하나 (la3d.js의 plane()과 같은 규칙) / one in-plane direction (same rule as plane() in la3d.js) */
 function inPlaneDir(n) { const u = V3.unit(n); return V3.unit(Math.abs(u[2]) < 0.9 ? V3.cross(u, [0, 0, 1]) : V3.cross(u, [1, 0, 0])); }
-/* 행마다 평면 하나 / one plane per row [a, b, c, d] (coefficient가 모두 0인 행은 건너뜀 / all-zero coefficient rows skipped)
-   o: R (가운데 기준점 / centre reference), half, hi ([강조할 행 / rows to emphasise]), rule (빠진 미지수 방향의 선 / lines along each missing unknown), colors, labels */
+/* row마다 평면 하나 / one plane per row [a, b, c, d] (coefficient가 모두 0인 row는 건너뜀 / all-zero coefficient rows skipped)
+   o: R (가운데 기준점 / centre reference), half, hi ([강조할 row / rows to emphasise]), rule (빠진 미지수 방향의 선 / lines along each missing unknown), colors, labels */
 function drawPlanes(S, c, M, o = {}) {
   const R = o.R || SOL3, half = o.half || 1.8, cols = o.colors || IDX(c);
   M.forEach((row0, i) => {
@@ -67,7 +67,7 @@ function pairLines(S, c, M, R = SOL3) {
     S.curve([V3.add(p, V3.mul(u, -2.4)), V3.add(p, V3.mul(u, 2.4))], { color: c.muted, lw: 1.8, dash: [6, 5], bias: 0.04 });
   }
 }
-/* 한 행이 그리는 평면을 말로 / describe the plane of one row in words */
+/* 한 row가 그리는 평면을 글로 / describe the plane of one row in words */
 function describeRow(row, i) {
   const a = row.slice(0, 3).map(v => Q.of(v)), r = Q.of(row[3]), nz = [0, 1, 2].filter(j => !a[j].zero);
   if (nz.length === 0) return r.zero ? tr(` ${i + 1}번째 식은 0 = 0이 되어 사라졌습니다.`, ` Equation ${i + 1} became 0 = 0 and drops out.`) : tr(` ${i + 1}번째 식은 0 = ${r}: 거짓, 해 없음.`, ` Equation ${i + 1} reads 0 = ${r}: false, no solution.`);
@@ -178,7 +178,7 @@ function describeRow(row, i) {
     P.point([2, 1], { r: 6, fill: c.vio }); P.label([2, 1], "(2, 1)", { color: c.vio, dx: -12, dy: 5, align: "right" });
   }, { xr: [-3, 5], yr: [-3.5, 4.5], hint: null });
   fig("d2b", HS, (ctx, w, h, c) => {
-    const cw = Math.min(56, (w - 70) / 3.3), rh = Math.min(40, h / 5), gapB = 18, x0 = (w - (3 * cw + gapB + 30)) / 2 + 30, y0 = h / 2 - rh + 4;  // 왼쪽 30 px = 행 번호 / left 30 px = row numbers
+    const cw = Math.min(56, (w - 70) / 3.3), rh = Math.min(40, h / 5), gapB = 18, x0 = (w - (3 * cw + gapB + 30)) / 2 + 30, y0 = h / 2 - rh + 4;  // 왼쪽 30 px = row 번호 / left 30 px = row numbers
     const nums = [["1", "2", "4"], ["3", "−1", "5"]], cols = [c.miss, c.ok, c.fa], names = ["a₁", "a₂", "b"], mult = ["x", "y", "="];
     const X = j => x0 + j * cw + (j === 2 ? gapB : 0);
     ctx.save(); ctx.strokeStyle = c.line; ctx.lineWidth = 1;
@@ -355,8 +355,8 @@ function machine(pre, steps, mode) {
     const M = CASES[cur].M, Rr = rowSteps(M, { aug: 1, rref: true, full: true }).pop();
     const parts = [{ tex: "\\text{RREF: }" + texMat(Rr.M, { aug: 1, piv: Rr.piv }) }, { br: true }];
     if (cur === "line") parts.push({ tex: "\\begin{bmatrix}x\\\\y\\\\z\\end{bmatrix} = \\begin{bmatrix}4\\\\0\\\\1\\end{bmatrix} + t\\,\\Cv{\\begin{bmatrix}-2\\\\1\\\\0\\end{bmatrix}},\\quad t = " + numTex(T) }, { br: true }, tr("y가 free variable (column 2에 pivot 없음): 해는 직선.", "y is the free variable (no pivot in column 2): the solutions form a line."));
-    else if (cur === "plane") parts.push({ tex: "\\begin{bmatrix}x\\\\y\\\\z\\end{bmatrix} = \\begin{bmatrix}3\\\\0\\\\0\\end{bmatrix} + t\\,\\Cv{\\begin{bmatrix}-2\\\\1\\\\0\\end{bmatrix}} + s\\,\\Cv{\\begin{bmatrix}1\\\\0\\\\1\\end{bmatrix}},\\quad t = " + numTex(T) + ",\\ s = " + numTex(U) }, { br: true }, tr("둘째 식이 첫째의 2배라 RREF에 0행. free variable 둘 (y, z): 해는 평면.", "The second equation is twice the first, so the RREF has a zero row; two free variables (y, z): the solutions form a plane."));
-    else parts.push(tr("마지막 행 [0 0 0 | 1]은 0 = 1: 거짓이라 해 없음. 두 평면은 평행합니다.", "The last row [0 0 0 | 1] says 0 = 1: false, so there is no solution. The two planes are parallel."));
+    else if (cur === "plane") parts.push({ tex: "\\begin{bmatrix}x\\\\y\\\\z\\end{bmatrix} = \\begin{bmatrix}3\\\\0\\\\0\\end{bmatrix} + t\\,\\Cv{\\begin{bmatrix}-2\\\\1\\\\0\\end{bmatrix}} + s\\,\\Cv{\\begin{bmatrix}1\\\\0\\\\1\\end{bmatrix}},\\quad t = " + numTex(T) + ",\\ s = " + numTex(U) }, { br: true }, tr("둘째 식이 첫째의 2배라 RREF에 zero row. free variable 둘 (y, z): 해는 평면.", "The second equation is twice the first, so the RREF has a zero row; two free variables (y, z): the solutions form a plane."));
+    else parts.push(tr("마지막 row [0 0 0 | 1]은 0 = 1: 거짓이라 해 없음. 두 평면은 평행합니다.", "The last row [0 0 0 | 1] says 0 = 1: false, so there is no solution. The two planes are parallel."));
     readMix("r7", parts);
     document.getElementById("i7u").disabled = cur !== "plane";
     document.getElementById("i7t").disabled = cur === "none";

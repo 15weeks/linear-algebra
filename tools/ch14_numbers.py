@@ -112,3 +112,26 @@ print("  M1 eig:", w, "\n", V, "\n  P D P^-1 =", V @ np.diag(w) @ np.linalg.inv(
 print("  M2 A^10 =", np.linalg.matrix_power(An, 10), " P D^10 P^-1 =", V @ np.diag(w ** 10) @ np.linalg.inv(V))
 Sn = np.array([[5, 2], [2, 2]], float); ws, Vs = np.linalg.eigh(Sn)
 print("  M3 eigh:", ws, "\n", Vs, "\n  Q'Q =", Vs.T @ Vs, " Q D Q' =", Vs @ np.diag(ws) @ Vs.T)
+
+# 학습자 검토 (2차)에서 새로 쓴 수 / numbers added in the learner review
+print("review")
+import sympy as sp, numpy as np
+lam, k = sp.symbols("lambda k")
+A = sp.Matrix([[4, 1], [2, 3]]); P = sp.Matrix([[1, 1], [1, -2]])
+print("  c for x=(3,0)", list(P.solve(sp.Matrix([3, 0]))))
+Ak = sp.Rational(1, 3) * sp.Matrix([[2 * 5 ** k + 2 ** k, 5 ** k - 2 ** k], [2 * 5 ** k - 2 * 2 ** k, 5 ** k + 2 * 2 ** k]])
+print("  A^k formula k=1,3,10 ok", [Ak.subs(k, n) == A ** n for n in (1, 3, 10)])
+print("  green/orange ratio k=0,1,2", [sp.Rational(2 ** n, 2 * 5 ** n) for n in (0, 1, 2)])
+F = sp.Matrix([[1, 1], [1, 0]]); phi, psi = (1 + sp.sqrt(5)) / 2, (1 - sp.sqrt(5)) / 2
+print("  Fib charpoly", sp.expand((F - lam * sp.eye(2)).det()), " F(phi,1)-phi(phi,1)", sp.simplify(F * sp.Matrix([phi, 1]) - phi * sp.Matrix([phi, 1])).T, " (1,0) split", sp.simplify((sp.Matrix([phi, 1]) - sp.Matrix([psi, 1])) / sp.sqrt(5)).T)
+print("  Binet F10", sp.simplify((phi ** 10 - psi ** 10) / sp.sqrt(5)), " |psi/phi|", float(abs(psi / phi)), " F11/F10", 89 / 55, " diff", 89 / 55 - float(phi))
+a_, b_, c_ = sp.symbols("a b c"); Sg = sp.Matrix([[a_, b_], [b_, c_]]); print("  disc", sp.factor(sp.expand(Sg.trace() ** 2 - 4 * Sg.det() - ((a_ - c_) ** 2 + 4 * b_ ** 2))))
+print("  A semi-axes", np.round(np.linalg.svd(np.array([[4., 1], [2, 3]]))[1], 3), " q1 angle", round(float(np.degrees(np.arctan(0.5))), 2), " det Q", sp.Matrix([[2, -1], [1, 2]]).det() / 5)
+D = sp.diag(1, 3); Pa = sp.Matrix([[1, 1], [0, 1]]); Am = sp.Matrix([[1, 2], [0, 3]]); Bm = sp.Matrix([[3, 0], [1, 1]])
+pa = sp.Matrix.hstack(*[v[2][0] for v in sorted(Am.eigenvects())]); rb = sp.Matrix.hstack(*[v[2][0] for v in sorted(Bm.eigenvects())])
+print("  P4 A = (PR^-1)B(PR^-1)^-1", sp.simplify((pa * rb.inv()) * Bm * (pa * rb.inv()).inv() - Am) == sp.zeros(2))
+print("  P7", sp.factor((sp.Matrix([[3, 1], [1, 3]]) - lam * sp.eye(2)).det()), " sum", 4 * sp.Rational(1, 2) * sp.Matrix([[1, 1], [1, 1]]) + 2 * sp.Rational(1, 2) * sp.Matrix([[1, -1], [-1, 1]]))
+J3 = sp.ones(3); print("  J rank, eig", J3.rank(), J3.eigenvals(), " GS", list(sp.Matrix([1, 0, -1]) - sp.Rational(1, 2) * sp.Matrix([1, -1, 0])))
+print("  B-λI = P^-1(A-λI)P", sp.simplify(Pa.inv() * A * Pa - lam * sp.eye(2) - Pa.inv() * (A - lam * sp.eye(2)) * Pa) == sp.zeros(2))
+Pn = np.array([[1., 1], [1, -2]]); An = np.array([[4., 1], [2, 3]]); w, V = np.linalg.eig(An); a10 = np.linalg.matrix_power(An, 10); b10 = V @ np.diag(w ** 10) @ np.linalg.inv(V)
+print("  diffAB (numpy)", np.linalg.norm(a10 - b10) / np.linalg.norm(a10)); ws, Qs = np.linalg.eigh(np.array([[5., 2], [2, 2]])); print("  eigh order", ws, " Q^TQ - I", np.abs(Qs.T @ Qs - np.eye(2)).max())

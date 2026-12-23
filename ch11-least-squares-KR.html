@@ -13,7 +13,7 @@
 <div class="page">
 <main>
 <header class="ch-head">
-  <p class="kicker">MATH240 LINEAR ALGEBRA · 11장 · PART IV · WEEK 11</p>
+  <p class="kicker">MATH240 LINEAR ALGEBRA · 11장 · PART IV</p>
   <h1>Least squares</h1>
   <p class="topic">해가 없는 Ax = b에서 가장 가까운 것, normal equation AᵀAx̂ = Aᵀb (오차 ⟂ column space), 직선 맞추기, 포물선 맞추기, projection matrix, QR로 풀기, 실험 data 맞추기</p>
   <p class="lead">측정 data처럼 식이 미지수보다 많으면 <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>에는 보통 해가 없습니다. 그래도 '가장 가까운' x는 고를 수 있습니다: <span class="m" data-tex="A\mathbf x">A\mathbf x</span>가 b에 가장 가깝게. x를 어떻게 바꿔도 <span class="m" data-tex="A\mathbf x">A\mathbf x</span>는 column space 안에 있으니, 가장 가까운 것은 b를 column space 위로 비춘 projection p (10장)입니다. 그래서 오차 <span class="m" data-tex="\mathbf e = \mathbf b - A\hat{\mathbf x}">\mathbf e = \mathbf b - A\hat{\mathbf x}</span>는 column space와 수직이고, 이 그림 하나에서 normal equation <span class="m" data-tex="A^{T}A\hat{\mathbf x} = A^{T}\mathbf b">A^{T}A\hat{\mathbf x} = A^{T}\mathbf b</span>가 나옵니다. 직선 맞추기 (regression), 곡선 맞추기, 실험 data 맞추기가 모두 이 계산입니다. 이 장의 색: 첫째 column은 <span class="c-miss"><span class="ck"></span>주황</span>, 둘째는 <span class="c-ok"><span class="ck"></span>초록</span>, b와 측정점은 <span class="c-fa"><span class="ck"></span>빨강</span>, projection·오차·맞춘 직선은 <span class="c-vio"><span class="ck"></span>보라</span>입니다. 그림에서 '검정'이라 부르는 선과 점은 어두운 화면에서는 흰색으로 보입니다.</p>
@@ -44,13 +44,15 @@
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt>Col A</dt><dd>column space: <span class="m" data-tex="A\mathbf x">A\mathbf x</span>가 될 수 있는 vector 전체 = column들의 span (7장).</dd>
     <dt>x̂</dt><dd>least-squares 해: <span class="m" data-tex="|\mathbf b - A\mathbf x|">|\mathbf b - A\mathbf x|</span>를 가장 작게 하는 x ('x hat').</dd>
+    <dt>arg min</dt><dd><span class="m" data-tex="\arg\min_{\mathbf x} f">\arg\min_{\mathbf x} f</span>: f를 가장 작게 만드는 x (가장 작은 값 자체가 아니라 그때의 x).</dd>
     <dt>e = b − Ax̂</dt><dd>오차 (residual vector). 그 길이의 제곱 = 오차 component의 제곱합.</dd>
   </dl></div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>그림의 <span class="m" data-tex="A = [1\ 0;\ 1\ 1;\ 1\ 2]">A = [1\ 0;\ 1\ 1;\ 1\ 2]</span>, <span class="m" data-tex="\mathbf b = (1, 3, 2)">\mathbf b = (1, 3, 2)</span>는 아래 계산 예제와 같습니다.</li>
       <li>slider <span class="m" data-tex="x_1">x_1</span>, <span class="m" data-tex="x_2">x_2</span>로 검은 점 <span class="m" data-tex="A\mathbf x = x_1\mathbf a_1 + x_2\mathbf a_2">A\mathbf x = x_1\mathbf a_1 + x_2\mathbf a_2</span>를 평면 (Col A) 위에서 움직이세요. 회색 점선의 길이가 <span class="m" data-tex="|\mathbf b - A\mathbf x|">|\mathbf b - A\mathbf x|</span>입니다.</li>
       <li>점선이 가장 짧아지는 곳이 보라 점 p입니다. 거기서는 점선이 평면과 수직.</li>
-      <li>'가장 가까운 점으로'를 누르면 <span class="m" data-tex="\hat{\mathbf x} = (1.5, 0.5)">\hat{\mathbf x} = (1.5, 0.5)</span>.</li>
+      <li>'가장 가까운 점으로'를 누르면 <span class="m" data-tex="\hat{\mathbf x} = (1.5, 0.5)">\hat{\mathbf x} = (1.5, 0.5)</span> (구하는 법은 2절).</li>
     </ol></div>
     <div class="ctl">
       <label><span class="m" data-tex="x_1">x₁</span> <input type="range" id="i1a" min="-1" max="3" step="0.1" value="1"><output id="o1a"></output></label>
@@ -63,7 +65,7 @@
   <div class="eq" data-tex="\hat{\mathbf x} = \arg\min_{\mathbf x}\,|\Cr{\mathbf b} - A\mathbf x|,\qquad A\hat{\mathbf x} = \Cv{\mathbf p} = \operatorname{proj}_{\operatorname{Col}A}\Cr{\mathbf b}"></div>
   <p class="say">쉽게 말하면: x를 어떻게 바꿔도 <span class="m" data-tex="A\mathbf x">A\mathbf x</span>는 column space (여기서는 평면) 안에 있습니다. b가 그 평면 밖에 있으면 <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>는 불가능하고, 할 수 있는 최선은 평면에서 b와 가장 가까운 점, 즉 b의 projection p (10장)입니다. 그 p를 만드는 x가 least-squares 해 <span class="m" data-tex="\hat{\mathbf x}">\hat{\mathbf x}</span>입니다. 'least squares'라는 이름은 <span class="m" data-tex="|\mathbf b - A\mathbf x|^2">|\mathbf b - A\mathbf x|^2</span> = 오차 component의 제곱합을 가장 작게 한다는 뜻입니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
-    <p><span class="m" data-tex="A = [1\ 0;\ 1\ 1;\ 1\ 2]">A = [1\ 0;\ 1\ 1;\ 1\ 2]</span>, <span class="m" data-tex="\mathbf b = (1, 3, 2)">\mathbf b = (1, 3, 2)</span>: 식 <span class="m" data-tex="x_1 = 1">x_1 = 1</span>, <span class="m" data-tex="x_1 + x_2 = 3">x_1 + x_2 = 3</span>, <span class="m" data-tex="x_1 + 2x_2 = 2">x_1 + 2x_2 = 2</span>. 앞의 두 식이면 <span class="m" data-tex="x = (1, 2)">x = (1, 2)</span>인데 셋째에서 <span class="m" data-tex="1 + 4 = 5 \ne 2">1 + 4 = 5 \ne 2</span>: 해가 없습니다. 후보 비교: <span class="m" data-tex="\mathbf x = (1, 1)">\mathbf x = (1, 1)</span>이면 <span class="m" data-tex="|\mathbf b - A\mathbf x| \approx 1.414">|\mathbf b - A\mathbf x| \approx 1.414</span>, <span class="m" data-tex="(2, 0)">(2, 0)</span>도 <span class="m" data-tex="1.414">1.414</span>, <span class="m" data-tex="\hat{\mathbf x} = (1.5, 0.5)">\hat{\mathbf x} = (1.5, 0.5)</span>이면 <span class="m" data-tex="\sqrt{1.5} \approx 1.225">\sqrt{1.5} \approx 1.225</span> (가장 작음).</p></div>
+    <p><span class="m" data-tex="A = [1\ 0;\ 1\ 1;\ 1\ 2]">A = [1\ 0;\ 1\ 1;\ 1\ 2]</span>, <span class="m" data-tex="\mathbf b = (1, 3, 2)">\mathbf b = (1, 3, 2)</span>: 식 <span class="m" data-tex="x_1 = 1">x_1 = 1</span>, <span class="m" data-tex="x_1 + x_2 = 3">x_1 + x_2 = 3</span>, <span class="m" data-tex="x_1 + 2x_2 = 2">x_1 + 2x_2 = 2</span>. 앞의 두 식이면 <span class="m" data-tex="x = (1, 2)">x = (1, 2)</span>인데 셋째에서 <span class="m" data-tex="1 + 4 = 5 \ne 2">1 + 4 = 5 \ne 2</span>: 해가 없습니다. 후보 비교: <span class="m" data-tex="\mathbf x = (1, 1)">\mathbf x = (1, 1)</span>이면 <span class="m" data-tex="|\mathbf b - A\mathbf x| \approx 1.414">|\mathbf b - A\mathbf x| \approx 1.414</span>, <span class="m" data-tex="(2, 0)">(2, 0)</span>도 <span class="m" data-tex="\approx 1.414">\approx 1.414</span>, <span class="m" data-tex="\hat{\mathbf x} = (1.5, 0.5)">\hat{\mathbf x} = (1.5, 0.5)</span>이면 <span class="m" data-tex="\sqrt{1.5} \approx 1.225">\sqrt{1.5} \approx 1.225</span> (세 후보 중 가장 작음; 모든 x 중 가장 작은 이유는 2절).</p></div>
   <p class="ref">더 읽기: <b>ULA §6.5</b> (Orthogonal least squares), <b>MIT 18.06 Lecture 15</b> (Projections onto subspaces).</p>
   <p class="key"><b>기억할 한 줄.</b> 해가 없으면 b 대신 그 projection p를 푼다: <span class="m" data-tex="A\hat{\mathbf x} = \mathbf p">A\hat{\mathbf x} = \mathbf p</span>, <span class="m" data-tex="|\mathbf b - A\mathbf x|">|\mathbf b - A\mathbf x|</span>가 가장 작은 x.</p>
 </section>
@@ -73,7 +75,7 @@
   <h2 data-short="Normal equations"><span class="no">2</span>Normal equation: 오차는 수직</h2>
   <div class="ask"><p class="tag">질문</p><p><span class="m" data-tex="\hat{\mathbf x}">\hat{\mathbf x}</span>를 어떻게 계산할까요? 'e가 평면과 수직'이라는 그림을 식으로 바꾸면 무엇이 될까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
-    <dt>Aᵀ</dt><dd>transpose: Aᵀ의 행 = A의 column. 그래서 <span class="m" data-tex="A^{T}\mathbf e">A^{T}\mathbf e</span> = column마다의 dot product.</dd>
+    <dt>Aᵀ</dt><dd>transpose: Aᵀ의 row = A의 column. 그래서 <span class="m" data-tex="A^{T}\mathbf e">A^{T}\mathbf e</span> = column마다의 dot product.</dd>
     <dt>normal equations</dt><dd><span class="m" data-tex="A^{T}A\hat{\mathbf x} = A^{T}\mathbf b">A^{T}A\hat{\mathbf x} = A^{T}\mathbf b</span>. 'normal' = 수직 (오차가 column space에 수직).</dd>
     <dt><span class="m" data-tex="a_1">a₁</span>, <span class="m" data-tex="a_2">a₂</span></dt><dd>A의 column. 여기서는 <span class="m" data-tex="(1, 1, 1)">(1, 1, 1)</span>과 <span class="m" data-tex="(0, 1, 2)">(0, 1, 2)</span>.</dd>
   </dl></div>
@@ -88,7 +90,7 @@
       <p class="dt">평면과 수직 = column 하나하나와 수직. 두 dot product 0을 한 번에 쓰면 <span class="m" data-tex="A^{T}\mathbf e = \mathbf 0">A^{T}\mathbf e = \mathbf 0</span>.</p>
       <div class="dm" data-tex="\begin{bmatrix}\Co{\mathbf a_1^{T}}\\ \Cg{\mathbf a_2^{T}}\end{bmatrix}(\Cr{\mathbf b} - A\hat{\mathbf x}) = \mathbf 0 \;\Rightarrow\; A^{T}A\hat{\mathbf x} = A^{T}\Cr{\mathbf b}"></div></div>
   </div>
-  <p class="derive-cap">세 그림은 함께 돕니다. ③에서는 e를 원점으로 옮겨 그렸습니다: 주황 <span class="m" data-tex="\mathbf a_1">\mathbf a_1</span>, 초록 <span class="m" data-tex="\mathbf a_2">\mathbf a_2</span>와 둘 다 직각.</p>
+  <p class="derive-cap">세 그림은 함께 돌아갑니다. ③에서는 e를 원점으로 옮겨 그렸습니다: 주황 <span class="m" data-tex="\mathbf a_1">\mathbf a_1</span>, 초록 <span class="m" data-tex="\mathbf a_2">\mathbf a_2</span>와 둘 다 직각.</p>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
       <li>slider로 b를 움직이면 <span class="m" data-tex="\hat{\mathbf x}">\hat{\mathbf x}</span>, p, e가 따라옵니다. e는 늘 평면에 수직입니다.</li>
@@ -103,8 +105,8 @@
     <canvas id="cv2" aria-label="b를 움직이면 바뀌는 projection과 오차 3D 그림"></canvas>
     <div class="read tex" id="r2" aria-live="polite"></div>
   </div>
-  <div class="eq" data-tex="A^{T}A\,\hat{\mathbf x} = A^{T}\Cr{\mathbf b},\qquad \hat{\mathbf x} = (A^{T}A)^{-1}A^{T}\Cr{\mathbf b}\quad (\text{columns of } A \text{ independent}),\qquad \Cv{\mathbf p} = A\hat{\mathbf x}"></div>
-  <p class="say">쉽게 말하면: e가 평면과 수직이려면 평면을 펼치는 column 하나하나와 수직이면 됩니다: <span class="m" data-tex="\mathbf a_j\cdot\mathbf e = 0">\mathbf a_j\cdot\mathbf e = 0</span>. 한 번에 쓰면 <span class="m" data-tex="A^{T}\mathbf e = \mathbf 0">A^{T}\mathbf e = \mathbf 0</span>, 즉 <span class="m" data-tex="A^{T}(\mathbf b - A\hat{\mathbf x}) = \mathbf 0">A^{T}(\mathbf b - A\hat{\mathbf x}) = \mathbf 0</span>. 정리하면 <span class="m" data-tex="A^{T}A\hat{\mathbf x} = A^{T}\mathbf b">A^{T}A\hat{\mathbf x} = A^{T}\mathbf b</span>: 미지수 개수만큼의 정사각 연립방정식입니다. A의 column이 linearly independent이면 <span class="m" data-tex="A^{T}A">A^{T}A</span>가 invertible이라 <span class="m" data-tex="\hat{\mathbf x}">\hat{\mathbf x}</span>는 하나뿐입니다.</p>
+  <div class="eq" data-tex="A^{T}A\,\hat{\mathbf x} = A^{T}\Cr{\mathbf b},\qquad \hat{\mathbf x} = (A^{T}A)^{-1}A^{T}\Cr{\mathbf b}\quad ,\qquad \Cv{\mathbf p} = A\hat{\mathbf x}"></div>
+  <p class="say">쉽게 말하면: e가 평면과 수직이려면 평면을 펼치는 column 하나하나와 수직이면 됩니다: <span class="m" data-tex="\mathbf a_j\cdot\mathbf e = 0">\mathbf a_j\cdot\mathbf e = 0</span>. 한 번에 쓰면 <span class="m" data-tex="A^{T}\mathbf e = \mathbf 0">A^{T}\mathbf e = \mathbf 0</span>, 즉 <span class="m" data-tex="A^{T}(\mathbf b - A\hat{\mathbf x}) = \mathbf 0">A^{T}(\mathbf b - A\hat{\mathbf x}) = \mathbf 0</span>. 정리하면 <span class="m" data-tex="A^{T}A\hat{\mathbf x} = A^{T}\mathbf b">A^{T}A\hat{\mathbf x} = A^{T}\mathbf b</span>: 미지수 개수만큼의 정사각 연립방정식입니다. A의 column이 linearly independent이면 <span class="m" data-tex="A^{T}A">A^{T}A</span>가 invertible이라 <span class="m" data-tex="\hat{\mathbf x} = (A^{T}A)^{-1}A^{T}\mathbf b">\hat{\mathbf x} = (A^{T}A)^{-1}A^{T}\mathbf b</span> 하나뿐입니다. 이유: <span class="m" data-tex="A^{T}A\mathbf x = \mathbf 0">A^{T}A\mathbf x = \mathbf 0</span>이면 <span class="m" data-tex="\mathbf x^{T}A^{T}A\mathbf x = |A\mathbf x|^2 = 0">\mathbf x^{T}A^{T}A\mathbf x = |A\mathbf x|^2 = 0</span>이라 <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>, column이 independent라 <span class="m" data-tex="\mathbf x = \mathbf 0">\mathbf x = \mathbf 0</span>.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <p><span class="m" data-tex="A = [1\ 0;\ 1\ 1;\ 1\ 2]">A = [1\ 0;\ 1\ 1;\ 1\ 2]</span>, <span class="m" data-tex="\mathbf b = (1, 3, 2)">\mathbf b = (1, 3, 2)</span>: <span class="m" data-tex="A^{T}A = [3\ 3;\ 3\ 5]">A^{T}A = [3\ 3;\ 3\ 5]</span>, <span class="m" data-tex="A^{T}\mathbf b = (6, 7)">A^{T}\mathbf b = (6, 7)</span>. det 6이라 <span class="m" data-tex="\hat{\mathbf x} = \tfrac16[5\ {-3};\ {-3}\ 3](6, 7) = (1.5, 0.5)">\hat{\mathbf x} = \tfrac16[5\ {-3};\ {-3}\ 3](6, 7) = (1.5, 0.5)</span>. <span class="m" data-tex="\mathbf p = (1.5, 2, 2.5)">\mathbf p = (1.5, 2, 2.5)</span>, <span class="m" data-tex="\mathbf e = (-0.5, 1, -0.5)">\mathbf e = (-0.5, 1, -0.5)</span>, <span class="m" data-tex="A^{T}\mathbf e = (0, 0)">A^{T}\mathbf e = (0, 0)</span>, <span class="m" data-tex="|\mathbf e| = \sqrt{1.5} \approx 1.225">|\mathbf e| = \sqrt{1.5} \approx 1.225</span>.</p></div>
   <p class="ref">더 읽기: <b>ULA §6.5</b> (solving least-squares problems), <b>MIT 18.06 Lectures 15–16</b>.</p>
@@ -116,7 +118,7 @@
   <h2 data-short="직선 맞추기"><span class="no">3</span>직선 맞추기</h2>
   <div class="ask"><p class="tag">질문</p><p>측정점 (0, 1), (1, 3), (2, 2), (3, 4)에 가장 잘 맞는 직선 <span class="m" data-tex="y = C + Dt">y = C + Dt</span>는 무엇일까요? '잘 맞는다'는 무엇을 가장 작게 한다는 뜻일까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
-    <dt>residual</dt><dd>잔차 <span class="m" data-tex="r_i = y_i - (C + Dt_i)">r_i = y_i - (C + Dt_i)</span>: 점과 직선의 세로 차이 (= e의 component).</dd>
+    <dt>residual</dt><dd><span class="m" data-tex="r_i = y_i - (C + Dt_i)">r_i = y_i - (C + Dt_i)</span>: 점과 직선의 세로 차이 (= e의 component).</dd>
     <dt>SSE</dt><dd>sum of squared errors: <span class="m" data-tex="\sum r_i^2 = |\mathbf e|^2">\sum r_i^2 = |\mathbf e|^2</span>. 그림의 보라 정사각형 넓이의 합.</dd>
     <dt>regression line</dt><dd>regression 직선: SSE가 가장 작은 직선.</dd>
   </dl></div>
@@ -131,7 +133,7 @@
       <p class="dt">normal equation을 풀면 C = 1.3, D = 0.8. 정사각형 넓이의 합은 1.8로 가장 작습니다.</p>
       <div class="dm" data-tex="\begin{bmatrix} 4 & 6 \\ 6 & 14 \end{bmatrix}\begin{bmatrix} C \\ D \end{bmatrix} = \begin{bmatrix} 10 \\ 19 \end{bmatrix} \Rightarrow \Cv{C = 1.3,\ D = 0.8}"></div></div>
   </div>
-  <p class="derive-cap">평면의 직선 맞추기는 R⁴ (점이 넷)에서 y를 2차원 Col A 위로 비추는 것과 같은 일입니다. 정사각형 넓이의 합 = <span class="m" data-tex="|\mathbf e|^2">|\mathbf e|^2</span>.</p>
+  <p class="derive-cap">네 점의 y값을 vector 하나 <span class="m" data-tex="\mathbf y = (1, 3, 2, 4)">\mathbf y = (1, 3, 2, 4)</span>로 보면, 직선이 주는 값은 <span class="m" data-tex="A\mathbf x = (C,\ C + D,\ C + 2D,\ C + 3D)">A\mathbf x = (C,\ C + D,\ C + 2D,\ C + 3D)</span>이고 정사각형 넓이의 합 SSE <span class="m" data-tex="= |\mathbf y - A\mathbf x|^2">= |\mathbf y - A\mathbf x|^2</span>. 그래서 직선 맞추기는 R⁴에서 y를 2차원 Col A 위로 비추는 일이고, 가장 작은 SSE는 <span class="m" data-tex="|\mathbf e|^2">|\mathbf e|^2</span>입니다.</p>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
       <li>빨간 점을 끌어 보세요. 보라 직선 (least squares)이 바로 따라오고, 세로 residual과 그 제곱 (보라 정사각형)이 보입니다.</li>
@@ -157,9 +159,9 @@
     <canvas id="cv3b" aria-label="residual 제곱합 SSE(C, D)의 그릇 3D 그림"></canvas>
   </div>
   <div class="eq" data-tex="\begin{bmatrix} n & \sum t_i \\ \sum t_i & \sum t_i^2 \end{bmatrix}\begin{bmatrix} C \\ D \end{bmatrix} = \begin{bmatrix} \sum y_i \\ \sum t_i y_i \end{bmatrix} \qquad (A = [\,\Co{\mathbf 1}\ \ \Cg{\mathbf t}\,],\ A^{T}A\hat{\mathbf x} = A^{T}\Cr{\mathbf y})"></div>
-  <p class="say">쉽게 말하면: 점이 넷이면 식 넷, 미지수 둘이라 보통 해가 없습니다. <span class="m" data-tex="A = [\mathbf 1\ \mathbf t]">A = [\mathbf 1\ \mathbf t]</span>의 normal equation이 위의 2×2 식이고, 그 해가 residual 제곱합을 가장 작게 하는 직선입니다. SSE를 C, D로 미분해 0으로 놓아도 (<span class="m" data-tex="\partial S/\partial C = \partial S/\partial D = 0">\partial S/\partial C = \partial S/\partial D = 0</span>) 똑같은 식이 나옵니다: projection 그림과 calculus가 같은 답을 줍니다 (아래 그릇의 바닥).</p>
+  <p class="say">쉽게 말하면: 점이 넷이면 식 넷, 미지수 둘이라 보통 해가 없습니다. <span class="m" data-tex="A = [\mathbf 1\ \mathbf t]">A = [\mathbf 1\ \mathbf t]</span>의 normal equation이 위의 2×2 식이고, 그 해가 residual 제곱합을 가장 작게 하는 직선입니다. SSE를 C, D로 미분해 0으로 놓아도 (<span class="m" data-tex="\partial\,\text{SSE}/\partial C = \partial\,\text{SSE}/\partial D = 0">\partial\,\text{SSE}/\partial C = \partial\,\text{SSE}/\partial D = 0</span>) 똑같은 식이 나옵니다: projection 그림과 calculus가 같은 답을 줍니다 (아래 그릇의 바닥).</p>
   <div class="ex"><p class="tag">계산 예제</p>
-    <p><span class="m" data-tex="n = 4">n = 4</span>, <span class="m" data-tex="\sum t = 6">\sum t = 6</span>, <span class="m" data-tex="\sum t^2 = 14">\sum t^2 = 14</span>, <span class="m" data-tex="\sum y = 10">\sum y = 10</span>, <span class="m" data-tex="\sum ty = 19">\sum ty = 19</span> → <span class="m" data-tex="[4\ 6;\ 6\ 14][C;\ D] = [10;\ 19]">[4\ 6;\ 6\ 14][C;\ D] = [10;\ 19]</span>, det 20 → <span class="m" data-tex="C = (140 - 114)/20 = 1.3">C = (140 - 114)/20 = 1.3</span>, <span class="m" data-tex="D = (76 - 60)/20 = 0.8">D = (76 - 60)/20 = 0.8</span>. residual <span class="m" data-tex="(-0.3, 0.9, -0.9, 0.3)">(-0.3, 0.9, -0.9, 0.3)</span>, 합 0, SSE 1.8. 비교: <span class="m" data-tex="C = 1, D = 1">C = 1, D = 1</span>이면 2.0, <span class="m" data-tex="C = 2, D = 0.5">C = 2, D = 0.5</span>이면 2.5.</p></div>
+    <p><span class="m" data-tex="A^{T}A">A^{T}A</span>의 entry는 column끼리의 dot product: <span class="m" data-tex="\mathbf 1\cdot\mathbf 1 = n = 4">\mathbf 1\cdot\mathbf 1 = n = 4</span>, <span class="m" data-tex="\mathbf 1\cdot\mathbf t = \sum t = 6">\mathbf 1\cdot\mathbf t = \sum t = 6</span>, <span class="m" data-tex="\mathbf t\cdot\mathbf t = \sum t^2 = 14">\mathbf t\cdot\mathbf t = \sum t^2 = 14</span>; <span class="m" data-tex="A^{T}\mathbf y = (\mathbf 1\cdot\mathbf y, \mathbf t\cdot\mathbf y) = (\sum y, \sum ty) = (10, 19)">A^{T}\mathbf y = (\mathbf 1\cdot\mathbf y, \mathbf t\cdot\mathbf y) = (\sum y, \sum ty) = (10, 19)</span> → <span class="m" data-tex="[4\ 6;\ 6\ 14][C;\ D] = [10;\ 19]">[4\ 6;\ 6\ 14][C;\ D] = [10;\ 19]</span>, det 20. Cramer's rule (5장 8절): <span class="m" data-tex="C = (10\cdot14 - 6\cdot19)/20 = (140 - 114)/20 = 1.3">C = (10\cdot14 - 6\cdot19)/20 = (140 - 114)/20 = 1.3</span>, <span class="m" data-tex="D = (4\cdot19 - 6\cdot10)/20 = (76 - 60)/20 = 0.8">D = (4\cdot19 - 6\cdot10)/20 = (76 - 60)/20 = 0.8</span>. residual <span class="m" data-tex="(-0.3, 0.9, -0.9, 0.3)">(-0.3, 0.9, -0.9, 0.3)</span>, 합 0, SSE 1.8. 비교: <span class="m" data-tex="C = 1, D = 1">C = 1, D = 1</span>이면 2.0, <span class="m" data-tex="C = 2, D = 0.5">C = 2, D = 0.5</span>이면 2.5.</p></div>
   <p class="ref">더 읽기: <b>ULA §6.5</b>, <b>MIT 18.06 Lecture 16</b> (Projection matrices and least squares).</p>
   <p class="key"><b>기억할 한 줄.</b> 직선 맞추기 = <span class="m" data-tex="A = [\mathbf 1\ \mathbf t]">A = [\mathbf 1\ \mathbf t]</span>의 least squares: <span class="m" data-tex="[n\ \sum t;\ \sum t\ \sum t^2][C;\ D] = [\sum y;\ \sum ty]">[n\ \sum t;\ \sum t\ \sum t^2][C;\ D] = [\sum y;\ \sum ty]</span>.</p>
 </section>
@@ -167,11 +169,11 @@
 <!-- 4 -->
 <section id="s4">
   <h2 data-short="곡선 맞추기"><span class="no">4</span>포물선과 다른 곡선 맞추기</h2>
-  <div class="ask"><p class="tag">질문</p><p>data가 휘어 있으면 어떻게 할까요? coefficient에 대해 '일차'이기만 하면 어떤 곡선이든 같은 방법으로 맞출 수 있을까요?</p></div>
+  <div class="ask"><p class="tag">질문</p><p>data가 휘어 있으면 어떻게 할까요? coefficient에 대해 linear이기만 하면 어떤 곡선이든 같은 방법으로 맞출 수 있을까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
-    <dt>design matrix</dt><dd>맞추려는 model의 함수들을 column으로 쌓은 A (예: 1, t, t²).</dd>
-    <dt>coefficient에 대해 일차</dt><dd><span class="m" data-tex="c_0 + c_1t + c_2t^2">c_0 + c_1t + c_2t^2</span>처럼 coefficient × 정해진 함수의 합. t²나 sin t가 있어도 됩니다.</dd>
-    <dt>overfitting</dt><dd>coefficient를 너무 늘려 noise까지 맞추는 것.</dd>
+    <dt>design matrix</dt><dd>model (맞추려는 식, 예: <span class="m" data-tex="y = c_0 + c_1t + c_2t^2">y = c_0 + c_1t + c_2t^2</span>)의 함수 1, t, t²에 data의 <span class="m" data-tex="t_1, \ldots, t_m">t_1, \ldots, t_m</span>을 넣은 값을 column으로 쌓은 A.</dd>
+    <dt>linear in the coefficients</dt><dd><span class="m" data-tex="c_0 + c_1t + c_2t^2">c_0 + c_1t + c_2t^2</span>처럼 coefficient × 정해진 함수의 합 (coefficient끼리 곱하거나 제곱하지 않음). t²나 sin t가 있어도 됩니다. 아닌 예: <span class="m" data-tex="y = ce^{kt}">y = ce^{kt}</span> (k가 지수 안에 있음).</dd>
+    <dt>overfitting</dt><dd>coefficient를 너무 늘려 noise (측정할 때마다 무작위로 섞이는 작은 오차)까지 맞추는 것.</dd>
   </dl></div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
@@ -191,11 +193,11 @@
     <div class="read tex" id="r4" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\begin{bmatrix} 1 & t_1 & t_1^2 \\ \vdots & \vdots & \vdots \\ 1 & t_m & t_m^2 \end{bmatrix}\begin{bmatrix} c_0 \\ c_1 \\ c_2 \end{bmatrix} \approx \Cr{\begin{bmatrix} y_1 \\ \vdots \\ y_m \end{bmatrix}} \;\Longrightarrow\; A^{T}A\,\mathbf c = A^{T}\Cr{\mathbf y}"></div>
-  <p class="say">쉽게 말하면: 곡선이 'coefficient × 정해진 함수'의 합 (<span class="m" data-tex="c_0 \cdot 1 + c_1t + c_2t^2 + \cdots">c_0 \cdot 1 + c_1t + c_2t^2 + \cdots</span>)이면 미지수는 coefficient이고 식은 coefficient에 대해 일차입니다. 그러니 A의 column만 바꿔 같은 normal equation을 풉니다. column을 더하면 Col A가 커져 SSE는 줄기만 합니다. 하지만 coefficient 수가 점 수와 같아지면 (점 5개에 4차) 곡선이 모든 점을 지나 noise까지 맞추므로, '작은 SSE'만이 목표는 아닙니다.</p>
+  <p class="say">쉽게 말하면: 곡선이 'coefficient × 정해진 함수'의 합 (<span class="m" data-tex="c_0 \cdot 1 + c_1t + c_2t^2 + \cdots">c_0 \cdot 1 + c_1t + c_2t^2 + \cdots</span>)이면 미지수는 coefficient이고 식은 coefficient에 대해 linear입니다. 그러니 A의 column만 바꿔 같은 normal equation을 풉니다. column을 더하면 Col A가 커져 SSE는 늘지 않습니다 (줄거나 그대로). 하지만 coefficient 수가 점 수와 같아지면 (점 5개에 4차) 곡선이 모든 점을 지나 noise까지 맞추므로, '작은 SSE'만이 목표는 아닙니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
-    <p>(만든 data) <span class="m" data-tex="t = -2, -1, 0, 1, 2">t = -2, -1, 0, 1, 2</span>, <span class="m" data-tex="y = (3.9, 1.5, 1.6, 1.7, 6.3)">y = (3.9, 1.5, 1.6, 1.7, 6.3)</span>. 1차: <span class="m" data-tex="y = 3 + 0.5t">y = 3 + 0.5t</span>, SSE 15.1. 2차: <span class="m" data-tex="y = 1 + 0.5t + t^2">y = 1 + 0.5t + t^2</span>, SSE 1.1. 3차: SSE 0.7. 4차: SSE 0 (다섯 점을 정확히 지남).</p></div>
+    <p>(만든 data) <span class="m" data-tex="t = -2, -1, 0, 1, 2">t = -2, -1, 0, 1, 2</span>, <span class="m" data-tex="y = (3.9, 1.5, 1.6, 1.7, 6.3)">y = (3.9, 1.5, 1.6, 1.7, 6.3)</span>. 1차: <span class="m" data-tex="A^{T}A = [5\ 0;\ 0\ 10]">A^{T}A = [5\ 0;\ 0\ 10]</span>, <span class="m" data-tex="A^{T}\mathbf y = (15, 5)">A^{T}\mathbf y = (15, 5)</span> → <span class="m" data-tex="y = 3 + 0.5t">y = 3 + 0.5t</span>, SSE 15.1. 2차: <span class="m" data-tex="A^{T}A = [5\ 0\ 10;\ 0\ 10\ 0;\ 10\ 0\ 34]">A^{T}A = [5\ 0\ 10;\ 0\ 10\ 0;\ 10\ 0\ 34]</span>, <span class="m" data-tex="A^{T}\mathbf y = (15, 5, 44)">A^{T}\mathbf y = (15, 5, 44)</span> → <span class="m" data-tex="y = 1 + 0.5t + t^2">y = 1 + 0.5t + t^2</span>, SSE 1.1. 3차: SSE 0.7. 4차: SSE 0 (다섯 점을 정확히 지남).</p></div>
   <p class="ref">더 읽기: <b>ULA §6.5</b> (polynomial regression), <b>MIT 18.06 Lecture 16</b>.</p>
-  <p class="key"><b>기억할 한 줄.</b> coefficient에 대해 일차인 model은 모두 'A의 column만 바꾼' least squares.</p>
+  <p class="key"><b>기억할 한 줄.</b> coefficient에 대해 linear인 model은 모두 'A의 column만 바꾼' least squares.</p>
 </section>
 
 <!-- 5 -->
@@ -204,7 +206,7 @@
   <div class="ask"><p class="tag">질문</p><p>b를 Col A 위로 비추는 일을 matrix 하나로 쓸 수 있을까요? 그 matrix를 두 번 쓰면 어떻게 될까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt>P</dt><dd>projection matrix <span class="m" data-tex="P = A(A^{T}A)^{-1}A^{T}">P = A(A^{T}A)^{-1}A^{T}</span>: <span class="m" data-tex="P\mathbf b = \mathbf p">P\mathbf b = \mathbf p</span>.</dd>
-    <dt>P² = P</dt><dd>idempotent: 두 번 비춰도 한 번과 같음.</dd>
+    <dt>P² = P</dt><dd>두 번 비춰도 한 번과 같음.</dd>
     <dt>I − P</dt><dd>나머지 e를 만드는 projection (Col A의 orthogonal complement 위로).</dd>
   </dl></div>
   <div class="derive" aria-label="P² = P 유도 띠: b의 그림자, 그림자의 그림자, 두 번 = 한 번">
@@ -218,7 +220,7 @@
       <p class="dt">그래서 <span class="m" data-tex="P^2 = P">P^2 = P</span>. 나머지 <span class="m" data-tex="(I - P)\mathbf b = \mathbf e">(I - P)\mathbf b = \mathbf e</span>는 평면과 수직입니다.</p>
       <div class="dm" data-tex="P^2 = P,\quad (I - P)\Cr{\mathbf b} = \Cv{\mathbf e}"></div></div>
   </div>
-  <p class="derive-cap">세 그림은 함께 돕니다. 식으로도 확인: <span class="m" data-tex="P^2 = A(A^{T}A)^{-1}(A^{T}A)(A^{T}A)^{-1}A^{T} = P">P^2 = A(A^{T}A)^{-1}(A^{T}A)(A^{T}A)^{-1}A^{T} = P</span>.</p>
+  <p class="derive-cap">세 그림은 함께 돌아갑니다. 식으로도 확인: <span class="m" data-tex="P^2 = A(A^{T}A)^{-1}(A^{T}A)(A^{T}A)^{-1}A^{T} = P">P^2 = A(A^{T}A)^{-1}(A^{T}A)(A^{T}A)^{-1}A^{T} = P</span>.</p>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
       <li>b를 움직여 보세요. Pb (보라 화살표)는 늘 평면 위, <span class="m" data-tex="(I - P)\mathbf b">(I - P)\mathbf b</span> (보라 점선)는 늘 평면과 수직.</li>
@@ -234,9 +236,9 @@
     <div class="read tex" id="r5" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="P = A(A^{T}A)^{-1}A^{T},\qquad P^{2} = A(A^{T}A)^{-1}\underbrace{A^{T}A(A^{T}A)^{-1}}_{I}A^{T} = P,\qquad P^{T} = P,\qquad \Cr{\mathbf b} = P\mathbf b + (I - P)\mathbf b"></div>
-  <p class="say">쉽게 말하면: <span class="m" data-tex="\mathbf p = A\hat{\mathbf x} = A(A^{T}A)^{-1}A^{T}\mathbf b">\mathbf p = A\hat{\mathbf x} = A(A^{T}A)^{-1}A^{T}\mathbf b</span>이니 b에 <span class="m" data-tex="P = A(A^{T}A)^{-1}A^{T}">P = A(A^{T}A)^{-1}A^{T}</span>를 곱하면 projection입니다. 평면 위의 점은 다시 비춰도 그대로라 <span class="m" data-tex="P^2 = P">P^2 = P</span>이고, P는 대칭입니다. <span class="m" data-tex="I - P">I - P</span>는 나머지 e를 만드는 projection입니다. Col A의 orthonormal basis Q가 있으면 <span class="m" data-tex="P = QQ^{T}">P = QQ^{T}</span>로 훨씬 간단합니다 (10장 M3).</p>
+  <p class="say">쉽게 말하면: <span class="m" data-tex="\mathbf p = A\hat{\mathbf x} = A(A^{T}A)^{-1}A^{T}\mathbf b">\mathbf p = A\hat{\mathbf x} = A(A^{T}A)^{-1}A^{T}\mathbf b</span>이니 b에 <span class="m" data-tex="P = A(A^{T}A)^{-1}A^{T}">P = A(A^{T}A)^{-1}A^{T}</span>를 곱하면 projection입니다. 평면 위의 점은 다시 비춰도 그대로라 <span class="m" data-tex="P^2 = P">P^2 = P</span>입니다. 또 <span class="m" data-tex="A^{T}A">A^{T}A</span>가 symmetric이라 <span class="m" data-tex="P^{T} = A\big((A^{T}A)^{-1}\big)^{T}A^{T} = P">P^{T} = A\big((A^{T}A)^{-1}\big)^{T}A^{T} = P</span>: P는 symmetric입니다. <span class="m" data-tex="I - P">I - P</span>는 나머지 e를 만드는 projection입니다. Col A의 orthonormal basis Q가 있으면 <span class="m" data-tex="P = QQ^{T}">P = QQ^{T}</span>로 훨씬 간단합니다 (10장 M3).</p>
   <div class="ex"><p class="tag">계산 예제</p>
-    <p><span class="m" data-tex="A = [1\ 0;\ 1\ 1;\ 1\ 2]">A = [1\ 0;\ 1\ 1;\ 1\ 2]</span>: <span class="m" data-tex="P = \tfrac16[5\ 2\ {-1};\ 2\ 2\ 2;\ {-1}\ 2\ 5]">P = \tfrac16[5\ 2\ {-1};\ 2\ 2\ 2;\ {-1}\ 2\ 5]</span>. <span class="m" data-tex="\mathbf b = (1, 3, 2)">\mathbf b = (1, 3, 2)</span>이면 <span class="m" data-tex="P\mathbf b = (1.5, 2, 2.5) = \mathbf p">P\mathbf b = (1.5, 2, 2.5) = \mathbf p</span>, <span class="m" data-tex="(I - P)\mathbf b = (-0.5, 1, -0.5) = \mathbf e">(I - P)\mathbf b = (-0.5, 1, -0.5) = \mathbf e</span>. <span class="m" data-tex="\mathbf b = (2, 0, 3)">\mathbf b = (2, 0, 3)</span>이면 <span class="m" data-tex="P\mathbf b = (7/6, 5/3, 13/6)">P\mathbf b = (7/6, 5/3, 13/6)</span>이고 <span class="m" data-tex="P(P\mathbf b)">P(P\mathbf b)</span>도 같습니다. P의 대각합은 2 = Col A의 dimension.</p></div>
+    <p><span class="m" data-tex="A = [1\ 0;\ 1\ 1;\ 1\ 2]">A = [1\ 0;\ 1\ 1;\ 1\ 2]</span>: <span class="m" data-tex="P = \tfrac16[5\ 2\ {-1};\ 2\ 2\ 2;\ {-1}\ 2\ 5]">P = \tfrac16[5\ 2\ {-1};\ 2\ 2\ 2;\ {-1}\ 2\ 5]</span>. <span class="m" data-tex="\mathbf b = (1, 3, 2)">\mathbf b = (1, 3, 2)</span>이면 <span class="m" data-tex="P\mathbf b = (1.5, 2, 2.5) = \mathbf p">P\mathbf b = (1.5, 2, 2.5) = \mathbf p</span>, <span class="m" data-tex="(I - P)\mathbf b = (-0.5, 1, -0.5) = \mathbf e">(I - P)\mathbf b = (-0.5, 1, -0.5) = \mathbf e</span>. <span class="m" data-tex="\mathbf b = (2, 0, 3)">\mathbf b = (2, 0, 3)</span>이면 <span class="m" data-tex="P\mathbf b = (7/6, 5/3, 13/6)">P\mathbf b = (7/6, 5/3, 13/6)</span>이고 <span class="m" data-tex="P(P\mathbf b)">P(P\mathbf b)</span>도 같습니다.</p></div>
   <p class="ref">더 읽기: <b>ULA §6.3</b> (orthogonal projections), <b>MIT 18.06 Lecture 16</b>.</p>
   <p class="key"><b>기억할 한 줄.</b> <span class="m" data-tex="P = A(A^{T}A)^{-1}A^{T}">P = A(A^{T}A)^{-1}A^{T}</span>: <span class="m" data-tex="P^2 = P">P^2 = P</span>, <span class="m" data-tex="P^{T} = P">P^{T} = P</span>; <span class="m" data-tex="I - P">I - P</span>는 오차 쪽.</p>
 </section>
@@ -244,11 +246,10 @@
 <!-- 6 -->
 <section id="s6">
   <h2 data-short="QR로 풀기"><span class="no">6</span>QR로 풀기</h2>
-  <div class="ask"><p class="tag">질문</p><p><span class="m" data-tex="A^{T}A">A^{T}A</span>를 만들면 수치 오차가 커질 수 있습니다. 10장의 <span class="m" data-tex="A = QR">A = QR</span>을 쓰면 normal equation은 어떻게 바뀔까요?</p></div>
+  <div class="ask"><p class="tag">질문</p><p><span class="m" data-tex="A^{T}A">A^{T}A</span>를 만들면 컴퓨터의 반올림 오차가 커질 수 있습니다. 10장의 <span class="m" data-tex="A = QR">A = QR</span>을 쓰면 normal equation은 어떻게 바뀔까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
-    <dt>Q, R</dt><dd>Q의 column = Col A의 orthonormal basis, R = 위삼각 (10장 6절).</dd>
+    <dt>Q, R</dt><dd>Q의 column = Col A의 orthonormal basis, R = upper triangular (10장 6절).</dd>
     <dt>Qᵀb</dt><dd>b의 q 좌표: <span class="m" data-tex="(\mathbf q_1\cdot\mathbf b, \mathbf q_2\cdot\mathbf b)">(\mathbf q_1\cdot\mathbf b, \mathbf q_2\cdot\mathbf b)</span>.</dd>
-    <dt>condition number</dt><dd>조건수: 입력 오차가 답에서 몇 배까지 커질 수 있나. <span class="m" data-tex="A^{T}A">A^{T}A</span>의 조건수는 A의 조건수의 제곱.</dd>
   </dl></div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
@@ -265,9 +266,9 @@
     <div class="read tex" id="r6" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="A^{T}A\hat{\mathbf x} = A^{T}\Cr{\mathbf b} \;\xrightarrow{\;A = QR\;}\; R^{T}\underbrace{Q^{T}Q}_{I}R\,\hat{\mathbf x} = R^{T}Q^{T}\Cr{\mathbf b} \;\Longrightarrow\; R\,\hat{\mathbf x} = Q^{T}\Cr{\mathbf b}"></div>
-  <p class="say">쉽게 말하면: <span class="m" data-tex="Q^{T}Q = I">Q^{T}Q = I</span>이고 <span class="m" data-tex="R^{T}">R^{T}</span>는 invertible이라 양쪽의 <span class="m" data-tex="R^{T}">R^{T}</span>를 지우면 <span class="m" data-tex="R\hat{\mathbf x} = Q^{T}\mathbf b">R\hat{\mathbf x} = Q^{T}\mathbf b</span>만 남습니다. <span class="m" data-tex="Q^{T}\mathbf b">Q^{T}\mathbf b</span>는 b의 q 좌표 (dot product), R은 위삼각이라 back substitution으로 끝납니다. <span class="m" data-tex="A^{T}A">A^{T}A</span>를 만들지 않으므로 수치적으로 안정합니다. MATLAB의 A\b도 직사각 A에는 QR 계열 방법을 씁니다.</p>
+  <p class="say">쉽게 말하면: <span class="m" data-tex="Q^{T}Q = I">Q^{T}Q = I</span>입니다. R은 upper triangular이고 diagonal entry가 Gram–Schmidt에서 나온 길이 (&gt; 0)라 <span class="m" data-tex="\det R \ne 0">\det R \ne 0</span>, 그래서 <span class="m" data-tex="R^{T}">R^{T}</span>도 invertible이고 양쪽의 <span class="m" data-tex="R^{T}">R^{T}</span>를 지우면 <span class="m" data-tex="R\hat{\mathbf x} = Q^{T}\mathbf b">R\hat{\mathbf x} = Q^{T}\mathbf b</span>만 남습니다. <span class="m" data-tex="Q^{T}\mathbf b">Q^{T}\mathbf b</span>는 b의 q 좌표 (dot product), R은 upper triangular이라 back substitution으로 끝납니다. <span class="m" data-tex="A^{T}A">A^{T}A</span>를 만들지 않으므로 반올림 오차가 덜 커집니다. 예: <span class="m" data-tex="A = [1\ 1;\ 10^{-8}\ 0;\ 0\ 10^{-8}]">A = [1\ 1;\ 10^{-8}\ 0;\ 0\ 10^{-8}]</span>이면 <span class="m" data-tex="A^{T}A">A^{T}A</span>의 diagonal entry <span class="m" data-tex="1 + 10^{-16}">1 + 10^{-16}</span>이 컴퓨터에서 1로 반올림되어 <span class="m" data-tex="A^{T}A">A^{T}A</span>가 <span class="m" data-tex="[1\ 1;\ 1\ 1]">[1\ 1;\ 1\ 1]</span> (singular)이 되지만, QR은 이 A로도 풀립니다. MATLAB의 A\b도 직사각 A에는 QR 계열 방법을 씁니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
-    <p><span class="m" data-tex="A = [1\ 0;\ 1\ 1;\ 1\ 2]">A = [1\ 0;\ 1\ 1;\ 1\ 2]</span>: <span class="m" data-tex="\mathbf q_1 = (1, 1, 1)/\sqrt3">\mathbf q_1 = (1, 1, 1)/\sqrt3</span>, <span class="m" data-tex="\mathbf q_2 = (-1, 0, 1)/\sqrt2">\mathbf q_2 = (-1, 0, 1)/\sqrt2</span>, <span class="m" data-tex="R = [\sqrt3\ \ \sqrt3;\ 0\ \ \sqrt2]">R = [\sqrt3\ \ \sqrt3;\ 0\ \ \sqrt2]</span>. <span class="m" data-tex="Q^{T}\mathbf b = (6/\sqrt3,\ 1/\sqrt2) = (2\sqrt3,\ \sqrt2/2)">Q^{T}\mathbf b = (6/\sqrt3,\ 1/\sqrt2) = (2\sqrt3,\ \sqrt2/2)</span>. 아래 식부터: <span class="m" data-tex="\sqrt2\,D = \sqrt2/2">\sqrt2\,D = \sqrt2/2</span> → <span class="m" data-tex="D = 0.5">D = 0.5</span>; <span class="m" data-tex="\sqrt3\,C + \sqrt3\,D = 2\sqrt3">\sqrt3\,C + \sqrt3\,D = 2\sqrt3</span> → <span class="m" data-tex="C = 1.5">C = 1.5</span>.</p></div>
+    <p><span class="m" data-tex="A = [1\ 0;\ 1\ 1;\ 1\ 2]">A = [1\ 0;\ 1\ 1;\ 1\ 2]</span>, <span class="m" data-tex="\mathbf b = (1, 3, 2)">\mathbf b = (1, 3, 2)</span> (점 (0, 1), (1, 3), (2, 2)에 직선 <span class="m" data-tex="C + Dt">C + Dt</span>를 맞추는 문제라 <span class="m" data-tex="\hat{\mathbf x} = (C, D)">\hat{\mathbf x} = (C, D)</span>로 씁니다): <span class="m" data-tex="\mathbf q_1 = (1, 1, 1)/\sqrt3">\mathbf q_1 = (1, 1, 1)/\sqrt3</span>, <span class="m" data-tex="\mathbf q_2 = (-1, 0, 1)/\sqrt2">\mathbf q_2 = (-1, 0, 1)/\sqrt2</span>, <span class="m" data-tex="R = [\sqrt3\ \ \sqrt3;\ 0\ \ \sqrt2]">R = [\sqrt3\ \ \sqrt3;\ 0\ \ \sqrt2]</span>. <span class="m" data-tex="Q^{T}\mathbf b = (6/\sqrt3,\ 1/\sqrt2) = (2\sqrt3,\ \sqrt2/2)">Q^{T}\mathbf b = (6/\sqrt3,\ 1/\sqrt2) = (2\sqrt3,\ \sqrt2/2)</span>. 아래 식부터: <span class="m" data-tex="\sqrt2\,D = \sqrt2/2">\sqrt2\,D = \sqrt2/2</span> → <span class="m" data-tex="D = 0.5">D = 0.5</span>; <span class="m" data-tex="\sqrt3\,C + \sqrt3\,D = 2\sqrt3">\sqrt3\,C + \sqrt3\,D = 2\sqrt3</span> → <span class="m" data-tex="C = 1.5">C = 1.5</span>.</p></div>
   <p class="ref">더 읽기: <b>ULA §6.5</b> (using QR factorizations), <b>MIT 18.06 Lecture 17</b>.</p>
   <p class="key"><b>기억할 한 줄.</b> <span class="m" data-tex="A = QR">A = QR</span>이면 <span class="m" data-tex="R\hat{\mathbf x} = Q^{T}\mathbf b">R\hat{\mathbf x} = Q^{T}\mathbf b</span>: <span class="m" data-tex="A^{T}A">A^{T}A</span> 없이 back substitution.</p>
 </section>
@@ -277,9 +278,9 @@
   <h2 data-short="실험 data"><span class="no">7</span>응용: 실험 data 맞추기</h2>
   <div class="ask"><p class="tag">질문</p><p>저항에 전압 V를 걸고 전류 I를 잰 (만든) data로 저항값을 구하려면 어떻게 할까요? 직선이 원점을 지나도록 강제해도 될까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
-    <dt>Ohm's law</dt><dd><span class="m" data-tex="I = V/R = GV">I = V/R = GV</span>, G = 1/R (conductance).</dd>
-    <dt><span class="m" data-tex="I_0">I₀</span></dt><dd>offset: 계기의 영점 오차 같은 상수항.</dd>
-    <dt>mA, Ω</dt><dd>밀리암페어 (1/1000 A), 옴. I를 mA로 쓰면 <span class="m" data-tex="R = 1000/G">R = 1000/G</span> Ω.</dd>
+    <dt>Ohm's law</dt><dd><span class="m" data-tex="I = V/R = GV">I = V/R = GV</span>, G = 1/R (conductance). 여기서 R은 저항 (6절의 upper triangular R과 다름), 굵은 <span class="m" data-tex="\mathbf I">\mathbf I</span>는 전류 측정값을 모은 vector입니다 (identity matrix가 아님).</dd>
+    <dt><span class="m" data-tex="I_0">I₀</span></dt><dd>offset: 상수항. 예: 전압이 0이어도 계기가 0이 아닌 전류를 보이는 영점 오차 (zero offset).</dd>
+    <dt>mA, Ω</dt><dd>밀리암페어 (1 mA = 1/1000 A), 옴 (1 Ω = 1 V/A). <span class="m" data-tex="R = 1/G">R = 1/G</span>: <span class="m" data-tex="G = 2">G = 2</span> mA/V이면 <span class="m" data-tex="R = 1/(2\ \text{mA/V}) = 0.5\ \text{V/mA} = 500\ \Omega">R = 1/(2\ \text{mA/V}) = 0.5\ \text{V/mA} = 500\ \Omega</span>.</dd>
   </dl></div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
@@ -289,10 +290,10 @@
     <canvas id="cv7" aria-label="전압-전류 data와 맞춘 직선 두 개"></canvas>
     <div class="read tex" id="r7" aria-live="polite"></div>
   </div>
-  <div class="eq" data-tex="\begin{bmatrix} \Co{1} & \Cg{V_1} \\ \vdots & \vdots \\ \Co{1} & \Cg{V_6} \end{bmatrix}\begin{bmatrix} I_0 \\ G \end{bmatrix} \approx \Cr{\begin{bmatrix} I_1 \\ \vdots \\ I_6 \end{bmatrix}},\qquad R = \frac{1000}{G}\ \Omega \quad (I \text{ in mA})"></div>
+  <div class="eq" data-tex="\begin{bmatrix} \Co{1} & \Cg{V_1} \\ \vdots & \vdots \\ \Co{1} & \Cg{V_6} \end{bmatrix}\begin{bmatrix} I_0 \\ G \end{bmatrix} \approx \Cr{\begin{bmatrix} I_1 \\ \vdots \\ I_6 \end{bmatrix}},\qquad R = \frac{1}{G}"></div>
   <p class="say">쉽게 말하면: 직선 맞추기와 똑같은 계산입니다 (t 대신 V, y 대신 I). 계기에 작은 영점 오차가 있으면 data는 원점을 지나지 않으므로, 절편 <span class="m" data-tex="I_0">I_0</span>를 함께 맞추는 것이 안전합니다. 원점을 강제하면 (1들의 column을 빼면) 그 오차가 기울기로 섞여 R이 틀어집니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
-    <p>만든 숫자: <span class="m" data-tex="V = 0, 1, \ldots, 5">V = 0, 1, \ldots, 5</span> V, <span class="m" data-tex="I = (0.4, 2.1, 4.4, 6.4, 8.1, 10.4)">I = (0.4, 2.1, 4.4, 6.4, 8.1, 10.4)</span> mA. <span class="m" data-tex="A^{T}A = [6\ 15;\ 15\ 55]">A^{T}A = [6\ 15;\ 15\ 55]</span>, <span class="m" data-tex="A^{T}\mathbf I = (31.8, 114.5)">A^{T}\mathbf I = (31.8, 114.5)</span> → <span class="m" data-tex="I_0 = 0.3">I_0 = 0.3</span> mA, <span class="m" data-tex="G = 2">G = 2</span> mA/V → <span class="m" data-tex="R = 500">R = 500</span> Ω, SSE 0.12. 원점 강제: <span class="m" data-tex="G_0 = (\mathbf V\cdot\mathbf I)/(\mathbf V\cdot\mathbf V) = 114.5/55 \approx 2.082">G_0 = (\mathbf V\cdot\mathbf I)/(\mathbf V\cdot\mathbf V) = 114.5/55 \approx 2.082</span> → <span class="m" data-tex="R_0 \approx 480.3">R_0 \approx 480.3</span> Ω (약 4% 작음).</p></div>
+    <p>만든 숫자: <span class="m" data-tex="V = 0, 1, \ldots, 5">V = 0, 1, \ldots, 5</span> V, <span class="m" data-tex="I = (0.4, 2.1, 4.4, 6.4, 8.1, 10.4)">I = (0.4, 2.1, 4.4, 6.4, 8.1, 10.4)</span> mA. <span class="m" data-tex="A^{T}A = [6\ 15;\ 15\ 55]">A^{T}A = [6\ 15;\ 15\ 55]</span>, <span class="m" data-tex="A^{T}\mathbf I = (31.8, 114.5)">A^{T}\mathbf I = (31.8, 114.5)</span> → <span class="m" data-tex="I_0 = 0.3">I_0 = 0.3</span> mA, <span class="m" data-tex="G = 2">G = 2</span> mA/V → <span class="m" data-tex="R = 1/G = 500">R = 1/G = 500</span> Ω, SSE 0.12. 원점 강제: column이 <span class="m" data-tex="\mathbf V">\mathbf V</span> 하나뿐이라 normal equation이 <span class="m" data-tex="(\mathbf V\cdot\mathbf V)G_0 = \mathbf V\cdot\mathbf I">(\mathbf V\cdot\mathbf V)G_0 = \mathbf V\cdot\mathbf I</span> 한 줄 (6장의 직선 위 projection과 같은 식) → <span class="m" data-tex="G_0 = (\mathbf V\cdot\mathbf I)/(\mathbf V\cdot\mathbf V) = 114.5/55 \approx 2.082">G_0 = (\mathbf V\cdot\mathbf I)/(\mathbf V\cdot\mathbf V) = 114.5/55 \approx 2.082</span> → <span class="m" data-tex="R_0 = 1/G_0 \approx 480.3">R_0 = 1/G_0 \approx 480.3</span> Ω (약 4% 작음).</p></div>
   <p class="ref">더 읽기: <b>ULA §6.5</b>, <b>MIT 18.06 Lecture 16</b>.</p>
   <p class="key"><b>기억할 한 줄.</b> 측정 data 맞추기 = least squares. 영점 오차가 있을 수 있으면 절편도 맞춘다.</p>
 </section>
@@ -303,7 +304,7 @@
   <div class="prob"><p class="q"><b>P1.</b> <span class="m" data-tex="A = [1\ 0;\ 0\ 1;\ 1\ 1]">A = [1\ 0;\ 0\ 1;\ 1\ 1]</span>, <span class="m" data-tex="\mathbf b = (1, 1, 0)">\mathbf b = (1, 1, 0)</span>의 least-squares 해, projection, 오차를 구하세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="A^{T}A = [2\ 1;\ 1\ 2]">A^{T}A = [2\ 1;\ 1\ 2]</span>, <span class="m" data-tex="A^{T}\mathbf b = (1, 1)">A^{T}\mathbf b = (1, 1)</span> → <span class="m" data-tex="\hat{\mathbf x} = (1/3, 1/3)">\hat{\mathbf x} = (1/3, 1/3)</span>.</li><li><span class="m" data-tex="\mathbf p = (1/3, 1/3, 2/3)">\mathbf p = (1/3, 1/3, 2/3)</span>, <span class="m" data-tex="\mathbf e = (2/3, 2/3, -2/3)">\mathbf e = (2/3, 2/3, -2/3)</span>, <span class="m" data-tex="|\mathbf e|^2 = 4/3">|\mathbf e|^2 = 4/3</span>.</li><li>확인: e와 두 column의 dot product가 0.</li></ol></details></div>
   <div class="prob"><p class="q"><b>P2.</b> (1, 2), (2, 3), (3, 5)에 가장 잘 맞는 직선 <span class="m" data-tex="y = C + Dt">y = C + Dt</span>와 SSE를 구하세요.</p>
-    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="[3\ 6;\ 6\ 14][C;\ D] = [10;\ 23]">[3\ 6;\ 6\ 14][C;\ D] = [10;\ 23]</span>, det 6.</li><li><span class="m" data-tex="C = (140 - 138)/6 = 1/3">C = (140 - 138)/6 = 1/3</span>, <span class="m" data-tex="D = (69 - 60)/6 = 1.5">D = (69 - 60)/6 = 1.5</span>: <span class="m" data-tex="y = \tfrac13 + 1.5t">y = \tfrac13 + 1.5t</span>.</li><li>residual <span class="m" data-tex="(1/6, -1/3, 1/6)">(1/6, -1/3, 1/6)</span>, SSE <span class="m" data-tex="= 1/6 \approx 0.167">= 1/6 \approx 0.167</span>.</li></ol></details></div>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="[3\ 6;\ 6\ 14][C;\ D] = [10;\ 23]">[3\ 6;\ 6\ 14][C;\ D] = [10;\ 23]</span>, det 6.</li><li><span class="m" data-tex="C = (10\cdot14 - 6\cdot23)/6 = (140 - 138)/6 = 1/3">C = (10\cdot14 - 6\cdot23)/6 = (140 - 138)/6 = 1/3</span>, <span class="m" data-tex="D = (3\cdot23 - 6\cdot10)/6 = (69 - 60)/6 = 1.5">D = (3\cdot23 - 6\cdot10)/6 = (69 - 60)/6 = 1.5</span>: <span class="m" data-tex="y = \tfrac13 + 1.5t">y = \tfrac13 + 1.5t</span>.</li><li>residual <span class="m" data-tex="(1/6, -1/3, 1/6)">(1/6, -1/3, 1/6)</span>, SSE <span class="m" data-tex="= 1/6 \approx 0.167">= 1/6 \approx 0.167</span>.</li></ol></details></div>
   <div class="prob"><p class="q"><b>P3.</b> 절편을 함께 맞춘 직선에서는 residual의 합이 늘 0인 이유를 설명하고, P2로 확인하세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li>A의 첫 column은 1들이고 <span class="m" data-tex="A^{T}\mathbf e = \mathbf 0">A^{T}\mathbf e = \mathbf 0</span>의 첫 component는 <span class="m" data-tex="\mathbf 1\cdot\mathbf e = \sum r_i = 0">\mathbf 1\cdot\mathbf e = \sum r_i = 0</span>.</li><li>P2: <span class="m" data-tex="1/6 - 1/3 + 1/6 = 0">1/6 - 1/3 + 1/6 = 0</span>.</li></ol></details></div>
   <div class="prob"><p class="q"><b>P4.</b> 직선 <span class="m" data-tex="y = x">y = x</span> (R²) 위로의 projection matrix와 <span class="m" data-tex="(3, 1)">(3, 1)</span>의 projection을 구하세요.</p>
@@ -313,7 +314,7 @@
   <div class="prob"><p class="q"><b>P6.</b> A의 column이 orthonormal인 <span class="m" data-tex="A = [1/\sqrt2\ \ 0;\ 1/\sqrt2\ \ 0;\ 0\ \ 1]">A = [1/\sqrt2\ \ 0;\ 1/\sqrt2\ \ 0;\ 0\ \ 1]</span>, <span class="m" data-tex="\mathbf b = (3, 1, 2)">\mathbf b = (3, 1, 2)</span>의 least-squares 해를 구하세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="A^{T}A = I">A^{T}A = I</span>라 <span class="m" data-tex="\hat{\mathbf x} = A^{T}\mathbf b = (4/\sqrt2, 2) = (2\sqrt2, 2) \approx (2.828, 2)">\hat{\mathbf x} = A^{T}\mathbf b = (4/\sqrt2, 2) = (2\sqrt2, 2) \approx (2.828, 2)</span>.</li><li><span class="m" data-tex="\mathbf p = (2, 2, 2)">\mathbf p = (2, 2, 2)</span>, <span class="m" data-tex="\mathbf e = (1, -1, 0)">\mathbf e = (1, -1, 0)</span>.</li></ol></details></div>
   <div class="prob"><p class="q"><b>P7.</b> <span class="m" data-tex="y = a + bt^2">y = a + bt^2</span> (1차 항 없음)를 (−1, 2), (0, 1), (1, 2), (2, 5)에 맞추세요.</p>
-    <details><summary>풀이 보기</summary><ol class="stepsol"><li>column: 1과 <span class="m" data-tex="t^2 = (1, 0, 1, 4)">t^2 = (1, 0, 1, 4)</span>. <span class="m" data-tex="A^{T}A = [4\ 6;\ 6\ 18]">A^{T}A = [4\ 6;\ 6\ 18]</span>, <span class="m" data-tex="A^{T}\mathbf y = (10, 24)">A^{T}\mathbf y = (10, 24)</span>.</li><li>det 36 → <span class="m" data-tex="a = (180 - 144)/36 = 1">a = (180 - 144)/36 = 1</span>, <span class="m" data-tex="b = (96 - 60)/36 = 1">b = (96 - 60)/36 = 1</span>: <span class="m" data-tex="y = 1 + t^2">y = 1 + t^2</span>.</li><li>네 점을 정확히 지나 SSE = 0: y가 Col A 안에 있었습니다.</li></ol></details></div>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li>column: 1과 <span class="m" data-tex="t^2 = (1, 0, 1, 4)">t^2 = (1, 0, 1, 4)</span>. <span class="m" data-tex="A^{T}A = [4\ 6;\ 6\ 18]">A^{T}A = [4\ 6;\ 6\ 18]</span>, <span class="m" data-tex="A^{T}\mathbf y = (10, 24)">A^{T}\mathbf y = (10, 24)</span>.</li><li>det 36 → <span class="m" data-tex="a = (10\cdot18 - 6\cdot24)/36 = (180 - 144)/36 = 1">a = (10\cdot18 - 6\cdot24)/36 = (180 - 144)/36 = 1</span>, <span class="m" data-tex="b = (4\cdot24 - 6\cdot10)/36 = (96 - 60)/36 = 1">b = (4\cdot24 - 6\cdot10)/36 = (96 - 60)/36 = 1</span>: <span class="m" data-tex="y = 1 + t^2">y = 1 + t^2</span>.</li><li>네 점을 정확히 지나 SSE = 0: y가 Col A 안에 있었습니다.</li></ol></details></div>
 </section>
 
 <!-- 9 exam-style problems -->
@@ -331,10 +332,10 @@
     <ol class="parts"><li>normal equation을 세우고 least-squares 직선을 구하세요.</li><li>residual과 SSE를 구하세요.</li><li>residual의 합과 <span class="m" data-tex="\sum t_ir_i">\sum t_ir_i</span>를 확인하세요.</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li><span class="m" data-tex="n = 4">n = 4</span>, <span class="m" data-tex="\sum t = 2">\sum t = 2</span>, <span class="m" data-tex="\sum t^2 = 6">\sum t^2 = 6</span>, <span class="m" data-tex="\sum y = 8">\sum y = 8</span>, <span class="m" data-tex="\sum ty = 0 + 0 + 3 + 8 = 11">\sum ty = 0 + 0 + 3 + 8 = 11</span> → <span class="m" data-tex="[4\ 2;\ 2\ 6][C;\ D] = [8;\ 11]">[4\ 2;\ 2\ 6][C;\ D] = [8;\ 11]</span>.</li>
-      <li>det 20 → <span class="m" data-tex="C = (48 - 22)/20 = 1.3">C = (48 - 22)/20 = 1.3</span>, <span class="m" data-tex="D = (44 - 16)/20 = 1.4">D = (44 - 16)/20 = 1.4</span>: <span class="m" data-tex="y = 1.3 + 1.4t">y = 1.3 + 1.4t</span>.</li>
+      <li>det 20 → <span class="m" data-tex="C = (8\cdot6 - 2\cdot11)/20 = (48 - 22)/20 = 1.3">C = (8\cdot6 - 2\cdot11)/20 = (48 - 22)/20 = 1.3</span>, <span class="m" data-tex="D = (4\cdot11 - 2\cdot8)/20 = (44 - 16)/20 = 1.4">D = (4\cdot11 - 2\cdot8)/20 = (44 - 16)/20 = 1.4</span>: <span class="m" data-tex="y = 1.3 + 1.4t">y = 1.3 + 1.4t</span>.</li>
       <li>(b) residual <span class="m" data-tex="(0.1, -0.3, 0.3, -0.1)">(0.1, -0.3, 0.3, -0.1)</span>, SSE <span class="m" data-tex="= 0.01 + 0.09 + 0.09 + 0.01 = 0.2">= 0.01 + 0.09 + 0.09 + 0.01 = 0.2</span>.</li>
       <li>(c) <span class="m" data-tex="\sum r_i = 0">\sum r_i = 0</span>, <span class="m" data-tex="\sum t_ir_i = -0.1 + 0 + 0.3 - 0.2 = 0">\sum t_ir_i = -0.1 + 0 + 0.3 - 0.2 = 0</span>: e가 두 column 모두와 수직.</li>
-    </ol><p class="pitfall"><b>자주 하는 실수</b> residual을 가로 방향 (t의 차이)이나 직선까지의 수직 거리로 재는 것. least squares의 residual은 세로 차이 <span class="m" data-tex="y_i - (C + Dt_i)">y_i - (C + Dt_i)</span>입니다.</p></details></div>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> residual을 가로 방향 (t의 차이)이나 직선에 직각으로 잰 최단 거리로 재는 것. least squares의 residual은 세로 차이 <span class="m" data-tex="y_i - (C + Dt_i)">y_i - (C + Dt_i)</span>입니다.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 해 없는 계의 x̂, p, e</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
     <p class="q"><b>E2.</b> <span class="m" data-tex="A = [1\ 1;\ 1\ {-1};\ 1\ 0]">A = [1\ 1;\ 1\ {-1};\ 1\ 0]</span>, <span class="m" data-tex="\mathbf b = (2, 0, 4)">\mathbf b = (2, 0, 4)</span>.</p>
     <ol class="parts"><li><span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>에 해가 없음을 보이세요.</li><li><span class="m" data-tex="\hat{\mathbf x}">\hat{\mathbf x}</span>, p, e를 구하세요.</li><li>b에서 Col A까지의 거리를 구하세요.</li></ol>
@@ -346,28 +347,28 @@
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 직선 위로의 projection matrix</span><span class="chip lvl">★★</span><span class="chip">약 7분</span></p>
     <p class="q"><b>E3.</b> <span class="m" data-tex="\mathbf a = (1, 2, 2)">\mathbf a = (1, 2, 2)</span> 방향 직선 위로의 projection matrix P를 구하고, <span class="m" data-tex="P^2 = P">P^2 = P</span>, rank P, <span class="m" data-tex="P(3, 0, 3)">P(3, 0, 3)</span>, <span class="m" data-tex="(I - P)(3, 0, 3)">(I - P)(3, 0, 3)</span>을 구하세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol">
-      <li><span class="m" data-tex="P = \dfrac{\mathbf a\mathbf a^{T}}{\mathbf a^{T}\mathbf a} = \tfrac19[1\ 2\ 2;\ 2\ 4\ 4;\ 2\ 4\ 4]">P = \dfrac{\mathbf a\mathbf a^{T}}{\mathbf a^{T}\mathbf a} = \tfrac19[1\ 2\ 2;\ 2\ 4\ 4;\ 2\ 4\ 4]</span>.</li>
+      <li>A = a (column 하나)면 <span class="m" data-tex="A^{T}A = \mathbf a^{T}\mathbf a">A^{T}A = \mathbf a^{T}\mathbf a</span>가 숫자라 <span class="m" data-tex="P = \mathbf a(\mathbf a^{T}\mathbf a)^{-1}\mathbf a^{T} = \dfrac{\mathbf a\mathbf a^{T}}{\mathbf a^{T}\mathbf a} = \tfrac19[1\ 2\ 2;\ 2\ 4\ 4;\ 2\ 4\ 4]">P = \mathbf a(\mathbf a^{T}\mathbf a)^{-1}\mathbf a^{T} = \dfrac{\mathbf a\mathbf a^{T}}{\mathbf a^{T}\mathbf a} = \tfrac19[1\ 2\ 2;\ 2\ 4\ 4;\ 2\ 4\ 4]</span>.</li>
       <li><span class="m" data-tex="P^2 = \dfrac{\mathbf a(\mathbf a^{T}\mathbf a)\mathbf a^{T}}{(\mathbf a^{T}\mathbf a)^2} = P">P^2 = \dfrac{\mathbf a(\mathbf a^{T}\mathbf a)\mathbf a^{T}}{(\mathbf a^{T}\mathbf a)^2} = P</span>; 모든 column이 a의 배수라 rank 1.</li>
       <li><span class="m" data-tex="\mathbf a\cdot(3, 0, 3) = 9">\mathbf a\cdot(3, 0, 3) = 9</span> → <span class="m" data-tex="P(3, 0, 3) = (1, 2, 2)">P(3, 0, 3) = (1, 2, 2)</span>; <span class="m" data-tex="(I - P)(3, 0, 3) = (2, -2, 1)">(I - P)(3, 0, 3) = (2, -2, 1)</span>, a와 수직 (<span class="m" data-tex="2 - 4 + 2 = 0">2 - 4 + 2 = 0</span>).</li>
     </ol><p class="pitfall"><b>자주 하는 실수</b> <span class="m" data-tex="\mathbf a^{T}\mathbf a">\mathbf a^{T}\mathbf a</span> (숫자 9)와 <span class="m" data-tex="\mathbf a\mathbf a^{T}">\mathbf a\mathbf a^{T}</span> (3×3 matrix)를 바꿔 쓰는 것.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 평면 맞추기 (3×3 normal equation)</span><span class="chip lvl">★★★</span><span class="chip">약 12분</span></p>
-    <p class="q"><b>E4.</b> 평면 <span class="m" data-tex="z = a + bx + cy">z = a + bx + cy</span>를 (x, y, z) = (0, 0, 1), (1, 0, 3), (0, 1, 2), (1, 1, 5)에 맞추세요. residual과 SSE도 구하세요.</p>
+    <p class="q"><b>E4.</b> 평면 <span class="m" data-tex="z = c_0 + c_1x + c_2y">z = c_0 + c_1x + c_2y</span>를 (x, y, z) = (0, 0, 1), (1, 0, 3), (0, 1, 2), (1, 1, 5)에 맞추세요. residual과 SSE도 구하세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li><span class="m" data-tex="A = [1\ 0\ 0;\ 1\ 1\ 0;\ 1\ 0\ 1;\ 1\ 1\ 1]">A = [1\ 0\ 0;\ 1\ 1\ 0;\ 1\ 0\ 1;\ 1\ 1\ 1]</span>: <span class="m" data-tex="A^{T}A = [4\ 2\ 2;\ 2\ 2\ 1;\ 2\ 1\ 2]">A^{T}A = [4\ 2\ 2;\ 2\ 2\ 1;\ 2\ 1\ 2]</span>, <span class="m" data-tex="A^{T}\mathbf z = (11, 8, 7)">A^{T}\mathbf z = (11, 8, 7)</span>.</li>
-      <li>elimination: <span class="m" data-tex="R_2 - \tfrac12R_1">R_2 - \tfrac12R_1</span> → <span class="m" data-tex="(0, 1, 0 \mid 2.5)">(0, 1, 0 \mid 2.5)</span>, <span class="m" data-tex="R_3 - \tfrac12R_1">R_3 - \tfrac12R_1</span> → <span class="m" data-tex="(0, 0, 1 \mid 1.5)">(0, 0, 1 \mid 1.5)</span>. 그래서 <span class="m" data-tex="b = 2.5">b = 2.5</span>, <span class="m" data-tex="c = 1.5">c = 1.5</span>, <span class="m" data-tex="4a = 11 - 5 - 3">4a = 11 - 5 - 3</span> → <span class="m" data-tex="a = 0.75">a = 0.75</span>.</li>
+      <li>elimination: <span class="m" data-tex="R_2 - \tfrac12R_1">R_2 - \tfrac12R_1</span> → <span class="m" data-tex="(0, 1, 0 \mid 2.5)">(0, 1, 0 \mid 2.5)</span>, <span class="m" data-tex="R_3 - \tfrac12R_1">R_3 - \tfrac12R_1</span> → <span class="m" data-tex="(0, 0, 1 \mid 1.5)">(0, 0, 1 \mid 1.5)</span>. 그래서 <span class="m" data-tex="c_1 = 2.5">c_1 = 2.5</span>, <span class="m" data-tex="c_2 = 1.5">c_2 = 1.5</span>, 첫 식 <span class="m" data-tex="4c_0 + 2(2.5) + 2(1.5) = 11">4c_0 + 2(2.5) + 2(1.5) = 11</span> → <span class="m" data-tex="4c_0 = 11 - 5 - 3">4c_0 = 11 - 5 - 3</span> → <span class="m" data-tex="c_0 = 0.75">c_0 = 0.75</span>.</li>
       <li>맞춘 값 <span class="m" data-tex="(0.75, 3.25, 2.25, 4.75)">(0.75, 3.25, 2.25, 4.75)</span>, residual <span class="m" data-tex="\tfrac14(1, -1, -1, 1)">\tfrac14(1, -1, -1, 1)</span>, SSE 0.25.</li>
-    </ol><p class="pitfall"><b>자주 하는 실수</b> A에 1들의 column (상수항 a)을 빼먹는 것. model의 함수 하나 = column 하나.</p></details></div>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> A에 1들의 column (상수항 <span class="m" data-tex="c_0">c_0</span>)을 빼먹는 것. model의 함수 하나 = column 하나.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: AᵀA가 invertible이 아닐 때</span><span class="chip lvl">★</span><span class="chip">약 5분</span></p>
     <p class="q"><b>E5.</b> data가 (2, 1), (2, 3)뿐일 때 직선 <span class="m" data-tex="y = C + Dt">y = C + Dt</span>를 맞추려 합니다.</p>
     <ol class="parts"><li><span class="m" data-tex="A^{T}A">A^{T}A</span>와 그 det를 구하세요.</li><li>least-squares 해를 모두 구하세요.</li><li>그림으로 무슨 일인지 설명하세요.</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li>(a) <span class="m" data-tex="A = [1\ 2;\ 1\ 2]">A = [1\ 2;\ 1\ 2]</span>, <span class="m" data-tex="A^{T}A = [2\ 4;\ 4\ 8]">A^{T}A = [2\ 4;\ 4\ 8]</span>, det 0.</li>
       <li>(b) <span class="m" data-tex="A^{T}\mathbf y = (4, 8)">A^{T}\mathbf y = (4, 8)</span>: 두 식 모두 <span class="m" data-tex="C + 2D = 2">C + 2D = 2</span>. 해가 무수히 많음: <span class="m" data-tex="(C, D) = (2 - 2s, s)">(C, D) = (2 - 2s, s)</span>.</li>
-      <li>(c) 두 점의 t가 같아 column 1과 t가 평행 (종속). (2, 2)를 지나는 모든 직선이 같은 SSE 2를 줍니다.</li>
-    </ol><p class="pitfall"><b>자주 하는 실수</b> <span class="m" data-tex="(A^{T}A)^{-1}">(A^{T}A)^{-1}</span>을 그냥 쓰는 것. A의 column이 독립일 때만 invertible입니다.</p></details></div>
+      <li>(c) 두 점의 t가 같아 column 1과 t가 평행 (dependent). (2, 2)를 지나는 모든 직선이 같은 SSE 2를 줍니다.</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> <span class="m" data-tex="(A^{T}A)^{-1}">(A^{T}A)^{-1}</span>을 그냥 쓰는 것. A의 column이 independent일 때만 invertible입니다.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 참/거짓과 이유</span><span class="chip lvl">★★</span><span class="chip">약 6분</span></p>
     <p class="q"><b>E6.</b> 참이면 이유를, 거짓이면 반례를 드세요.</p>
-    <ol class="parts"><li>least-squares 해는 늘 <span class="m" data-tex="A\hat{\mathbf x} = \mathbf b">A\hat{\mathbf x} = \mathbf b</span>를 만족한다.</li><li><span class="m" data-tex="\mathbf e = \mathbf b - A\hat{\mathbf x}">\mathbf e = \mathbf b - A\hat{\mathbf x}</span>는 A의 모든 column과 직교한다.</li><li>A의 column이 orthonormal이면 <span class="m" data-tex="\hat{\mathbf x} = A^{T}\mathbf b">\hat{\mathbf x} = A^{T}\mathbf b</span>.</li><li>절편을 맞춘 least-squares 직선은 늘 점 <span class="m" data-tex="(\bar t, \bar y)">(\bar t, \bar y)</span>를 지난다.</li></ol>
+    <ol class="parts"><li>least-squares 해는 늘 <span class="m" data-tex="A\hat{\mathbf x} = \mathbf b">A\hat{\mathbf x} = \mathbf b</span>를 만족한다.</li><li><span class="m" data-tex="\mathbf e = \mathbf b - A\hat{\mathbf x}">\mathbf e = \mathbf b - A\hat{\mathbf x}</span>는 A의 모든 column과 직교한다.</li><li>A의 column이 orthonormal이면 <span class="m" data-tex="\hat{\mathbf x} = A^{T}\mathbf b">\hat{\mathbf x} = A^{T}\mathbf b</span>.</li><li>절편을 맞춘 least-squares 직선은 늘 점 <span class="m" data-tex="(\bar t, \bar y)">(\bar t, \bar y)</span>를 지난다 (<span class="m" data-tex="\bar t">\bar t</span>, <span class="m" data-tex="\bar y">\bar y</span>는 t와 y의 평균).</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li>(a) 거짓: b가 Col A 밖이면 <span class="m" data-tex="A\hat{\mathbf x} = \mathbf p \ne \mathbf b">A\hat{\mathbf x} = \mathbf p \ne \mathbf b</span> (2절 예: <span class="m" data-tex="\mathbf p = (1.5, 2, 2.5) \ne (1, 3, 2)">\mathbf p = (1.5, 2, 2.5) \ne (1, 3, 2)</span>).</li>
       <li>(b) 참: 그것이 normal equation <span class="m" data-tex="A^{T}\mathbf e = \mathbf 0">A^{T}\mathbf e = \mathbf 0</span>입니다.</li>
@@ -379,7 +380,7 @@
 <!-- 10 -->
 <section id="sm">
   <h2 data-short="MATLAB 실습"><span class="no">10</span>MATLAB 실습</h2>
-  <p class="note">UMD MATH 240은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. 예상 결과는 같은 계산을 Python (tools/ch11_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
+  <p class="note">아래 code를 복사해 MATLAB에 붙여 넣으세요. 예상 결과는 같은 계산을 Python으로 해서 확인한 값입니다. 그림 모양은 직접 확인하세요.</p>
   <div class="prob"><p class="q"><b>M1.</b> <b class="qt">직선 맞추기</b> 3절의 data를 backslash와 polyfit으로 맞춥니다.</p>
     <div class="codebox"><pre>t = [0 1 2 3]';  y = [1 3 2 4]';
 A = [ones(4,1) t];              % column: 1, t / columns 1, t
@@ -423,9 +424,9 @@ c2 = 1.0000  0.5000  1.0000</p><p>4차에서는 점 5개를 정확히 지나 SSE
       <tr><td class="num">1</td><td>해가 없으면 b의 projection p를 푼다: <span class="m" data-tex="A\hat{\mathbf x} = \mathbf p">A\hat{\mathbf x} = \mathbf p</span>, <span class="m" data-tex="|\mathbf b - A\mathbf x|">|\mathbf b - A\mathbf x|</span> 최소.</td></tr>
       <tr><td class="num">2</td><td><span class="m" data-tex="\mathbf e \perp">\mathbf e \perp</span> 모든 column ⇔ <span class="m" data-tex="A^{T}A\hat{\mathbf x} = A^{T}\mathbf b">A^{T}A\hat{\mathbf x} = A^{T}\mathbf b</span>.</td></tr>
       <tr><td class="num">3</td><td>직선: <span class="m" data-tex="[n\ \sum t;\ \sum t\ \sum t^2][C;\ D] = [\sum y;\ \sum ty]">[n\ \sum t;\ \sum t\ \sum t^2][C;\ D] = [\sum y;\ \sum ty]</span>; residual의 합 0.</td></tr>
-      <tr><td class="num">4</td><td>coefficient에 대해 일차인 model은 column만 바꾼다; degree를 올리면 SSE는 줄지만 overfitting 주의.</td></tr>
+      <tr><td class="num">4</td><td>coefficient에 대해 linear인 model은 column만 바꾼다; degree를 올리면 SSE는 줄지만 overfitting 주의.</td></tr>
       <tr><td class="num">5</td><td><span class="m" data-tex="P = A(A^{T}A)^{-1}A^{T}">P = A(A^{T}A)^{-1}A^{T}</span>, <span class="m" data-tex="P^2 = P = P^{T}">P^2 = P = P^{T}</span>, <span class="m" data-tex="I - P">I - P</span>는 오차 쪽.</td></tr>
-      <tr><td class="num">6</td><td><span class="m" data-tex="A = QR">A = QR</span> → <span class="m" data-tex="R\hat{\mathbf x} = Q^{T}\mathbf b">R\hat{\mathbf x} = Q^{T}\mathbf b</span> (안정한 방법).</td></tr>
+      <tr><td class="num">6</td><td><span class="m" data-tex="A = QR">A = QR</span> → <span class="m" data-tex="R\hat{\mathbf x} = Q^{T}\mathbf b">R\hat{\mathbf x} = Q^{T}\mathbf b</span> (<span class="m" data-tex="A^{T}A">A^{T}A</span>를 만들지 않음).</td></tr>
       <tr><td class="num">7</td><td>측정 data = least squares; 영점 오차가 있으면 절편도 맞춘다.</td></tr>
     </tbody>
   </table></div>
@@ -438,13 +439,13 @@ c2 = 1.0000  0.5000  1.0000</p><p>4차에서는 점 5개를 정확히 지나 SSE
       <tr><td>e, rᵢ</td><td>error vector, residuals</td><td>b − Ax̂와 그 component</td></tr>
       <tr><td>SSE</td><td>sum of squared errors</td><td><span class="m" data-tex="|\mathbf e|^2 = \sum r_i^2">|\mathbf e|^2 = \sum r_i^2</span></td></tr>
       <tr><td>y = C + Dt</td><td>regression line</td><td>SSE가 가장 작은 직선</td></tr>
-      <tr><td>A = [1 t t² …]</td><td>design matrix</td><td>model의 함수를 column으로</td></tr>
+      <tr><td>A = [1 t t² …]</td><td>design matrix</td><td>model의 함수 값을 column으로</td></tr>
       <tr><td>P</td><td>projection matrix</td><td>Col A 위로 비추는 matrix</td></tr>
       <tr><td>Rx̂ = Qᵀb</td><td>QR least squares</td><td>AᵀA 없이 푸는 법</td></tr>
-      <tr><td>overfitting</td><td>overfitting</td><td>잡음까지 맞춤</td></tr>
+      <tr><td>overfitting</td><td>overfitting</td><td>noise까지 맞춤</td></tr>
     </tbody>
   </table></div>
-  <p class="note">다음 장: 12장 linear transformation. matrix를 '공간을 옮기는 규칙'으로 다시 보고, kernel과 range, 표준 matrix를 다룹니다. 이 장의 projection P도 그런 linear transformation의 하나입니다.</p>
+  <p class="note">다음 장: 12장 linear transformation. matrix를 '공간을 옮기는 규칙'으로 다시 보고, kernel과 range, standard matrix를 다룹니다. 이 장의 projection P도 그런 linear transformation의 하나입니다.</p>
 </section>
 </main>
 </div>

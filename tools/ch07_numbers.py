@@ -75,3 +75,17 @@ u, v = np.array([1, 2, 0, -1, 3.]), np.array([2, -1, 1, 0, 1.]); print("  M1", u
 A = np.array([[1, 0], [0, 1], [1, 1.]]); bA, bB = np.array([[2], [3], [5.]]), np.array([[2], [3], [4.]])
 print("  M2 ranks", np.linalg.matrix_rank(A), np.linalg.matrix_rank(np.hstack([A, bA])), np.linalg.matrix_rank(np.hstack([A, bB])))
 A = np.array([[1, 0, 1], [0, 1, 1], [1, 1, 2.]]); print("  M3 rank", np.linalg.matrix_rank(A), " A*(1,2,0) =", A @ np.array([1, 2, 0.]), " normal check", np.array([1, 1, -1.]) @ (A @ np.array([1, 2, 0.])))
+
+# 학습자 검토 (2차)에서 새로 쓴 수 / numbers added in the learner review
+print("review")
+import sympy as sp
+v1, v2 = sp.Matrix([1, 0, 1]), sp.Matrix([0, 1, 1]); b1, b2, b3 = sp.symbols("b1 b2 b3")
+M = sp.Matrix([[1, 0, b1], [0, 1, b2], [1, 1, b3]]); M[2, :] = M[2, :] - M[0, :]; print("  R3-R1", list(M[2, :])); M[2, :] = M[2, :] - M[1, :]; print("  R3-R2", list(M[2, :]))
+print("  v1 x v2", list(v1.cross(v2)))
+a, b, c = sp.symbols("a b c"); print("  (a,2a)+(b,2b)", (a + b, 2 * a + 2 * b), " c(a,2a)", (c * a, 2 * c * a))
+y, z = sp.symbols("y z"); print("  y(2,1,0)+z(-1,0,1)", list(y * sp.Matrix([2, 1, 0]) + z * sp.Matrix([-1, 0, 1])), " x - 2y + z ->", sp.expand((2 * y - z) - 2 * y + z))
+print("  disk 3(1,0):", 9, "> 4;  bowl (2,0,2):", 2**2 + 0, "vs z = 2;  x = y^2 at (2,2,0):", 2, "vs", 2**2)
+A = sp.Matrix([[1, 0, 1], [0, 1, 1], [1, 1, 2]]); print("  A(1,2,0)", list(A * sp.Matrix([1, 2, 0])), " Nul", [list(v) for v in A.nullspace()])
+P6 = sp.Matrix([[1, 2, -1], [2, 4, 1]]); r2 = P6[1, :] - 2 * P6[0, :]; print("  P6 R2-2R1", list(r2), " /3", list(r2 / 3), " R1+R2", list(P6[0, :] + r2 / 3), " rref", P6.rref()[0].tolist())
+print("  E5: p(1) = p(2) <=> b + 3c = 0; Nul [0 1 3] =", [list(v) for v in sp.Matrix([[0, 1, 3]]).nullspace()])
+print("  M2 ranks", sp.Matrix([[1, 0], [0, 1], [1, 1]]).rank(), sp.Matrix([[1, 0, 2], [0, 1, 3], [1, 1, 5]]).rank(), sp.Matrix([[1, 0, 2], [0, 1, 3], [1, 1, 4]]).rank())

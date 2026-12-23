@@ -92,3 +92,14 @@ print("  E6(d) 3x2 [[1,0],[0,1],[0,0]]: rank", sp.Matrix([[1, 0], [0, 1], [0, 0]
 print("MATLAB")
 print("  M1 rank(A) =", A.rank(), " null(A,'r') =", list(n))
 print("  M3 errors for k = 1, 4, 8:", [round(float(np.sqrt((sv[kk:] ** 2).sum()) / tot), 4) for kk in [1, 4, 8]])
+
+# 학습자 검토 (2차)에서 새로 쓴 수 / numbers added in the learner review
+print("review")
+import sympy as sp
+be, ga = sp.symbols("beta gamma"); r1 = sp.Matrix([[1, 2, 1]]); r2 = sp.Matrix([[2, 4, 2 + be]]); r3 = sp.Matrix([[3 + 2 * ga, 6 - ga, 3 + be]])
+print("  r2-2r1", list(r2 - 2 * r1), " r3-3r1", list(r3 - 3 * r1), " det", sp.factor(sp.Matrix.vstack(r1, r2, r3).det()), " cofactor", sp.expand(-be * (1 * (-ga) - 2 * 2 * ga)))
+print("  rank beta=0 gamma=1", sp.Matrix.vstack(r1, r2, r3).subs({be: 0, ga: 1}).rank())
+A = sp.Matrix([[1, 2, 1], [2, 4, 3], [3, 6, 4]]); print("  Nul", [list(v) for v in A.nullspace()], " a1 x a3", list(A[:, 0].cross(A[:, 2])), " -r1-r2+r3", list(-A[0, :] - A[1, :] + A[2, :]))
+x = sp.Matrix([sp.Rational(1, 5), sp.Rational(2, 5), 1]); print("  row-space solution", list(A * x), " in Row A (2x - y = 0):", 2 * x[0] - x[1] == 0)
+print("  A = CR", (sp.Matrix([[1, 1], [2, 3], [3, 4]]) * sp.Matrix([[1, 2, 0], [0, 0, 1]])) == A)
+print("  260/1024 =", 100 * 260 / 1024, "%")

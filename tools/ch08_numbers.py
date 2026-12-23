@@ -88,3 +88,16 @@ Vn = np.array([[1, 0, 1], [0, 1, 2], [1, 1, 3]], float)  # columns v1 v2 v3 / �
 print("  M1 rank:", np.linalg.matrix_rank(Vn), " null(V,'r'):", [list(v) for v in sp.Matrix(Vn.astype(int)).nullspace()])
 print("  M2 B\\x:", np.linalg.solve(np.array([[2, -1], [1, 1]], float), np.array([4, 5], float)))
 print("  M3 pivots (1-based):", [j + 1 for j in piv])
+
+# 학습자 검토 (2차)에서 새로 쓴 수 / numbers added in the learner review
+print("review")
+import sympy as sp
+h = sp.symbols("h"); M = sp.Matrix([[1, 0, 1], [0, 1, 2], [1, 1, h]]); print("  det cofactor", sp.expand(1 * (h - 2) - 0 + 1 * (0 - 1)), "==", sp.expand(M.det()))
+v1, v2 = sp.Matrix([1, 0, 1]), sp.Matrix([0, 1, 1]); n = v1.cross(v2); print("  base area", sp.sqrt(n.dot(n)), " dist at h=5", sp.Matrix([1, 2, 5]).dot(n) / sp.sqrt(n.dot(n)), " product", sp.simplify(sp.Matrix([1, 2, 5]).dot(n) / sp.sqrt(n.dot(n)) * sp.sqrt(n.dot(n))))
+r = sp.Matrix([[1, 3, 7], [2, 1, 4]]); r[1, :] = r[1, :] - 2 * r[0, :]; print("  strip R2-2R1", list(r[1, :])); r[1, :] = r[1, :] / -5; r[0, :] = r[0, :] - 3 * r[1, :]; print("  strip RREF", r.tolist())
+print("  -v1-2v2+v3", list(-sp.Matrix([2, 1]) - 2 * sp.Matrix([1, 3]) + sp.Matrix([4, 7])))
+print("  coords relation", list(-3 * sp.Matrix([1, 1]) - sp.Matrix([1, -1]) + 2 * sp.Matrix([2, 1])))
+A = sp.Matrix([[1, 2, 0, 1], [2, 4, 1, 4], [3, 6, 1, 5]]) if False else None
+a1, a3 = sp.Matrix([1, 2, 3]), sp.Matrix([0, 1, 1]); print("  a1 x a3", list(a1.cross(a3)), " b3 = b1 + b2:", 3 == 1 + 2, 1 == 0 + 1)
+Cm = sp.Matrix([[1, -1], [1, 1]]); Bm = sp.Matrix([[1, 1], [0, 2]]); print("  C^-1", (Cm.inv() * 2).tolist(), "/2  C^-1 B", (Cm.inv() * Bm).tolist(), " [(1,0)]_C", list(Cm.inv() * sp.Matrix([1, 0])))
+P1 = sp.Matrix([[1, 2, 1], [2, 5, 3], [3, 7, 5]]); r2 = P1[1, :] - 2 * P1[0, :]; r3 = P1[2, :] - 3 * P1[0, :]; print("  P1", list(r2), list(r3), list(r3 - r2))

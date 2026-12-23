@@ -8,6 +8,11 @@ const H3 = w => Math.round(Math.min(470, Math.max(300, w * 0.64)));   // 3D 그�
 const HS = w => Math.round(Math.min(230, Math.max(180, w * 0.86)));   // 유도 띠 그림 높이 / derivation-strip picture height
 const snap = (v, st = 0.5) => Math.round(v / st) * st;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+// 반올림했으면 ≈, 아니면 = / '≈' when the shown value is rounded, '=' otherwise
+const isRound = (v, d) => Math.abs(v * 10 ** d - Math.round(v * 10 ** d)) < 1e-6;
+const eqs = (v, d) => (isRound(v, d) ? " = " : " \\approx ");
+const eqT = (v, d) => (isRound(v, d) ? " = " : " ≈ ");
+const eqsM = (M, d) => (M.flat().every(v => isRound(v, d)) ? " = " : " \\approx ");
 const ptS = (p, d = 2) => "(" + p.map(v => fx(v, d)).join(", ") + ")";
 const setOut = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = fx(v, 2); };
 const O3 = [0, 0, 0];
@@ -52,11 +57,11 @@ const vlab = (S, p, s, color, o = {}) => S.label(p, s, { color, bold: true, size
   function upd() {
     const d = V2.dot(U, W), lu = V2.len(U), lw = V2.len(W), pr = lu * lw, cs = d / pr, ang = Math.acos(clamp(cs, -1, 1)) / DEG;
     const parts = [
-      { tex: "\\Co{\\mathbf u}\\cdot\\Cg{\\mathbf v} = " + numTex(d) + ",\\qquad |\\Co{\\mathbf u}|\\,|\\Cg{\\mathbf v}| = " + numTex(lu, 3) + "\\times" + numTex(lw, 3) + " = " + numTex(pr, 3) }, { br: true },
-      { tex: "|\\mathbf u\\cdot\\mathbf v| = " + numTex(Math.abs(d), 3) + " \\le " + numTex(pr, 3) + ",\\qquad \\cos\\theta = " + numTex(cs, 4) + ",\\ \\ \\theta = " + numTex(ang, 2) + "^\\circ" }, { br: true }];
+      { tex: "\\Co{\\mathbf u}\\cdot\\Cg{\\mathbf v} = " + numTex(d) + ",\\qquad |\\Co{\\mathbf u}|" + eqs(lu, 3) + numTex(lu, 3) + ",\\ \\ |\\Cg{\\mathbf v}|" + eqs(lw, 3) + numTex(lw, 3) + ",\\ \\ |\\Co{\\mathbf u}|\\,|\\Cg{\\mathbf v}|" + eqs(pr, 3) + numTex(pr, 3) }, { br: true },
+      { tex: "|\\mathbf u\\cdot\\mathbf v|" + eqs(Math.abs(d), 3) + numTex(Math.abs(d), 3) + " \\le " + numTex(pr, 3) + ",\\qquad \\cos\\theta" + eqs(cs, 4) + numTex(cs, 4) + ",\\ \\ \\theta" + eqs(ang, 2) + numTex(ang, 2) + "^\\circ" }, { br: true }];
     if (Math.abs(Math.abs(d) - pr) < 1e-9) parts.push(tr("두 vector가 평행: 등호가 성립합니다.", "The vectors are parallel: equality holds."));
-    else if (Math.abs(d) < 1e-9) parts.push(tr("orthogonality: 그림자가 0이고 dot product도 0.", "Orthogonal: the shadow and the dot product are both 0."));
-    else parts.push(tr("그림자 길이 " + fx(Math.abs(d) / lu, 3) + " < |v| = " + fx(lw, 3) + ": 부등식이 성립합니다.", "Shadow length " + fx(Math.abs(d) / lu, 3) + " < |v| = " + fx(lw, 3) + ": the inequality holds."));
+    else if (Math.abs(d) < 1e-9) parts.push(tr("orthogonal: 그림자가 0이고 dot product도 0.", "Orthogonal: the shadow and the dot product are both 0."));
+    else parts.push(tr("그림자 길이" + eqT(Math.abs(d) / lu, 3) + fx(Math.abs(d) / lu, 3) + " < |v|" + eqT(lw, 3) + fx(lw, 3) + ": 부등식이 성립합니다.", "Shadow length" + eqT(Math.abs(d) / lu, 3) + fx(Math.abs(d) / lu, 3) + " < |v|" + eqT(lw, 3) + fx(lw, 3) + ": the inequality holds."));
     readMix("r1", parts);
   }
   upd();
@@ -135,7 +140,7 @@ const vlab = (S, p, s, color, o = {}) => S.label(p, s, { color, bold: true, size
     const parts = [{ tex: "c_1 = \\frac{\\Cr{\\mathbf b}\\cdot\\Co{\\mathbf u_1}}{\\Co{\\mathbf u_1}\\cdot\\Co{\\mathbf u_1}} = \\frac{" + d1.tex() + "}{" + n1.tex() + "} = " + c1.tex() + ",\\qquad c_2 = \\frac{\\Cr{\\mathbf b}\\cdot\\Cg{\\mathbf u_2}}{\\Cg{\\mathbf u_2}\\cdot\\Cg{\\mathbf u_2}} = \\frac{" + d2.tex() + "}{" + n2.tex() + "} = " + c2.tex() }, { br: true }];
     const sum = V2.add(V2.mul(u1, +c1), V2.mul(u2, +c2));
     const lin = (k1, k2) => k1.tex() + "\\,\\Co{\\mathbf u_1} " + (k2.n < 0 ? "- " + k2.neg().tex() : "+ " + k2.tex()) + "\\,\\Cg{\\mathbf u_2}";
-    if (mode === "orth") parts.push({ tex: lin(c1, c2) + " = " + qv(sum) + " = \\Cr{\\mathbf b}" }, tr("  orthogonality라서 그림자를 더하면 바로 b.", "  Orthogonal, so the shadows add up to b."));
+    if (mode === "orth") parts.push({ tex: lin(c1, c2) + " = " + qv(sum) + " = \\Cr{\\mathbf b}" }, tr("  orthogonal이라서 그림자를 더하면 바로 b.", "  Orthogonal, so the shadows add up to b."));
     else {
       const det = Q.of(V2.cross(u1, u2));
       parts.push(tr("그림자의 합 ", "Sum of the shadows "), { tex: qv(sum) }, tr(" ≠ b. ", " ≠ b. "));
@@ -176,7 +181,7 @@ function drawProjScene(S, c, B, stage) {
     const { p1, p2, p, e } = projParts(B), d1 = Q.of(V3.dot(B, W_U1)), d2 = Q.of(V3.dot(B, W_U2));
     readMix("r3", [
       { tex: "\\Co{\\mathbf p_1} = \\tfrac{" + d1.tex() + "}{2}\\Co{\\mathbf u_1} = " + qv(p1) + ",\\quad \\Cg{\\mathbf p_2} = \\tfrac{" + d2.tex() + "}{3}\\Cg{\\mathbf u_2} = " + qv(p2) }, { br: true },
-      { tex: "\\Cv{\\mathbf p} = " + qv(p) + ",\\quad \\Cv{\\mathbf e} = \\mathbf b - \\mathbf p = " + qv(e) + ",\\quad |\\mathbf e| = " + numTex(V3.len(e), 3) }, { br: true },
+      { tex: "\\Cv{\\mathbf p} = " + qv(p) + ",\\quad \\Cv{\\mathbf e} = \\mathbf b - \\mathbf p = " + qv(e) + ",\\quad |\\mathbf e|" + eqs(V3.len(e), 3) + numTex(V3.len(e), 3) }, { br: true },
       { tex: "\\mathbf e\\cdot\\mathbf u_1 = " + numTex(V3.dot(e, W_U1)) + ",\\ \\ \\mathbf e\\cdot\\mathbf u_2 = " + numTex(V3.dot(e, W_U2)) },
       V3.len(e) < 1e-9 ? tr("  b가 W 위에 있어 p = b.", "  b lies in W, so p = b.") : tr("  e는 W와 수직: p가 W에서 b와 가장 가까운 점.", "  e is perpendicular to W: p is the point of W closest to b.")
     ]);
@@ -282,7 +287,7 @@ function drawGS(S, c, k, o = {}) {
   const f = fig3("cv5", H3, (S, c) => drawGS(S, c, k), { az: -9, el: 12, range: 1.7, center: [0.2, 0.3, 0.5] });
   const OPS = [["처음 basis", "the starting basis"], ["u₁ = v₁", "u₁ = v₁"], ["u₂ = v₂ − 그림자", "u₂ = v₂ − shadow"], ["u₃ = v₃ − 그림자 둘", "u₃ = v₃ − two shadows"], ["q = u / |u|", "q = u / |u|"]];
   const SAY = [
-    [{ tex: "\\Co{\\mathbf v_1} = (1, 1, 0),\\ \\Cg{\\mathbf v_2} = (1, 0, 1),\\ \\Cb{\\mathbf v_3} = (0, 1, 1)" }, tr("  서로 orthogonality가 아닙니다 (dot product가 모두 1).", "  Not orthogonal (every dot product is 1).")],
+    [{ tex: "\\Co{\\mathbf v_1} = (1, 1, 0),\\ \\Cg{\\mathbf v_2} = (1, 0, 1),\\ \\Cb{\\mathbf v_3} = (0, 1, 1)" }, tr("  서로 orthogonal이 아닙니다 (dot product가 모두 1).", "  Not orthogonal (every dot product is 1).")],
     [{ tex: "\\Cv{\\mathbf u_1} = \\mathbf v_1 = (1, 1, 0)" }, tr("  첫 vector는 그대로 둡니다.", "  The first vector is kept as it is.")],
     [{ tex: "\\Cv{\\mathbf u_2} = \\mathbf v_2 - \\tfrac{\\mathbf v_2\\cdot\\mathbf u_1}{\\mathbf u_1\\cdot\\mathbf u_1}\\mathbf u_1 = (1, 0, 1) - \\tfrac12(1, 1, 0) = (\\tfrac12, -\\tfrac12, 1)" }, tr("  u₁·u₂ = 0 (직각 표시).", "  u₁·u₂ = 0 (right-angle mark).")],
     [{ tex: "\\Cv{\\mathbf u_3} = \\mathbf v_3 - \\tfrac12\\mathbf u_1 - \\tfrac13\\mathbf u_2 = (-\\tfrac23, \\tfrac23, \\tfrac23)" }, tr("  u₁, u₂ 평면 (보라) 위의 그림자를 빼서 평면과 수직.", "  Subtracting the shadow on the u₁, u₂ plane (violet) leaves a vector perpendicular to it.")],
@@ -331,7 +336,7 @@ function qr2(a1, a2) {
   function upd() {
     const { q1, q2, r11, r12, r22 } = qr2(A1, A2), Qm = [[q1[0], q2[0]], [q1[1], q2[1]]], Rm = [[r11, r12], [0, r22]], QR = Mx.mm(Qm, Rm);
     const parts = [{ tex: "Q = " + texMat(Qm, { d: 3 }) + ",\\quad R = " + texMat(Rm, { d: 3, col: null, cell: (s, i, j) => (i <= j ? "\\Cv{" + s + "}" : s) }) + ",\\quad QR = " + texMat(QR, { d: 3 }) }, { br: true }];
-    parts.push(r22 < 1e-6 ? tr("a₂가 a₁과 평행: r₂₂ = 0이라 column이 종속, QR이 깨집니다.", "a₂ is parallel to a₁: r₂₂ = 0, the columns are dependent and QR breaks down.") : tr("QR = A (= [a₁ a₂]). R의 왼쪽 아래는 늘 0.", "QR = A (= [a₁ a₂]); the lower-left entry of R is always 0."));
+    parts.push(r22 < 1e-6 ? tr("a₂가 a₁과 평행: r₂₂ = 0이라 column이 dependent, QR이 깨집니다.", "a₂ is parallel to a₁: r₂₂ = 0, the columns are dependent and QR breaks down.") : tr("QR = A (= [a₁ a₂]). R의 왼쪽 아래는 늘 0.", "QR = A (= [a₁ a₂]); the lower-left entry of R is always 0."));
     readMix("r6", parts);
   }
   upd();
@@ -389,8 +394,8 @@ function qr2(a1, a2) {
     const M = mat(), nm = mode === "shear" ? "S" : "Q", MX = Mx.mv(M, X), MY = Mx.mv(M, Y), MtM = Mx.mm(Mx.T(M), M);
     const ang = (u, v) => Math.acos(clamp(V2.dot(u, v) / (V2.len(u) * V2.len(v)), -1, 1)) / DEG;
     readMix("r7", [
-      { tex: nm + " = " + texMat(M, { d: 3 }) + ",\\quad " + nm + "^{T}" + nm + " = " + texMat(MtM, { d: 3 }) + ",\\quad \\det " + nm + " = " + numTex(Mx.det(M), 3) }, { br: true },
-      { tex: "|\\mathbf x| = " + numTex(V2.len(X), 3) + " \\to |" + nm + "\\mathbf x| = " + numTex(V2.len(MX), 3) + ",\\qquad \\angle(\\mathbf x, \\mathbf y) = " + numTex(ang(X, Y), 1) + "^\\circ \\to " + numTex(ang(MX, MY), 1) + "^\\circ" }, { br: true },
+      { tex: nm + eqsM(M, 3) + texMat(M, { d: 3 }) + ",\\quad " + nm + "^{T}" + nm + eqsM(MtM, 3) + texMat(MtM, { d: 3 }) + ",\\quad \\det " + nm + eqs(Mx.det(M), 3) + numTex(Mx.det(M), 3) }, { br: true },
+      { tex: "|\\mathbf x|" + eqs(V2.len(X), 3) + numTex(V2.len(X), 3) + " \\to |" + nm + "\\mathbf x|" + eqs(V2.len(MX), 3) + numTex(V2.len(MX), 3) + ",\\qquad \\angle(\\mathbf x, \\mathbf y)" + eqs(ang(X, Y), 1) + numTex(ang(X, Y), 1) + "^\\circ \\to " + numTex(ang(MX, MY), 1) + "^\\circ" }, { br: true },
       mode === "shear" ? tr("orthogonal이 아니라 길이와 각이 바뀝니다 (단위원 → 타원).", "Not orthogonal: lengths and angles change (unit circle → ellipse).") : (mode === "rot" ? tr("회전: QᵀQ = I, det = 1. 길이와 각이 그대로.", "Rotation: QᵀQ = I, det = 1; lengths and angles stay.") : tr("반사: QᵀQ = I, det = −1. 길이와 각은 그대로, 방향이 뒤집힘.", "Reflection: QᵀQ = I, det = −1; lengths and angles stay, orientation flips."))
     ]);
   }

@@ -124,3 +124,17 @@ print("  M3 scipy A = P L U, so MATLAB [L, U, P] = lu(A) gives P_matlab = P^T:")
 print("   P_matlab =", P.T.astype(int).tolist())
 print("   L =", np.round(Lp, 4).tolist())
 print("   U =", np.round(Up, 4).tolist())
+
+# 학습자 검토 (2026-12-23)에서 더한 단계의 숫자 / numbers of the steps added in the learner review
+import sympy as _sp
+_A = _sp.Matrix([[2, 1], [1, 1]])
+_E1 = _sp.Matrix([[1, 0], [-_sp.Rational(1, 2), 1]]); _E2 = _sp.Matrix([[1, 0], [0, 2]])
+_E3 = _sp.Matrix([[1, -1], [0, 1]]); _E4 = _sp.Matrix([[_sp.Rational(1, 2), 0], [0, 1]])
+print("review: E2E1A =", (_E2 * _E1 * _A).tolist(), " E4E3E2E1 =", (_E4 * _E3 * _E2 * _E1).tolist(), "= A^-1", _A.inv().tolist())
+_E21 = _sp.Matrix([[1, 0, 0], [-2, 1, 0], [0, 0, 1]]); _E31 = _sp.Matrix([[1, 0, 0], [0, 1, 0], [-4, 0, 1]]); _E32 = _sp.Matrix([[1, 0, 0], [0, 1, 0], [0, -3, 1]])
+print("review: E32E31E21 =", (_E32 * _E31 * _E21).tolist(), " (3,1) = -4 + (-3)(-2) =", -4 + (-3) * (-2))
+_M = _sp.Matrix([[1, 1, 1, 1, 0, 0], [1, 2, 3, 0, 1, 0], [1, 3, 6, 0, 0, 1]])
+_M[1, :] = _M[1, :] - _M[0, :]; _M[2, :] = _M[2, :] - _M[0, :]; print("review E2b:", _M[1, :].tolist(), _M[2, :].tolist())
+_M[2, :] = _M[2, :] - 2 * _M[1, :]; _M[1, :] = _M[1, :] - 2 * _M[2, :]; _M[0, :] = _M[0, :] - _M[2, :]; print("review E2b:", _M[2, :].tolist(), _M[1, :].tolist(), _M[0, :].tolist())
+_M[0, :] = _M[0, :] - _M[1, :]; print("review E2b:", _M[0, :].tolist())
+_R = _sp.Matrix([[0, -1], [1, 0]]); _S = _sp.Matrix([[1, 1], [0, 1]]); print("review: AB =", (_R * _S).tolist(), "(AB)^-1 =", (_R * _S).inv().tolist())

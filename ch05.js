@@ -1,6 +1,6 @@
 /* 5장 determinant: 그림 code (la.js, la3d.js, la2d.js 다음에 읽는다)
    Chapter 5, Determinants: figure code (loaded after la.js, la3d.js and la2d.js)
-   색 약속 / colour code: 1·2·3번째 column (행) = 주황·초록·파랑 (c.miss, c.ok, c.sig), 넓이·부피 + = 보라 (c.vio), − = 빨강 (c.fa), b = 빨강 */
+   색 약속 / colour code: 1·2·3번째 column (row) = 주황·초록·파랑 (c.miss, c.ok, c.sig), 넓이·부피 + = 보라 (c.vio), − = 빨강 (c.fa), b = 빨강 */
 "use strict";
 
 const H2 = w => Math.round(Math.min(480, Math.max(300, w * 0.62)));   // 평면 그림 높이 / plane-figure height
@@ -154,7 +154,7 @@ function cubeEdges(S, c) {
   upd();
 })();
 
-/* ---------- §4 row operation과 det (행 두 개의 평행사변형) / row operations and det (the parallelogram of two rows) ---------- */
+/* ---------- §4 row operation과 det (row 두 개의 평행사변형) / row operations and det (the parallelogram of two rows) ---------- */
 const R1 = [3, 1], R2 = [1, 2];
 (function () {
   const opt = { xr: [-1, 7.6], yr: [-1, 4.6], hint: null };
@@ -170,7 +170,7 @@ const R1 = [3, 1], R2 = [1, 2];
   fig2("d4b", HS, (P, c) => {
     base(P, c); para(P, R2, R1, { fill: c.fa, alpha: 0.28, lw: 2 }); orientArc(P, R2, R1, c.fa, 26);
     P.arrow([0, 0], R1, { color: c.miss, lw: 2.6 }); P.arrow([0, 0], R2, { color: c.ok, lw: 2.6 });
-    P.label(R1, tr("둘째 행", "row 2"), { color: c.miss, size: 12 }); P.label(R2, tr("첫째 행", "row 1"), { color: c.ok, size: 12, dx: -8, align: "right" });
+    P.label(R1, tr("둘째 row", "row 2"), { color: c.miss, size: 12 }); P.label(R2, tr("첫째 row", "row 1"), { color: c.ok, size: 12, dx: -8, align: "right" });
   }, opt);
   fig2("d4c", HS, (P, c) => {
     base(P, c); const r1 = V2.mul(R1, 2);
@@ -190,13 +190,13 @@ const R1 = [3, 1], R2 = [1, 2];
     para(P, u, v, { fill: col, alpha: 0.3, lw: 2 }); orientArc(P, u, v, col);
     const lab = sw ? ["r₂ + k r₁", "c r₁"] : ["c r₁", "r₂ + k r₁"];
     P.arrow([0, 0], u, { color: sw ? c.ok : c.miss, lw: 3 }); P.arrow([0, 0], v, { color: sw ? c.miss : c.ok, lw: 3 });
-    P.label(u, tr("1행: ", "row 1: ") + lab[0], { color: sw ? c.ok : c.miss, size: 12.5 });
-    P.label(v, tr("2행: ", "row 2: ") + lab[1], { color: sw ? c.miss : c.ok, size: 12.5, dx: -8, dy: -8, align: "right" });
+    P.label(u, tr("row 1: ", "row 1: ") + lab[0], { color: sw ? c.ok : c.miss, size: 12.5 });
+    P.label(v, tr("row 2: ", "row 2: ") + lab[1], { color: sw ? c.miss : c.ok, size: 12.5, dx: -8, dy: -8, align: "right" });
   }, { xr: [-6, 8], yr: [-3.5, 6.5] });
   function upd() {
     const [u, v] = rows(), d = det2(u, v);
     readMix("r4", [{ tex: "\\det = " + (sw ? "-" : "") + numTex(cs) + "\\times 5 = " + numTex(d) }, "   ",
-      tr(`k를 바꿔도 det는 그대로 (shear), c는 ${fx(cs, 2)}배, 행 바꾸기는 ${sw ? "부호 −" : "하지 않음"}.`, `Changing k leaves det alone (a shear); c multiplies it by ${fx(cs, 2)}; the swap is ${sw ? "on (sign −)" : "off"}.`)]);
+      tr(`k를 바꿔도 det는 그대로 (shear), c는 ${fx(cs, 2)}배, row 바꾸기는 ${sw ? "부호 −" : "하지 않음"}.`, `Changing k leaves det alone (a shear); c multiplies it by ${fx(cs, 2)}; the swap is ${sw ? "on (sign −)" : "off"}.`)]);
   }
   bindRange("i4k", "o4k", v => fx(v, 2), v => { k = v; f.repaint(); upd(); });
   bindRange("i4c", "o4c", v => fx(v, 2), v => { cs = v; f.repaint(); upd(); });
@@ -204,7 +204,7 @@ const R1 = [3, 1], R2 = [1, 2];
   upd();
 })();
 
-/* ---------- §5 elimination과 det: 행 셋의 parallelepiped / elimination and det: the parallelepiped of the rows ---------- */
+/* ---------- §5 elimination과 det: row 셋의 parallelepiped / elimination and det: the parallelepiped of the rows ---------- */
 (function () {
   const A5 = [[0, 2, 1], [1, 1, 1], [2, 1, 3]], steps = rowSteps(A5);
   let k = 0;
@@ -221,14 +221,14 @@ const R1 = [3, 1], R2 = [1, 2];
     k = kk; const st = steps[k], op = st.op;
     swaps = steps.slice(1, k + 1).filter(s => s.op && s.op.t === "swap").length;
     const oEl = document.getElementById("o5");
-    if (!op) oEl.textContent = tr("처음 matrix", "the starting matrix"); else if (op.t === "mark") oEl.textContent = tr("위 삼각 모양 완성", "triangular shape reached"); else setTex(oEl, opTex(op));
+    if (!op) oEl.textContent = tr("처음 matrix", "the starting matrix"); else if (op.t === "mark") oEl.textContent = tr("upper triangular 모양 완성", "upper triangular shape reached"); else setTex(oEl, opTex(op));
     setTex("m5", texMat(st.M, { piv: st.piv, hl: op && op.i !== undefined ? op.i : undefined }), true);
     const dCur = Q.of(Math.round(Mx.det(st.M.map(r => r.map(Number))) * 1e6) / 1e6);
     const parts = [{ tex: "\\det(\\text{current}) = " + dCur.tex() + " = (-1)^{" + swaps + "}\\det A" }, "   "];
-    if (!op) parts.push(tr("첫 pivot 자리가 0이라 행을 바꿔야 합니다.", "The first pivot position holds 0, so a row swap is needed."));
+    if (!op) parts.push(tr("첫 pivot 자리가 0이라 row를 바꿔야 합니다.", "The first pivot position holds 0, so a row swap is needed."));
     else if (op.t === "swap") parts.push(tr("swap: 부피는 그대로, 부호만 바뀜.", "Swap: same volume, only the sign changes."));
     else if (op.t === "add") parts.push(tr("replacement: parallelepiped가 기울기만 하고 det는 그대로.", "Replacement: the parallelepiped only tilts; det is unchanged."));
-    else parts.push(tr("삼각 모양: det(현재) = pivot의 곱 1 · 2 · 3/2 = 3, swap 1번이라 det A = −3.", "Triangular: det(current) = the product of the pivots 1 · 2 · 3/2 = 3; one swap, so det A = −3."));
+    else parts.push(tr("triangular 모양: det(현재) = pivot의 곱 1 · 2 · 3/2 = 3, swap 1번이라 det A = −3.", "Triangular: det(current) = the product of the pivots 1 · 2 · 3/2 = 3; one swap, so det A = −3."));
     readMix("r5", parts);
     f.repaint();
   });

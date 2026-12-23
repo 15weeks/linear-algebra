@@ -87,3 +87,17 @@ print("MATLAB")
 print("  M1 A*x =", np.array([[1, 2, -1], [2, 0, 1]]) @ np.array([2, 1, 1]))
 print("  M2 R*S =", (np.array([[0, -1], [1, 0]]) @ np.array([[1, 1], [0, 1]])).tolist(), " S*R =", (np.array([[1, 1], [0, 1]]) @ np.array([[0, -1], [1, 0]])).tolist())
 print("  M3 M^50 x0 =", np.round(np.linalg.matrix_power(Mm, 50) @ x0, 4), " steady", list(ns))
+
+# 학습자 검토 (2026-12-23)에서 더한 단계의 숫자 / numbers of the steps added in the learner review
+import numpy as _np
+_M = _np.array([[0.95, 0.03], [0.05, 0.97]])
+_c = 600.0
+for _k in range(5):
+    _n = (_M @ _np.array([_c, 1000 - _c]))[0]
+    assert abs(_n - (30 + 0.92 * _c)) < 1e-9 and abs((_n - 375) - 0.92 * (_c - 375)) < 1e-9
+    _c = _n
+print("review: c_{k+1} = 30 + 0.92 c_k holds; 0.92 =", 1 - 0.05 - 0.03)
+print("review: s = 5/3 c, 8/3 c = 1000 ->", 1000 * 3 / 8, 1000 - 1000 * 3 / 8)
+print("review: M^50 x0 =", _np.linalg.matrix_power(_M, 50) @ _np.array([600.0, 400.0]))
+_st, _fl = _np.diag([2, 0.5]), _np.diag([1, -1])
+print("review: stretch·flip commute:", _np.allclose(_st @ _fl, _fl @ _st))

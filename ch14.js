@@ -9,6 +9,10 @@ const HP = w => (w < 640 ? 560 : Math.round(Math.min(420, Math.max(320, w * 0.46
 const snap = (v, st = 0.5) => Math.round(v / st) * st;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const ptS = (p, d = 2) => "(" + p.map(v => fx(v, d)).join(", ") + ")";
+// 반올림했으면 ≈, 아니면 = / '≈' when the shown value is rounded, '=' otherwise
+const isRound = (v, d) => Math.abs(v * 10 ** d - Math.round(v * 10 ** d)) < 1e-6;
+const eqs = (v, d) => (isRound(v, d) ? " = " : " \\approx ");
+const abt = (v, d) => (isRound(v, d) ? "" : tr("약 ", "about "));
 const setOut = (id, s) => { const el = document.getElementById(id); if (el) el.textContent = s; };
 const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
 const qTex = v => Q.of(v).tex();                                      // 분수 KaTeX / fraction in KaTeX
@@ -138,7 +142,7 @@ function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); if (ctx.roundRect) ctx.rou
     const k = I.kind === "two" ? "dist" : I.kind;
     readMix("r2", [{ tex: "A = " + texMat(A) + ",\\quad \\det(A - \\lambda I) = " + (cur === "dist" ? "(\\lambda - 5)(\\lambda - 2)" : cur === "shear" ? "(\\lambda - 1)^2" : cur === "scal" ? "(\\lambda - 2)^2" : "\\lambda^2 + 1") }, { br: true },
       tr(SAY[k][0], SAY[k][1]), { br: true },
-      tr("지금 u와 Au 사이의 각: " + fx(ang, 1) + "°" + (ang < 0.6 || ang > 179.4 ? " → u는 eigenvector" : ""), "Angle between u and Au now: " + fx(ang, 1) + "°" + (ang < 0.6 || ang > 179.4 ? " → u is an eigenvector" : ""))]);
+      tr("지금 u와 Au 사이의 각: " + abt(ang, 1) + fx(ang, 1) + "°" + (ang < 0.6 || ang > 179.4 ? " → u는 eigenvector" : ""), "Angle between u and Au now: " + abt(ang, 1) + fx(ang, 1) + "°" + (ang < 0.6 || ang > 179.4 ? " → u is an eigenvector" : ""))]);
   }
   bindSeg("i2s", v => { cur = v; f.repaint(); upd(); });
   upd();
@@ -177,8 +181,8 @@ function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); if (ctx.roundRect) ctx.rou
   });
   function upd() {
     const r = fib[K + 1] / fib[K], bin = Math.pow(PHI, K) / RT5;
-    readMix("r3", [{ tex: "F_{" + K + "} = " + fib[K] + ",\\ \\ F_{" + (K + 1) + "} = " + fib[K + 1] + ",\\ \\ \\frac{F_{" + (K + 1) + "}}{F_{" + K + "}} = " + r.toFixed(6) + ",\\ \\ \\frac{\\varphi^{" + K + "}}{\\sqrt5} = " + bin.toFixed(4) }, { br: true },
-      tr("φ와의 차이 " + sci(Math.abs(r - PHI)) + ". 초록 몫의 비 |ψ/φ|ᵏ = " + sci(Math.pow(Math.abs(PSI / PHI), K)), "Off from φ by " + sci(Math.abs(r - PHI)) + ". The green share |ψ/φ|ᵏ = " + sci(Math.pow(Math.abs(PSI / PHI), K)))]);
+    readMix("r3", [{ tex: "F_{" + K + "} = " + fib[K] + ",\\ \\ F_{" + (K + 1) + "} = " + fib[K + 1] + ",\\ \\ \\frac{F_{" + (K + 1) + "}}{F_{" + K + "}}" + eqs(r, 6) + r.toFixed(6) + ",\\ \\ \\frac{\\varphi^{" + K + "}}{\\sqrt5}" + eqs(bin, 4) + bin.toFixed(4) }, { br: true },
+      tr("φ와의 차이 약 " + sci(Math.abs(r - PHI)) + ". 초록 쪽 coefficient의 비 |ψ/φ|ᵏ ≈ " + sci(Math.pow(Math.abs(PSI / PHI), K)), "Off from φ by about " + sci(Math.abs(r - PHI)) + ". The green coefficient ratio |ψ/φ|ᵏ ≈ " + sci(Math.pow(Math.abs(PSI / PHI), K)))]);
   }
   bindRange("i3k", "o3k", v => String(v), v => { K = v; paint(f); upd(); });
   upd();
@@ -202,7 +206,7 @@ function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); if (ctx.roundRect) ctx.rou
     ["P", "D²", "P⁻¹"].forEach((s, i) => tile(xw + i * (bw + gap), y2, s, i === 1 ? c.vio : c.muted));
     txt(ctx, "=", xw - 6, y2 + bh / 2 + 5, { color: c.muted, size: 13, align: "right" });
   });
-  // ② 초록 몫이 줄어든다 / ② the green share shrinks
+  // ② 초록 쪽 coefficient가 줄어든다 / ② the green coefficient shrinks
   fig("d3b", HS, (ctx, w, h, c) => {
     const bx = { l: 40, t: 14, w: w - 52, h: h - 48 };
     const { X, Y } = axes(ctx, c, bx, [-0.6, 4.6], [0, 1.15], { xt: [[0, "0"], [1, "1"], [2, "2"], [3, "3"], [4, "4"]], yt: [0, 0.5, 1], xlabel: "k", grid: false });
@@ -224,7 +228,7 @@ function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); if (ctx.roundRect) ctx.rou
   }, { xr: [-0.25, 1.35], yr: [-0.25, 1.2], hint: null });
 })();
 
-/* ---------- §4 닮은 matrix / similar matrices ---------- */
+/* ---------- §4 similar matrix / similar matrices ---------- */
 (function () {
   const BAS = { std: [[1, 0], [0, 1]], q: [[1, 0], [1, 1]], eig: [[1, 1], [1, -2]] };   // column = basis vector
   let cur = "q";
@@ -243,8 +247,8 @@ function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); if (ctx.roundRect) ctx.rou
   }, { xr: [-2.5, 8], yr: [-5, 9] });
   function upd() {
     const B = BAS[cur], Bi = Mx.inv(B), M = Mx.mm(Mx.mm(Bi, A14), B);
-    const name = { std: tr("표준 basis", "standard basis"), q: "basis {(1, 1), (0, 1)}", eig: "eigenbasis {(1, 1), (1, −2)}" }[cur];
-    readMix("r4", [name + ": ", { tex: "B^{-1}AB = " + texMat(M.map(r => r.map(v => Q.of(Math.round(v * 6) / 6)))) }, { br: true },
+    const name = { std: "standard basis", q: "basis {(1, 1), (0, 1)}", eig: "eigenbasis {(1, 1), (1, −2)}" }[cur];
+    readMix("r4", [name + ": ", { tex: "P^{-1}AP = " + texMat(M.map(r => r.map(v => Q.of(Math.round(v * 6) / 6)))) }, { br: true },
       tr("trace 7, det 10, eigenvalue 5와 2: 세 basis 모두 같습니다.", "Trace 7, det 10, eigenvalues 5 and 2: the same in all three bases.") + (cur === "eig" ? tr(" 이 basis에서는 diagonal matrix (Ab₁ = 5b₁, Ab₂ = 2b₂).", " In this basis the matrix is diagonal (Ab₁ = 5b₁, Ab₂ = 2b₂).") : "")]);
   }
   bindSeg("i4s", v => { cur = v; f.repaint(); upd(); });
@@ -278,9 +282,9 @@ function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); if (ctx.roundRect) ctx.rou
     const sv = Mx.symEig(Mx.mm(M, Mx.T(M))), dt = V2.dot(e.v[0], e.v[1]), ang = Math.acos(clamp(Math.abs(dt), 0, 1)) * 180 / Math.PI;
     const angXY = Math.abs(Math.atan2(V2.cross(x, y), V2.dot(x, y))) * 180 / Math.PI;
     readMix("r5", [{ tex: (cur === "S" ? "S = " : "A = ") + texMat(M) + ",\\quad \\lambda = \\Co{" + fx(e.l[0], 2) + "},\\ \\Cg{" + fx(e.l[1], 2) + "}" }, { br: true },
-      tr("eigenvector 사이의 각 " + fx(cur === "S" ? 90 : 180 - ang, 2) + "°, 타원의 반축 " + fx(Math.sqrt(sv.l[0]), 3) + ", " + fx(Math.sqrt(sv.l[1]), 3) + (cur === "S" ? " (= eigenvalue, 축 = eigenvector)" : " (eigenvalue와 다르고, 축도 eigenvector가 아님)"),
-        "Angle between the eigenvectors " + fx(cur === "S" ? 90 : 180 - ang, 2) + "°; ellipse semi-axes " + fx(Math.sqrt(sv.l[0]), 3) + ", " + fx(Math.sqrt(sv.l[1]), 3) + (cur === "S" ? " (= the eigenvalues; axes = the eigenvectors)" : " (not the eigenvalues, and the axes are not the eigenvectors)")), { br: true },
-      tr("x와 " + (cur === "S" ? "Sx" : "Ax") + " 사이의 각: " + fx(angXY, 1) + "°", "Angle between x and " + (cur === "S" ? "Sx" : "Ax") + ": " + fx(angXY, 1) + "°")]);
+      tr("eigenvector 사이의 각 " + abt(cur === "S" ? 90 : 180 - ang, 2) + fx(cur === "S" ? 90 : 180 - ang, 2) + "°, 타원의 semi-axis " + abt(Math.sqrt(sv.l[0]), 3) + fx(Math.sqrt(sv.l[0]), 3) + ", " + fx(Math.sqrt(sv.l[1]), 3) + (cur === "S" ? " (= eigenvalue, 축 = eigenvector)" : " (eigenvalue와 다르고, 축도 eigenvector가 아님)"),
+        "Angle between the eigenvectors " + abt(cur === "S" ? 90 : 180 - ang, 2) + fx(cur === "S" ? 90 : 180 - ang, 2) + "°; ellipse semi-axes " + abt(Math.sqrt(sv.l[0]), 3) + fx(Math.sqrt(sv.l[0]), 3) + ", " + fx(Math.sqrt(sv.l[1]), 3) + (cur === "S" ? " (= the eigenvalues; axes = the eigenvectors)" : " (not the eigenvalues, and the axes are not the eigenvectors)")), { br: true },
+      tr("x와 " + (cur === "S" ? "Sx" : "Ax") + " 사이의 각: " + abt(angXY, 1) + fx(angXY, 1) + "°", "Angle between x and " + (cur === "S" ? "Sx" : "Ax") + ": " + abt(angXY, 1) + fx(angXY, 1) + "°")]);
   }
   bindSeg("i5s", v => { cur = v; f.repaint(); upd(); });
   upd();
@@ -331,7 +335,7 @@ function ellStage(P, c, M, o = {}) {
     if (S <= 1) parts.push({ tex: "\\mathbf c = Q^T\\mathbf x = (\\Co{\\mathbf q_1\\cdot\\mathbf x},\\ \\Cg{\\mathbf q_2\\cdot\\mathbf x}) = (\\sqrt5,\\ \\sqrt5) \\approx (2.236,\\ 2.236)" });
     else if (S <= 2) parts.push({ tex: "D\\mathbf c = (\\Co{6}\\sqrt5,\\ \\Cg{1}\\sqrt5) \\approx (13.416,\\ 2.236)" });
     else parts.push({ tex: "Q(D\\mathbf c) = (11,\\ 8) = S\\mathbf x" });
-    parts.push({ br: true }, tr("숫자는 x = (1, 3) (그림의 검은 화살표는 같은 방향의 길이 1 vector). 회전 각 θ = 26.57°.", "Numbers for x = (1, 3) (the black arrow is the unit vector in the same direction). Rotation angle θ = 26.57°."));
+    parts.push({ br: true }, tr("숫자는 x = (1, 3) (그림의 검은 화살표는 같은 방향의 길이 1 vector). 회전 각 θ ≈ 26.57°.", "Numbers for x = (1, 3) (the black arrow is the unit vector in the same direction). Rotation angle θ ≈ 26.57°."));
     readMix("r6", parts);
   }
   bindRange("i6s", "o6s", v => fx(v, 2), v => { S = v; f.repaint(); upd(); });

@@ -97,3 +97,16 @@ Pn = A1n @ np.linalg.solve(A1n.T @ A1n, A1n.T); print("  M2 |P^2 - P| max", np.a
 t4 = np.array([-2, -1, 0, 1, 2.]); y4 = np.array([3.9, 1.5, 1.6, 1.7, 6.3])
 print("  M3 SSE by degree:", [float(np.sum((y4 - np.polyval(np.polyfit(t4, y4, d), t4)) ** 2)) for d in range(1, 5)])
 print("  M3 polyfit degree 2:", np.polyfit(t4, y4, 2))
+
+# 학습자 검토 (2차)에서 새로 쓴 수 / numbers added in the learner review
+print("review")
+import numpy as np, sympy as sp
+t = np.array([-2, -1, 0, 1, 2.]); y = np.array([3.9, 1.5, 1.6, 1.7, 6.3])
+for dg in (1, 2):
+    A = np.vander(t, dg + 1, increasing=True); print("  deg", dg, "AᵀA", (A.T @ A).tolist(), " Aᵀy", np.round(A.T @ y, 10).tolist(), " c", np.round(np.linalg.solve(A.T @ A, A.T @ y), 10).tolist())
+print("  Cramer §3", (10 * 14 - 6 * 19) / 20, (4 * 19 - 6 * 10) / 20, " P2", sp.Rational(10 * 14 - 6 * 23, 6), sp.Rational(3 * 23 - 6 * 10, 6), " P7", (10 * 18 - 6 * 24) / 36, (4 * 24 - 6 * 10) / 36, " E1", (8 * 6 - 2 * 11) / 20, (4 * 11 - 2 * 8) / 20)
+print("  E4 c0", (11 - 2 * 2.5 - 2 * 1.5) / 4)
+Al = np.array([[1, 1], [1e-8, 0], [0, 1e-8]]); bl = Al @ np.array([1., 1.])
+print("  1 + 1e-16 == 1:", 1 + 1e-16 == 1, " AᵀA", (Al.T @ Al).tolist(), " det", np.linalg.det(Al.T @ Al))
+Qq, Rq = np.linalg.qr(Al); print("  QR solve", np.linalg.solve(Rq, Qq.T @ bl))
+print("  R = 1/(2 mA/V) =", 1 / 2e-3, "Ω;  R0 = 1/G0 =", 1 / (114.5 / 55 * 1e-3), "Ω")

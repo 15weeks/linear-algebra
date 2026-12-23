@@ -110,3 +110,11 @@ print("  M2 planes at (1, 2): z1 = 6 - x - y =", 6 - 1 - 2, " z2 = 2x + y - 1 ="
 xs, ys = np.array([1, 2, 3.]), np.array([2, 3, 6.])
 Vn = np.vstack([np.ones(3), xs, xs ** 2]).T
 print("  M3 V\\y =", np.linalg.solve(Vn, ys), " polyfit =", np.polyfit(xs, ys, 2))
+
+# 학습자 검토 (2026-12-23)에서 더한 단계의 숫자 / numbers of the steps added in the learner review
+import sympy as _sp
+_x, _y, _z, _t = _sp.symbols("x y z t")
+print("review: R2 + R1/2:", _sp.expand((3*_x - _y) + _sp.Rational(1, 2)*(_x + 2*_y)), "=", 5 + 2)
+print("review: 3-plane line case, z = t:", _sp.solve([_x + _y - (6 - _t), 2*_x + _y - (1 + _t)], [_x, _y]))
+print("review: E4 RREF:", _sp.Matrix([[1, 0, 0, -1, 300], [1, -1, 0, 0, 200], [0, 1, -1, 0, -150], [0, 0, 1, -1, 250]]).rref()[0].tolist())
+print("review: E2(d) pairs proportional?", [(_sp.Matrix(a).cross(_sp.Matrix(b))).T.tolist() for a, b in [((1, 2, 1), (2, 5, 3)), ((1, 2, 1), (1, 3, 2)), ((2, 5, 3), (1, 3, 2))]])

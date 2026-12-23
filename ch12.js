@@ -10,6 +10,10 @@ const H3 = w => Math.round(Math.min(470, Math.max(300, w * 0.64)));   // 3D 그�
 const HS = w => Math.round(Math.min(230, Math.max(180, w * 0.86)));   // 유도 띠 그림 높이 / derivation-strip picture height
 const snap = (v, st = 0.5) => Math.round(v / st) * st;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+// 반올림했으면 ≈, 아니면 = / '≈' when the shown value is rounded, '=' otherwise
+const isRound = (v, d) => Math.abs(v * 10 ** d - Math.round(v * 10 ** d)) < 1e-6;
+const eqV = (vs, d) => ([vs].flat(2).every(v => isRound(v, d)) ? " = " : " \\approx ");
+const abt = (v, d) => (isRound(v, d) ? "" : tr("약 ", "about "));
 const ptS = (p, d = 2) => "(" + p.map(v => fx(v, d)).join(", ") + ")";
 const setOut = (id, v, d = 2) => { const el = document.getElementById(id); if (el) el.textContent = fx(v, d); };
 const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
@@ -17,7 +21,7 @@ const mv2 = (A, p) => [A[0][0] * p[0] + A[0][1] * p[1], A[1][0] * p[0] + A[1][1]
 const rotM = th => [[Math.cos(th), -Math.sin(th)], [Math.sin(th), Math.cos(th)]];
 const det2 = A => A[0][0] * A[1][1] - A[0][1] * A[1][0];
 const vecTex = (p, d = 2) => "(" + p.map(v => numTex(v, d)).join(",\\ ") + ")";
-/* 열 색을 넣은 2×2 matrix / a 2×2 matrix with coloured columns */
+/* column 색을 넣은 2×2 matrix / a 2×2 matrix with coloured columns */
 const colMat = (A, d = 2) => texMat(A.map(r => r.map(v => (Math.abs(v) < 1e-12 ? 0 : v))), { d, col: ["\\Co", "\\Cg"] });
 /* 집 모양 (문은 왼쪽 아래: 뒤집힘이 보이게) / a house shape (door at the lower left, so flips show) */
 const HOUSE = [[0, 0], [2, 0], [2, 1.4], [1, 2.3], [0, 1.4]];
@@ -70,17 +74,17 @@ function mapGrid(P, f, o = {}) {
   function upd() {
     const F = MAPS[cur].f, s = V2.add(U, W), TS = F(s), sum = V2.add(F(U), F(W)), O = F([0, 0]);
     const gap = V2.len(V2.sub(TS, sum));
-    const parts = [{ tex: "T(\\mathbf u + \\mathbf v) = " + vecTex(TS) + ",\\quad T(\\mathbf u) + T(\\mathbf v) = " + vecTex(sum) + ",\\quad T(\\mathbf 0) = " + vecTex(O) }, { br: true }];
+    const parts = [{ tex: "T(\\mathbf u + \\mathbf v)" + eqV(TS, 2) + vecTex(TS) + ",\\quad T(\\mathbf u) + T(\\mathbf v)" + eqV(sum, 2) + vecTex(sum) + ",\\quad T(\\mathbf 0)" + eqV(O, 2) + vecTex(O) }, { br: true }];
     if (MAPS[cur].lin) parts.push(tr("같습니다: 덧셈을 지키고 원점도 그대로. 옮긴 격자가 곧고 평행하고 같은 간격입니다 → 선형.", "They agree: the sum is kept and the origin stays. The moved grid is straight, parallel and evenly spaced → linear."));
     else if (cur === "shift") parts.push(tr("원점이 (1, 0.5)로 움직였습니다. T(u) + T(v)는 T(0)을 두 번 더해 T(u + v)와 어긋납니다 → 선형 아님.", "The origin moved to (1, 0.5). T(u) + T(v) counts T(0) twice and misses T(u + v) → not linear."));
-    else parts.push(gap > 1e-9 ? tr("격자선이 휘고, T(u + v)가 T(u) + T(v)와 " + fx(gap, 2) + "만큼 어긋납니다 → 선형 아님.", "The grid lines bend and T(u + v) misses T(u) + T(v) by " + fx(gap, 2) + " → not linear.") : tr("이 u, v에서는 우연히 같지만 (x component가 0인 vector), 격자선이 휘어 선형이 아닙니다. 점을 옮겨 보세요.", "For these u, v they happen to agree (a vector with x = 0), but the grid lines bend, so the map is not linear. Move the points."));
+    else parts.push(gap > 1e-9 ? tr("격자선이 휘고, T(u + v)가 T(u) + T(v)와 " + abt(gap, 2) + fx(gap, 2) + "만큼 어긋납니다 → 선형 아님.", "The grid lines bend and T(u + v) misses T(u) + T(v) by " + abt(gap, 2) + fx(gap, 2) + " → not linear.") : tr("이 u, v에서는 우연히 같지만 (x component가 0인 vector), 격자선이 휘어 선형이 아닙니다. 점을 옮겨 보세요.", "For these u, v they happen to agree (a vector with x = 0), but the grid lines bend, so the map is not linear. Move the points."));
     readMix("r1", parts);
   }
   bindSeg("i1s", v => { cur = v; f.repaint(); upd(); });
   upd();
 })();
 
-/* ---------- §2 표준 matrix / the standard matrix ---------- */
+/* ---------- §2 standard matrix / the standard matrix ---------- */
 (function () {
   let E1 = [2, 1], E2 = [-1, 2], X1 = 2, X2 = 1;
   const f = fig2("cv2", H2, (P, c) => {
@@ -166,7 +170,7 @@ function mapGrid(P, f, o = {}) {
   };
   function upd() {
     const A = matOf();
-    readMix("r3", [{ tex: "A = " + colMat(A, 3) + ",\\qquad \\det A = " + numTex(det2(A), 3) }, { br: true }, tr(NOTE[mode][0], NOTE[mode][1])]);
+    readMix("r3", [{ tex: "A" + eqV(A, 3) + colMat(A, 3) + ",\\qquad \\det A" + eqV(det2(A), 3) + numTex(det2(A), 3) }, { br: true }, tr(NOTE[mode][0], NOTE[mode][1])]);
     const useT = mode === "rot" || mode === "ref" || mode === "prj";
     document.getElementById("i3t").disabled = !useT; document.getElementById("i3k").disabled = useT;
   }
@@ -228,7 +232,7 @@ function mapGrid(P, f, o = {}) {
   }, { xr: [-10, 10], yr: [-10, 10], hint: null });
   function upd() {
     const A = Am(), d = det2(A), TX = mv2(A, X);
-    const parts = [{ tex: "A = " + texMat(A, { d: 2 }) + ",\\ \\det A = " + numTex(d, 2) + ",\\quad T(\\mathbf x) = \\Cr{" + vecTex(TX) + "}" }, { br: true }];
+    const parts = [{ tex: "A" + eqV(A, 2) + texMat(A, { d: 2 }) + ",\\ \\det A" + eqV(d, 2) + numTex(d, 2) + ",\\quad T(\\mathbf x)" + eqV(TX, 2) + "\\Cr{" + vecTex(TX) + "}" }, { br: true }];
     if (Math.abs(d) < 1e-9) parts.push(tr("det = 0: kernel은 (−2, 1) 방향 직선, range는 (1, 2) 방향 직선. 점선 위 어디서나 T(x)가 같습니다.", "det = 0: the kernel is the line along (−2, 1) and the range the line along (1, 2). Anywhere on the dashed line T(x) is the same."));
     else parts.push(tr("det ≠ 0: kernel = {0}, range = ℝ². 점선 (x + t(−2, 1))의 image도 이제 직선으로 펼쳐집니다.", "det ≠ 0: kernel = {0}, range = ℝ². The image of the dashed line x + t(−2, 1) now opens into a line."));
     readMix("r4", parts);
@@ -260,8 +264,8 @@ function mapGrid(P, f, o = {}) {
     }
   }, { az: 36, el: 22, range: 3.4, center: [0, 0, 0.6] });
   const SAY = {
-    emb: [{ tex: "A = \\begin{bmatrix}1 & 0\\\\ 0 & 1\\\\ 1 & 1\\end{bmatrix}" }, " ", tr("column 2개에 pivot 2개 → one-to-one. 행 3개 중 pivot은 2개 → onto 아님: b = (−1, −1, 1)처럼 평면 z = x + y 밖의 점에는 닿지 못합니다 (그 자리의 평면 높이는 −2, 빨간 점선).", "2 pivots for 2 columns → one-to-one. Only 2 pivots for 3 rows → not onto: points off the plane z = x + y, such as b = (−1, −1, 1), are never reached (the plane is at height −2 there, red dashed line).")],
-    prj: [{ tex: "A = \\begin{bmatrix}1 & 0 & 0\\\\ 0 & 1 & 0\\end{bmatrix}" }, " ", tr("행 2개 모두 pivot → onto. column 3에 pivot이 없어 kernel = z축 → one-to-one 아님: 수직선 위의 점이 모두 한 점으로 떨어집니다.", "Both rows have pivots → onto. Column 3 has no pivot, so the kernel is the z axis → not one-to-one: every point on a vertical line drops to one point.")]
+    emb: [{ tex: "A = \\begin{bmatrix}1 & 0\\\\ 0 & 1\\\\ 1 & 1\\end{bmatrix}" }, " ", tr("column 2개에 pivot 2개 → one-to-one. row 3개 중 pivot은 2개 → onto 아님: b = (−1, −1, 1)처럼 평면 z = x + y 밖의 점에는 닿지 못합니다 (그 자리의 평면 높이는 −2, 빨간 점선).", "2 pivots for 2 columns → one-to-one. Only 2 pivots for 3 rows → not onto: points off the plane z = x + y, such as b = (−1, −1, 1), are never reached (the plane is at height −2 there, red dashed line).")],
+    prj: [{ tex: "A = \\begin{bmatrix}1 & 0 & 0\\\\ 0 & 1 & 0\\end{bmatrix}" }, " ", tr("row 2개 모두 pivot → onto. column 3에 pivot이 없어 kernel = z축 → one-to-one 아님: 수직선 위의 점이 모두 한 점으로 떨어집니다.", "Both rows have pivots → onto. Column 3 has no pivot, so the kernel is the z axis → not one-to-one: every point on a vertical line drops to one point.")]
   };
   const upd = () => readMix("r5", SAY[cur]);
   bindSeg("i5s", v => { cur = v; f.repaint(); upd(); });
@@ -325,9 +329,9 @@ function mapGrid(P, f, o = {}) {
     if (Math.abs(d) < 1e-9) { readMix("r7", [tr("b₁, b₂가 한 직선 위에 있어 basis가 아닙니다. 하나를 옮겨 보세요.", "b₁ and b₂ lie on one line, so they are not a basis. Move one of them.")]); return; }
     const Bi = Mx.inv(B), TB = Mx.mm(Mx.mm(Bi, A), B), xb = Mx.mv(Bi, X), txb = Mx.mv(TB, xb);
     const diag = Math.abs(TB[0][1]) < 1e-9 && Math.abs(TB[1][0]) < 1e-9;
-    readMix("r7", [{ tex: "B = " + colMat(B, 2) + ",\\quad [T]_B = B^{-1}AB = \\Cv{" + texMat(TB, { d: 2 }) + "}" }, { br: true },
-      { tex: "[\\mathbf x]_B = " + vecTex(xb) + ",\\quad [T(\\mathbf x)]_B = " + vecTex(txb) }, " ",
-      diag ? tr("diagonal matrix: 이 basis에서 T는 b₁ 방향으로 " + fx(TB[0][0], 2) + "배, b₂ 방향으로 " + fx(TB[1][1], 2) + "배 늘이기만 합니다.", "Diagonal: in this basis T only stretches, by " + fx(TB[0][0], 2) + " along b₁ and " + fx(TB[1][1], 2) + " along b₂.") : tr("대각이 아님: 이 basis에서는 T가 방향도 섞습니다.", "Not diagonal: in this basis T also mixes the directions.")]);
+    readMix("r7", [{ tex: "B" + eqV(B, 2) + colMat(B, 2) + ",\\quad [T]_B = B^{-1}AB" + eqV(TB, 2) + "\\Cv{" + texMat(TB, { d: 2 }) + "}" }, { br: true },
+      { tex: "[\\mathbf x]_B" + eqV(xb, 2) + vecTex(xb) + ",\\quad [T(\\mathbf x)]_B" + eqV(txb, 2) + vecTex(txb) }, " ",
+      diag ? tr("diagonal matrix: 이 basis에서 T는 b₁ 방향으로 " + abt(TB[0][0], 2) + fx(TB[0][0], 2) + "배, b₂ 방향으로 " + abt(TB[1][1], 2) + fx(TB[1][1], 2) + "배 늘이기만 합니다.", "Diagonal: in this basis T only stretches, by " + abt(TB[0][0], 2) + fx(TB[0][0], 2) + " along b₁ and " + abt(TB[1][1], 2) + fx(TB[1][1], 2) + " along b₂.") : tr("diagonal이 아님: 이 basis에서는 T가 방향도 섞습니다.", "Not diagonal: in this basis T also mixes the directions.")]);
   }
   bindSeg("i7s", v => { view = v; f.repaint(); });
   upd();

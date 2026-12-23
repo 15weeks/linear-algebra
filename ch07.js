@@ -166,7 +166,7 @@ const okMark = (c, ok) => ({ s: ok ? "✓" : "✗", col: ok ? c.ok : c.fa });
     const M = [[1, 0, b[0]], [0, 1, b[1]], [0, 0, "\\Cv{" + numTex(r) + "}"]];
     const parts = [{ tex: "\\left[\\begin{array}{rr|c} 1 & 0 & " + numTex(b[0]) + " \\\\ 0 & 1 & " + numTex(b[1]) + " \\\\ 1 & 1 & " + numTex(b[2]) + "\\end{array}\\right] \\;\\to\\; " + texMat(M, { aug: 1 }) }, { br: true }];
     if (Math.abs(r) < 1e-9) parts.push(tr("마지막 수 0: span 안. ", "Last entry 0: inside the span. "), { tex: "\\Cr{\\mathbf b} = " + numTex(b[0]) + "\\,\\Co{\\mathbf v_1} + (" + numTex(b[1]) + ")\\,\\Cg{\\mathbf v_2}" });
-    else parts.push(tr("마지막 행이 0 = " + fx(r, 2) + ": 거짓, 해 없음. b는 span 밖 (평면까지 거리 " + fx(Math.abs(r) / Math.sqrt(3), 3) + ").", "The last row reads 0 = " + fx(r, 2) + ": false, no solution; b is outside the span (distance to the plane " + fx(Math.abs(r) / Math.sqrt(3), 3) + ")."));
+    else parts.push(tr("마지막 row가 0 = " + fx(r, 2) + ": 거짓, 해 없음. b는 span 밖.", "The last row reads 0 = " + fx(r, 2) + ": false, no solution; b is outside the span."));
     readMix("r3", parts);
   }
   bindRange("i3a", "o3a", x => fx(x, 1), x => { b[0] = x; f.repaint(); upd(); });
@@ -259,7 +259,7 @@ const okMark = (c, ok) => ({ s: ok ? "✓" : "✗", col: ok ? c.ok : c.fa });
     p0: ["✓ subspace: [1 −2 1]의 null space, 평면 Span{(2, 1, 0), (−1, 0, 1)}. u + v = (1, 1, 1)도 1 − 2 + 1 = 0.", "✓ a subspace: the null space of [1 −2 1], the plane Span{(2, 1, 0), (−1, 0, 1)}; u + v = (1, 1, 1) also gives 1 − 2 + 1 = 0."],
     p3: ["✗ 원점에서 0 ≠ 3. 또 u = (3, 0, 0), v = (1, −1, 0)은 위에 있지만 u + v = (4, −1, 0)은 4 + 2 = 6 ≠ 3.", "✗ At the origin 0 ≠ 3. Also u = (3, 0, 0) and v = (1, −1, 0) lie on it, but u + v = (4, −1, 0) gives 4 + 2 = 6 ≠ 3."],
     ln: ["✓ subspace: 원점을 지나는 직선 Span{(1, 2, 2)}.", "✓ a subspace: the line Span{(1, 2, 2)} through the origin."],
-    par: ["✗ u = (1, 0, 1)은 위에 있지만 2u = (2, 0, 2)는 4 ≠ 2라 밖 (scalar 곱).", "✗ u = (1, 0, 1) is on it but 2u = (2, 0, 2) is not, since 4 ≠ 2 (scalar multiples)."],
+    par: ["✗ u = (1, 0, 1)은 위에 있지만 2u = (2, 0, 2)는 x² + y² = 4 ≠ 2 = z라 밖 (scalar 곱).", "✗ u = (1, 0, 1) is on it but 2u = (2, 0, 2) is not, since x² + y² = 4 ≠ 2 = z (scalar multiples)."],
     half: ["✗ u = (0, 0, 1.5)는 안이지만 −u = (0, 0, −1.5)는 밖 (음수 곱).", "✗ u = (0, 0, 1.5) is inside but −u = (0, 0, −1.5) is not (negative multiples)."]
   };
   let mode = "p0";

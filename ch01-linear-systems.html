@@ -13,10 +13,10 @@
 <div class="page">
 <main>
 <header class="ch-head">
-  <p class="kicker">MATH240 LINEAR ALGEBRA · CHAPTER 1 · PART I · WEEK 1</p>
+  <p class="kicker">MATH240 LINEAR ALGEBRA · CHAPTER 1 · PART I</p>
   <h1>Linear Systems and Elimination</h1>
   <p class="topic">The row picture and the column picture of a linear system, three planes, why row operations keep the solutions, the augmented matrix, forward elimination and back substitution, the reduced row echelon form, free variables and the three outcomes, a parabola through three points</p>
-  <p class="lead">Linear algebra starts with systems of linear equations. This chapter looks at one system in two pictures: the <b>row picture</b> (one equation = one line or plane; the solution = where they meet) and the <b>column picture</b> (how many copies of each column of coefficients add up to the right side b). Then it shows what elimination, the hand method (Gaussian elimination), does in the picture: adding and subtracting equations turns the planes, but the point where they meet stays put, and at the end the planes stand parallel to the axes. In this chapter colour means 'which one': the first equation (or column) is <span class="c-miss"><span class="ck"></span>orange</span>, the second <span class="c-ok"><span class="ck"></span>green</span>, the third <span class="c-sig"><span class="ck"></span>blue</span>, the right side b <span class="c-fa"><span class="ck"></span>red</span> and the solution <span class="c-vio"><span class="ck"></span>violet</span>. Lines and dots called 'black' in the figures appear white in dark mode.</p>
+  <p class="lead">Linear algebra starts with systems of linear equations. This chapter looks at one system in two pictures: the <b>row picture</b> (one equation → one line or plane; the solution → where they meet) and the <b>column picture</b> (how many copies of each column of coefficients add up to the right side b). Then it shows what elimination, the hand method (Gaussian elimination), does in the picture: adding and subtracting equations turns the planes, but the point where they meet stays put, and at the end the planes become walls such as x = 1, y = 2, z = 3, parallel to the coordinate planes. In this chapter colour means 'which one': the first equation (or column) is <span class="c-miss"><span class="ck"></span>orange</span>, the second <span class="c-ok"><span class="ck"></span>green</span>, the third <span class="c-sig"><span class="ck"></span>blue</span>, the right side b <span class="c-fa"><span class="ck"></span>red</span> and the solution <span class="c-vio"><span class="ck"></span>violet</span>. Lines and dots called 'black' in the figures appear white in dark mode.</p>
   <div class="stage mapstage">
     <svg viewBox="0 0 780 214" role="img" aria-label="Chapter 1 map" style="font-family: var(--sans);">
       <defs><marker id="m1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
@@ -64,7 +64,7 @@
     <div class="read tex" id="r1" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\Co{x + 2y = 4} \qquad \Cg{3x - y = 5} \qquad \Longrightarrow \qquad (x, y) = \Cv{(2,\ 1)}"></div>
-  <p class="say">In words: one linear equation = one line in the plane (every point on it solves that equation). A point satisfying both equations = a point on both lines = the crossing. Two lines can relate in only three ways: they cross at one point (one solution), they are parallel (no solution), or they are the same line (infinitely many). 'Exactly two solutions' never happens: two lines sharing two points share the whole line through them.</p>
+  <p class="say">In words: one linear equation is one line in the plane (every point on it solves that equation). A point satisfying both equations is a point on both lines: the crossing. Two lines can relate in only three ways: they cross at one point (one solution), they are parallel (no solution), or they are the same line (infinitely many). 'Exactly two solutions' never happens: two lines sharing two points share the whole line through them.</p>
   <div class="ex"><p class="tag">WORKED EXAMPLES</p>
     <ol>
       <li>By substitution: the first equation gives <span class="m" data-tex="x = 4 - 2y">x = 4 - 2y</span>; put it into the second: <span class="m" data-tex="3(4 - 2y) - y = 5">3(4 - 2y) - y = 5</span> → <span class="m" data-tex="12 - 7y = 5">12 - 7y = 5</span> → <span class="m" data-tex="y = 1">y = 1</span>, <span class="m" data-tex="x = 2">x = 2</span>. Check: <span class="m" data-tex="2 + 2 = 4">2 + 2 = 4</span>, <span class="m" data-tex="6 - 1 = 5">6 - 1 = 5</span>.</li>
@@ -82,8 +82,9 @@
   <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
     <dt><span class="m" data-tex="\mathbf a_1">\mathbf a_1</span>, <span class="m" data-tex="\mathbf a_2">\mathbf a_2</span></dt><dd>The column of coefficients multiplying x, (1, 3), and the one multiplying y, (2, −1).</dd>
     <dt>b</dt><dd>The column of right-hand numbers, (4, 5): the target to build.</dd>
+    <dt>vector, component, scalar</dt><dd>A vector is a column of numbers (drawn as an arrow from the origin); each of its numbers is a component; a scalar is a single ordinary number.</dd>
     <dt>linear combination</dt><dd>Vectors stretched (scalar multiples) and added, like <span class="m" data-tex="x\mathbf a_1 + y\mathbf a_2">x\mathbf a_1 + y\mathbf a_2</span>.</dd>
-    <dt>Ax = b</dt><dd>Mixing the columns of the coefficient matrix A by the entries of x gives b (more in chapter 2).</dd>
+    <dt>Ax = b</dt><dd>A matrix is a rectangular table of numbers; the coefficient matrix A is the table of coefficients. Bold <span class="m" data-tex="\mathbf x">\mathbf x</span> is the vector of unknowns (x, y). <span class="m" data-tex="A\mathbf x">A\mathbf x</span> means 'take x times the first column of A plus y times the second', and the equation says this gives b (more in chapter 2).</dd>
   </dl></div>
   <div class="derive" aria-label="Row-and-column derivation strip: two equations, the same table of numbers, mixing columns">
     <div class="dstep"><span class="dn">1</span><canvas id="d2a" aria-label="Two lines and their crossing"></canvas>
@@ -93,7 +94,7 @@
       <p class="dt">Read down: group the same numbers by column and you get three vectors: the column multiplying x, the column multiplying y, and the right side.</p>
       <div class="dm" data-tex="x\Co{\begin{bmatrix}1\\3\end{bmatrix}} + y\Cg{\begin{bmatrix}2\\-1\end{bmatrix}} = \Cr{\begin{bmatrix}4\\5\end{bmatrix}}"></div></div>
     <div class="dstep last"><span class="dn">3</span><canvas id="d2c" aria-label="The two columns chained to reach b"></canvas>
-      <p class="dt">Chain <span class="m" data-tex="\mathbf a_1">\mathbf a_1</span> twice and <span class="m" data-tex="\mathbf a_2">\mathbf a_2</span> once, tip to tail, and you land exactly on b. The crossing's coordinates (2, 1) are exactly these multiples.</p>
+      <p class="dt">Start the arrow <span class="m" data-tex="\mathbf a_2">\mathbf a_2</span> at the tip of <span class="m" data-tex="2\mathbf a_1">2\mathbf a_1</span> (head to tail) and its tip lands exactly on b. The crossing's coordinates (2, 1) are exactly these multiples.</p>
       <div class="dm" data-tex="\Cv{2}\,\Co{\mathbf a_1} + \Cv{1}\,\Cg{\mathbf a_2} = \Cr{\mathbf b}"></div></div>
   </div>
   <p class="derive-cap">① reads the table across (one equation at a time); ② and ③ read it down (one column at a time). Colour means 'which one': in ① which equation, in ② and ③ which column. The same answer (2, 1) appears in ① as a point's coordinates and in ③ as the multiples of the columns.</p>
@@ -116,7 +117,7 @@
   <div class="ex"><p class="tag">WORKED EXAMPLES</p>
     <ol>
       <li>To build <span class="m" data-tex="\mathbf b = (3, 2)">\mathbf b = (3, 2)</span> from the same <span class="m" data-tex="\mathbf a_1">\mathbf a_1</span>, <span class="m" data-tex="\mathbf a_2">\mathbf a_2</span>: <span class="m" data-tex="x + 2y = 3">x + 2y = 3</span>, <span class="m" data-tex="3x - y = 2">3x - y = 2</span>. The first gives <span class="m" data-tex="x = 3 - 2y">x = 3 - 2y</span> → <span class="m" data-tex="9 - 7y = 2">9 - 7y = 2</span> → <span class="m" data-tex="y = 1">y = 1</span>, <span class="m" data-tex="x = 1">x = 1</span>. Check: <span class="m" data-tex="1\cdot(1, 3) + 1\cdot(2, -1) = (3, 2)">1\cdot(1, 3) + 1\cdot(2, -1) = (3, 2)</span>.</li>
-      <li>What if the ingredients lie on one line? With <span class="m" data-tex="\mathbf a_1 = (1, 2)">\mathbf a_1 = (1, 2)</span> and <span class="m" data-tex="\mathbf a_2 = (2, 4) = 2\mathbf a_1">\mathbf a_2 = (2, 4) = 2\mathbf a_1</span>, <span class="m" data-tex="x\mathbf a_1 + y\mathbf a_2 = (x + 2y)(1, 2)">x\mathbf a_1 + y\mathbf a_2 = (x + 2y)(1, 2)</span> always lies on the line <span class="m" data-tex="y = 2x">y = 2x</span>. <span class="m" data-tex="\mathbf b = (3, 6)">\mathbf b = (3, 6)</span> can be built in infinitely many ways (<span class="m" data-tex="x + 2y = 3">x + 2y = 3</span>); <span class="m" data-tex="\mathbf b = (3, 5)">\mathbf b = (3, 5)</span> cannot be built at all.</li>
+      <li>What if the ingredients lie on one line? With <span class="m" data-tex="\mathbf a_1 = (1, 2)">\mathbf a_1 = (1, 2)</span> and <span class="m" data-tex="\mathbf a_2 = (2, 4) = 2\mathbf a_1">\mathbf a_2 = (2, 4) = 2\mathbf a_1</span>, <span class="m" data-tex="x\mathbf a_1 + y\mathbf a_2 = (x + 2y)(1, 2)">x\mathbf a_1 + y\mathbf a_2 = (x + 2y)(1, 2)</span> always lies on the line in the direction (1, 2) (second component = 2 × first). <span class="m" data-tex="\mathbf b = (3, 6)">\mathbf b = (3, 6)</span> can be built in infinitely many ways (<span class="m" data-tex="x + 2y = 3">x + 2y = 3</span>); <span class="m" data-tex="\mathbf b = (3, 5)">\mathbf b = (3, 5)</span> cannot be built at all.</li>
     </ol></div>
   <p class="ref">Read more: <b>ULA §2.1</b> (Vectors and linear combinations), <b>MIT 18.06 Lecture 1</b>.</p>
   <p class="key"><b>One line to remember.</b> The solution of <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span> = the multiples of the columns that build b; the crossing's coordinates in the row picture are the same numbers.</p>
@@ -128,7 +129,7 @@
   <div class="ask"><p class="tag">QUESTION</p><p>With three unknowns x, y, z, what does one equation draw? In how many ways can three of them meet?</p></div>
   <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
     <dt>plane</dt><dd>All points of space satisfying <span class="m" data-tex="a x + b y + c z = d">a x + b y + c z = d</span> (a, b, c not all 0).</dd>
-    <dt>normal vector</dt><dd>The coefficients (a, b, c), read as a vector, are perpendicular to the plane (chapter 6); two planes with proportional coefficients are parallel.</dd>
+    <dt>parallel planes</dt><dd>Two planes whose coefficients (a, b, c) are proportional are parallel (e.g. x + y + z = 6 and 2x + 2y + 2z = 5).</dd>
     <dt>line of intersection</dt><dd>The line where two non-parallel planes meet.</dd>
   </dl></div>
   <div class="stage">
@@ -149,15 +150,15 @@
     <div class="read tex" id="r3" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\begin{aligned} \Co{x + y + z} &= \Co{6} \\ \Cg{2x + y - z} &= \Cg{1} \\ \Cb{x - y + 2z} &= \Cb{5} \end{aligned} \qquad\Longrightarrow\qquad (x, y, z) = \Cv{(1,\ 2,\ 3)}"></div>
-  <p class="say">In words: with three unknowns one equation = one plane in space. Two non-parallel planes meet in a line; if the third plane cuts that line at one point, there is one solution. If the third plane contains the whole line, every point of the line is a solution (infinitely many); if it runs parallel to the line without touching it, there is none. Again the count is 0, 1 or infinitely many.</p>
+  <p class="say">In words: with three unknowns one equation is one plane in space. Two non-parallel planes meet in a line; if the third plane cuts that line at one point, there is one solution. If the third plane contains the whole line, every point of the line is a solution (infinitely many); if it runs parallel to the line without touching it, there is none. If all three are the same plane, the whole plane is the solution set. Again the count is 0, 1 or infinitely many.</p>
   <div class="ex"><p class="tag">WORKED EXAMPLES</p>
     <ol>
       <li>Check: putting in (1, 2, 3) gives <span class="m" data-tex="1 + 2 + 3 = 6">1 + 2 + 3 = 6</span>, <span class="m" data-tex="2 + 2 - 3 = 1">2 + 2 - 3 = 1</span>, <span class="m" data-tex="1 - 2 + 6 = 5">1 - 2 + 6 = 5</span>; all three hold.</li>
-      <li>'One line': replace the third equation by <span class="m" data-tex="3x + 2y = 7">3x + 2y = 7</span> (first + second). The solutions are <span class="m" data-tex="(x, y, z) = (-5, 11, 0) + t\,(2, -3, 1)">(x, y, z) = (-5, 11, 0) + t\,(2, -3, 1)</span>; <span class="m" data-tex="t = 3">t = 3</span> gives (1, 2, 3).</li>
+      <li>'One line': replace the third equation by <span class="m" data-tex="3x + 2y = 7">3x + 2y = 7</span> (first + second); only two equations remain. Setting <span class="m" data-tex="z = t">z = t</span>: <span class="m" data-tex="x + y = 6 - t">x + y = 6 - t</span>, <span class="m" data-tex="2x + y = 1 + t">2x + y = 1 + t</span> → <span class="m" data-tex="x = -5 + 2t">x = -5 + 2t</span>, <span class="m" data-tex="y = 11 - 3t">y = 11 - 3t</span>, so <span class="m" data-tex="(x, y, z) = (-5, 11, 0) + t\,(2, -3, 1)">(x, y, z) = (-5, 11, 0) + t\,(2, -3, 1)</span> (more in section 7); <span class="m" data-tex="t = 3">t = 3</span> gives (1, 2, 3).</li>
       <li>'Prism': with the third equation <span class="m" data-tex="3x + 2y = 9">3x + 2y = 9</span>, every point on the line of the first two planes has <span class="m" data-tex="3x + 2y = 7">3x + 2y = 7</span>, never 9, so no point lies on all three planes.</li>
     </ol></div>
   <p class="ref">Read more: <b>ULA §1.1</b>, <b>MIT 18.06 Lecture 1</b>.</p>
-  <p class="key"><b>One line to remember.</b> Three unknowns = three planes; the solution = where all three meet (a point, a line, or nowhere).</p>
+  <p class="key"><b>One line to remember.</b> Three unknowns → three planes; the solution is where all three meet (a point, a line, a plane, or nowhere).</p>
 </section>
 
 <!-- 4 -->
@@ -165,7 +166,7 @@
   <h2 data-short="Row operations"><span class="no">4</span>Why row operations keep the solutions</h2>
   <div class="ask"><p class="tag">QUESTION</p><p>Elimination multiplies one equation by a number and subtracts it from another. The equations change, so why do the solutions stay the same?</p></div>
   <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
-    <dt><span class="m" data-tex="R_1">R₁</span>, <span class="m" data-tex="R_2">R₂</span>, …</dt><dd>The first equation (row), the second … (R for row).</dd>
+    <dt><span class="m" data-tex="R_1">R₁</span>, <span class="m" data-tex="R_2">R₂</span>, …</dt><dd>The first equation (row), the second … (R for row). <span class="m" data-tex="R_2 \to R_2 - 3R_1">R_2 \to R_2 - 3R_1</span> means 'put <span class="m" data-tex="R_2">R₂</span> − 3<span class="m" data-tex="R_1">R₁</span> in the place of <span class="m" data-tex="R_2">R₂</span>'; from section 5 on it is shortened to <span class="m" data-tex="R_2 - 3R_1">R_2 - 3R_1</span>.</dd>
     <dt>elementary row operations</dt><dd>Three kinds: swap two rows (interchange), multiply a row by a nonzero number (scaling), add a multiple of another row (replacement).</dd>
     <dt>equivalent systems</dt><dd>Two systems with the same solution set.</dd>
   </dl></div>
@@ -174,7 +175,7 @@
       <p class="dt">The two lines meet at P(2, 1); P makes both equations true.</p>
       <div class="dm" data-tex="\Co{x + 2y = 4},\quad \Cg{3x - y = 5}"></div></div>
     <div class="dstep"><span class="dn">2</span><canvas id="d4b" aria-label="Many lines through P"></canvas>
-      <p class="dt">Add k times the first equation to the second: P still makes it true (true + k × true). As k changes, the new line turns about P.</p>
+      <p class="dt">Add k times the first equation to the second: P still makes it true: at P both <span class="m" data-tex="3x - y = 5">3x - y = 5</span> and <span class="m" data-tex="x + 2y = 4">x + 2y = 4</span> hold, so <span class="m" data-tex="(3x - y) + k(x + 2y) = 5 + 4k">(3x - y) + k(x + 2y) = 5 + 4k</span> holds too. As k changes, the new line turns about P.</p>
       <div class="dm" data-tex="\Cg{(3x - y)} + k\,\Co{(x + 2y)} = \Cg{5} + k\cdot\Co{4}"></div></div>
     <div class="dstep last"><span class="dn">3</span><canvas id="d4c" aria-label="The horizontal line y = 1 without x"></canvas>
       <p class="dt">Choose k = −3 and the x coefficient becomes <span class="m" data-tex="3 - 3 = 0">3 - 3 = 0</span>: the horizontal line y = 1. That is elimination.</p>
@@ -197,7 +198,7 @@
   <div class="eq" data-tex="R_i \leftrightarrow R_j \qquad\quad R_i \to c\,R_i\ \ (c \ne 0) \qquad\quad R_i \to R_i + k\,R_j"></div>
   <p class="say">In words: every row operation can be undone: swap again, multiply by 1/c, subtract the k copies. So the new system has exactly the solution set of the old one (equivalent systems). Multiplying by 0 is the one thing not allowed: the equation becomes <span class="m" data-tex="0 = 0">0 = 0</span>, information is lost, and it cannot be undone.</p>
   <div class="ex"><p class="tag">WORKED EXAMPLE</p>
-    <p>Eliminate x: <span class="m" data-tex="R_2 \to R_2 - 3R_1">R_2 \to R_2 - 3R_1</span>: <span class="m" data-tex="(3x - y) - 3(x + 2y) = 5 - 12">(3x - y) - 3(x + 2y) = 5 - 12</span> → <span class="m" data-tex="-7y = -7">-7y = -7</span> → <span class="m" data-tex="y = 1">y = 1</span>. Eliminate y: <span class="m" data-tex="R_1 \to R_1 + 2R_2">R_1 \to R_1 + 2R_2</span>: <span class="m" data-tex="(x + 2y) + 2(3x - y) = 4 + 10">(x + 2y) + 2(3x - y) = 4 + 10</span> → <span class="m" data-tex="7x = 14">7x = 14</span> → <span class="m" data-tex="x = 2">x = 2</span>. Both roads lead to P(2, 1).</p></div>
+    <p>Eliminate x: <span class="m" data-tex="R_2 \to R_2 - 3R_1">R_2 \to R_2 - 3R_1</span>: <span class="m" data-tex="(3x - y) - 3(x + 2y) = 5 - 12">(3x - y) - 3(x + 2y) = 5 - 12</span> → <span class="m" data-tex="-7y = -7">-7y = -7</span> → <span class="m" data-tex="y = 1">y = 1</span>. Eliminate y (k = 1/2 in the figure): <span class="m" data-tex="R_2 \to R_2 + \tfrac12 R_1">R_2 \to R_2 + \tfrac12 R_1</span>: <span class="m" data-tex="(3x - y) + \tfrac12(x + 2y) = 5 + 2">(3x - y) + \tfrac12(x + 2y) = 5 + 2</span> → <span class="m" data-tex="\tfrac72 x = 7">\tfrac72 x = 7</span> → <span class="m" data-tex="x = 2">x = 2</span>. Both roads lead to P(2, 1).</p></div>
   <p class="ref">Read more: <b>ULA §1.2</b> (Gaussian elimination), <b>MIT 18.06 Lecture 2</b> (Elimination with matrices).</p>
   <p class="key"><b>One line to remember.</b> Row operations change how the equations look while keeping the solutions; elimination uses them to remove one unknown at a time.</p>
 </section>
@@ -207,9 +208,11 @@
   <h2 data-short="Forward elimination"><span class="no">5</span>The augmented matrix and forward elimination</h2>
   <div class="ask"><p class="tag">QUESTION</p><p>How do you solve three equations in three unknowns systematically? What if you drop x, y, z and = and keep only the numbers?</p></div>
   <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>forward elimination</dt><dd>The top-down pass that makes zeros below each pivot until the echelon form is reached.</dd>
+    <dt>m × n</dt><dd>A matrix with m rows and n columns (three equations in three unknowns give a 3 × 4 augmented matrix).</dd>
     <dt>[A | b]</dt><dd>The augmented matrix: the coefficient matrix A with the right side b attached after a bar; one row = one equation.</dd>
-    <dt>pivot</dt><dd>The anchor of elimination: the first nonzero entry of a row (blue box); everything below it is made 0.</dd>
-    <dt>echelon form</dt><dd>Staircase shape: zeros below every pivot, and each pivot sits to the right of the pivot above it.</dd>
+    <dt>pivot</dt><dd>The anchor of elimination: the first nonzero entry of each row in the echelon form (during elimination, the entry currently used as the anchor; blue box); everything below it is made 0.</dd>
+    <dt>echelon form</dt><dd>Staircase shape: zeros below every pivot, each pivot to the right of the pivot above it, and rows of all zeros at the bottom.</dd>
     <dt>back substitution</dt><dd>Solving the bottom equation (one unknown) first and substituting upward.</dd>
   </dl></div>
   <div class="derive" aria-label="Forward-elimination derivation strip: the starting planes, planes without x, a horizontal plane">
@@ -247,7 +250,7 @@
     <ol>
       <li><span class="m" data-tex="R_2 \to R_2 - 2R_1">R_2 \to R_2 - 2R_1</span>: <span class="m" data-tex="(2, 1, -1 \mid 1) - 2(1, 1, 1 \mid 6) = (0, -1, -3 \mid -11)">(2, 1, -1 \mid 1) - 2(1, 1, 1 \mid 6) = (0, -1, -3 \mid -11)</span>.</li>
       <li><span class="m" data-tex="R_3 \to R_3 - R_1">R_3 \to R_3 - R_1</span>: <span class="m" data-tex="(0, -2, 1 \mid -1)">(0, -2, 1 \mid -1)</span>. <span class="m" data-tex="R_3 \to R_3 - 2R_2">R_3 \to R_3 - 2R_2</span>: <span class="m" data-tex="(0, -2, 1 \mid -1) - 2(0, -1, -3 \mid -11) = (0, 0, 7 \mid 21)">(0, -2, 1 \mid -1) - 2(0, -1, -3 \mid -11) = (0, 0, 7 \mid 21)</span>.</li>
-      <li>Back substitution: <span class="m" data-tex="7z = 21">7z = 21</span> → <span class="m" data-tex="z = 3">z = 3</span>; <span class="m" data-tex="-y - 3 \cdot 3 = -11">-y - 3 \cdot 3 = -11</span> → <span class="m" data-tex="y = 2">y = 2</span>; <span class="m" data-tex="x + 2 + 3 = 6">x + 2 + 3 = 6</span> → <span class="m" data-tex="x = 1">x = 1</span>. The pivots are 1, −1, 7; their product −7 is the determinant of A (chapter 5).</li>
+      <li>Back substitution: <span class="m" data-tex="7z = 21">7z = 21</span> → <span class="m" data-tex="z = 3">z = 3</span>; <span class="m" data-tex="-y - 3 \cdot 3 = -11">-y - 3 \cdot 3 = -11</span> → <span class="m" data-tex="y = 2">y = 2</span>; <span class="m" data-tex="x + 2 + 3 = 6">x + 2 + 3 = 6</span> → <span class="m" data-tex="x = 1">x = 1</span>.</li>
     </ol></div>
   <p class="ref">Read more: <b>ULA §1.2</b> (augmented matrices), <b>MIT 18.06 Lecture 2</b>.</p>
   <p class="key"><b>One line to remember.</b> [A | b] → (zeros below each pivot, left to right) → echelon form → substitute from the bottom up.</p>
@@ -262,7 +265,7 @@
     <dt>Gauss–Jordan elimination</dt><dd>Forward elimination followed by a bottom-up pass that scales each pivot to 1 and clears the entries above it.</dd>
     <dt>■, *</dt><dd>In shape pictures, ■ = a nonzero pivot and * = any number.</dd>
   </dl></div>
-  <div class="eq" data-tex="\underbrace{\begin{bmatrix} \blacksquare & * & * & * \\ 0 & \blacksquare & * & * \\ 0 & 0 & \blacksquare & * \end{bmatrix}}_{\text{echelon}} \qquad \underbrace{\begin{bmatrix} 1 & 0 & 0 & * \\ 0 & 1 & 0 & * \\ 0 & 0 & 1 & * \end{bmatrix}}_{\text{RREF}} \qquad \underbrace{\begin{bmatrix} 1 & * & 0 & * \\ 0 & 0 & 1 & * \end{bmatrix}}_{\text{RREF, free column 2}}"></div>
+  <div class="eq" data-tex="\underbrace{\begin{bmatrix} \blacksquare & * & * & * \\ 0 & \blacksquare & * & * \\ 0 & 0 & \blacksquare & * \end{bmatrix}}_{\text{echelon}} \qquad \underbrace{\begin{bmatrix} 1 & 0 & 0 & * \\ 0 & 1 & 0 & * \\ 0 & 0 & 1 & * \end{bmatrix}}_{\text{RREF}} \qquad \underbrace{\begin{bmatrix} 1 & * & 0 & * \\ 0 & 0 & 1 & * \end{bmatrix}}_{\text{RREF, no pivot in column 2}}"></div>
   <div class="stage">
     <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
       <li>This starts from the echelon form of section 5. Now work bottom-up: scale each pivot to 1, then clear the entries above it.</li>
@@ -296,9 +299,9 @@
   <h2 data-short="Free variables"><span class="no">7</span>No solution or infinitely many: free variables</h2>
   <div class="ask"><p class="tag">QUESTION</p><p>What happens if elimination produces a row like <span class="m" data-tex="0 = 1">0 = 1</span>, or leaves a column without a pivot?</p></div>
   <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
-    <dt>basic variable</dt><dd>The unknown of a pivot column; it is determined by the others.</dd>
+    <dt>basic variable</dt><dd>The unknown of a pivot column; its value is set by the free variables.</dd>
     <dt>free variable</dt><dd>The unknown of a column without a pivot; it can take any value (written t, s).</dd>
-    <dt>parametric form</dt><dd>Solutions = one point + t × a direction (+ s × another direction …).</dd>
+    <dt>parametric (vector) form</dt><dd>Solutions <span class="m" data-tex="\mathbf x = \mathbf p + t\mathbf v">\mathbf x = \mathbf p + t\mathbf v</span> (+ s × another direction …): <span class="m" data-tex="\mathbf p">\mathbf p</span> is one solution, <span class="m" data-tex="\mathbf v">\mathbf v</span> a direction vector.</dd>
   </dl></div>
   <div class="stage">
     <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
@@ -319,7 +322,7 @@
     <div class="read tex" id="r7" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\left[\begin{array}{rrr|r} \Pv{1} & 2 & 0 & 4 \\ 0 & 0 & \Pv{1} & 1 \end{array}\right] \;\Longrightarrow\; \begin{bmatrix} x\\ y\\ z \end{bmatrix} = \begin{bmatrix} 4\\ 0\\ 1 \end{bmatrix} + t\,\Cv{\begin{bmatrix} -2\\ 1\\ 0 \end{bmatrix}} \qquad (y = t \text{ free})"></div>
-  <p class="say">In words: the echelon form alone tells the count. (1) A row <span class="m" data-tex="[\,0 \cdots 0 \mid c\,]">[\,0 \cdots 0 \mid c\,]</span> with <span class="m" data-tex="c \ne 0">c \ne 0</span> says the false <span class="m" data-tex="0 = c">0 = c</span> → no solution. (2) No such row and a pivot in every unknown's column → exactly one solution. (3) No such row but a column without a pivot → infinitely many: one direction per free variable (a line, a plane, …).</p>
+  <p class="say">In words: the echelon form alone tells the count. (1) A row <span class="m" data-tex="[\,0 \cdots 0 \mid c\,]">[\,0 \cdots 0 \mid c\,]</span> with <span class="m" data-tex="c \ne 0">c \ne 0</span> says the false <span class="m" data-tex="0 = c">0 = c</span> → no solution (inconsistent). (2) No such row and a pivot in every unknown's column → exactly one solution. (3) No such row but a column without a pivot → infinitely many: one direction per free variable (a line, a plane, …).</p>
   <div class="tbl"><table>
     <caption>Reading the number of solutions from an echelon form</caption>
     <thead><tr><th>What the echelon form shows</th><th>Solutions</th><th>Picture (three unknowns)</th></tr></thead>
@@ -332,7 +335,7 @@
   </table></div>
   <div class="ex"><p class="tag">WORKED EXAMPLES</p>
     <ol>
-      <li><span class="m" data-tex="x + 2y - z = 3">x + 2y - z = 3</span>, <span class="m" data-tex="2x + 4y + z = 9">2x + 4y + z = 9</span>: <span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span> → <span class="m" data-tex="(0, 0, 3 \mid 3)">(0, 0, 3 \mid 3)</span>. Column 2 has no pivot, so y is free. The RREF <span class="m" data-tex="[1\ 2\ 0 \mid 4;\ 0\ 0\ 1 \mid 1]">[1\ 2\ 0 \mid 4;\ 0\ 0\ 1 \mid 1]</span> gives <span class="m" data-tex="z = 1">z = 1</span>, <span class="m" data-tex="x = 4 - 2y">x = 4 - 2y</span>; writing y = t: <span class="m" data-tex="(4 - 2t,\ t,\ 1)">(4 - 2t,\ t,\ 1)</span>.</li>
+      <li><span class="m" data-tex="x + 2y - z = 3">x + 2y - z = 3</span>, <span class="m" data-tex="2x + 4y + z = 9">2x + 4y + z = 9</span>: <span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span> → <span class="m" data-tex="(0, 0, 3 \mid 3)">(0, 0, 3 \mid 3)</span>. Column 2 has no pivot, so y is free. <span class="m" data-tex="R_2 \to \tfrac13 R_2">R_2 \to \tfrac13 R_2</span> → <span class="m" data-tex="(0, 0, 1 \mid 1)">(0, 0, 1 \mid 1)</span> and <span class="m" data-tex="R_1 + R_2">R_1 + R_2</span> → <span class="m" data-tex="(1, 2, 0 \mid 4)">(1, 2, 0 \mid 4)</span>: the RREF <span class="m" data-tex="[1\ 2\ 0 \mid 4;\ 0\ 0\ 1 \mid 1]">[1\ 2\ 0 \mid 4;\ 0\ 0\ 1 \mid 1]</span> gives <span class="m" data-tex="z = 1">z = 1</span>, <span class="m" data-tex="x = 4 - 2y">x = 4 - 2y</span>; writing y = t: <span class="m" data-tex="(4 - 2t,\ t,\ 1)">(4 - 2t,\ t,\ 1)</span>.</li>
       <li><span class="m" data-tex="x + y = 2">x + y = 2</span>, <span class="m" data-tex="x + y = 3">x + y = 3</span>: <span class="m" data-tex="R_2 - R_1">R_2 - R_1</span> → <span class="m" data-tex="(0, 0 \mid 1)">(0, 0 \mid 1)</span>, that is <span class="m" data-tex="0 = 1">0 = 1</span>: two parallel lines, no solution.</li>
     </ol></div>
   <p class="ref">Read more: <b>ULA §1.4</b> (Pivots and their influence on solution spaces), <b>MIT 18.06 Lectures 7–8</b>.</p>
@@ -351,18 +354,18 @@
   <div class="stage">
     <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
       <li>Drag the three red points. The violet parabola always passes through all three (as long as their x values differ).</li>
-      <li>The box below shows one equation per point → the 3×3 augmented matrix in a, b, c, and its solution.</li>
+      <li>The box below shows one equation per point → the 3 × 4 augmented matrix in a, b, c (three equations; three columns + the right side), and its solution.</li>
       <li>Put the three points on one line and c = 0 (the parabola becomes a line). Give two points the same x: there is no solution, or infinitely many.</li>
     </ol></div>
     <canvas id="cv8" aria-label="Three draggable points and the parabola through them"></canvas>
     <div class="read tex" id="r8" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\begin{bmatrix} 1 & x_1 & x_1^2 \\ 1 & x_2 & x_2^2 \\ 1 & x_3 & x_3^2 \end{bmatrix} \begin{bmatrix} a\\ b\\ c \end{bmatrix} = \Cr{\begin{bmatrix} y_1\\ y_2\\ y_3 \end{bmatrix}}"></div>
-  <p class="say">In words: each point gives one equation (<span class="m" data-tex="a + b x_i + c x_i^2 = y_i">a + b x_i + c x_i^2 = y_i</span>), so three points = three equations = three unknowns. If the x values differ, elimination finds three pivots and the parabola is unique. With four or more points there are more equations than unknowns, usually no exact solution, and we look for the closest parabola instead (chapter 11, least squares).</p>
+  <p class="say">In words: each point gives one equation (<span class="m" data-tex="a + b x_i + c x_i^2 = y_i">a + b x_i + c x_i^2 = y_i</span>), so three points → three equations in three unknowns. If the x values differ, elimination finds three pivots and the parabola is unique. With four or more points there are more equations than unknowns, usually no exact solution, and we look for the closest parabola instead (chapter 11, least squares).</p>
   <div class="ex"><p class="tag">WORKED EXAMPLE</p>
     <p>(1, 2), (2, 3), (3, 6): <span class="m" data-tex="[1\ 1\ 1 \mid 2;\ 1\ 2\ 4 \mid 3;\ 1\ 3\ 9 \mid 6]">[1\ 1\ 1 \mid 2;\ 1\ 2\ 4 \mid 3;\ 1\ 3\ 9 \mid 6]</span>. <span class="m" data-tex="R_2 - R_1">R_2 - R_1</span> → <span class="m" data-tex="(0, 1, 3 \mid 1)">(0, 1, 3 \mid 1)</span>, <span class="m" data-tex="R_3 - R_1">R_3 - R_1</span> → <span class="m" data-tex="(0, 2, 8 \mid 4)">(0, 2, 8 \mid 4)</span>, <span class="m" data-tex="R_3 - 2R_2">R_3 - 2R_2</span> → <span class="m" data-tex="(0, 0, 2 \mid 2)">(0, 0, 2 \mid 2)</span>. So <span class="m" data-tex="c = 1">c = 1</span>, <span class="m" data-tex="b = 1 - 3c = -2">b = 1 - 3c = -2</span>, <span class="m" data-tex="a = 2 - b - c = 3">a = 2 - b - c = 3</span>: <span class="m" data-tex="y = 3 - 2x + x^2">y = 3 - 2x + x^2</span>. Check: at <span class="m" data-tex="x = 3">x = 3</span>, <span class="m" data-tex="3 - 6 + 9 = 6">3 - 6 + 9 = 6</span>.</p></div>
   <p class="ref">Read more: fitting with more points is in <b>chapter 11</b> and <b>ULA §6.5</b>.</p>
-  <p class="key"><b>One line to remember.</b> A degree-(n − 1) polynomial through n points = an n × n system in its coefficients; with distinct x values it has exactly one solution.</p>
+  <p class="key"><b>One line to remember.</b> A degree-(n − 1) polynomial through n points → an n × n system in its coefficients; with distinct x values it has exactly one solution.</p>
 </section>
 
 <!-- 9 -->
@@ -391,7 +394,7 @@
     <li>Solving a 3×3 system by Gaussian elimination and back substitution, writing each row operation.</li>
     <li>Conditions on letters in the coefficients (k, h) for no solution, one, or infinitely many.</li>
     <li>Finding the RREF and writing the solution in parametric vector form (one or two free variables).</li>
-    <li>Applications: networks such as traffic flow, polynomials through given points.</li>
+    <li>Applications: traffic flow (at every intersection, flow in = flow out), polynomials through given points.</li>
     <li>True/false statements about the number of solutions, row operations and how planes can sit.</li>
   </ul></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: 3×3 elimination and back substitution</span><span class="chip lvl">★★</span><span class="chip">about 10 min</span></p>
@@ -413,13 +416,13 @@
       <li>(a) <span class="m" data-tex="k \ne 2">k \ne 2</span>: the third pivot <span class="m" data-tex="k - 2 \ne 0">k - 2 \ne 0</span>, any h → exactly one solution.</li>
       <li>(b) <span class="m" data-tex="k = 2">k = 2</span>, <span class="m" data-tex="h \ne 3">h \ne 3</span>: the last row says <span class="m" data-tex="0 = h - 3 \ne 0">0 = h - 3 \ne 0</span> → no solution.</li>
       <li>(c) <span class="m" data-tex="k = 2">k = 2</span>, <span class="m" data-tex="h = 3">h = 3</span>: z is free. <span class="m" data-tex="z = t">z = t</span>, <span class="m" data-tex="y = 1 - t">y = 1 - t</span>, <span class="m" data-tex="x = 2 - 2y - z = t">x = 2 - 2y - z = t</span> → <span class="m" data-tex="(x, y, z) = (0, 1, 0) + t\,(1, -1, 1)">(x, y, z) = (0, 1, 0) + t\,(1, -1, 1)</span>.</li>
-      <li>(d) The third plane's coefficients (1, 3, 2) = second − first, so no two planes are parallel: a triangular prism whose three pairwise lines are parallel.</li>
+      <li>(d) No two of the coefficient vectors (1, 2, 1), (2, 5, 3), (1, 3, 2) are proportional, so the planes meet in pairs; since (b) has no common point, the three pairwise lines of intersection are parallel: a triangular prism.</li>
     </ol><p class="pitfall"><b>Common mistake</b> Putting a condition on h in (a). If the pivot <span class="m" data-tex="k - 2">k - 2</span> is not 0, there is exactly one solution whatever the right side.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: RREF and parametric form (two free variables)</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
     <p class="q"><b>E3.</b> Find the RREF and write the solution in parametric vector form.</p>
     <div class="eq" data-tex="\left[\begin{array}{rrrr|r} 1 & 2 & 0 & 3 & 4 \\ 1 & 2 & 1 & 2 & 6 \\ 2 & 4 & 1 & 5 & 10 \end{array}\right]"></div>
     <details><summary>Show the solution</summary><ol class="stepsol">
-      <li><span class="m" data-tex="R_2 - R_1">R_2 - R_1</span> → <span class="m" data-tex="(0, 0, 1, -1 \mid 2)">(0, 0, 1, -1 \mid 2)</span>; <span class="m" data-tex="R_3 - 2R_1">R_3 - 2R_1</span> → <span class="m" data-tex="(0, 0, 1, -1 \mid 2)">(0, 0, 1, -1 \mid 2)</span>; <span class="m" data-tex="R_3 - R_2">R_3 - R_2</span> → a zero row.</li>
+      <li>Call the unknowns <span class="m" data-tex="x_1, x_2, x_3, x_4">x_1, x_2, x_3, x_4</span>. <span class="m" data-tex="R_2 - R_1">R_2 - R_1</span> → <span class="m" data-tex="(0, 0, 1, -1 \mid 2)">(0, 0, 1, -1 \mid 2)</span>; <span class="m" data-tex="R_3 - 2R_1">R_3 - 2R_1</span> → <span class="m" data-tex="(0, 0, 1, -1 \mid 2)">(0, 0, 1, -1 \mid 2)</span>; <span class="m" data-tex="R_3 - R_2">R_3 - R_2</span> → a zero row.</li>
       <li>RREF <span class="m" data-tex="[1\ 2\ 0\ 3 \mid 4;\ 0\ 0\ 1\ {-1} \mid 2;\ 0\ 0\ 0\ 0 \mid 0]">[1\ 2\ 0\ 3 \mid 4;\ 0\ 0\ 1\ {-1} \mid 2;\ 0\ 0\ 0\ 0 \mid 0]</span>. Pivots in columns 1 and 3; <span class="m" data-tex="x_2 = s">x_2 = s</span> and <span class="m" data-tex="x_4 = t">x_4 = t</span> are free.</li>
       <li><span class="m" data-tex="x_1 = 4 - 2s - 3t">x_1 = 4 - 2s - 3t</span>, <span class="m" data-tex="x_3 = 2 + t">x_3 = 2 + t</span> → <span class="m" data-tex="\mathbf x = (4, 0, 2, 0) + s\,(-2, 1, 0, 0) + t\,(-3, 0, 1, 1)">\mathbf x = (4, 0, 2, 0) + s\,(-2, 1, 0, 0) + t\,(-3, 0, 1, 1)</span>.</li>
       <li>Check (s = t = 1): <span class="m" data-tex="\mathbf x = (-1, 1, 3, 1)">\mathbf x = (-1, 1, 3, 1)</span> → <span class="m" data-tex="-1 + 2 + 0 + 3 = 4">-1 + 2 + 0 + 3 = 4</span>, <span class="m" data-tex="-1 + 2 + 3 + 2 = 6">-1 + 2 + 3 + 2 = 6</span>, <span class="m" data-tex="-2 + 4 + 3 + 5 = 10">-2 + 4 + 3 + 5 = 10</span>.</li>
@@ -437,19 +440,19 @@
         <g font-size="11.5" fill="var(--muted)" text-anchor="middle"><text x="36" y="40">300</text><text x="284" y="40">200</text><text x="284" y="168">150</text><text x="36" y="168">250</text></g>
       </svg>
     </div>
-    <ol class="parts"><li>Write one equation per intersection.</li><li>Find the general solution.</li><li>Flows cannot be negative. What is the smallest possible <span class="m" data-tex="x_2">x₂</span>?</li><li>If the road D → A (<span class="m" data-tex="x_4">x₄</span>) is closed, what are the other flows?</li></ol>
+    <ol class="parts"><li>Write one equation per intersection.</li><li>Find the general solution (all solutions written with the free variables, section 7).</li><li>Flows cannot be negative. What is the smallest possible <span class="m" data-tex="x_2">x₂</span>?</li><li>If the road D → A (<span class="m" data-tex="x_4">x₄</span>) is closed, what are the other flows?</li></ol>
     <details><summary>Show the solution</summary><ol class="stepsol">
       <li>A: <span class="m" data-tex="x_4 + 300 = x_1">x_4 + 300 = x_1</span>; B: <span class="m" data-tex="x_1 = x_2 + 200">x_1 = x_2 + 200</span>; C: <span class="m" data-tex="x_2 + 150 = x_3">x_2 + 150 = x_3</span>; D: <span class="m" data-tex="x_3 = x_4 + 250">x_3 = x_4 + 250</span>.</li>
-      <li>In the RREF the fourth row is zero (total in 450 = total out 450). With <span class="m" data-tex="x_4 = t">x_4 = t</span> free: <span class="m" data-tex="(x_1, x_2, x_3, x_4) = (300, 100, 250, 0) + t\,(1, 1, 1, 1)">(x_1, x_2, x_3, x_4) = (300, 100, 250, 0) + t\,(1, 1, 1, 1)</span>.</li>
+      <li>As equations: <span class="m" data-tex="x_1 - x_4 = 300">x_1 - x_4 = 300</span>, <span class="m" data-tex="x_1 - x_2 = 200">x_1 - x_2 = 200</span>, <span class="m" data-tex="x_2 - x_3 = -150">x_2 - x_3 = -150</span>, <span class="m" data-tex="x_3 - x_4 = 250">x_3 - x_4 = 250</span>; the RREF is <span class="m" data-tex="[1\ 0\ 0\ {-1} \mid 300;\ 0\ 1\ 0\ {-1} \mid 100;\ 0\ 0\ 1\ {-1} \mid 250;\ 0\ 0\ 0\ 0 \mid 0]">[1\ 0\ 0\ {-1} \mid 300;\ 0\ 1\ 0\ {-1} \mid 100;\ 0\ 0\ 1\ {-1} \mid 250;\ 0\ 0\ 0\ 0 \mid 0]</span>. The fourth row is zero (total in 450 = total out 450). With <span class="m" data-tex="x_4 = t">x_4 = t</span> free: <span class="m" data-tex="(x_1, x_2, x_3, x_4) = (300, 100, 250, 0) + t\,(1, 1, 1, 1)">(x_1, x_2, x_3, x_4) = (300, 100, 250, 0) + t\,(1, 1, 1, 1)</span>.</li>
       <li><span class="m" data-tex="x_4 \ge 0">x_4 \ge 0</span> forces <span class="m" data-tex="t \ge 0">t \ge 0</span>, so <span class="m" data-tex="x_2 = 100 + t \ge 100">x_2 = 100 + t \ge 100</span>: the smallest value is 100.</li>
       <li><span class="m" data-tex="t = 0">t = 0</span>: <span class="m" data-tex="x_1 = 300">x_1 = 300</span>, <span class="m" data-tex="x_2 = 100">x_2 = 100</span>, <span class="m" data-tex="x_3 = 250">x_3 = 250</span>.</li>
     </ol><p class="pitfall"><b>Common mistake</b> Assuming four equations give one solution. Adding all four gives <span class="m" data-tex="0 = 0">0 = 0</span>, so only three are independent, and the loop flow <span class="m" data-tex="t\,(1, 1, 1, 1)">t\,(1, 1, 1, 1)</span> upsets no intersection's balance.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: a polynomial through points</span><span class="chip lvl">★</span><span class="chip">about 6 min</span></p>
-    <p class="q"><b>E5.</b> Find the parabola <span class="m" data-tex="y = a + bx + cx^2">y = a + bx + cx^2</span> through (−1, 0), (1, 2), (2, 0), and its vertex.</p>
+    <p class="q"><b>E5.</b> Find the parabola <span class="m" data-tex="y = a + bx + cx^2">y = a + bx + cx^2</span> through (−1, 0), (1, 2), (2, 0).</p>
     <details><summary>Show the solution</summary><ol class="stepsol">
       <li><span class="m" data-tex="a - b + c = 0">a - b + c = 0</span>, <span class="m" data-tex="a + b + c = 2">a + b + c = 2</span>, <span class="m" data-tex="a + 2b + 4c = 0">a + 2b + 4c = 0</span>.</li>
       <li>Second − first: <span class="m" data-tex="2b = 2">2b = 2</span> → <span class="m" data-tex="b = 1">b = 1</span>. Then <span class="m" data-tex="a + c = 1">a + c = 1</span>, <span class="m" data-tex="a + 4c = -2">a + 4c = -2</span> → <span class="m" data-tex="3c = -3">3c = -3</span> → <span class="m" data-tex="c = -1">c = -1</span>, <span class="m" data-tex="a = 2">a = 2</span>.</li>
-      <li><span class="m" data-tex="y = 2 + x - x^2">y = 2 + x - x^2</span>; vertex at <span class="m" data-tex="x = -b/(2c) = 1/2">x = -b/(2c) = 1/2</span>, <span class="m" data-tex="y = 2 + 1/2 - 1/4 = 9/4">y = 2 + 1/2 - 1/4 = 9/4</span>.</li>
+      <li><span class="m" data-tex="y = 2 + x - x^2">y = 2 + x - x^2</span>.</li>
     </ol><p class="pitfall"><b>Common mistake</b> Getting the sign of the <span class="m" data-tex="x^2">x^2</span> term wrong at <span class="m" data-tex="x = -1">x = -1</span>: <span class="m" data-tex="(-1)^2 = +1">(-1)^2 = +1</span>.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: true or false, with a reason</span><span class="chip lvl">★★</span><span class="chip">about 6 min</span></p>
     <p class="q"><b>E6.</b> If true, give a reason; if false, give a counterexample.</p>
@@ -465,7 +468,7 @@
 <!-- 11 -->
 <section id="sm">
   <h2 data-short="MATLAB practice"><span class="no">11</span>MATLAB practice</h2>
-  <p class="note">UMD MATH 240 uses MATLAB in every section. Copy the code below into MATLAB. The expected values were checked by doing the same calculation in Python (tools/ch01_numbers.py); MATLAB itself was not available here, so check the plots yourself.</p>
+  <p class="note">Copy the code below into MATLAB. The expected values were checked by doing the same calculation in Python. Check the plots yourself.</p>
   <div class="prob"><p class="q"><b>M1.</b> <b class="qt">rref and A\b</b> Solve the system of section 3 in two ways.</p>
     <div class="codebox"><pre>A = [1 1 1; 2 1 -1; 1 -1 2];  b = [6; 1; 5];
 R = rref([A b])        % the last column is the solution
@@ -474,19 +477,23 @@ check = A*x - b        % should be 0</pre></div>
     <details><summary>Expected results</summary><p class="mlout">R = 1 0 0 1
     0 1 0 2
     0 0 1 3
-x = 1 2 3
-check = 0 0 0</p></details></div>
+x = 1
+    2
+    3
+check = 0
+        0
+        0</p><p>x and check are printed as columns.</p></details></div>
   <div class="prob"><p class="q"><b>M2.</b> <b class="qt">Plotting three planes</b> Solve each equation for z, draw it with surf, and mark the meeting point.</p>
-    <div class="codebox"><pre>[X, Y] = meshgrid(-1:0.25:3, 0:0.25:4);
+    <div class="codebox"><pre>[X, Y] = meshgrid(-1:0.25:3, 0:0.25:4);   % grid of x, y points
 Z1 = 6 - X - Y;          % x + y + z = 6
 Z2 = 2*X + Y - 1;        % 2x + y - z = 1
 Z3 = (5 - X + Y) / 2;    % x - y + 2z = 5
-surf(X, Y, Z1, 'FaceAlpha', 0.4, 'EdgeColor', 'none'); hold on
+surf(X, Y, Z1, 'FaceAlpha', 0.4, 'EdgeColor', 'none'); hold on   % surface of height Z; FaceAlpha = transparency
 surf(X, Y, Z2, 'FaceAlpha', 0.4, 'EdgeColor', 'none')
 surf(X, Y, Z3, 'FaceAlpha', 0.4, 'EdgeColor', 'none')
 plot3(1, 2, 3, 'ko', 'MarkerFaceColor', 'k', 'MarkerSize', 8)
 xlabel x; ylabel y; zlabel z; view(35, 20); grid on</pre></div>
-    <details><summary>Expected results</summary><p>The three surfaces meet at the black dot (1, 2, 3); at (x, y) = (1, 2), Z1 = Z2 = Z3 = 3.</p></details></div>
+    <details><summary>Expected results</summary><p>The three planes meet at the black dot (1, 2, 3); at (x, y) = (1, 2), Z1 = Z2 = Z3 = 3.</p></details></div>
   <div class="prob"><p class="q"><b>M3.</b> <b class="qt">A parabola through three points</b> Solve with the Vandermonde matrix and compare with polyfit.</p>
     <div class="codebox"><pre>xs = [1 2 3];  ys = [2 3 6];
 V = [ones(3,1) xs' xs'.^2];     % columns 1, x, x²
@@ -494,8 +501,10 @@ coef = V \ ys'                  % a, b, c
 p = polyfit(xs, ys, 2)          % highest power first: c, b, a
 t = linspace(0, 4, 100);
 plot(t, coef(1) + coef(2)*t + coef(3)*t.^2, xs, ys, 'o'); grid on</pre></div>
-    <details><summary>Expected results</summary><p class="mlout">coef = 3 -2 1
-p = 1 -2 3</p><p>The same parabola <span class="m" data-tex="y = 3 - 2x + x^2">y = 3 - 2x + x^2</span>, listed in two orders.</p></details></div>
+    <details><summary>Expected results</summary><p class="mlout">coef = 3
+      -2
+       1
+p = 1.0000  -2.0000   3.0000</p><p>The same parabola <span class="m" data-tex="y = 3 - 2x + x^2">y = 3 - 2x + x^2</span>, listed in two orders. polyfit computes in floating point, so it prints 1.0000 rather than 1.</p></details></div>
 </section>
 
 <!-- 12 -->
@@ -507,7 +516,7 @@ p = 1 -2 3</p><p>The same parabola <span class="m" data-tex="y = 3 - 2x + x^2">y
     <tbody>
       <tr><td class="num">1</td><td>One equation = a line; solution = the crossing; 0, 1 or ∞ solutions.</td></tr>
       <tr><td class="num">2</td><td>Column picture: <span class="m" data-tex="x\mathbf a_1 + y\mathbf a_2 = \mathbf b">x\mathbf a_1 + y\mathbf a_2 = \mathbf b</span>; the crossing's coordinates = the multiples of the columns.</td></tr>
-      <tr><td class="num">3</td><td>Three unknowns = three planes: a point, a line, or nothing.</td></tr>
+      <tr><td class="num">3</td><td>Three unknowns → three planes: a point, a line, a plane, or nothing.</td></tr>
       <tr><td class="num">4</td><td>The three row operations (swap, nonzero scale, add a multiple) can be undone, so they keep the solutions.</td></tr>
       <tr><td class="num">5</td><td>[A | b] → echelon form (zeros below pivots) → back substitution.</td></tr>
       <tr><td class="num">6</td><td>RREF: pivots 1, the rest of each pivot column 0; unique for each matrix.</td></tr>

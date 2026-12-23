@@ -13,10 +13,10 @@
 <div class="page">
 <main>
 <header class="ch-head">
-  <p class="kicker">MATH240 LINEAR ALGEBRA · 3장 · PART I · WEEK 3</p>
+  <p class="kicker">MATH240 LINEAR ALGEBRA · 3장 · PART I</p>
   <h1>Inverse</h1>
   <p class="topic">inverse = transformation을 되돌리기, 2×2 inverse 공식, elementary matrix (row operation = 왼쪽 곱), [A | I] → [I | A⁻¹], inverse가 없는 singular matrix, (AB)⁻¹ = B⁻¹A⁻¹, invertible matrix theorem, LU factorization 맛보기</p>
-  <p class="lead">2장에서 matrix는 평면을 옮기는 기계였습니다. 이 장의 질문은 '그 움직임을 되돌리는 기계가 있나?'입니다. 있으면 그것이 inverse A⁻¹이고, <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>의 해는 <span class="m" data-tex="\mathbf x = A^{-1}\mathbf b">\mathbf x = A^{-1}\mathbf b</span> 한 줄이 됩니다. 2×2 공식은 '행 하나와는 수직, 다른 행과는 dot product 1'이라는 그림에서 유도하고, 큰 matrix의 inverse는 1장의 Gauss–Jordan을 <span class="m" data-tex="[A \mid I]">[A \mid I]</span>에 그대로 써서 구합니다. 핵심 발견: row operation 하나하나가 matrix (elementary matrix)의 곱이라, elimination 전체가 A⁻¹을 만드는 일입니다. 색: inverse의 첫 column은 <span class="c-miss"><span class="ck"></span>주황</span>, 둘째는 <span class="c-ok"><span class="ck"></span>초록</span>, 셋째는 <span class="c-sig"><span class="ck"></span>파랑</span>, 오른쪽 b는 <span class="c-fa"><span class="ck"></span>빨강</span>, 옮겨진 모양은 <span class="c-vio"><span class="ck"></span>보라</span>입니다. 그림에서 '검정'이라 부르는 선과 점은 어두운 화면에서는 흰색으로 보입니다.</p>
+  <p class="lead">2장에서 matrix는 평면을 옮기는 기계였습니다. 이 장의 질문은 '그 움직임을 되돌리는 기계가 있나?'입니다. 있으면 그것이 inverse A⁻¹이고, <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>의 해는 <span class="m" data-tex="\mathbf x = A^{-1}\mathbf b">\mathbf x = A^{-1}\mathbf b</span> 한 줄이 됩니다. 2×2 공식은 'row 하나와는 수직, 다른 row와는 dot product 1'이라는 그림에서 유도하고, 큰 matrix의 inverse는 1장의 Gauss–Jordan을 <span class="m" data-tex="[A \mid I]">[A \mid I]</span>에 그대로 써서 구합니다. 핵심 발견: row operation 하나하나가 matrix (elementary matrix)의 곱이라, elimination 전체가 A⁻¹을 만드는 일입니다. 색: inverse의 첫 column은 <span class="c-miss"><span class="ck"></span>주황</span>, 둘째는 <span class="c-ok"><span class="ck"></span>초록</span>, 셋째는 <span class="c-sig"><span class="ck"></span>파랑</span>, 오른쪽 b는 <span class="c-fa"><span class="ck"></span>빨강</span>, 옮겨진 모양은 <span class="c-vio"><span class="ck"></span>보라</span>입니다. 그림에서 '검정'이라 부르는 선과 점은 어두운 화면에서는 흰색으로 보입니다.</p>
   <div class="stage mapstage">
     <svg viewBox="0 0 780 214" role="img" aria-label="3장 지도" style="font-family: var(--sans);">
       <defs><marker id="m3a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
@@ -24,14 +24,14 @@
       <text x="16" y="44" font-size="11.5" font-weight="700" fill="var(--sig)">되돌리기</text>
       <a href="#s1"><rect x="16" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">A⁻¹A = I</text><text x="101" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">① inverse의 뜻</text></a>
       <a href="#s2"><rect x="206" y="52" width="170" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="291" y="76" font-size="11" text-anchor="middle" fill="var(--ink)">(1/(ad − bc)) [d −b; −c a]</text><text x="291" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② 2×2 공식</text></a>
-      <a href="#s5"><rect x="396" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">det = 0: 납작</text><text x="481" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ inverse가 없을 때</text></a>
+      <a href="#s5"><rect x="396" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">ad − bc = 0: 납작</text><text x="481" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ inverse가 없을 때</text></a>
       <text x="16" y="136" font-size="11.5" font-weight="700" fill="var(--fa)">elimination = matrix 곱</text>
       <a href="#s3"><rect x="16" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">row operation = E ×</text><text x="101" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">③ Elementary matrix</text></a>
       <a href="#s4"><rect x="206" y="144" width="170" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="291" y="168" font-size="11" text-anchor="middle" fill="var(--ink)">[A | I] → [I | A⁻¹]</text><text x="291" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ Gauss–Jordan</text></a>
       <a href="#s8"><rect x="396" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">A = LU</text><text x="481" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑧ LU factorization</text></a>
       <text x="594" y="44" font-size="11.5" font-weight="700" fill="var(--ok)">규칙과 정리</text>
       <a href="#s6"><rect x="594" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="679" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">(AB)⁻¹ = B⁻¹A⁻¹</text><text x="679" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑥ 양말과 신발</text></a>
-      <a href="#s7"><rect x="594" y="144" width="170" height="58" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="679" y="168" font-size="11" text-anchor="middle" fill="var(--ink)">같은 말 열 가지</text><text x="679" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑦ Invertible matrix thm</text></a>
+      <a href="#s7"><rect x="594" y="144" width="170" height="58" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="679" y="168" font-size="11" text-anchor="middle" fill="var(--ink)">같은 말 열 가지</text><text x="679" y="190" font-size="11" font-weight="600" text-anchor="middle" fill="var(--ink)">⑦ Invertible matrix theorem</text></a>
       <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M186 81H204" marker-end="url(#m3a)"/><path d="M376 81H394" marker-end="url(#m3a)"/><path d="M186 173H204" marker-end="url(#m3a)"/><path d="M376 173H394" marker-end="url(#m3a)"/><path d="M566 81H592" marker-end="url(#m3a)"/><path d="M679 110V142" marker-end="url(#m3a)"/><path d="M291 110V122H101V142" stroke-dasharray="3 3" marker-end="url(#m3a)"/></g>
       <text x="300" y="134" font-size="10.5" fill="var(--muted)">큰 matrix는?</text>
     </svg>
@@ -43,7 +43,7 @@
   <h2 data-short="Inverse의 뜻"><span class="no">1</span>되돌리기: inverse의 뜻</h2>
   <div class="ask"><p class="tag">질문</p><p>A가 평면을 옮겼습니다. 모든 점을 원래 자리로 되돌리는 matrix가 있을까요? 있다면 그것으로 <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>를 어떻게 풀까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
-    <dt>A⁻¹</dt><dd>inverse (역행렬): <span class="m" data-tex="A^{-1}A = I">A^{-1}A = I</span>이고 <span class="m" data-tex="AA^{-1} = I">AA^{-1} = I</span>인 matrix. 정사각 matrix에만 생각합니다.</dd>
+    <dt>A⁻¹</dt><dd>inverse (역행렬): <span class="m" data-tex="A^{-1}A = I">A^{-1}A = I</span>이고 <span class="m" data-tex="AA^{-1} = I">AA^{-1} = I</span>인 matrix. 정사각 matrix만 다룹니다.</dd>
     <dt>invertible / singular</dt><dd>inverse가 있으면 invertible (nonsingular), 없으면 singular.</dd>
     <dt>I</dt><dd>identity: 아무것도 옮기지 않는 transformation.</dd>
   </dl></div>
@@ -61,9 +61,9 @@
     <div class="read tex" id="r1" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="A^{-1}A = AA^{-1} = I, \qquad A\mathbf x = \mathbf b \;\Longrightarrow\; \mathbf x = A^{-1}\mathbf b, \qquad A = \begin{bmatrix} 2 & 1 \\ 1 & 1 \end{bmatrix},\ \ A^{-1} = \begin{bmatrix} \Co{1} & \Cg{-1} \\ \Co{-1} & \Cg{2} \end{bmatrix}"></div>
-  <p class="say">쉽게 말하면: inverse는 '되돌리는 transformation'입니다. A로 옮긴 뒤 A⁻¹로 옮기면 모든 점이 제자리 (<span class="m" data-tex="A^{-1}A = I">A^{-1}A = I</span>), 순서를 바꿔도 마찬가지 (<span class="m" data-tex="AA^{-1} = I">AA^{-1} = I</span>). 그래서 <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>의 양쪽에 A⁻¹을 곱하면 <span class="m" data-tex="\mathbf x = A^{-1}\mathbf b">\mathbf x = A^{-1}\mathbf b</span>. 단 A가 평면을 직선으로 납작하게 만들면 (5절) 서로 다른 점이 같은 곳에 겹쳐 되돌릴 방법이 없습니다.</p>
+  <p class="say">쉽게 말하면: inverse는 '되돌리는 transformation'입니다. A로 옮긴 뒤 A⁻¹로 옮기면 모든 점이 제자리 (<span class="m" data-tex="A^{-1}A = I">A^{-1}A = I</span>), 순서를 바꿔도 마찬가지 (<span class="m" data-tex="AA^{-1} = I">AA^{-1} = I</span>). 그래서 <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>의 양쪽 왼쪽에 A⁻¹을 곱하면, 왼쪽은 <span class="m" data-tex="A^{-1}A\mathbf x = I\mathbf x = \mathbf x">A^{-1}A\mathbf x = I\mathbf x = \mathbf x</span>가 되어 <span class="m" data-tex="\mathbf x = A^{-1}\mathbf b">\mathbf x = A^{-1}\mathbf b</span>. 단 A가 평면을 직선으로 납작하게 만들면 (5절) 서로 다른 점이 같은 곳에 겹쳐 되돌릴 방법이 없습니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
-    <p><span class="m" data-tex="A = [2\ 1;\ 1\ 1]">A = [2\ 1;\ 1\ 1]</span>, <span class="m" data-tex="A^{-1} = [1\ {-1};\ {-1}\ 2]">A^{-1} = [1\ {-1};\ {-1}\ 2]</span>. 확인: <span class="m" data-tex="A^{-1}A = [2 - 1\ \ 1 - 1;\ -2 + 2\ \ -1 + 2] = I">A^{-1}A = [2 - 1\ \ 1 - 1;\ -2 + 2\ \ -1 + 2] = I</span>. <span class="m" data-tex="A\mathbf x = (4, 3)">A\mathbf x = (4, 3)</span>을 풀면 <span class="m" data-tex="\mathbf x = A^{-1}(4, 3) = (4 - 3,\ -4 + 6) = (1, 2)">\mathbf x = A^{-1}(4, 3) = (4 - 3,\ -4 + 6) = (1, 2)</span>.</p></div>
+    <p><span class="m" data-tex="A = [2\ 1;\ 1\ 1]">A = [2\ 1;\ 1\ 1]</span>, <span class="m" data-tex="A^{-1} = [1\ {-1};\ {-1}\ 2]">A^{-1} = [1\ {-1};\ {-1}\ 2]</span> (구하는 법은 2절; 여기서는 곱해서 확인만). 확인: <span class="m" data-tex="A^{-1}A = [2 - 1\ \ 1 - 1;\ -2 + 2\ \ -1 + 2] = I">A^{-1}A = [2 - 1\ \ 1 - 1;\ -2 + 2\ \ -1 + 2] = I</span>. <span class="m" data-tex="A\mathbf x = (4, 3)">A\mathbf x = (4, 3)</span>을 풀면 <span class="m" data-tex="\mathbf x = A^{-1}(4, 3) = (4 - 3,\ -4 + 6) = (1, 2)">\mathbf x = A^{-1}(4, 3) = (4 - 3,\ -4 + 6) = (1, 2)</span>.</p></div>
   <p class="ref">더 읽기: <b>ULA §3.1</b> (Invertibility), <b>MIT 18.06 Lecture 3</b> (Multiplication and inverse matrices).</p>
   <p class="key"><b>기억할 한 줄.</b> A⁻¹ = A를 되돌리는 transformation; <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span> → <span class="m" data-tex="\mathbf x = A^{-1}\mathbf b">\mathbf x = A^{-1}\mathbf b</span>.</p>
 </section>
@@ -73,22 +73,22 @@
   <h2 data-short="2×2 공식"><span class="no">2</span>2×2 inverse 공식</h2>
   <div class="ask"><p class="tag">질문</p><p><span class="m" data-tex="A = [a\ b;\ c\ d]">A = [a\ b;\ c\ d]</span>의 inverse는 무엇일까요? 외워 둔 공식 말고, 그림에서 끌어낼 수 있을까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
-    <dt>u, v</dt><dd>A⁻¹의 두 column. <span class="m" data-tex="A\mathbf u = \mathbf e_1">A\mathbf u = \mathbf e_1</span>, <span class="m" data-tex="A\mathbf v = \mathbf e_2">A\mathbf v = \mathbf e_2</span>인 vector입니다 (A가 <span class="m" data-tex="e_1">e₁</span>, <span class="m" data-tex="e_2">e₂</span>로 보내는 점).</dd>
-    <dt><span class="m" data-tex="r_1">r₁</span>, <span class="m" data-tex="r_2">r₂</span></dt><dd>A의 두 행 <span class="m" data-tex="(a, b)">(a, b)</span>, <span class="m" data-tex="(c, d)">(c, d)</span>. <span class="m" data-tex="A\mathbf u">A\mathbf u</span>의 component는 <span class="m" data-tex="\mathbf r_1\cdot\mathbf u">\mathbf r_1\cdot\mathbf u</span>, <span class="m" data-tex="\mathbf r_2\cdot\mathbf u">\mathbf r_2\cdot\mathbf u</span> (2장 3절).</dd>
-    <dt>ad − bc</dt><dd>이 장에서는 공식에 나오는 수. 5장에서 넓이 배율 (determinant)로 다시 만납니다.</dd>
+    <dt>u, v</dt><dd>A⁻¹의 두 column. <span class="m" data-tex="A\mathbf u = \mathbf e_1">A\mathbf u = \mathbf e_1</span>, <span class="m" data-tex="A\mathbf v = \mathbf e_2">A\mathbf v = \mathbf e_2</span>인 vector입니다 (A가 <span class="m" data-tex="e_1">e₁</span>, <span class="m" data-tex="e_2">e₂</span>로 보내는 점). 이유: <span class="m" data-tex="AA^{-1} = I">AA^{-1} = I</span>를 column별로 보면 A × (A⁻¹의 첫 column) = I의 첫 column = <span class="m" data-tex="e_1">e₁</span> (2장 5절).</dd>
+    <dt><span class="m" data-tex="r_1">r₁</span>, <span class="m" data-tex="r_2">r₂</span></dt><dd>A의 두 row <span class="m" data-tex="(a, b)">(a, b)</span>, <span class="m" data-tex="(c, d)">(c, d)</span>. <span class="m" data-tex="A\mathbf u">A\mathbf u</span>의 component는 <span class="m" data-tex="\mathbf r_1\cdot\mathbf u">\mathbf r_1\cdot\mathbf u</span>, <span class="m" data-tex="\mathbf r_2\cdot\mathbf u">\mathbf r_2\cdot\mathbf u</span> (2장 3절).</dd>
+    <dt>ad − bc</dt><dd>2장 4절의 넓이 배율. 5장에서 determinant로 자세히 다룹니다.</dd>
   </dl></div>
   <div class="derive" aria-label="2×2 inverse 유도 띠: u는 r₂와 수직이고 r₁과의 dot product가 1, v도 같은 방법, 둘을 column으로">
     <div class="dstep"><span class="dn">1</span><canvas id="d2a" aria-label="u는 r₂·u = 0인 직선과 r₁·u = 1인 직선의 교점"></canvas>
-      <p class="dt"><span class="m" data-tex="A\mathbf u = \mathbf e_1">A\mathbf u = \mathbf e_1</span>은 두 식: <span class="m" data-tex="\mathbf r_2\cdot\mathbf u = 0">\mathbf r_2\cdot\mathbf u = 0</span> (u는 <span class="m" data-tex="r_2">r₂</span>와 수직)과 <span class="m" data-tex="\mathbf r_1\cdot\mathbf u = 1">\mathbf r_1\cdot\mathbf u = 1</span>. 두 직선의 교점이 u.</p>
+      <p class="dt"><span class="m" data-tex="A\mathbf u = \mathbf e_1">A\mathbf u = \mathbf e_1</span>은 두 식: <span class="m" data-tex="\mathbf r_2\cdot\mathbf u = 0">\mathbf r_2\cdot\mathbf u = 0</span> (dot product 0: 그림에서는 u와 <span class="m" data-tex="r_2">r₂</span>가 수직, 6장)과 <span class="m" data-tex="\mathbf r_1\cdot\mathbf u = 1">\mathbf r_1\cdot\mathbf u = 1</span>. 두 직선의 교점이 u. <span class="m" data-tex="(d, -c)">(d, -c)</span>와 <span class="m" data-tex="\mathbf r_2 = (c, d)">\mathbf r_2 = (c, d)</span>의 dot product는 <span class="m" data-tex="cd - dc = 0">cd - dc = 0</span>이라 u는 <span class="m" data-tex="(d, -c)">(d, -c)</span>의 배수입니다.</p>
       <div class="dm" data-tex="\mathbf r_2\cdot\Co{\mathbf u} = 0 \Rightarrow \Co{\mathbf u} = t\begin{bmatrix} d \\ -c \end{bmatrix}"></div></div>
     <div class="dstep"><span class="dn">2</span><canvas id="d2b" aria-label="길이를 맞추기: r₁·u = t(ad − bc) = 1"></canvas>
-      <p class="dt"><span class="m" data-tex="r_1">r₁</span>과의 dot product가 1이 되도록 길이를 맞추면 <span class="m" data-tex="t(ad - bc) = 1">t(ad - bc) = 1</span>. v는 역할을 바꿔 똑같이.</p>
+      <p class="dt"><span class="m" data-tex="r_1">r₁</span>과의 dot product가 1이 되도록 길이를 맞추면 <span class="m" data-tex="t(ad - bc) = 1">t(ad - bc) = 1</span>. v도 같은 방법: <span class="m" data-tex="\mathbf r_1\cdot\mathbf v = 0">\mathbf r_1\cdot\mathbf v = 0</span> → <span class="m" data-tex="\mathbf v = s(-b, a)">\mathbf v = s(-b, a)</span>, <span class="m" data-tex="\mathbf r_2\cdot\mathbf v = s(ad - bc) = 1">\mathbf r_2\cdot\mathbf v = s(ad - bc) = 1</span>.</p>
       <div class="dm" data-tex="\mathbf r_1\cdot\Co{\mathbf u} = t(ad - bc) = 1 \Rightarrow t = \frac{1}{ad - bc}"></div></div>
     <div class="dstep last"><span class="dn">3</span><canvas id="d2c" aria-label="u와 v를 column으로 세운 A⁻¹의 격자"></canvas>
       <p class="dt">u와 v를 column으로 세우면 A⁻¹. 예: <span class="m" data-tex="A = [2\ 1;\ 1\ 1]">A = [2\ 1;\ 1\ 1]</span>이면 u = (1, −1), v = (−1, 2).</p>
       <div class="dm" data-tex="A^{-1} = \begin{bmatrix} \Co{\mathbf u} & \Cg{\mathbf v} \end{bmatrix} = \frac{1}{ad - bc}\begin{bmatrix} \Co{d} & \Cg{-b} \\ \Co{-c} & \Cg{a} \end{bmatrix}"></div></div>
   </div>
-  <p class="derive-cap">inverse의 column = A가 <span class="m" data-tex="e_1">e₁</span>, <span class="m" data-tex="e_2">e₂</span>로 보내는 점. 행 하나와는 수직 (dot product 0), 다른 행과는 dot product 1이 되는 점입니다. 그래서 d와 a는 자리를 바꾸고, b와 c는 부호를 바꿉니다.</p>
+  <p class="derive-cap">inverse의 column = A가 <span class="m" data-tex="e_1">e₁</span>, <span class="m" data-tex="e_2">e₂</span>로 보내는 점. row 하나와는 dot product 0 (수직), 다른 row와는 dot product 1이 되는 점입니다. 그래서 d와 a는 자리를 바꾸고, b와 c는 부호를 바꿉니다.</p>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
       <li>A의 column 끝 (주황·초록 테두리 점)을 끌어 보세요. 보라 격자는 A가 옮긴 격자, 점선 화살표 u, v는 A⁻¹의 column입니다.</li>
@@ -135,7 +135,7 @@
     <div class="read tex" id="r3" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="E = \begin{bmatrix} 1 & 0 & 0 \\ \Cr{-2} & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix}:\quad E\begin{bmatrix} \mathbf r_1 \\ \mathbf r_2 \\ \mathbf r_3 \end{bmatrix} = \begin{bmatrix} \mathbf r_1 \\ \mathbf r_2 \Cr{\,-\,2\mathbf r_1} \\ \mathbf r_3 \end{bmatrix},\qquad E^{-1} = \begin{bmatrix} 1 & 0 & 0 \\ \Cr{2} & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix}"></div>
-  <p class="say">쉽게 말하면: row operation을 I에 한 번 하면 elementary matrix E가 되고, 어떤 matrix A에 같은 row operation을 하는 것은 왼쪽에 E를 곱하는 것과 같습니다 (<span class="m" data-tex="EA">EA</span>). E는 언제나 inverse가 있습니다: row operation은 되돌릴 수 있으니까요 (1장 4절). 1장의 elimination 전체 = 왼쪽에서 E를 차례로 곱하기.</p>
+  <p class="say">쉽게 말하면: row operation을 I에 한 번 하면 elementary matrix E가 되고, 어떤 matrix A에 같은 row operation을 하는 것은 왼쪽에 E를 곱하는 것과 같습니다 (<span class="m" data-tex="EA">EA</span>). 이유: EA의 i번째 row = (E의 i번째 row) × A (2장 6절)이고, E의 row는 I의 row를 섞은 그대로이니 A의 row도 똑같이 섞입니다. E는 언제나 inverse가 있습니다: row operation은 되돌릴 수 있으니까요 (1장 4절). 1장의 elimination 전체 = 왼쪽에서 E를 차례로 곱하기.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li>1장의 <span class="m" data-tex="A = [1\ 1\ 1;\ 2\ 1\ {-1};\ 1\ {-1}\ 2]">A = [1\ 1\ 1;\ 2\ 1\ {-1};\ 1\ {-1}\ 2]</span>에 위의 E를 곱하면 <span class="m" data-tex="EA = [1\ 1\ 1;\ 0\ {-1}\ {-3};\ 1\ {-1}\ 2]">EA = [1\ 1\ 1;\ 0\ {-1}\ {-3};\ 1\ {-1}\ 2]</span>: 정확히 <span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span>.</li>
@@ -158,10 +158,10 @@
       <p class="dt">처음: A의 격자 (column (2, 1), (1, 1)).</p>
       <div class="dm" data-tex="A = \begin{bmatrix} 2 & 1 \\ 1 & 1 \end{bmatrix}"></div></div>
     <div class="dstep"><span class="dn">2</span><canvas id="d4b" aria-label="row operation 두 번 뒤의 격자"></canvas>
-      <p class="dt">row operation 하나 = 왼쪽에 E 하나. 두 번 하면 <span class="m" data-tex="E_2E_1A">E_2E_1A</span>: 격자가 조금 곧아집니다.</p>
+      <p class="dt">row operation 하나 = 왼쪽에 E 하나. <span class="m" data-tex="E_1">E_1</span>: <span class="m" data-tex="R_2 - \tfrac12 R_1">R_2 - \tfrac12 R_1</span>, <span class="m" data-tex="E_2">E_2</span>: <span class="m" data-tex="2R_2">2R_2</span> 뒤에는 <span class="m" data-tex="E_2E_1A">E_2E_1A</span>: 격자가 정사각형에 조금 가까워집니다.</p>
       <div class="dm" data-tex="E_2E_1A = \begin{bmatrix} 2 & 1 \\ 0 & 1 \end{bmatrix}"></div></div>
     <div class="dstep last"><span class="dn">3</span><canvas id="d4c" aria-label="정사각 격자로 돌아온 그림"></canvas>
-      <p class="dt">끝에 I가 되면 그 E들의 곱이 A를 되돌린 것: 바로 A⁻¹. 같은 E들을 I에 곱한 오른쪽 절반이 그것입니다.</p>
+      <p class="dt"><span class="m" data-tex="E_3">E_3</span>: <span class="m" data-tex="R_1 - R_2">R_1 - R_2</span>, <span class="m" data-tex="E_4">E_4</span>: <span class="m" data-tex="\tfrac12 R_1">\tfrac12 R_1</span>로 끝에 I가 되면 그 E들의 곱이 A를 되돌린 것: 바로 A⁻¹. 같은 E들을 I에 곱한 오른쪽 절반이 그것입니다.</p>
       <div class="dm" data-tex="E_4E_3E_2E_1A = I \;\Rightarrow\; E_4E_3E_2E_1 = A^{-1}"></div></div>
   </div>
   <p class="derive-cap"><span class="m" data-tex="[A \mid I]">[A \mid I]</span>에 E들을 곱하면 <span class="m" data-tex="[\,E_k\cdots E_1A \mid E_k\cdots E_1 I\,]">[\,E_k\cdots E_1A \mid E_k\cdots E_1 I\,]</span>. 왼쪽이 I가 되는 순간 오른쪽은 <span class="m" data-tex="E_k\cdots E_1 = A^{-1}">E_k\cdots E_1 = A^{-1}</span>입니다.</p>
@@ -195,12 +195,12 @@
     <div class="mats2"><div id="m4x"></div></div>
   </div>
   <div class="eq" data-tex="\left[\begin{array}{rrr|rrr} 1 & 2 & 0 & 1 & 0 & 0 \\ 2 & 5 & 1 & 0 & 1 & 0 \\ 0 & 1 & 2 & 0 & 0 & 1 \end{array}\right] \;\longrightarrow\; \left[\begin{array}{rrr|rrr} 1 & 0 & 0 & \Co{9} & \Cg{-4} & \Cb{2} \\ 0 & 1 & 0 & \Co{-4} & \Cg{2} & \Cb{-1} \\ 0 & 0 & 1 & \Co{2} & \Cg{-1} & \Cb{1} \end{array}\right]"></div>
-  <p class="say">쉽게 말하면: <span class="m" data-tex="[A \mid I]">[A \mid I]</span>를 Gauss–Jordan으로 RREF까지 줄입니다. 왼쪽이 I가 되면 오른쪽이 A⁻¹이고, 왼쪽에 pivot이 하나라도 모자라면 (0만 있는 행이 생기면) A는 singular라 inverse가 없습니다. 이 방법은 <span class="m" data-tex="A\mathbf x = \mathbf e_1, \mathbf e_2, \mathbf e_3">A\mathbf x = \mathbf e_1, \mathbf e_2, \mathbf e_3</span> 세 연립방정식을 한꺼번에 푸는 것이기도 합니다: 오른쪽의 각 column이 그 해입니다.</p>
+  <p class="say">쉽게 말하면: <span class="m" data-tex="[A \mid I]">[A \mid I]</span>를 Gauss–Jordan으로 RREF까지 줄입니다. 왼쪽이 I가 되면 오른쪽이 A⁻¹이고, 왼쪽에 pivot이 하나라도 모자라면 (0만 있는 row가 생기면) A는 singular라 inverse가 없습니다. 이 방법은 <span class="m" data-tex="A\mathbf x = \mathbf e_1, \mathbf e_2, \mathbf e_3">A\mathbf x = \mathbf e_1, \mathbf e_2, \mathbf e_3</span> 세 연립방정식을 한꺼번에 푸는 것이기도 합니다: 오른쪽의 각 column이 그 해입니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li><span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span> → <span class="m" data-tex="(0, 1, 1 \mid -2, 1, 0)">(0, 1, 1 \mid -2, 1, 0)</span>; <span class="m" data-tex="R_3 - R_2">R_3 - R_2</span> → <span class="m" data-tex="(0, 0, 1 \mid 2, -1, 1)">(0, 0, 1 \mid 2, -1, 1)</span>.</li>
       <li><span class="m" data-tex="R_2 - R_3">R_2 - R_3</span> → <span class="m" data-tex="(0, 1, 0 \mid -4, 2, -1)">(0, 1, 0 \mid -4, 2, -1)</span>; <span class="m" data-tex="R_1 - 2R_2">R_1 - 2R_2</span> → <span class="m" data-tex="(1, 0, 0 \mid 9, -4, 2)">(1, 0, 0 \mid 9, -4, 2)</span>.</li>
-      <li><span class="m" data-tex="A^{-1} = [9\ {-4}\ 2;\ {-4}\ 2\ {-1};\ 2\ {-1}\ 1]">A^{-1} = [9\ {-4}\ 2;\ {-4}\ 2\ {-1};\ 2\ {-1}\ 1]</span>. 확인: A의 첫 행 · A⁻¹의 첫 column <span class="m" data-tex="= 9 - 8 + 0 = 1">= 9 - 8 + 0 = 1</span>, · 둘째 column <span class="m" data-tex="= -4 + 4 + 0 = 0">= -4 + 4 + 0 = 0</span>.</li>
+      <li><span class="m" data-tex="A^{-1} = [9\ {-4}\ 2;\ {-4}\ 2\ {-1};\ 2\ {-1}\ 1]">A^{-1} = [9\ {-4}\ 2;\ {-4}\ 2\ {-1};\ 2\ {-1}\ 1]</span>. 확인: A의 첫 row · A⁻¹의 첫 column <span class="m" data-tex="= 9 - 8 + 0 = 1">= 9 - 8 + 0 = 1</span>, · 둘째 column <span class="m" data-tex="= -4 + 4 + 0 = 0">= -4 + 4 + 0 = 0</span>.</li>
     </ol></div>
   <p class="ref">더 읽기: <b>ULA §3.1</b>, <b>MIT 18.06 Lecture 3</b> (Gauss–Jordan).</p>
   <p class="key"><b>기억할 한 줄.</b> <span class="m" data-tex="[A \mid I]">[A \mid I]</span> → (Gauss–Jordan) → <span class="m" data-tex="[I \mid A^{-1}]">[I \mid A^{-1}]</span>. 왼쪽에 pivot이 모자라면 inverse 없음.</p>
@@ -227,11 +227,11 @@
     <div class="read tex" id="r5" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="A(t) = \begin{bmatrix} 2 & 1 \\ 1 & t \end{bmatrix},\qquad ad - bc = 2t - 1,\qquad A(t)^{-1} = \frac{1}{2t - 1}\begin{bmatrix} \Co{t} & \Cg{-1} \\ \Co{-1} & \Cg{2} \end{bmatrix} \quad (t \ne \tfrac12)"></div>
-  <p class="say">쉽게 말하면: 두 column이 한 직선 위에 있으면 A는 평면 전체를 그 직선으로 납작하게 만듭니다. 서로 다른 점 여러 개가 같은 점으로 가니 되돌리는 규칙이 있을 수 없습니다 (하나의 출발점을 정할 수 없음). elimination으로 보면 pivot 자리에 0이 남습니다: <span class="m" data-tex="[2\ 1;\ 4\ 2]">[2\ 1;\ 4\ 2]</span>에 <span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span>을 하면 둘째 행이 <span class="m" data-tex="(0, 0)">(0, 0)</span>.</p>
+  <p class="say">쉽게 말하면: 두 column이 한 직선 위에 있으면 A는 평면 전체를 그 직선으로 납작하게 만듭니다. 서로 다른 점 여러 개가 같은 점으로 가니 되돌리는 규칙이 있을 수 없습니다 (하나의 출발점을 정할 수 없음). elimination으로 보면 pivot 자리에 0이 남습니다. 다른 singular 예 <span class="m" data-tex="[2\ 1;\ 4\ 2]">[2\ 1;\ 4\ 2]</span>에 <span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span>을 하면 둘째 row가 <span class="m" data-tex="(0, 0)">(0, 0)</span>.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li><span class="m" data-tex="t = 1">t = 1</span>: <span class="m" data-tex="A^{-1} = [1\ {-1};\ {-1}\ 2]">A^{-1} = [1\ {-1};\ {-1}\ 2]</span>. <span class="m" data-tex="t = 0.75">t = 0.75</span>: <span class="m" data-tex="ad - bc = 0.5">ad - bc = 0.5</span>, <span class="m" data-tex="A^{-1} = [1.5\ {-2};\ {-2}\ 4]">A^{-1} = [1.5\ {-2};\ {-2}\ 4]</span>. <span class="m" data-tex="t = 0.6">t = 0.6</span>: <span class="m" data-tex="0.2">0.2</span>, <span class="m" data-tex="[3\ {-5};\ {-5}\ 10]">[3\ {-5};\ {-5}\ 10]</span>. <span class="m" data-tex="t = 0.51">t = 0.51</span>: <span class="m" data-tex="0.02">0.02</span>, <span class="m" data-tex="[25.5\ {-50};\ {-50}\ 100]">[25.5\ {-50};\ {-50}\ 100]</span>.</li>
-      <li><span class="m" data-tex="[2\ 1 \mid 1\ 0;\ 4\ 2 \mid 0\ 1]">[2\ 1 \mid 1\ 0;\ 4\ 2 \mid 0\ 1]</span> → <span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span> → <span class="m" data-tex="[0\ 0 \mid -2\ 1]">[0\ 0 \mid -2\ 1]</span>: 왼쪽 둘째 행에 pivot이 없어 멈춥니다.</li>
+      <li><span class="m" data-tex="[2\ 1 \mid 1\ 0;\ 4\ 2 \mid 0\ 1]">[2\ 1 \mid 1\ 0;\ 4\ 2 \mid 0\ 1]</span> → <span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span> → <span class="m" data-tex="[0\ 0 \mid -2\ 1]">[0\ 0 \mid -2\ 1]</span>: 왼쪽 둘째 row에 pivot이 없어 멈춥니다.</li>
     </ol></div>
   <p class="ref">더 읽기: <b>ULA §3.1</b>, <b>ULA §3.4</b> (Determinants and invertibility).</p>
   <p class="key"><b>기억할 한 줄.</b> 평면을 납작하게 만드는 matrix (ad − bc = 0, pivot 부족)는 되돌릴 수 없다: singular.</p>
@@ -266,10 +266,10 @@
     <div class="read tex" id="r6" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="(AB)^{-1} = B^{-1}A^{-1}, \qquad (AB)(B^{-1}A^{-1}) = A(BB^{-1})A^{-1} = AIA^{-1} = I, \qquad (A^T)^{-1} = (A^{-1})^T"></div>
-  <p class="say">쉽게 말하면: 마지막에 한 것을 먼저 되돌립니다. AB는 B 먼저, A 나중이니 되돌릴 때는 A⁻¹ 먼저, B⁻¹ 나중: <span class="m" data-tex="(AB)^{-1} = B^{-1}A^{-1}">(AB)^{-1} = B^{-1}A^{-1}</span> (오른쪽부터 읽으면 A⁻¹이 먼저). 곱해서 확인하면 가운데에서 <span class="m" data-tex="BB^{-1} = I">BB^{-1} = I</span>가 사라집니다. transpose도 비슷하게 <span class="m" data-tex="(A^T)^{-1} = (A^{-1})^T">(A^T)^{-1} = (A^{-1})^T</span>.</p>
+  <p class="say">쉽게 말하면: 마지막에 한 것을 먼저 되돌립니다. AB는 B 먼저, A 나중이니 되돌릴 때는 A⁻¹ 먼저, B⁻¹ 나중: <span class="m" data-tex="(AB)^{-1} = B^{-1}A^{-1}">(AB)^{-1} = B^{-1}A^{-1}</span> (오른쪽부터 읽으면 A⁻¹이 먼저). 곱해서 확인하면 가운데에서 <span class="m" data-tex="BB^{-1} = I">BB^{-1} = I</span>가 사라집니다. transpose도 비슷하게 <span class="m" data-tex="(A^T)^{-1} = (A^{-1})^T">(A^T)^{-1} = (A^{-1})^T</span>. 이유: <span class="m" data-tex="A^T(A^{-1})^T = (A^{-1}A)^T = I^T = I">A^T(A^{-1})^T = (A^{-1}A)^T = I^T = I</span> (2장 7절의 <span class="m" data-tex="(AB)^T = B^TA^T">(AB)^T = B^TA^T</span>).</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
-      <li>A = 90° 회전, B = shear: <span class="m" data-tex="AB = [0\ {-1};\ 1\ 1]">AB = [0\ {-1};\ 1\ 1]</span>, <span class="m" data-tex="(AB)^{-1} = B^{-1}A^{-1} = [1\ 1;\ {-1}\ 0]">(AB)^{-1} = B^{-1}A^{-1} = [1\ 1;\ {-1}\ 0]</span>, 그러나 <span class="m" data-tex="A^{-1}B^{-1} = [0\ 1;\ {-1}\ 1]">A^{-1}B^{-1} = [0\ 1;\ {-1}\ 1]</span> (틀린 답).</li>
+      <li>A = 90° 회전 <span class="m" data-tex="[0\ {-1};\ 1\ 0]">[0\ {-1};\ 1\ 0]</span>, B = shear <span class="m" data-tex="[1\ 1;\ 0\ 1]">[1\ 1;\ 0\ 1]</span>: <span class="m" data-tex="AB = [0\ {-1};\ 1\ 1]">AB = [0\ {-1};\ 1\ 1]</span>, <span class="m" data-tex="(AB)^{-1} = B^{-1}A^{-1} = [1\ 1;\ {-1}\ 0]">(AB)^{-1} = B^{-1}A^{-1} = [1\ 1;\ {-1}\ 0]</span>, 그러나 <span class="m" data-tex="A^{-1}B^{-1} = [0\ 1;\ {-1}\ 1]">A^{-1}B^{-1} = [0\ 1;\ {-1}\ 1]</span> (틀린 답).</li>
       <li>F의 모서리: (1, 2) → B → (3, 2) → A → (−2, 3) → A⁻¹ → (3, 2) → B⁻¹ → (1, 2). 틀린 순서: (−2, 3) → B⁻¹ → (−5, 3) → A⁻¹ → (3, 5).</li>
       <li><span class="m" data-tex="A = [3\ 1;\ 5\ 2]">A = [3\ 1;\ 5\ 2]</span>: <span class="m" data-tex="(A^T)^{-1} = [2\ {-5};\ {-1}\ 3] = (A^{-1})^T">(A^T)^{-1} = [2\ {-5};\ {-1}\ 3] = (A^{-1})^T</span>.</li>
     </ol></div>
@@ -279,10 +279,10 @@
 
 <!-- 7 -->
 <section id="s7">
-  <h2 data-short="Invertible matrix thm"><span class="no">7</span>Invertible matrix theorem</h2>
+  <h2 data-short="Invertible matrix theorem"><span class="no">7</span>Invertible matrix theorem</h2>
   <div class="ask"><p class="tag">질문</p><p>'inverse가 있다', 'pivot이 n개다', 'Ax = b가 늘 풀린다'… 이 말들은 서로 어떤 관계일까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
-    <dt>동치</dt><dd>하나가 참이면 모두 참, 하나가 거짓이면 모두 거짓인 문장들.</dd>
+    <dt>equivalent</dt><dd>하나가 참이면 모두 참, 하나가 거짓이면 모두 거짓인 문장들.</dd>
     <dt>n × n</dt><dd>이 정리는 정사각 matrix에 대한 것입니다.</dd>
   </dl></div>
   <div class="stage">
@@ -296,11 +296,18 @@
         <button type="button" data-v="sing" aria-pressed="false">[2 1; 4 2]</button>
       </div>
     </div>
-    <canvas id="cv7" aria-label="invertible matrix theorem의 동치인 문장들의 지도"></canvas>
+    <canvas id="cv7" aria-label="invertible matrix theorem의 equivalent 문장들의 지도"></canvas>
     <div class="read tex" id="r7" aria-live="polite"></div>
   </div>
-  <div class="eq" data-tex="\exists\,A^{-1} \iff \operatorname{RREF}(A) = I \iff \#\,\text{pivots} = n \iff (A\mathbf x = \mathbf 0 \Rightarrow \mathbf x = \mathbf 0) \iff \forall\,\mathbf b\ \exists!\,\mathbf x:\ A\mathbf x = \mathbf b \iff \exists\,(A^T)^{-1}"></div>
-  <p class="say">쉽게 말하면: 정사각 matrix에서는 이 문장들이 한 덩어리입니다. 그림으로 하나만 기억하면: 'A가 평면 (공간)을 납작하게 만들지 않는다.' 납작하지 않으면 모든 b에 닿고 (해가 있음), 겹치는 점이 없어 (해가 하나), 되돌릴 수 있습니다 (inverse). 4장 (null space), 5장 (determinant), 8장 (독립과 basis)에서 이 목록이 더 길어집니다.</p>
+  <div class="ex"><p class="tag">n × n matrix A에서 다음은 모두 equivalent</p><ol>
+    <li>A⁻¹이 있다.</li>
+    <li>RREF가 I이다 (pivot이 n개).</li>
+    <li><span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>의 해는 <span class="m" data-tex="\mathbf x = \mathbf 0">\mathbf x = \mathbf 0</span>뿐이다.</li>
+    <li>모든 b에 대해 <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>의 해가 (적어도 하나) 있다.</li>
+    <li>모든 b에 대해 <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>의 해가 꼭 하나다.</li>
+    <li><span class="m" data-tex="A^T">A^T</span>도 invertible이다.</li>
+  </ol></div>
+  <p class="say">쉽게 말하면: 정사각 matrix에서는 이 문장들이 한 덩어리입니다. 그림으로 하나만 기억하면: 'A가 평면 (공간)을 납작하게 만들지 않는다.' 납작하지 않으면 모든 b에 닿고 (해가 있음), 겹치는 점이 없어 (해가 하나), 되돌릴 수 있습니다 (inverse). 4장 (null space), 5장 (determinant), 8장 (linear independence와 basis)에서 이 목록이 더 길어집니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li><span class="m" data-tex="[2\ 1;\ 1\ 1]">[2\ 1;\ 1\ 1]</span>: <span class="m" data-tex="ad - bc = 1">ad - bc = 1</span>, RREF = I, pivot 2개, <span class="m" data-tex="A\mathbf x = \mathbf 0">A\mathbf x = \mathbf 0</span>의 해는 0뿐: 모두 참.</li>
@@ -318,6 +325,9 @@
     <dt>U</dt><dd>upper triangular: forward elimination이 끝난 echelon form.</dd>
     <dt>L</dt><dd>lower triangular: 대각선은 1, 아래에는 elimination에 쓴 multiplier <span class="m" data-tex="\ell_{ij}">\ell_{ij}</span>.</dd>
     <dt>multiplier</dt><dd><span class="m" data-tex="R_i \to R_i - \ell_{ij}R_j">R_i \to R_i - \ell_{ij}R_j</span>에서 <span class="m" data-tex="\ell_{ij}">\ell_{ij}</span>.</dd>
+    <dt><span class="m" data-tex="E_{ij}">E_{ij}</span></dt><dd>row i에서 row j의 배수를 빼는 elementary matrix (예: <span class="m" data-tex="E_{21}">E_{21}</span> = <span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span>). 곱의 순서는 6절처럼 오른쪽이 먼저.</dd>
+    <dt>c</dt><dd>중간 vector <span class="m" data-tex="\mathbf c = U\mathbf x">\mathbf c = U\mathbf x</span>. 먼저 <span class="m" data-tex="L\mathbf c = \mathbf b">L\mathbf c = \mathbf b</span>로 c를, 그다음 <span class="m" data-tex="U\mathbf x = \mathbf c">U\mathbf x = \mathbf c</span>로 x를 구합니다 (<span class="m" data-tex="A\mathbf x = LU\mathbf x = L\mathbf c = \mathbf b">A\mathbf x = LU\mathbf x = L\mathbf c = \mathbf b</span>).</dd>
+    <dt>P</dt><dd>permutation matrix: I의 row 순서를 바꾼 matrix. PA = row 순서를 바꾼 A (필요한 row 바꾸기를 미리 해 둔 것).</dd>
   </dl></div>
   <div class="derive" aria-label="LU 유도 띠: elimination으로 U, 거꾸로 되돌리기, multiplier가 L에 그대로">
     <div class="dstep"><span class="dn">1</span><canvas id="d8a" aria-label="세 번의 elimination으로 아래쪽이 0이 된 U"></canvas>
@@ -330,7 +340,7 @@
       <p class="dt">이 순서의 곱에서는 multiplier가 섞이지 않고 제자리에 그대로 들어갑니다: 그것이 L.</p>
       <div class="dm" data-tex="L = \begin{bmatrix} 1 & 0 & 0 \\ \Co{2} & 1 & 0 \\ \Cg{4} & \Cb{3} & 1 \end{bmatrix}"></div></div>
   </div>
-  <p class="derive-cap">거꾸로 곱한 <span class="m" data-tex="E_{32}E_{31}E_{21}">E_{32}E_{31}E_{21}</span>는 multiplier가 섞여 <span class="m" data-tex="[1\ 0\ 0;\ {-2}\ 1\ 0;\ 2\ {-3}\ 1]">[1\ 0\ 0;\ {-2}\ 1\ 0;\ 2\ {-3}\ 1]</span>이 되지만, 되돌리는 순서의 곱 L은 깨끗합니다. 그래서 L은 elimination의 기록장입니다.</p>
+  <p class="derive-cap">거꾸로 곱한 <span class="m" data-tex="E_{32}E_{31}E_{21}">E_{32}E_{31}E_{21}</span>는 multiplier가 섞여 <span class="m" data-tex="[1\ 0\ 0;\ {-2}\ 1\ 0;\ 2\ {-3}\ 1]">[1\ 0\ 0;\ {-2}\ 1\ 0;\ 2\ {-3}\ 1]</span>이 되지만 ((3, 1) 칸 = <span class="m" data-tex="-4 + (-3)(-2) = 2">-4 + (-3)(-2) = 2</span>: 이미 바뀐 row 2를 다시 빼서 multiplier끼리의 곱이 끼어듦), 되돌리는 순서의 곱 L은 깨끗합니다. 그래서 L은 elimination의 기록장입니다.</p>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
       <li>'다음'을 누를 때마다 elimination 한 번. 오른쪽 matrix는 U가 되어 가고, 왼쪽 L에는 방금 쓴 multiplier가 같은 자리에 적힙니다.</li>
@@ -347,7 +357,7 @@
     <div class="read tex" id="r8" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="A = \begin{bmatrix} 2 & 1 & 1 \\ 4 & 3 & 3 \\ 8 & 7 & 9 \end{bmatrix} = \underbrace{\begin{bmatrix} 1 & 0 & 0 \\ \Co{2} & 1 & 0 \\ \Cg{4} & \Cb{3} & 1 \end{bmatrix}}_{L}\underbrace{\begin{bmatrix} 2 & 1 & 1 \\ 0 & 1 & 1 \\ 0 & 0 & 2 \end{bmatrix}}_{U},\qquad A\mathbf x = \mathbf b \iff L\mathbf c = \mathbf b,\ \ U\mathbf x = \mathbf c"></div>
-  <p class="say">쉽게 말하면: forward elimination의 결과가 U, 그 과정에서 쓴 multiplier를 모은 것이 L입니다. 한 번 LU를 만들어 두면, b가 바뀔 때마다 elimination을 다시 할 필요 없이 위에서 아래로 한 번 (<span class="m" data-tex="L\mathbf c = \mathbf b">L\mathbf c = \mathbf b</span>), 아래에서 위로 한 번 (<span class="m" data-tex="U\mathbf x = \mathbf c">U\mathbf x = \mathbf c</span>) 대입하면 끝입니다. 컴퓨터가 큰 연립방정식을 푸는 기본 방법이고, 행 바꾸기가 필요하면 P를 붙여 <span class="m" data-tex="PA = LU">PA = LU</span>로 씁니다 (15장).</p>
+  <p class="say">쉽게 말하면: forward elimination의 결과가 U, 그 과정에서 쓴 multiplier를 모은 것이 L입니다. 한 번 LU를 만들어 두면, b가 바뀔 때마다 elimination을 다시 할 필요 없이 위에서 아래로 한 번 (<span class="m" data-tex="L\mathbf c = \mathbf b">L\mathbf c = \mathbf b</span>), 아래에서 위로 한 번 (<span class="m" data-tex="U\mathbf x = \mathbf c">U\mathbf x = \mathbf c</span>) 대입하면 끝입니다. 컴퓨터가 큰 연립방정식을 푸는 기본 방법이고, row 바꾸기가 필요하면 P를 붙여 <span class="m" data-tex="PA = LU">PA = LU</span>로 씁니다 (15장).</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li><span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span> → <span class="m" data-tex="(0, 1, 1)">(0, 1, 1)</span>, <span class="m" data-tex="R_3 - 4R_1">R_3 - 4R_1</span> → <span class="m" data-tex="(0, 3, 5)">(0, 3, 5)</span>, <span class="m" data-tex="R_3 - 3R_2">R_3 - 3R_2</span> → <span class="m" data-tex="(0, 0, 2)">(0, 0, 2)</span>: multiplier 2, 4, 3.</li>
@@ -363,9 +373,9 @@
   <div class="prob"><p class="q"><b>P1.</b> <span class="m" data-tex="A = [3\ 4;\ 2\ 3]">A = [3\ 4;\ 2\ 3]</span>의 inverse를 구하고, 그것으로 <span class="m" data-tex="A\mathbf x = (1, 2)">A\mathbf x = (1, 2)</span>를 푸세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="ad - bc = 9 - 8 = 1">ad - bc = 9 - 8 = 1</span>, <span class="m" data-tex="A^{-1} = [3\ {-4};\ {-2}\ 3]">A^{-1} = [3\ {-4};\ {-2}\ 3]</span>.</li><li><span class="m" data-tex="\mathbf x = A^{-1}(1, 2) = (3 - 8,\ -2 + 6) = (-5, 4)">\mathbf x = A^{-1}(1, 2) = (3 - 8,\ -2 + 6) = (-5, 4)</span>. 확인: <span class="m" data-tex="3(-5) + 4\cdot4 = 1">3(-5) + 4\cdot4 = 1</span>, <span class="m" data-tex="2(-5) + 3\cdot4 = 2">2(-5) + 3\cdot4 = 2</span>.</li></ol></details></div>
   <div class="prob"><p class="q"><b>P2.</b> 3×3에서 <span class="m" data-tex="R_3 \to R_3 + 4R_1">R_3 \to R_3 + 4R_1</span>의 elementary matrix E와 <span class="m" data-tex="E^{-1}">E^{-1}</span>을 쓰고, <span class="m" data-tex="A = [1\ 2\ 3;\ 0\ 1\ 4;\ {-4}\ 0\ 2]">A = [1\ 2\ 3;\ 0\ 1\ 4;\ {-4}\ 0\ 2]</span>에 대해 EA를 구하세요.</p>
-    <details><summary>풀이 보기</summary><ol class="stepsol"><li>I에 같은 연산: <span class="m" data-tex="E = [1\ 0\ 0;\ 0\ 1\ 0;\ 4\ 0\ 1]">E = [1\ 0\ 0;\ 0\ 1\ 0;\ 4\ 0\ 1]</span>, 되돌리기는 4배 빼기: <span class="m" data-tex="E^{-1} = [1\ 0\ 0;\ 0\ 1\ 0;\ {-4}\ 0\ 1]">E^{-1} = [1\ 0\ 0;\ 0\ 1\ 0;\ {-4}\ 0\ 1]</span>.</li><li><span class="m" data-tex="EA">EA</span>: 셋째 행이 <span class="m" data-tex="(-4, 0, 2) + 4(1, 2, 3) = (0, 8, 14)">(-4, 0, 2) + 4(1, 2, 3) = (0, 8, 14)</span>, 나머지는 그대로.</li></ol></details></div>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li>I에 같은 연산: <span class="m" data-tex="E = [1\ 0\ 0;\ 0\ 1\ 0;\ 4\ 0\ 1]">E = [1\ 0\ 0;\ 0\ 1\ 0;\ 4\ 0\ 1]</span>, 되돌리기는 4배 빼기: <span class="m" data-tex="E^{-1} = [1\ 0\ 0;\ 0\ 1\ 0;\ {-4}\ 0\ 1]">E^{-1} = [1\ 0\ 0;\ 0\ 1\ 0;\ {-4}\ 0\ 1]</span>.</li><li><span class="m" data-tex="EA">EA</span>: 셋째 row가 <span class="m" data-tex="(-4, 0, 2) + 4(1, 2, 3) = (0, 8, 14)">(-4, 0, 2) + 4(1, 2, 3) = (0, 8, 14)</span>, 나머지는 그대로.</li></ol></details></div>
   <div class="prob"><p class="q"><b>P3.</b> <span class="m" data-tex="[A \mid I]">[A \mid I]</span>로 <span class="m" data-tex="A = [1\ 0\ 2;\ 2\ 1\ 3;\ 0\ 0\ 1]">A = [1\ 0\ 2;\ 2\ 1\ 3;\ 0\ 0\ 1]</span>의 inverse를 구하세요.</p>
-    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span> → <span class="m" data-tex="(0, 1, -1 \mid -2, 1, 0)">(0, 1, -1 \mid -2, 1, 0)</span>. 셋째 행은 이미 <span class="m" data-tex="(0, 0, 1 \mid 0, 0, 1)">(0, 0, 1 \mid 0, 0, 1)</span>.</li><li><span class="m" data-tex="R_2 + R_3">R_2 + R_3</span> → <span class="m" data-tex="(0, 1, 0 \mid -2, 1, 1)">(0, 1, 0 \mid -2, 1, 1)</span>; <span class="m" data-tex="R_1 - 2R_3">R_1 - 2R_3</span> → <span class="m" data-tex="(1, 0, 0 \mid 1, 0, -2)">(1, 0, 0 \mid 1, 0, -2)</span>.</li><li><span class="m" data-tex="A^{-1} = [1\ 0\ {-2};\ {-2}\ 1\ 1;\ 0\ 0\ 1]">A^{-1} = [1\ 0\ {-2};\ {-2}\ 1\ 1;\ 0\ 0\ 1]</span>.</li></ol></details></div>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="R_2 - 2R_1">R_2 - 2R_1</span> → <span class="m" data-tex="(0, 1, -1 \mid -2, 1, 0)">(0, 1, -1 \mid -2, 1, 0)</span>. 셋째 row는 이미 <span class="m" data-tex="(0, 0, 1 \mid 0, 0, 1)">(0, 0, 1 \mid 0, 0, 1)</span>.</li><li><span class="m" data-tex="R_2 + R_3">R_2 + R_3</span> → <span class="m" data-tex="(0, 1, 0 \mid -2, 1, 1)">(0, 1, 0 \mid -2, 1, 1)</span>; <span class="m" data-tex="R_1 - 2R_3">R_1 - 2R_3</span> → <span class="m" data-tex="(1, 0, 0 \mid 1, 0, -2)">(1, 0, 0 \mid 1, 0, -2)</span>.</li><li><span class="m" data-tex="A^{-1} = [1\ 0\ {-2};\ {-2}\ 1\ 1;\ 0\ 0\ 1]">A^{-1} = [1\ 0\ {-2};\ {-2}\ 1\ 1;\ 0\ 0\ 1]</span>.</li></ol></details></div>
   <div class="prob"><p class="q"><b>P4.</b> <span class="m" data-tex="[2\ 6;\ 1\ 3]">[2\ 6;\ 1\ 3]</span>과 <span class="m" data-tex="[1\ 2;\ 3\ 4]">[1\ 2;\ 3\ 4]</span> 중 inverse가 있는 것은? 있으면 구하세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="[2\ 6;\ 1\ 3]">[2\ 6;\ 1\ 3]</span>: <span class="m" data-tex="ad - bc = 6 - 6 = 0">ad - bc = 6 - 6 = 0</span>, column (6, 3) = 3 × (2, 1): singular.</li><li><span class="m" data-tex="[1\ 2;\ 3\ 4]">[1\ 2;\ 3\ 4]</span>: <span class="m" data-tex="ad - bc = -2">ad - bc = -2</span>, <span class="m" data-tex="A^{-1} = -\tfrac12[4\ {-2};\ {-3}\ 1] = [-2\ 1;\ 1.5\ {-0.5}]">A^{-1} = -\tfrac12[4\ {-2};\ {-3}\ 1] = [-2\ 1;\ 1.5\ {-0.5}]</span>.</li></ol></details></div>
   <div class="prob"><p class="q"><b>P5.</b> <span class="m" data-tex="A^{-1} = [1\ 2;\ 0\ 1]">A^{-1} = [1\ 2;\ 0\ 1]</span>, <span class="m" data-tex="B^{-1} = [1\ 0;\ 3\ 1]">B^{-1} = [1\ 0;\ 3\ 1]</span>일 때 <span class="m" data-tex="(AB)^{-1}">(AB)^{-1}</span>은?</p>
@@ -400,9 +410,9 @@
     <ol class="parts"><li>A가 singular인 k를 구하세요.</li><li><span class="m" data-tex="k = 6">k = 6</span>일 때 <span class="m" data-tex="A^{-1}">A^{-1}</span>을 구하세요.</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li><span class="m" data-tex="R_2 - R_1">R_2 - R_1</span> → <span class="m" data-tex="(0, 1, 2)">(0, 1, 2)</span>; <span class="m" data-tex="R_3 - R_1">R_3 - R_1</span> → <span class="m" data-tex="(0, 2, k - 1)">(0, 2, k - 1)</span>; <span class="m" data-tex="R_3 - 2R_2">R_3 - 2R_2</span> → <span class="m" data-tex="(0, 0, k - 5)">(0, 0, k - 5)</span>. 셋째 pivot <span class="m" data-tex="k - 5 = 0">k - 5 = 0</span>이면 pivot이 모자람: (a) <span class="m" data-tex="k = 5">k = 5</span>.</li>
-      <li>(b) <span class="m" data-tex="k = 6">k = 6</span>: 같은 단계를 <span class="m" data-tex="[A \mid I]">[A \mid I]</span>에 하면 <span class="m" data-tex="A^{-1} = [3\ {-3}\ 1;\ {-3}\ 5\ {-2};\ 1\ {-2}\ 1]">A^{-1} = [3\ {-3}\ 1;\ {-3}\ 5\ {-2};\ 1\ {-2}\ 1]</span>.</li>
-      <li>확인: A의 셋째 행 (1, 3, 6) · A⁻¹의 셋째 column (1, −2, 1) <span class="m" data-tex="= 1 - 6 + 6 = 1">= 1 - 6 + 6 = 1</span>.</li>
-    </ol><p class="pitfall"><b>자주 하는 실수</b> 마지막 행 <span class="m" data-tex="(0, 0, k - 5)">(0, 0, k - 5)</span>를 보고 '<span class="m" data-tex="k = 5">k = 5</span>에서 해가 없다'고만 쓰는 것. 묻는 것은 inverse이고, pivot이 모자라면 singular입니다.</p></details></div>
+      <li>(b) <span class="m" data-tex="k = 6">k = 6</span>, <span class="m" data-tex="[A \mid I]">[A \mid I]</span>에: <span class="m" data-tex="R_2 - R_1">R_2 - R_1</span> → <span class="m" data-tex="(0, 1, 2 \mid -1, 1, 0)">(0, 1, 2 \mid -1, 1, 0)</span>; <span class="m" data-tex="R_3 - R_1">R_3 - R_1</span> → <span class="m" data-tex="(0, 2, 5 \mid -1, 0, 1)">(0, 2, 5 \mid -1, 0, 1)</span>; <span class="m" data-tex="R_3 - 2R_2">R_3 - 2R_2</span> → <span class="m" data-tex="(0, 0, 1 \mid 1, -2, 1)">(0, 0, 1 \mid 1, -2, 1)</span>; <span class="m" data-tex="R_2 - 2R_3">R_2 - 2R_3</span> → <span class="m" data-tex="(0, 1, 0 \mid -3, 5, -2)">(0, 1, 0 \mid -3, 5, -2)</span>; <span class="m" data-tex="R_1 - R_3">R_1 - R_3</span> → <span class="m" data-tex="(1, 1, 0 \mid 0, 2, -1)">(1, 1, 0 \mid 0, 2, -1)</span>; <span class="m" data-tex="R_1 - R_2">R_1 - R_2</span> → <span class="m" data-tex="(1, 0, 0 \mid 3, -3, 1)">(1, 0, 0 \mid 3, -3, 1)</span>. 그래서 <span class="m" data-tex="A^{-1} = [3\ {-3}\ 1;\ {-3}\ 5\ {-2};\ 1\ {-2}\ 1]">A^{-1} = [3\ {-3}\ 1;\ {-3}\ 5\ {-2};\ 1\ {-2}\ 1]</span>.</li>
+      <li>확인: A의 셋째 row (1, 3, 6) · A⁻¹의 셋째 column (1, −2, 1) <span class="m" data-tex="= 1 - 6 + 6 = 1">= 1 - 6 + 6 = 1</span>.</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> 마지막 row <span class="m" data-tex="(0, 0, k - 5)">(0, 0, k - 5)</span>를 보고 '<span class="m" data-tex="k = 5">k = 5</span>에서 해가 없다'고 쓰는 것. <span class="m" data-tex="k = 5">k = 5</span>에서 <span class="m" data-tex="A\mathbf x = \mathbf b">A\mathbf x = \mathbf b</span>는 b에 따라 해가 없거나 무수히 많습니다. 묻는 것은 inverse이고, 답은 'k = 5에서 pivot이 모자라 singular'.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: matrix 방정식</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
     <p class="q"><b>E3.</b> <span class="m" data-tex="A = [2\ 1;\ 1\ 1]">A = [2\ 1;\ 1\ 1]</span>, <span class="m" data-tex="B = [1\ 2;\ 0\ 1]">B = [1\ 2;\ 0\ 1]</span>일 때 (a) <span class="m" data-tex="AX = B">AX = B</span>인 X, (b) <span class="m" data-tex="YA = B">YA = B</span>인 Y를 구하세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol">
@@ -426,19 +436,19 @@
     </ol><p class="pitfall"><b>자주 하는 실수</b> <span class="m" data-tex="R_3 + R_1">R_3 + R_1</span>의 multiplier를 +1로 적는 것. <span class="m" data-tex="R_i - \ell R_j">R_i - \ell R_j</span> 꼴로 맞추면 <span class="m" data-tex="\ell_{31} = -1">\ell_{31} = -1</span>입니다.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 참/거짓과 이유</span><span class="chip lvl">★★</span><span class="chip">약 6분</span></p>
     <p class="q"><b>E6.</b> A, B는 n × n입니다. 참이면 이유, 거짓이면 반례를 드세요.</p>
-    <ol class="parts"><li><span class="m" data-tex="(A + B)^{-1} = A^{-1} + B^{-1}">(A + B)^{-1} = A^{-1} + B^{-1}</span></li><li>A, B가 invertible이면 AB도 invertible.</li><li><span class="m" data-tex="AB = I">AB = I</span>이면 <span class="m" data-tex="BA = I">BA = I</span>.</li><li>0만 있는 행이 있는 matrix도 invertible일 수 있다.</li></ol>
+    <ol class="parts"><li><span class="m" data-tex="(A + B)^{-1} = A^{-1} + B^{-1}">(A + B)^{-1} = A^{-1} + B^{-1}</span></li><li>A, B가 invertible이면 AB도 invertible.</li><li><span class="m" data-tex="AB = I">AB = I</span>이면 <span class="m" data-tex="BA = I">BA = I</span>.</li><li>0만 있는 row가 있는 matrix도 invertible일 수 있다.</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li>(a) 거짓. <span class="m" data-tex="A = B = I">A = B = I</span>: <span class="m" data-tex="(A + B)^{-1} = (2I)^{-1} = \tfrac12 I">(A + B)^{-1} = (2I)^{-1} = \tfrac12 I</span>, 그러나 <span class="m" data-tex="A^{-1} + B^{-1} = 2I">A^{-1} + B^{-1} = 2I</span>.</li>
       <li>(b) 참: <span class="m" data-tex="B^{-1}A^{-1}">B^{-1}A^{-1}</span>이 inverse입니다 (6절).</li>
-      <li>(c) 참 (정사각일 때): AB = I이면 Ax = b가 늘 풀리므로 (x = Bb) invertible matrix theorem에서 A가 invertible, B = A⁻¹.</li>
-      <li>(d) 거짓: 0행은 pivot이 될 수 없어 pivot이 n개가 못 됩니다.</li>
+      <li>(c) 참 (정사각일 때): AB = I이면 Ax = b가 늘 풀리므로 (x = Bb) invertible matrix theorem에서 A가 invertible이고 <span class="m" data-tex="B = A^{-1}AB = A^{-1}">B = A^{-1}AB = A^{-1}</span>. 그러면 <span class="m" data-tex="BA = A^{-1}A = I">BA = A^{-1}A = I</span>.</li>
+      <li>(d) 거짓: zero row는 pivot이 될 수 없어 pivot이 n개가 못 됩니다.</li>
     </ol><p class="pitfall"><b>자주 하는 실수</b> (a)를 숫자처럼 생각하는 것. 숫자에서도 <span class="m" data-tex="1/(a + b) \ne 1/a + 1/b">1/(a + b) \ne 1/a + 1/b</span>입니다.</p></details></div>
 </section>
 
 <!-- 11 -->
 <section id="sm">
   <h2 data-short="MATLAB 실습"><span class="no">11</span>MATLAB 실습</h2>
-  <p class="note">UMD MATH 240은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. 예상 결과는 같은 계산을 Python (tools/ch03_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
+  <p class="note">아래 code를 복사해 MATLAB에 붙여 넣으세요. 예상 결과는 같은 계산을 Python으로 해서 확인한 값입니다.</p>
   <div class="prob"><p class="q"><b>M1.</b> <b class="qt">inv와 A\b</b> 4절의 matrix로 inverse와 해를 구하고, 두 방법을 비교합니다.</p>
     <div class="codebox"><pre>A = [1 2 0; 2 5 1; 0 1 2];  b = [1; 2; 3];
 Ai = inv(A)            % inverse / the inverse
@@ -448,9 +458,15 @@ check = A*Ai           % I가 나와야 함 / should be I</pre></div>
     <details><summary>예상 결과</summary><p class="mlout">Ai =  9 -4  2
      -4  2 -1
       2 -1  1
-x1 = 7 -3 3
-x2 = 7 -3 3
-check = eye(3)</p><p>큰 matrix에서는 A\b가 inv(A)*b보다 빠르고 반올림 오차도 작습니다.</p></details></div>
+x1 =  7
+     -3
+      3
+x2 =  7
+     -3
+      3
+check = 1 0 0
+        0 1 0
+        0 0 1</p><p>inv(A)를 구하는 것은 I의 column마다 elimination을 하는 셈이라 일이 더 많습니다. 그래서 큰 matrix에서는 A\b가 inv(A)*b보다 빠르고 반올림 오차 (컴퓨터가 소수를 유한한 자리로 자르며 생기는 작은 오차)도 작습니다.</p></details></div>
   <div class="prob"><p class="q"><b>M2.</b> <b class="qt">rref([A eye(3)])</b> Gauss–Jordan을 MATLAB으로: 오른쪽 절반이 inverse입니다.</p>
     <div class="codebox"><pre>A = [1 2 0; 2 5 1; 0 1 2];
 R = rref([A eye(3)])      % [I | inv(A)]
@@ -461,10 +477,10 @@ rref([S eye(2)])          % singular: 왼쪽이 I가 되지 않음 / singular: t
     0 1 0 -4  2 -1
     0 0 1  2 -1  1
 rref([S eye(2)]) = 1 0.5 0  0.25
-                   0 0   1 -0.5</p><p>S에서는 왼쪽 절반의 둘째 행이 0행이고, pivot이 오른쪽으로 밀려납니다.</p></details></div>
-  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">lu: MATLAB의 LU factorization</b> 8절의 A를 MATLAB이 분해하면 행 바꾸기 (P)가 들어갑니다.</p>
+                   0 0   1 -0.5</p><p>S에서는 왼쪽 절반의 둘째 row가 zero row이고, pivot이 오른쪽으로 밀려납니다.</p></details></div>
+  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">lu: MATLAB의 LU factorization</b> 8절의 A를 MATLAB이 분해하면 row 바꾸기 (P)가 들어갑니다.</p>
     <div class="codebox"><pre>A = [2 1 1; 4 3 3; 8 7 9];
-[L, U, P] = lu(A)       % P*A = L*U (가장 큰 pivot을 고름 / picks the largest pivot)
+[L, U, P] = lu(A)       % P*A = L*U (절댓값이 가장 큰 수를 pivot으로 / the entry of largest absolute value as pivot)
 check = P*A - L*U       % 0이어야 함 / should be 0
 L0 = [1 0 0; 2 1 0; 4 3 1];  U0 = [2 1 1; 0 1 1; 0 0 2];
 L0*U0 - A               % 손계산 LU (8절) / the hand LU of section 8</pre></div>
@@ -477,7 +493,10 @@ U = 8  7      9
 P = 0 0 1
     1 0 0
     0 1 0
-check = 0,  L0*U0 - A = 0</p><p>MATLAB은 반올림 오차를 줄이려고 column에서 가장 큰 수를 pivot으로 고릅니다 (partial pivoting, 15장). 그래서 손으로 구한 L, U와 다르지만 둘 다 맞습니다.</p></details></div>
+check = 0 0 0
+        0 0 0
+        0 0 0
+(L0*U0 - A도 같은 3 × 3 zero matrix)</p><p>0.6667 = 2/3, −0.6667 = −2/3입니다. MATLAB은 반올림 오차를 줄이려고 column에서 절댓값이 가장 큰 수를 pivot으로 고릅니다 (partial pivoting, 15장). 그래서 손으로 구한 L, U와 다르지만 둘 다 맞습니다.</p></details></div>
 </section>
 
 <!-- 12 -->
@@ -488,7 +507,7 @@ check = 0,  L0*U0 - A = 0</p><p>MATLAB은 반올림 오차를 줄이려고 colum
     <thead><tr><th class="num">§</th><th>기억할 것</th></tr></thead>
     <tbody>
       <tr><td class="num">1</td><td>A⁻¹ = 되돌리는 transformation; <span class="m" data-tex="A^{-1}A = AA^{-1} = I">A^{-1}A = AA^{-1} = I</span>; <span class="m" data-tex="\mathbf x = A^{-1}\mathbf b">\mathbf x = A^{-1}\mathbf b</span>.</td></tr>
-      <tr><td class="num">2</td><td><span class="m" data-tex="\frac{1}{ad - bc}[d\ {-b};\ {-c}\ a]">\frac{1}{ad - bc}[d\ {-b};\ {-c}\ a]</span>: column = 한 행과 수직, 다른 행과 dot 1.</td></tr>
+      <tr><td class="num">2</td><td><span class="m" data-tex="\frac{1}{ad - bc}[d\ {-b};\ {-c}\ a]">\frac{1}{ad - bc}[d\ {-b};\ {-c}\ a]</span>: column = 한 row와 수직, 다른 row와 dot 1.</td></tr>
       <tr><td class="num">3</td><td>row operation = 왼쪽에 E; E⁻¹ = 되돌리는 row operation.</td></tr>
       <tr><td class="num">4</td><td><span class="m" data-tex="[A \mid I]">[A \mid I]</span> → <span class="m" data-tex="[I \mid A^{-1}]">[I \mid A^{-1}]</span> (<span class="m" data-tex="E_k\cdots E_1 = A^{-1}">E_k\cdots E_1 = A^{-1}</span>).</td></tr>
       <tr><td class="num">5</td><td>평면을 납작하게 만들면 (ad − bc = 0) singular.</td></tr>
@@ -502,15 +521,15 @@ check = 0,  L0*U0 - A = 0</p><p>MATLAB은 반올림 오차를 줄이려고 colum
     <thead><tr><th>기호·용어</th><th>영어 이름</th><th>뜻</th></tr></thead>
     <tbody>
       <tr><td>A⁻¹</td><td>inverse matrix</td><td>A를 되돌리는 matrix</td></tr>
-      <tr><td>invertible</td><td>invertible, nonsingular</td><td>역행렬이 있음</td></tr>
-      <tr><td>singular</td><td>singular matrix</td><td>역행렬이 없음 (평면을 납작하게)</td></tr>
+      <tr><td>invertible</td><td>invertible, nonsingular</td><td>inverse가 있음</td></tr>
+      <tr><td>singular</td><td>singular matrix</td><td>inverse가 없음 (평면을 납작하게)</td></tr>
       <tr><td>ad − bc</td><td>(2×2) determinant</td><td>inverse 공식의 분모, 5장의 넓이 배율</td></tr>
       <tr><td>E</td><td>elementary matrix</td><td>row operation 한 번 = 왼쪽 곱</td></tr>
       <tr><td>[A | I]</td><td>Gauss–Jordan for the inverse</td><td>RREF로 줄이면 [I | A⁻¹]</td></tr>
       <tr><td>(AB)⁻¹</td><td>inverse of a product</td><td><span class="m" data-tex="B^{-1}A^{-1}">B^{-1}A^{-1}</span> (거꾸로)</td></tr>
-      <tr><td>IMT</td><td>invertible matrix theorem</td><td>동치인 문장들의 목록</td></tr>
+      <tr><td>IMT</td><td>invertible matrix theorem</td><td>equivalent 문장들의 목록</td></tr>
       <tr><td>L, U</td><td>lower / upper triangular</td><td>대각선 위 / 아래가 0</td></tr>
-      <tr><td>A = LU</td><td>LU factorization</td><td>소거의 기록</td></tr>
+      <tr><td>A = LU</td><td>LU factorization</td><td>elimination의 기록</td></tr>
       <tr><td><span class="m" data-tex="\ell_{ij}">ℓ_ij</span></td><td>multiplier</td><td><span class="m" data-tex="R_i - \ell_{ij}R_j">R_i - \ell_{ij}R_j</span>의 수</td></tr>
     </tbody>
   </table></div>
